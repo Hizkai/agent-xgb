@@ -1,0 +1,2430 @@
+{
+  "schema": "agentxgb.taxonomy.v1",
+  "round": 0,
+  "meta": {
+    "source": "DATA_SCHEMA.md scenario text + train host/path inventory; no flag of any split was read",
+    "seed": true,
+    "include_sensitive": false
+  },
+  "nodes": [
+    {
+      "id": "intent.job_hunt",
+      "name": "求职意图（路径级）",
+      "parent": null,
+      "axis": "intent",
+      "partition": "exclusive",
+      "definition": "访问路径为 /WboUhagvat<digits>.<ext>（ROT13 'JobHunter'）或 /hotjobs|jobs/WboUhagvat… 的页面：雇主站点内网/外网招聘页与招聘站的职位页，体现求职意图（与 host 无关）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "path_regex",
+          "expr": "^/WboUhagvat\\d+\\.(?:html?|aspx?|jsp|php)$",
+          "matcher_v": 1
+        },
+        {
+          "type": "path_regex",
+          "expr": "^/(?:hotjobs|jobs)/WboUhagvat\\d+\\.(?:html?|aspx?|jsp|php)$",
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "/WboUhagvat1234567890.html"
+        ],
+        "neg": [
+          "/Some_Title/word/abc123.html"
+        ],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "source": "train path-template inventory"
+      }
+    },
+    {
+      "id": "topic.adtech",
+      "name": "广告联盟与追踪",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问广告网络、联盟营销、内容推荐或流量统计站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "addthis.com",
+            "barefruit.co.uk",
+            "cj.com",
+            "clickbank.com",
+            "clickbank.net",
+            "compete.com",
+            "conduit.com",
+            "doubleclick.com",
+            "feedburner.com",
+            "icio.us",
+            "linksynergy.com",
+            "linkwithin.com",
+            "megaclick.com",
+            "mgid.com",
+            "outbrain.com",
+            "shareasale.com",
+            "statcounter.com",
+            "tribalfusion.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "addthis.com",
+          "barefruit.co.uk",
+          "cj.com",
+          "clickbank.com",
+          "clickbank.net"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.auto",
+      "name": "汽车",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问汽车交易、车型评测或汽车资讯站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "autotrader.com",
+            "cars.com",
+            "edmunds.com",
+            "kbb.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "autotrader.com",
+          "cars.com",
+          "edmunds.com",
+          "kbb.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.business",
+      "name": "商业与营销",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问商业财经媒体、企业服务、在线营销/SEO、自由职业或远程协作站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "aweber.com",
+            "basecamphq.com",
+            "bizjournals.com",
+            "blackhatworld.com",
+            "bloomberg.com",
+            "businessinsider.com",
+            "businessweek.com",
+            "citrixonline.com",
+            "cnbc.com",
+            "constantcontact.com",
+            "custhelp.com",
+            "digitalpoint.com",
+            "elance.com",
+            "ezinearticles.com",
+            "fiverr.com",
+            "flippa.com",
+            "forbes.com",
+            "force.com",
+            "freelancer.com",
+            "getresponse.com",
+            "gotomeeting.com",
+            "hubpages.com",
+            "hubspot.com",
+            "icontact.com",
+            "infusionsoft.com",
+            "intuit.com",
+            "list-manage.com",
+            "logmein.com",
+            "mailchimp.com",
+            "marketwatch.com",
+            "odesk.com",
+            "salesforce.com",
+            "seekingalpha.com",
+            "seobook.com",
+            "seomoz.org",
+            "sitesell.com",
+            "squidoo.com",
+            "surveymonkey.com",
+            "warriorforum.com",
+            "warriorplus.com",
+            "wsj.com",
+            "zendesk.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "aweber.com",
+          "basecamphq.com",
+          "bizjournals.com",
+          "blackhatworld.com",
+          "bloomberg.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.cloud_storage",
+      "name": "云存储与文件分享",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问个人云盘、文件分享或文档分享站点（可上传/外发文件的外部存储）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "4shared.com",
+            "dropbox.com",
+            "fileserve.com",
+            "filesonic.com",
+            "filestube.com",
+            "mediafire.com",
+            "megaupload.com",
+            "scribd.com",
+            "slideshare.net",
+            "yousendit.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "4shared.com",
+          "dropbox.com",
+          "fileserve.com",
+          "filesonic.com",
+          "filestube.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": "scenario 5: upload documents to cloud/file-sharing after layoff"
+      }
+    },
+    {
+      "id": "topic.cloud_storage.cloud_drive",
+      "name": "个人云盘",
+      "parent": "topic.cloud_storage",
+      "axis": "topic",
+      "partition": "exclusive",
+      "definition": "访问同步式个人云盘站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "dropbox.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "dropbox.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "shadow",
+      "lineage": {
+        "op": "seed_example_split",
+        "from_nodes": [
+          "topic.cloud_storage"
+        ],
+        "round": 0,
+        "prompt_hash": null
+      }
+    },
+    {
+      "id": "topic.cloud_storage.doc_sharing",
+      "name": "文档分享站",
+      "parent": "topic.cloud_storage",
+      "axis": "topic",
+      "partition": "exclusive",
+      "definition": "访问在线文档/幻灯片分享站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "scribd.com",
+            "slideshare.net"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "scribd.com",
+          "slideshare.net"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "shadow",
+      "lineage": {
+        "op": "seed_example_split",
+        "from_nodes": [
+          "topic.cloud_storage"
+        ],
+        "round": 0,
+        "prompt_hash": null
+      }
+    },
+    {
+      "id": "topic.cloud_storage.file_sharing",
+      "name": "文件分享站",
+      "parent": "topic.cloud_storage",
+      "axis": "topic",
+      "partition": "exclusive",
+      "definition": "访问匿名文件上传/分享站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "4shared.com",
+            "fileserve.com",
+            "filesonic.com",
+            "filestube.com",
+            "mediafire.com",
+            "megaupload.com",
+            "yousendit.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "4shared.com",
+          "fileserve.com",
+          "filesonic.com",
+          "filestube.com",
+          "mediafire.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "shadow",
+      "lineage": {
+        "op": "seed_example_split",
+        "from_nodes": [
+          "topic.cloud_storage"
+        ],
+        "round": 0,
+        "prompt_hash": null
+      }
+    },
+    {
+      "id": "topic.deals_coupons",
+      "name": "优惠与比价",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问优惠券、返利、团购或比价站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "1saleaday.com",
+            "bizrate.com",
+            "coupons.com",
+            "eversave.com",
+            "fatwallet.com",
+            "groupon.com",
+            "livingrichwithcoupons.com",
+            "livingsocial.com",
+            "nextag.com",
+            "retailmenot.com",
+            "shopathome.com",
+            "shoplocal.com",
+            "slickdeals.net",
+            "swagbucks.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "1saleaday.com",
+          "bizrate.com",
+          "coupons.com",
+          "eversave.com",
+          "fatwallet.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.employer_defense",
+      "name": "雇主与国防承包商站点",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问雇主自身或同行业国防承包商的公司站点（企业内网/招聘/资讯）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "boeing.com",
+            "harris.com",
+            "lockheedmartin.com",
+            "northropgrumman.com",
+            "raytheon.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "boeing.com",
+          "harris.com",
+          "lockheedmartin.com",
+          "northropgrumman.com",
+          "raytheon.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.entertainment",
+      "name": "影音娱乐",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问影视、音乐、视频、明星八卦或演出票务站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "abc.go.com",
+            "aoltv.com",
+            "break.com",
+            "cbs.com",
+            "comedycentral.com",
+            "dailymotion.com",
+            "directv.com",
+            "discovery.com",
+            "disney.go.com",
+            "egotastic.com",
+            "eonline.com",
+            "eventbrite.com",
+            "evite.com",
+            "ew.com",
+            "fandango.com",
+            "gawker.com",
+            "go.com",
+            "gotjumped.com",
+            "hollywoodreporter.com",
+            "hulu.com",
+            "imdb.com",
+            "justin.tv",
+            "last.fm",
+            "mediatakeout.com",
+            "metacafe.com",
+            "mtv.com",
+            "nbc.com",
+            "netflix.com",
+            "pandora.com",
+            "pbskids.org",
+            "pch.com",
+            "people.com",
+            "perezhilton.com",
+            "quickmeme.com",
+            "redbox.com",
+            "rottentomatoes.com",
+            "sidereel.com",
+            "soundcloud.com",
+            "stubhub.com",
+            "thechive.com",
+            "ticketmaster.com",
+            "tmz.com",
+            "tudou.com",
+            "tvguide.com",
+            "usmagazine.com",
+            "vimeo.com",
+            "wikia.com",
+            "worldstarhiphop.com",
+            "youtube.com",
+            "zap2it.com",
+            "zimbio.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "abc.go.com",
+          "aoltv.com",
+          "break.com",
+          "cbs.com",
+          "comedycentral.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.food_dining",
+      "name": "餐饮与食谱",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问食谱、烹饪或餐厅点评站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "allrecipes.com",
+            "foodnetwork.com",
+            "urbanspoon.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "allrecipes.com",
+          "foodnetwork.com",
+          "urbanspoon.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.gaming",
+      "name": "游戏",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问游戏资讯、在线游戏或游戏社区站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "battle.net",
+            "cracked.com",
+            "gamespot.com",
+            "ign.com",
+            "pogo.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "battle.net",
+          "cracked.com",
+          "gamespot.com",
+          "ign.com",
+          "pogo.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.government",
+      "name": "政府与公共机构",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问政府机关、公共气象或公共科研机构站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "ca.gov",
+            "irs.gov",
+            "nasa.gov",
+            "noaa.gov",
+            "weather.gov"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "ca.gov",
+          "irs.gov",
+          "nasa.gov",
+          "noaa.gov",
+          "weather.gov"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.hosting_webdev",
+      "name": "建站与主机域名",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问域名注册、虚拟主机、建站平台或 Web 开发资源站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "1and1.com",
+            "bluehost.com",
+            "domaintools.com",
+            "files.wordpress.com",
+            "godaddy.com",
+            "hostgator.com",
+            "joomla.org",
+            "networksolutions.com",
+            "secureserver.net",
+            "themeforest.net",
+            "webs.com",
+            "weebly.com",
+            "wordpress.com",
+            "wordpress.org"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "1and1.com",
+          "bluehost.com",
+          "domaintools.com",
+          "files.wordpress.com",
+          "godaddy.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.job_career",
+      "name": "求职与职业",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问求职网站、职业机会列表或求职建议站点（离职前求职行为）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "careerbuilder.com",
+            "indeed.com",
+            "job-hunt.org",
+            "jobhuntersbible.com",
+            "monster.com",
+            "simplyhired.com",
+            "taleo.net"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "careerbuilder.com",
+          "indeed.com",
+          "job-hunt.org",
+          "jobhuntersbible.com",
+          "monster.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": "scenario 2: job-search sites before resignation"
+      }
+    },
+    {
+      "id": "topic.leak_site",
+      "name": "泄密/举报站点",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问向公众披露内部文件的泄密或举报站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "wikileaks.org"
+          ],
+          "matcher_v": 1
+        },
+        {
+          "type": "host_regex",
+          "expr": "wikileaks",
+          "matcher_v": 1,
+          "note": "host keyword: generalises to unseen leak mirrors"
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "wikileaks.org"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": "scenario 1: uploading data to wikileaks.org"
+      }
+    },
+    {
+      "id": "topic.local_directory",
+      "name": "本地生活与分类信息",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问黄页、本地商家目录、地图或分类信息站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "backpage.com",
+            "bbb.org",
+            "citysearch.com",
+            "craigslist.org",
+            "ksl.com",
+            "local.com",
+            "manta.com",
+            "mapquest.com",
+            "merchantcircle.com",
+            "superpages.com",
+            "whitepages.com",
+            "yellowpages.com",
+            "yelp.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "backpage.com",
+          "bbb.org",
+          "citysearch.com",
+          "craigslist.org",
+          "ksl.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.monitoring_software",
+      "name": "监控/键盘记录软件",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问键盘记录、员工监控或间谍软件厂商站点（安装监控工具的前兆）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "www.refog.com",
+            "www.relytec.com",
+            "www.softactivity.com",
+            "www.spectorsoft.com"
+          ],
+          "matcher_v": 1
+        },
+        {
+          "type": "host_regex",
+          "expr": "keylogger|webwatcher|spyware",
+          "matcher_v": 1,
+          "note": "host keyword: generalises to unseen keylogger vendors (cold-start probe)"
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "www.refog.com",
+          "www.relytec.com",
+          "www.softactivity.com",
+          "www.spectorsoft.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": "scenario 3: keylogger / employee-monitoring software"
+      }
+    },
+    {
+      "id": "topic.news",
+      "name": "新闻资讯",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问新闻机构、报纸杂志或时政新闻聚合站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "abcnews.go.com",
+            "ajc.com",
+            "ap.org",
+            "bbc.co.uk",
+            "boston.com",
+            "buzzfeed.com",
+            "cbslocal.com",
+            "cbsnews.com",
+            "chicagotribune.com",
+            "cnn.com",
+            "dailymail.co.uk",
+            "drudgereport.com",
+            "examiner.com",
+            "foxnews.com",
+            "guardian.co.uk",
+            "huffingtonpost.com",
+            "ibtimes.com",
+            "indiatimes.com",
+            "latimes.com",
+            "newsmax.com",
+            "npr.org",
+            "nydailynews.com",
+            "nymag.com",
+            "nypost.com",
+            "nytimes.com",
+            "paper.li",
+            "patch.com",
+            "politico.com",
+            "realclearpolitics.com",
+            "reuters.com",
+            "sfgate.com",
+            "slate.com",
+            "telegraph.co.uk",
+            "theblaze.com",
+            "thedailybeast.com",
+            "time.com",
+            "topix.com",
+            "usatoday.com",
+            "washingtonpost.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "abcnews.go.com",
+          "ajc.com",
+          "ap.org",
+          "bbc.co.uk",
+          "boston.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.photo_media",
+      "name": "图片与设计素材",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问图片分享、素材库、照片冲印或在线修图站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "deviantart.com",
+            "flickr.com",
+            "imageshack.us",
+            "imgur.com",
+            "istockphoto.com",
+            "lockerz.com",
+            "photobucket.com",
+            "picnik.com",
+            "shutterfly.com",
+            "shutterstock.com",
+            "twitpic.com",
+            "yfrog.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "deviantart.com",
+          "flickr.com",
+          "imageshack.us",
+          "imgur.com",
+          "istockphoto.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.realestate",
+      "name": "房产",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问房产买卖、租赁或房价信息站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "realtor.com",
+            "redfin.com",
+            "trulia.com",
+            "zillow.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "realtor.com",
+          "redfin.com",
+          "trulia.com",
+          "zillow.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.reference_education",
+      "name": "参考与教育",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问百科、词典、问答、教程、天气或人口/家谱查询站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "about.com",
+            "accuweather.com",
+            "ancestry.com",
+            "answers.com",
+            "archive.org",
+            "blackboard.com",
+            "city-data.com",
+            "ehow.com",
+            "goodreads.com",
+            "howstuffworks.com",
+            "legacy.com",
+            "m-w.com",
+            "mylife.com",
+            "reference.com",
+            "thefreedictionary.com",
+            "timeanddate.com",
+            "urbandictionary.com",
+            "w3schools.com",
+            "weather.com",
+            "wikihow.com",
+            "wikimedia.org",
+            "wikipedia.org",
+            "wunderground.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "about.com",
+          "accuweather.com",
+          "ancestry.com",
+          "answers.com",
+          "archive.org"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.search_portal",
+      "name": "搜索与门户",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问通用搜索引擎或综合门户站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "aol.com",
+            "ask.com",
+            "baidu.com",
+            "bing.com",
+            "google.com",
+            "googleusercontent.com",
+            "msn.com",
+            "mywebsearch.com",
+            "qq.com",
+            "results-page.net",
+            "searchqu.com",
+            "sina.com.cn",
+            "yahoo.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "aol.com",
+          "ask.com",
+          "baidu.com",
+          "bing.com",
+          "google.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.shipping",
+      "name": "快递物流",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问快递、邮政或物流服务商站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "fedex.com",
+            "ups.com",
+            "usps.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "fedex.com",
+          "ups.com",
+          "usps.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.shopping",
+      "name": "综合与垂直电商",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问综合电商、百货、品牌官网或办公/家居用品零售站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "alibaba.com",
+            "amazon.com",
+            "barnesandnoble.com",
+            "bedbathandbeyond.com",
+            "bestbuy.com",
+            "bhphotovideo.com",
+            "buy.com",
+            "buycostumes.com",
+            "cafepress.com",
+            "costco.com",
+            "dell.com",
+            "ebay.com",
+            "etsy.com",
+            "gamestop.com",
+            "gap.com",
+            "gilt.com",
+            "homedepot.com",
+            "ikea.com",
+            "jcpenney.com",
+            "kmart.com",
+            "kohls.com",
+            "lowes.com",
+            "macys.com",
+            "newegg.com",
+            "nordstrom.com",
+            "officedepot.com",
+            "overstock.com",
+            "qvc.com",
+            "sears.com",
+            "staples.com",
+            "target.com",
+            "tigerdirect.com",
+            "toysrus.com",
+            "victoriassecret.com",
+            "vistaprint.com",
+            "walmart.com",
+            "woot.com",
+            "zappos.com",
+            "zazzle.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "alibaba.com",
+          "amazon.com",
+          "barnesandnoble.com",
+          "bedbathandbeyond.com",
+          "bestbuy.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.social",
+      "name": "社交网络与博客",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问社交网络、微博客、博客平台或社交分享组件。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "bitly.com",
+            "blogspot.com",
+            "bp.blogspot.com",
+            "cafemom.com",
+            "digg.com",
+            "facebook.com",
+            "fbcdn.net",
+            "fubar.com",
+            "hootsuite.com",
+            "instagr.am",
+            "klout.com",
+            "linkedin.com",
+            "livejournal.com",
+            "media.tumblr.com",
+            "meetup.com",
+            "myspace.com",
+            "networkedblogs.com",
+            "ning.com",
+            "pinterest.com",
+            "posterous.com",
+            "reddit.com",
+            "stumbleupon.com",
+            "t.co",
+            "tagged.com",
+            "tumblr.com",
+            "twimg.com",
+            "twitter.com",
+            "typepad.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "bitly.com",
+          "blogspot.com",
+          "bp.blogspot.com",
+          "cafemom.com",
+          "digg.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.sports",
+      "name": "体育",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问体育赛事、球队或体育资讯站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "bleacherreport.com",
+            "cbssports.com",
+            "espn.go.com",
+            "foxsports.com",
+            "mlb.com",
+            "nbcsports.com",
+            "nfl.com",
+            "nhl.com",
+            "rivals.com",
+            "rotoworld.com",
+            "scout.com",
+            "thepostgame.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "bleacherreport.com",
+          "cbssports.com",
+          "espn.go.com",
+          "foxsports.com",
+          "mlb.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.tech",
+      "name": "科技与软件",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问科技媒体、软件下载、开发者社区或软硬件厂商站点（含云基础设施）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "adobe.com",
+            "amazonaws.com",
+            "apple.com",
+            "avg.com",
+            "cnet.com",
+            "download.com",
+            "engadget.com",
+            "gizmodo.com",
+            "hp.com",
+            "ilivid.com",
+            "lifehacker.com",
+            "macrumors.com",
+            "mashable.com",
+            "microsoft.com",
+            "mozilla.org",
+            "pcmag.com",
+            "pcworld.com",
+            "php.net",
+            "sourceforge.net",
+            "stackoverflow.com",
+            "techcrunch.com",
+            "wired.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "adobe.com",
+          "amazonaws.com",
+          "apple.com",
+          "avg.com",
+          "cnet.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.telecom",
+      "name": "通信与网络接入",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问电信运营商、宽带接入或网络电话站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "att.com",
+            "centurylink.com",
+            "charter.net",
+            "comcast.com",
+            "comcast.net",
+            "cox.com",
+            "cox.net",
+            "earthlink.net",
+            "opendns.com",
+            "optimum.net",
+            "rr.com",
+            "skype.com",
+            "sprint.com",
+            "t-mobile.com",
+            "verizon.com",
+            "verizonwireless.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "att.com",
+          "centurylink.com",
+          "charter.net",
+          "comcast.com",
+          "comcast.net"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.torrent",
+      "name": "BT 与资源下载站",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问 BitTorrent 索引或资源下载站点（与「云存储上传」不同的另一类外发/下载通道）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "btjunkie.org",
+            "demonoid.me",
+            "kat.ph",
+            "thepiratebay.org",
+            "torrentz.eu"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "btjunkie.org",
+          "demonoid.me",
+          "kat.ph",
+          "thepiratebay.org",
+          "torrentz.eu"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.travel",
+      "name": "旅行出行",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问机票酒店预订、旅行攻略或航空公司站点。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "aa.com",
+            "delta.com",
+            "expedia.com",
+            "hilton.com",
+            "hotels.com",
+            "hotwire.com",
+            "jetblue.com",
+            "kayak.com",
+            "marriott.com",
+            "orbitz.com",
+            "priceline.com",
+            "southwest.com",
+            "travelocity.com",
+            "tripadvisor.com",
+            "united.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "aa.com",
+          "delta.com",
+          "expedia.com",
+          "hilton.com",
+          "hotels.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": null
+      }
+    },
+    {
+      "id": "topic.webmail",
+      "name": "个人网页邮箱",
+      "parent": null,
+      "axis": "topic",
+      "partition": "soft",
+      "definition": "访问个人网页邮箱（把文件发到私人信箱的通道；host 级代理，语义有歧义）。",
+      "definition_v": 1,
+      "matchers": [
+        {
+          "type": "host_dict",
+          "expr": [
+            "inbox.com",
+            "live.com",
+            "me.com"
+          ],
+          "matcher_v": 1
+        }
+      ],
+      "matcher_combine": "any",
+      "anchors": {
+        "pos": [
+          "inbox.com",
+          "live.com",
+          "me.com"
+        ],
+        "neg": [],
+        "boundary": []
+      },
+      "features": [],
+      "stats": {
+        "G_tag": null,
+        "G_split": null,
+        "G_ctl": null,
+        "G_rand": null,
+        "p_placebo": null,
+        "owen": null,
+        "group_perm": null,
+        "cov": null,
+        "prec": null,
+        "prec_ci": null,
+        "psi": null,
+        "n_events": null,
+        "n_users": null,
+        "importance_history": []
+      },
+      "axioms": {
+        "monotone": 0,
+        "allow_interact": [],
+        "deny_interact": []
+      },
+      "state": "active",
+      "lineage": {
+        "op": "seed",
+        "from_nodes": [],
+        "round": 0,
+        "prompt_hash": null,
+        "scenario": "scenario 4: sending files to a personal mailbox"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "topic.cloud_storage",
+      "dst": "topic.cloud_storage.cloud_drive",
+      "type": "split",
+      "partition": "exclusive",
+      "round": 0,
+      "gain": null,
+      "evidence": {
+        "note": "illustrative shadow split, not evaluated"
+      }
+    },
+    {
+      "src": "topic.cloud_storage",
+      "dst": "topic.cloud_storage.file_sharing",
+      "type": "split",
+      "partition": "exclusive",
+      "round": 0,
+      "gain": null,
+      "evidence": {
+        "note": "illustrative shadow split, not evaluated"
+      }
+    },
+    {
+      "src": "topic.cloud_storage",
+      "dst": "topic.cloud_storage.doc_sharing",
+      "type": "split",
+      "partition": "exclusive",
+      "round": 0,
+      "gain": null,
+      "evidence": {
+        "note": "illustrative shadow split, not evaluated"
+      }
+    }
+  ]
+}

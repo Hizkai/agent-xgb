@@ -1,0 +1,2766 @@
+{
+  "schema": "agentxgb.growth_run.v1",
+  "generated_utc": "2026-12-19T19:55:29+00:00",
+  "metrics_version": "v1",
+  "config": {
+    "split": "train",
+    "rounds": 1,
+    "max_candidates": 6,
+    "beam_width": 30,
+    "max_hosts": 6,
+    "max_pool": 150,
+    "min_set_size": 2,
+    "max_hit_rate": 0.5,
+    "max_heterogeneity": 3,
+    "min_users": 10,
+    "min_child_weight": 1.0,
+    "beta": 1.0,
+    "lam": 1.0,
+    "gamma_cost": 0.0,
+    "pool_frac": 0.05,
+    "fdr": 0.01,
+    "n_placebo": 200,
+    "n_control_reps": 200,
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "max_jaccard": 0.6,
+    "per_size": 1,
+    "templates": [
+      "count",
+      "share",
+      "n_hosts",
+      "n_sessions",
+      "active_days",
+      "night_frac",
+      "weekend_frac",
+      "revisit_rate",
+      "recency"
+    ],
+    "windows": [
+      "all"
+    ],
+    "use_llm": false,
+    "namer_timeout_s": 180.0,
+    "namer_fallback": "rule",
+    "split_evaluation": true,
+    "retest": true,
+    "retest_B": 2000,
+    "retest_mode": "oof",
+    "force_retest": true,
+    "seed": 42,
+    "out_dir": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_fallback_oof",
+    "case_library": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_case_library.jsonl",
+    "taxonomy_path": null,
+    "namer_cache": null,
+    "oof_cache": true
+  },
+  "seeds": {
+    "model": 42,
+    "fold": 42,
+    "bootstrap": 20261220
+  },
+  "data_fingerprint": {
+    "train": "9f4263d4573fd54d"
+  },
+  "splits_read": [
+    "train"
+  ],
+  "oot_read_count": "unchanged (this loop reads train only)",
+  "taxonomy": {
+    "version": "d888889b5b0e3eb9",
+    "n_nodes": 33,
+    "featured_tags": [
+      "intent.job_hunt",
+      "topic.adtech",
+      "topic.auto",
+      "topic.business",
+      "topic.cloud_storage",
+      "topic.deals_coupons",
+      "topic.employer_defense",
+      "topic.entertainment",
+      "topic.food_dining",
+      "topic.gaming",
+      "topic.government",
+      "topic.hosting_webdev",
+      "topic.job_career",
+      "topic.leak_site",
+      "topic.local_directory",
+      "topic.monitoring_software",
+      "topic.news",
+      "topic.photo_media",
+      "topic.realestate",
+      "topic.reference_education",
+      "topic.search_portal",
+      "topic.shipping",
+      "topic.shopping",
+      "topic.social",
+      "topic.sports",
+      "topic.tech",
+      "topic.telecom",
+      "topic.torrent",
+      "topic.travel",
+      "topic.webmail"
+    ],
+    "coverage": {
+      "tags": [
+        "intent.job_hunt",
+        "topic.adtech",
+        "topic.auto",
+        "topic.business",
+        "topic.cloud_storage",
+        "topic.deals_coupons",
+        "topic.employer_defense",
+        "topic.entertainment",
+        "topic.food_dining",
+        "topic.gaming",
+        "topic.government",
+        "topic.hosting_webdev",
+        "topic.job_career",
+        "topic.leak_site",
+        "topic.local_directory",
+        "topic.monitoring_software",
+        "topic.news",
+        "topic.photo_media",
+        "topic.realestate",
+        "topic.reference_education",
+        "topic.search_portal",
+        "topic.shipping",
+        "topic.shopping",
+        "topic.social",
+        "topic.sports",
+        "topic.tech",
+        "topic.telecom",
+        "topic.torrent",
+        "topic.travel",
+        "topic.webmail"
+      ],
+      "event_coverage": 0.9260797925072151,
+      "user_coverage": 1.0,
+      "n_events": 28797917.0,
+      "n_users": 2000
+    }
+  },
+  "templates_hash": "f4ef37435508f7a2",
+  "joint_version": "569d02b66d1067e9",
+  "main": {
+    "n_columns": 292,
+    "n_tag_columns": 270,
+    "oof_metrics": {
+      "roc_auc": 0.5500188630120245,
+      "average_precision": 0.07322336356911188,
+      "ks": 0.10347026286005773,
+      "recall_at_1pct": 0.030303030303030304,
+      "precision_at_1pct": 0.15,
+      "recall_at_2pct": 0.04040404040404041,
+      "precision_at_2pct": 0.1,
+      "recall_at_5pct": 0.08080808080808081,
+      "precision_at_5pct": 0.08,
+      "recall_at_100": 0.08080808080808081,
+      "n": 2000,
+      "n_pos": 99,
+      "n_neg": 1901,
+      "pos_rate": 0.0495,
+      "metrics_version": "v1"
+    },
+    "oof_cached": true
+  },
+  "playbook": [
+    {
+      "id": "R-1",
+      "text": "命中集与现有标签高度重叠（Jaccard > 0.7）的提案直接拒绝，除非附差异化机制。"
+    },
+    {
+      "id": "R-2",
+      "text": "敏感类目（医疗健康、宗教、博彩、成人、婚恋、金融账户）不入特征。"
+    },
+    {
+      "id": "R-3",
+      "text": "跨品类站点必须 host_dict + path_regex 且 matcher_combine=all。"
+    },
+    {
+      "id": "R-4",
+      "text": "命名失败（abstain）即丢弃，不做规则回退命名。"
+    },
+    {
+      "id": "R-5",
+      "text": "单轮 ΔAUC 低于实测 MDE80 时只记 shadow，不得进入裁决。"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "taxonomy_version_before": "d888889b5b0e3eb9",
+      "taxonomy_version_after": "d888889b5b0e3eb9",
+      "retest_mode": "oof",
+      "mine_set": {
+        "n": 2000,
+        "n_pos": 99,
+        "inner_oof_auc": 0.5500188630120245,
+        "eval_n": null,
+        "eval_n_pos": null
+      },
+      "info": {
+        "n_candidates": 5,
+        "residual_pool": {
+          "n_users": 100,
+          "n_pos": 99
+        },
+        "n_enriched_hosts": 0,
+        "top_ledger": [
+          {
+            "host": "last.fm",
+            "G": -44.296856544417096,
+            "H": 30.680388019759697,
+            "n_users": 1392,
+            "n_events": 53372,
+            "mean_g": -0.03182245441409274,
+            "score": 30.968867844876094,
+            "hit_rate": 0.696
+          },
+          {
+            "host": "battle.net",
+            "G": -25.85433468647534,
+            "H": 10.300129861192106,
+            "n_users": 493,
+            "n_events": 30870,
+            "mean_g": -0.05244286954660313,
+            "score": 29.576944260433667,
+            "hit_rate": 0.2465
+          },
+          {
+            "host": "nfl.com",
+            "G": -46.28132194578939,
+            "H": 35.282622378813684,
+            "n_users": 1618,
+            "n_events": 492246,
+            "mean_g": -0.028604030868843874,
+            "score": 29.51772254340345,
+            "hit_rate": 0.809
+          },
+          {
+            "host": "avg.com",
+            "G": -39.88470703546773,
+            "H": 26.064816520353002,
+            "n_users": 1113,
+            "n_events": 108085,
+            "mean_g": -0.03583531629422078,
+            "score": 29.388520962423662,
+            "hit_rate": 0.5565
+          },
+          {
+            "host": "fatwallet.com",
+            "G": -47.9054251161142,
+            "H": 38.976011043890196,
+            "n_users": 1743,
+            "n_events": 246124,
+            "mean_g": -0.027484466503794724,
+            "score": 28.703836321187616,
+            "hit_rate": 0.8715
+          },
+          {
+            "host": "digitalpoint.com",
+            "G": -40.33213374461047,
+            "H": 28.924619353148657,
+            "n_users": 1324,
+            "n_events": 315790,
+            "mean_g": -0.03046233666511365,
+            "score": 27.179644178531348,
+            "hit_rate": 0.662
+          },
+          {
+            "host": "icio.us",
+            "G": -37.258310382807394,
+            "H": 25.039161132256215,
+            "n_users": 1106,
+            "n_events": 18992,
+            "mean_g": -0.03368744157577522,
+            "score": 26.655653105160756,
+            "hit_rate": 0.553
+          },
+          {
+            "host": "buy.com",
+            "G": -40.531567121332046,
+            "H": 30.180575972429338,
+            "n_users": 1282,
+            "n_events": 113091,
+            "mean_g": -0.0316158869901186,
+            "score": 26.343450723355105,
+            "hit_rate": 0.641
+          },
+          {
+            "host": "fiverr.com",
+            "G": -43.291486178088235,
+            "H": 35.05955057360221,
+            "n_users": 1529,
+            "n_events": 219009,
+            "mean_g": -0.028313594622686875,
+            "score": 25.986912561239723,
+            "hit_rate": 0.7645
+          },
+          {
+            "host": "taleo.net",
+            "G": -34.59987766999984,
+            "H": 22.363973868750804,
+            "n_users": 1043,
+            "n_events": 74820,
+            "mean_g": -0.03317342058485124,
+            "score": 25.61960438545383,
+            "hit_rate": 0.5215
+          }
+        ],
+        "top_enrichment": [
+          {
+            "host": "wikileaks.org",
+            "a": 9,
+            "b": 91,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 1.3727293208407216e-12,
+            "q_value": 6.41064592832617e-10,
+            "n_users": 9,
+            "significant": false
+          },
+          {
+            "host": "rotoworld.com",
+            "a": 19,
+            "b": 81,
+            "c": 146,
+            "d": 1754,
+            "enrichment": 2.3030303030303028,
+            "p_value": 0.00033441151456708264,
+            "q_value": 0.0780850886514138,
+            "n_users": 165,
+            "significant": false
+          },
+          {
+            "host": "livestrong.com",
+            "a": 41,
+            "b": 59,
+            "c": 483,
+            "d": 1417,
+            "enrichment": 1.564885496183206,
+            "p_value": 0.00066673271838076,
+            "q_value": 0.08368332962469582,
+            "n_users": 524,
+            "significant": false
+          },
+          {
+            "host": "hp.com",
+            "a": 43,
+            "b": 57,
+            "c": 518,
+            "d": 1382,
+            "enrichment": 1.532976827094474,
+            "p_value": 0.0007167737012821913,
+            "q_value": 0.08368332962469582,
+            "n_users": 561,
+            "significant": false
+          },
+          {
+            "host": "www.relytec.com",
+            "a": 2,
+            "b": 98,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 0.0024762381190595296,
+            "q_value": 0.1652004573715429,
+            "n_users": 2,
+            "significant": false
+          },
+          {
+            "host": "www.softactivity.com",
+            "a": 2,
+            "b": 98,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 0.0024762381190595296,
+            "q_value": 0.1652004573715429,
+            "n_users": 2,
+            "significant": false
+          },
+          {
+            "host": "avg.com",
+            "a": 70,
+            "b": 30,
+            "c": 1043,
+            "d": 857,
+            "enrichment": 1.2578616352201257,
+            "p_value": 0.0018465225608241913,
+            "q_value": 0.1652004573715429,
+            "n_users": 1113,
+            "significant": false
+          },
+          {
+            "host": "battle.net",
+            "a": 37,
+            "b": 63,
+            "c": 456,
+            "d": 1444,
+            "enrichment": 1.5010141987829615,
+            "p_value": 0.0032458598492464985,
+            "q_value": 0.16842406106645721,
+            "n_users": 493,
+            "significant": false
+          },
+          {
+            "host": "facebook.com",
+            "a": 51,
+            "b": 49,
+            "c": 696,
+            "d": 1204,
+            "enrichment": 1.3654618473895583,
+            "p_value": 0.0029766208048714314,
+            "q_value": 0.16842406106645721,
+            "n_users": 747,
+            "significant": false
+          },
+          {
+            "host": "realclearpolitics.com",
+            "a": 33,
+            "b": 67,
+            "c": 394,
+            "d": 1506,
+            "enrichment": 1.5456674473067917,
+            "p_value": 0.003718041325746063,
+            "q_value": 0.17363252991234115,
+            "n_users": 427,
+            "significant": false
+          }
+        ],
+        "forced_retest": "R001-C00"
+      },
+      "cases": [
+        {
+          "case_id": "R001-C00",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:55:30+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "rotoworld.com",
+              "thefreedictionary.com"
+            ],
+            "score": 62.91514435929216,
+            "gain": 62.91514435929216,
+            "G": -52.30924276204314,
+            "H": 20.745613923352902,
+            "n_users": 952,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "bitly.com",
+                "g": -9.760429,
+                "h": 3.01915,
+                "n": 156,
+                "enrichment": 1.6667
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              },
+              {
+                "host": "thefreedictionary.com",
+                "g": -17.449445,
+                "h": 11.591332,
+                "n": 548,
+                "enrichment": 1.0949
+              }
+            ]
+          },
+          "naming": {
+            "status": "ok",
+            "source": "fallback_rule",
+            "task_id": "round-001-subgroup-0",
+            "error": "namer disabled (--no-llm)",
+            "duration_s": null,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "ok",
+              "name": "未命名子群（backpage.com 等 5 个 host）",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "axis": "topic",
+              "matcher": {
+                "matchers": [
+                  {
+                    "type": "host_dict",
+                    "expr": [
+                      "backpage.com",
+                      "bing.com",
+                      "bitly.com",
+                      "rotoworld.com",
+                      "thefreedictionary.com"
+                    ],
+                    "matcher_v": 1
+                  }
+                ],
+                "matcher_combine": "any"
+              },
+              "positive_examples": [
+                "backpage.com",
+                "bing.com",
+                "bitly.com",
+                "rotoworld.com",
+                "thefreedictionary.com"
+              ],
+              "counter_examples": [
+                {
+                  "host": "example.invalid",
+                  "reason": "占位反例：回退命名未经语义审查"
+                }
+              ],
+              "boundary_examples": [],
+              "mechanism": "未验证",
+              "confidence": 0.0,
+              "reason": "namer_error_fallback: namer disabled (--no-llm)"
+            },
+            "prompt_hash": "5ffcbd04e4d32f774f927709dffa8163"
+          },
+          "proposal": {
+            "op": "split",
+            "node": {
+              "id": "mined.r1.backpage_com_5_host",
+              "name": "未命名子群（backpage.com 等 5 个 host）",
+              "parent": "topic.search_portal",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "backpage.com",
+                    "bing.com",
+                    "bitly.com",
+                    "rotoworld.com",
+                    "thefreedictionary.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [
+                  "backpage.com",
+                  "bing.com",
+                  "bitly.com",
+                  "rotoworld.com",
+                  "thefreedictionary.com"
+                ],
+                "neg": [
+                  "example.invalid"
+                ],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 1,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "derive",
+                "from_nodes": [],
+                "round": 1,
+                "prompt_hash": "5ffcbd04e4d32f774f927709dffa8163",
+                "mechanism": "未验证",
+                "namer_confidence": 0.0,
+                "direction": "risk_up"
+              }
+            },
+            "parent": "topic.search_portal",
+            "rest_node": {
+              "id": "topic.search_portal.other",
+              "name": "搜索与门户·其他",
+              "parent": "topic.search_portal",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "搜索与门户 中未被候选子节点覆盖的其余 host（默认方向）。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "aol.com",
+                    "ask.com",
+                    "baidu.com",
+                    "google.com",
+                    "googleusercontent.com",
+                    "msn.com",
+                    "mywebsearch.com",
+                    "qq.com",
+                    "results-page.net",
+                    "searchqu.com",
+                    "sina.com.cn",
+                    "yahoo.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [],
+                "neg": [],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 0,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "split",
+                "from_nodes": [
+                  "topic.search_portal"
+                ],
+                "round": 1,
+                "prompt_hash": null
+              }
+            }
+          },
+          "audit": {
+            "n_users": 952,
+            "n_events": 75423,
+            "matcher_host_jaccard": 1.0,
+            "mined_vs_compiled_user_jaccard": 1.0,
+            "n_matcher_hosts": 5,
+            "n_mined_hosts": 5,
+            "support_ok": true,
+            "overlap": {
+              "tag": "topic.search_portal",
+              "jaccard": 0.4795969773299748,
+              "containment": 1.0
+            },
+            "heavy_users": {
+              "gain_ex_top1pct": 63.13460815626538,
+              "drop_ratio": -0.0034882507098754232,
+              "n_heavy": 20
+            }
+          },
+          "evidence": {
+            "derive": {
+              "G_tag": {
+                "G": -52.30924276204314,
+                "H": 20.7456139233529,
+                "n": 952.0,
+                "w": 2.405507747282663,
+                "score": 62.915144359292164,
+                "gain": 62.915144359292164,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "placebo": {
+                "gain": 62.915144359292164,
+                "null_mean": 12.970446904547554,
+                "null_std": 4.962954845638085,
+                "null_q95": 21.918940017133266,
+                "null_q_corr": 24.58017964026464,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 62.915144359292164,
+                "G_ctl": 24.81423101612002,
+                "G_rand": 19.978261716754997,
+                "G_rand_q95": 30.734191735548702,
+                "G_rand_max": 40.26417738373752,
+                "p_rand": 0.004975124378109453,
+                "delta": 38.100913343172145,
+                "ci_low": 13.253629350295254,
+                "ci_high": 67.97253083274178,
+                "se": 14.443996864418468,
+                "normal_ci_low": 9.791199696102478,
+                "normal_ci_high": 66.41062699024181,
+                "ci_low_gate": 9.791199696102478,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 1,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 467,
+                "cardinality": {
+                  "candidate": [
+                    952
+                  ],
+                  "ctl": [
+                    952
+                  ],
+                  "rand_mean": [
+                    956.335
+                  ]
+                }
+              },
+              "threshold": 24.58017964026464,
+              "gain_net": 38.334964719027525,
+              "pass_placebo": true,
+              "pass_controls": true
+            },
+            "split": {
+              "parent": "topic.search_portal",
+              "removed_columns": [
+                "topic.search_portal__count__all",
+                "topic.search_portal__share__all",
+                "topic.search_portal__n_hosts__all",
+                "topic.search_portal__n_sessions__all",
+                "topic.search_portal__active_days__all",
+                "topic.search_portal__night_frac__all",
+                "topic.search_portal__weekend_frac__all",
+                "topic.search_portal__revisit_rate__all",
+                "topic.search_portal__recency__all"
+              ],
+              "oof_auc_without_parent": 0.5583239018273212,
+              "G_split": {
+                "gain": 34.28044215458412,
+                "children_score": 61.860736293030904,
+                "parent_score": 27.580294138446785,
+                "m": 2,
+                "n_leaves_added": 1,
+                "coverage": 1.0,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "children": [
+                {
+                  "G": -51.999917774403,
+                  "H": 20.884383495106704,
+                  "n": 952.0,
+                  "w": 2.376119838424055,
+                  "score": 61.77901811008931
+                },
+                {
+                  "G": 1.9986043646349572,
+                  "H": 23.44021185097192,
+                  "n": 1033.0,
+                  "w": -0.0817752471550478,
+                  "score": 0.08171818294159046
+                }
+              ],
+              "placebo": {
+                "gain": 34.28044215458412,
+                "null_mean": 0.619273783260866,
+                "null_std": 1.5416877313074846,
+                "null_q95": 3.538661605693587,
+                "null_q_corr": 7.240208498534091,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 34.28044215458411,
+                "G_ctl": 17.667581429155042,
+                "G_rand": 23.06431059817617,
+                "G_rand_q95": 34.340630103551334,
+                "G_rand_max": 40.92346706250959,
+                "p_rand": 0.05970149253731343,
+                "delta": 11.216131556407937,
+                "ci_low": -14.668623357175276,
+                "ci_high": 28.10801623358562,
+                "se": 10.859014451243441,
+                "normal_ci_low": -10.067145675629185,
+                "normal_ci_high": 32.49940878844506,
+                "ci_low_gate": -14.668623357175276,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 2,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 13,
+                "cardinality": {
+                  "candidate": [
+                    952,
+                    1033
+                  ],
+                  "ctl": [
+                    944,
+                    1045
+                  ],
+                  "rand_mean": [
+                    1058.49,
+                    1178.395
+                  ]
+                }
+              },
+              "threshold": 7.240208498534091,
+              "gain_net": 27.04023365605003,
+              "pass_placebo": true,
+              "pass_controls": false
+            }
+          },
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-CTL",
+              "text": "does not beat the same-cardinality non-semantic controls (ΔG CI includes 0)",
+              "detail": "ΔG=11.2161 CI=[-14.6686, 28.1080] normal=[-10.0671, 32.4994]"
+            }
+          ],
+          "retest": {
+            "mode": "oof",
+            "op": "split",
+            "counterfactual_columns": 301,
+            "main_columns": 292,
+            "metrics_main": {
+              "roc_auc": 0.5500188630120245,
+              "average_precision": 0.07322336356911188,
+              "ks": 0.10347026286005773,
+              "recall_at_1pct": 0.030303030303030304,
+              "precision_at_1pct": 0.15,
+              "recall_at_2pct": 0.04040404040404041,
+              "precision_at_2pct": 0.1,
+              "recall_at_5pct": 0.08080808080808081,
+              "precision_at_5pct": 0.08,
+              "recall_at_100": 0.08080808080808081,
+              "n": 2000,
+              "n_pos": 99,
+              "n_neg": 1901,
+              "pos_rate": 0.0495,
+              "metrics_version": "v1"
+            },
+            "metrics_counterfactual": {
+              "roc_auc": 0.6154814850238312,
+              "average_precision": 0.09435132408002109,
+              "ks": 0.23731794536634093,
+              "recall_at_1pct": 0.04040404040404041,
+              "precision_at_1pct": 0.2,
+              "recall_at_2pct": 0.050505050505050504,
+              "precision_at_2pct": 0.125,
+              "recall_at_5pct": 0.1111111111111111,
+              "precision_at_5pct": 0.11,
+              "recall_at_100": 0.1111111111111111,
+              "n": 2000,
+              "n_pos": 99,
+              "n_neg": 1901,
+              "pos_rate": 0.0495,
+              "metrics_version": "v1"
+            },
+            "paired_delta": {
+              "delta": {
+                "roc_auc": 0.06546262201180664,
+                "average_precision": 0.021127960510909205,
+                "recall_at_1pct": 0.010101010101010104,
+                "recall_at_2pct": 0.010101010101010097,
+                "recall_at_5pct": 0.03030303030303029,
+                "recall_at_100": 0.03030303030303029,
+                "precision_at_1pct": 0.05000000000000002,
+                "precision_at_2pct": 0.024999999999999994,
+                "precision_at_5pct": 0.03,
+                "ks": 0.1338476825062832
+              },
+              "ci_low": {
+                "roc_auc": 0.03187309155956616,
+                "average_precision": 0.004721950931304285,
+                "recall_at_1pct": -0.018867924528301886,
+                "recall_at_2pct": -0.021511220196353438,
+                "recall_at_5pct": -0.033707865168539325,
+                "recall_at_100": -0.033707865168539325,
+                "precision_at_1pct": -0.09999999999999999,
+                "precision_at_2pct": -0.05,
+                "precision_at_5pct": -0.03,
+                "ks": 0.03908348484769482
+              },
+              "ci_high": {
+                "roc_auc": 0.0980775385381173,
+                "average_precision": 0.043860791997314304,
+                "recall_at_1pct": 0.03306473829201098,
+                "recall_at_2pct": 0.04257631822386666,
+                "recall_at_5pct": 0.0874000571102226,
+                "recall_at_100": 0.0874000571102226,
+                "precision_at_1pct": 0.15000000000000002,
+                "precision_at_2pct": 0.1,
+                "precision_at_5pct": 0.09,
+                "ks": 0.18869801960679702
+              },
+              "se": {
+                "roc_auc": 0.01671906904772064,
+                "average_precision": 0.010278833426873002,
+                "recall_at_1pct": 0.012282513934068482,
+                "recall_at_2pct": 0.01640880306275141,
+                "recall_at_5pct": 0.03001671991069596,
+                "recall_at_100": 0.03001671991069596,
+                "precision_at_1pct": 0.061090387072733045,
+                "precision_at_2pct": 0.04069547462037135,
+                "precision_at_5pct": 0.029688558069399733,
+                "ks": 0.03790941421805827
+              },
+              "mde80": {
+                "roc_auc": 0.04681339333361779,
+                "average_precision": 0.0287807335952444,
+                "recall_at_1pct": 0.03439103901539175,
+                "recall_at_2pct": 0.04594464857570395,
+                "recall_at_5pct": 0.08404681574994868,
+                "recall_at_100": 0.08404681574994868,
+                "precision_at_1pct": 0.17105308380365253,
+                "precision_at_2pct": 0.11394732893703977,
+                "precision_at_5pct": 0.08312796259431925,
+                "ks": 0.10614635981056314
+              },
+              "p_two_sided": {
+                "roc_auc": 0.0,
+                "average_precision": 0.007,
+                "recall_at_1pct": 0.899,
+                "recall_at_2pct": 0.848,
+                "recall_at_5pct": 0.455,
+                "recall_at_100": 0.455,
+                "precision_at_1pct": 0.899,
+                "precision_at_2pct": 0.848,
+                "precision_at_5pct": 0.455,
+                "ks": 0.004
+              },
+              "B": 2000,
+              "n": 2000,
+              "n_pos": 99,
+              "n_skipped": 0,
+              "seed": 20261220,
+              "metrics_version": "v1"
+            },
+            "fold_deltas": {
+              "fold0": {
+                "roc_auc": 0.06435760424043435,
+                "average_precision": 0.009911935326360519,
+                "recall_at_5pct": 0.0
+              },
+              "fold1": {
+                "roc_auc": 0.0689894736842106,
+                "average_precision": 0.033064265384705915,
+                "recall_at_5pct": 0.06000000000000001
+              }
+            },
+            "gates": {
+              "G1": {
+                "pass": true,
+                "value": 0.03187309155956616,
+                "rule": "ΔROC-AUC 95% CI lower bound > 0"
+              },
+              "G2": {
+                "pass": true,
+                "value": {
+                  "fold0": 0.06435760424043435,
+                  "fold1": 0.0689894736842106
+                },
+                "rule": "both folds ΔROC-AUC > 0"
+              },
+              "G3": {
+                "pass": true,
+                "value": 0.06546262201180664,
+                "mde80": 0.04681339333361779,
+                "rule": "Δ ≥ measured MDE80 and Δ ≥ 0.01"
+              },
+              "G4": {
+                "pass": true,
+                "value": -0.033707865168539325,
+                "rule": "ΔRecall@5% CI lower bound ≥ −0.05"
+              },
+              "G5": {
+                "pass": true,
+                "value": 0.004721950931304285,
+                "rule": "ΔAP CI lower bound ≥ −0.03"
+              },
+              "G6": {
+                "pass": false,
+                "value": "pending",
+                "rule": "human sign-off (HITL); the loop never self-approves"
+              },
+              "all_pass_G1_G5": true
+            },
+            "decision": "promote_pending_human",
+            "note": "single-round paired ΔAUC on train OOF, mined and evaluated on the same users: selection-biased, below-MDE numbers are suggestive only (docs/metrics.md §5.2)",
+            "forced": true
+          }
+        },
+        {
+          "case_id": "R001-C01",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:55:31+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "fbcdn.net",
+              "fileserve.com",
+              "rotoworld.com"
+            ],
+            "score": 59.16322186102846,
+            "gain": 59.16322186102846,
+            "G": -49.5266820587276,
+            "H": 19.729873717053607,
+            "n_users": 898,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "bitly.com",
+                "g": -9.760429,
+                "h": 3.01915,
+                "n": 156,
+                "enrichment": 1.6667
+              },
+              {
+                "host": "fbcdn.net",
+                "g": -14.974056,
+                "h": 5.659377,
+                "n": 299,
+                "enrichment": 1.4047
+              },
+              {
+                "host": "fileserve.com",
+                "g": -10.309865,
+                "h": 4.402735,
+                "n": 211,
+                "enrichment": 1.4218
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              }
+            ]
+          },
+          "naming": {
+            "status": "ok",
+            "source": "fallback_rule",
+            "task_id": "round-001-subgroup-1",
+            "error": "namer disabled (--no-llm)",
+            "duration_s": null,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "ok",
+              "name": "未命名子群（backpage.com 等 6 个 host）",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "axis": "topic",
+              "matcher": {
+                "matchers": [
+                  {
+                    "type": "host_dict",
+                    "expr": [
+                      "backpage.com",
+                      "bing.com",
+                      "bitly.com",
+                      "fbcdn.net",
+                      "fileserve.com",
+                      "rotoworld.com"
+                    ],
+                    "matcher_v": 1
+                  }
+                ],
+                "matcher_combine": "any"
+              },
+              "positive_examples": [
+                "backpage.com",
+                "bing.com",
+                "bitly.com",
+                "fbcdn.net",
+                "fileserve.com",
+                "rotoworld.com"
+              ],
+              "counter_examples": [
+                {
+                  "host": "example.invalid",
+                  "reason": "占位反例：回退命名未经语义审查"
+                }
+              ],
+              "boundary_examples": [],
+              "mechanism": "未验证",
+              "confidence": 0.0,
+              "reason": "namer_error_fallback: namer disabled (--no-llm)"
+            },
+            "prompt_hash": "ed9419e14f6a1296055adbfaa90756af"
+          },
+          "proposal": {
+            "op": "split",
+            "node": {
+              "id": "mined.r1.backpage_com_6_host",
+              "name": "未命名子群（backpage.com 等 6 个 host）",
+              "parent": "topic.deals_coupons",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "backpage.com",
+                    "bing.com",
+                    "bitly.com",
+                    "fbcdn.net",
+                    "fileserve.com",
+                    "rotoworld.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [
+                  "backpage.com",
+                  "bing.com",
+                  "bitly.com",
+                  "fbcdn.net",
+                  "fileserve.com",
+                  "rotoworld.com"
+                ],
+                "neg": [
+                  "example.invalid"
+                ],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 1,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "derive",
+                "from_nodes": [],
+                "round": 1,
+                "prompt_hash": "ed9419e14f6a1296055adbfaa90756af",
+                "mechanism": "未验证",
+                "namer_confidence": 0.0,
+                "direction": "risk_up"
+              }
+            },
+            "parent": "topic.deals_coupons",
+            "rest_node": {
+              "id": "topic.deals_coupons.other",
+              "name": "优惠与比价·其他",
+              "parent": "topic.deals_coupons",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "优惠与比价 中未被候选子节点覆盖的其余 host（默认方向）。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "1saleaday.com",
+                    "bizrate.com",
+                    "coupons.com",
+                    "eversave.com",
+                    "fatwallet.com",
+                    "groupon.com",
+                    "livingrichwithcoupons.com",
+                    "livingsocial.com",
+                    "nextag.com",
+                    "retailmenot.com",
+                    "shopathome.com",
+                    "shoplocal.com",
+                    "slickdeals.net",
+                    "swagbucks.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [],
+                "neg": [],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 0,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "split",
+                "from_nodes": [
+                  "topic.deals_coupons"
+                ],
+                "round": 1,
+                "prompt_hash": null
+              }
+            }
+          },
+          "audit": {
+            "n_users": 898,
+            "n_events": 55897,
+            "matcher_host_jaccard": 1.0,
+            "mined_vs_compiled_user_jaccard": 1.0,
+            "n_matcher_hosts": 6,
+            "n_mined_hosts": 6,
+            "support_ok": true,
+            "overlap": {
+              "tag": "topic.deals_coupons",
+              "jaccard": 0.4528492183560262,
+              "containment": 1.0
+            },
+            "heavy_users": {
+              "gain_ex_top1pct": 62.53281586956531,
+              "drop_ratio": -0.05695420064262002,
+              "n_heavy": 20
+            }
+          },
+          "evidence": {
+            "derive": {
+              "G_tag": {
+                "G": -49.5266820587276,
+                "H": 19.72987371705361,
+                "n": 898.0,
+                "w": 2.3891453819124835,
+                "score": 59.163221861028454,
+                "gain": 59.163221861028454,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "placebo": {
+                "gain": 59.163221861028454,
+                "null_mean": 12.869669012690151,
+                "null_std": 5.3277514203011185,
+                "null_q95": 23.643025857935168,
+                "null_q_corr": 26.869784735367475,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 59.163221861028454,
+                "G_ctl": 9.699346711448616,
+                "G_rand": 20.21461426528299,
+                "G_rand_q95": 30.5979705549497,
+                "G_rand_max": 36.38167882581984,
+                "p_rand": 0.004975124378109453,
+                "delta": 38.948607595745464,
+                "ci_low": 15.793142506668387,
+                "ci_high": 69.69689182894736,
+                "se": 13.914106944068806,
+                "normal_ci_low": 11.677459108331934,
+                "normal_ci_high": 66.219756083159,
+                "ci_low_gate": 11.677459108331934,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 1,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 467,
+                "cardinality": {
+                  "candidate": [
+                    898
+                  ],
+                  "ctl": [
+                    898
+                  ],
+                  "rand_mean": [
+                    901.885
+                  ]
+                }
+              },
+              "threshold": 26.869784735367475,
+              "gain_net": 32.29343712566098,
+              "pass_placebo": true,
+              "pass_controls": true
+            },
+            "split": {
+              "parent": "topic.deals_coupons",
+              "removed_columns": [
+                "topic.deals_coupons__count__all",
+                "topic.deals_coupons__share__all",
+                "topic.deals_coupons__n_hosts__all",
+                "topic.deals_coupons__n_sessions__all",
+                "topic.deals_coupons__active_days__all",
+                "topic.deals_coupons__night_frac__all",
+                "topic.deals_coupons__weekend_frac__all",
+                "topic.deals_coupons__revisit_rate__all",
+                "topic.deals_coupons__recency__all"
+              ],
+              "oof_auc_without_parent": 0.5719158975339933,
+              "G_split": {
+                "gain": 28.53309076765892,
+                "children_score": 55.83215686625542,
+                "parent_score": 27.299066098596498,
+                "m": 2,
+                "n_leaves_added": 1,
+                "coverage": 1.0,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "children": [
+                {
+                  "G": -48.77369525717222,
+                  "H": 20.311870304681136,
+                  "n": 898.0,
+                  "w": 2.288569447912749,
+                  "score": 55.81099441368565
+                },
+                {
+                  "G": -1.031126069574384,
+                  "H": 24.12045727806872,
+                  "n": 1085.0,
+                  "w": 0.041047265109883296,
+                  "score": 0.021162452569765854
+                }
+              ],
+              "placebo": {
+                "gain": 28.53309076765892,
+                "null_mean": 0.46476395584012564,
+                "null_std": 1.506808535833778,
+                "null_q95": 3.0909568078842353,
+                "null_q_corr": 6.761398111447202,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 28.533090767658926,
+                "G_ctl": 7.69804271740534,
+                "G_rand": 8.170654126470778,
+                "G_rand_q95": 14.846920827821142,
+                "G_rand_max": 18.181979802508053,
+                "p_rand": 0.004975124378109453,
+                "delta": 20.362436641188147,
+                "ci_low": -8.380533259974591,
+                "ci_high": 33.363792283534266,
+                "se": 10.492942695985342,
+                "normal_ci_low": -0.2033531347857398,
+                "normal_ci_high": 40.92822641716204,
+                "ci_low_gate": -8.380533259974591,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 2,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 14,
+                "cardinality": {
+                  "candidate": [
+                    898,
+                    1085
+                  ],
+                  "ctl": [
+                    882,
+                    1091
+                  ],
+                  "rand_mean": [
+                    1015.81,
+                    1200.25
+                  ]
+                }
+              },
+              "threshold": 6.761398111447202,
+              "gain_net": 21.771692656211716,
+              "pass_placebo": true,
+              "pass_controls": false
+            }
+          },
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-CTL",
+              "text": "does not beat the same-cardinality non-semantic controls (ΔG CI includes 0)",
+              "detail": "ΔG=20.3624 CI=[-8.3805, 33.3638] normal=[-0.2034, 40.9282]"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C02",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:55:32+00:00",
+          "mined": {
+            "hosts": [
+              "fbcdn.net",
+              "nasa.gov",
+              "rotoworld.com",
+              "soundcloud.com"
+            ],
+            "score": 57.26956078693313,
+            "gain": 57.26956078693313,
+            "G": -49.40483336999023,
+            "H": 20.310077524406406,
+            "n_users": 913,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "fbcdn.net",
+                "g": -14.974056,
+                "h": 5.659377,
+                "n": 299,
+                "enrichment": 1.4047
+              },
+              {
+                "host": "nasa.gov",
+                "g": -22.175571,
+                "h": 11.411892,
+                "n": 491,
+                "enrichment": 1.4664
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              },
+              {
+                "host": "soundcloud.com",
+                "g": -14.242791,
+                "h": 6.127723,
+                "n": 283,
+                "enrichment": 1.4841
+              }
+            ]
+          },
+          "naming": {
+            "status": "ok",
+            "source": "fallback_rule",
+            "task_id": "round-001-subgroup-2",
+            "error": "namer disabled (--no-llm)",
+            "duration_s": null,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "ok",
+              "name": "未命名子群（fbcdn.net 等 4 个 host）",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "axis": "topic",
+              "matcher": {
+                "matchers": [
+                  {
+                    "type": "host_dict",
+                    "expr": [
+                      "fbcdn.net",
+                      "nasa.gov",
+                      "rotoworld.com",
+                      "soundcloud.com"
+                    ],
+                    "matcher_v": 1
+                  }
+                ],
+                "matcher_combine": "any"
+              },
+              "positive_examples": [
+                "fbcdn.net",
+                "nasa.gov",
+                "rotoworld.com",
+                "soundcloud.com"
+              ],
+              "counter_examples": [
+                {
+                  "host": "example.invalid",
+                  "reason": "占位反例：回退命名未经语义审查"
+                }
+              ],
+              "boundary_examples": [],
+              "mechanism": "未验证",
+              "confidence": 0.0,
+              "reason": "namer_error_fallback: namer disabled (--no-llm)"
+            },
+            "prompt_hash": "5506267b5c6a0278cec24e4e5b5aadc6"
+          },
+          "proposal": {
+            "op": "split",
+            "node": {
+              "id": "mined.r1.fbcdn_net_4_host",
+              "name": "未命名子群（fbcdn.net 等 4 个 host）",
+              "parent": "topic.reference_education",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "fbcdn.net",
+                    "nasa.gov",
+                    "rotoworld.com",
+                    "soundcloud.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [
+                  "fbcdn.net",
+                  "nasa.gov",
+                  "rotoworld.com",
+                  "soundcloud.com"
+                ],
+                "neg": [
+                  "example.invalid"
+                ],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 1,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "derive",
+                "from_nodes": [],
+                "round": 1,
+                "prompt_hash": "5506267b5c6a0278cec24e4e5b5aadc6",
+                "mechanism": "未验证",
+                "namer_confidence": 0.0,
+                "direction": "risk_up"
+              }
+            },
+            "parent": "topic.reference_education",
+            "rest_node": {
+              "id": "topic.reference_education.other",
+              "name": "参考与教育·其他",
+              "parent": "topic.reference_education",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "参考与教育 中未被候选子节点覆盖的其余 host（默认方向）。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "about.com",
+                    "accuweather.com",
+                    "ancestry.com",
+                    "answers.com",
+                    "archive.org",
+                    "blackboard.com",
+                    "city-data.com",
+                    "ehow.com",
+                    "goodreads.com",
+                    "howstuffworks.com",
+                    "legacy.com",
+                    "m-w.com",
+                    "mylife.com",
+                    "reference.com",
+                    "thefreedictionary.com",
+                    "timeanddate.com",
+                    "urbandictionary.com",
+                    "w3schools.com",
+                    "weather.com",
+                    "wikihow.com",
+                    "wikimedia.org",
+                    "wikipedia.org",
+                    "wunderground.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [],
+                "neg": [],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 0,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "split",
+                "from_nodes": [
+                  "topic.reference_education"
+                ],
+                "round": 1,
+                "prompt_hash": null
+              }
+            }
+          },
+          "audit": {
+            "n_users": 913,
+            "n_events": 60319,
+            "matcher_host_jaccard": 1.0,
+            "mined_vs_compiled_user_jaccard": 1.0,
+            "n_matcher_hosts": 4,
+            "n_mined_hosts": 4,
+            "support_ok": true,
+            "overlap": {
+              "tag": "topic.reference_education",
+              "jaccard": 0.45764411027568924,
+              "containment": 1.0
+            },
+            "heavy_users": {
+              "gain_ex_top1pct": 54.038260787538285,
+              "drop_ratio": 0.05642264328543823,
+              "n_heavy": 20
+            }
+          },
+          "evidence": {
+            "derive": {
+              "G_tag": {
+                "G": -49.40483336999023,
+                "H": 20.310077524406402,
+                "n": 913.0,
+                "w": 2.318378866215148,
+                "score": 57.269560786933134,
+                "gain": 57.269560786933134,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "placebo": {
+                "gain": 57.269560786933134,
+                "null_mean": 12.999392739820752,
+                "null_std": 5.821053296649783,
+                "null_q95": 22.422259644886463,
+                "null_q_corr": 29.976159572933984,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 57.269560786933134,
+                "G_ctl": 21.067405343736144,
+                "G_rand": 19.39639678290762,
+                "G_rand_q95": 30.282236355977343,
+                "G_rand_max": 38.29652338259822,
+                "p_rand": 0.004975124378109453,
+                "delta": 36.202155443196986,
+                "ci_low": 11.813418633011352,
+                "ci_high": 66.00166334013444,
+                "se": 13.94392755308348,
+                "normal_ci_low": 8.872559636117643,
+                "normal_ci_high": 63.53175125027633,
+                "ci_low_gate": 8.872559636117643,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 1,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 467,
+                "cardinality": {
+                  "candidate": [
+                    913
+                  ],
+                  "ctl": [
+                    913
+                  ],
+                  "rand_mean": [
+                    918.19
+                  ]
+                }
+              },
+              "threshold": 29.976159572933984,
+              "gain_net": 27.29340121399915,
+              "pass_placebo": true,
+              "pass_controls": true
+            },
+            "split": {
+              "parent": "topic.reference_education",
+              "removed_columns": [
+                "topic.reference_education__count__all",
+                "topic.reference_education__share__all",
+                "topic.reference_education__n_hosts__all",
+                "topic.reference_education__n_sessions__all",
+                "topic.reference_education__active_days__all",
+                "topic.reference_education__night_frac__all",
+                "topic.reference_education__weekend_frac__all",
+                "topic.reference_education__revisit_rate__all",
+                "topic.reference_education__recency__all"
+              ],
+              "oof_auc_without_parent": 0.5448275495618999,
+              "G_split": {
+                "gain": 29.168210117341324,
+                "children_score": 55.985078755390724,
+                "parent_score": 26.8168686380494,
+                "m": 2,
+                "n_leaves_added": 1,
+                "coverage": 1.0,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "children": [
+                {
+                  "G": -49.1252890011674,
+                  "H": 20.554037004748242,
+                  "n": 913.0,
+                  "w": 2.2791688160480263,
+                  "score": 55.98241338540392
+                },
+                {
+                  "G": -0.3658950194803765,
+                  "H": 24.114555567061153,
+                  "n": 1082.0,
+                  "w": 0.014569042183659581,
+                  "score": 0.002665369986800275
+                }
+              ],
+              "placebo": {
+                "gain": 29.168210117341324,
+                "null_mean": 0.6471339244679148,
+                "null_std": 1.9364898132818662,
+                "null_q95": 4.6064649702971,
+                "null_q_corr": 8.280087573754344,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 29.168210117341317,
+                "G_ctl": 13.120173977566814,
+                "G_rand": 12.070859796788277,
+                "G_rand_q95": 18.660476250066573,
+                "G_rand_max": 21.706021830757663,
+                "p_rand": 0.004975124378109453,
+                "delta": 16.048036139774503,
+                "ci_low": -8.707315159504171,
+                "ci_high": 31.311352092943878,
+                "se": 10.180797975973428,
+                "normal_ci_low": -3.9059612270116943,
+                "normal_ci_high": 36.0020335065607,
+                "ci_low_gate": -8.707315159504171,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 2,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 23,
+                "cardinality": {
+                  "candidate": [
+                    913,
+                    1082
+                  ],
+                  "ctl": [
+                    922,
+                    1091
+                  ],
+                  "rand_mean": [
+                    1007.385,
+                    1147.42
+                  ]
+                }
+              },
+              "threshold": 8.280087573754344,
+              "gain_net": 20.88812254358698,
+              "pass_placebo": true,
+              "pass_controls": false
+            }
+          },
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-CTL",
+              "text": "does not beat the same-cardinality non-semantic controls (ΔG CI includes 0)",
+              "detail": "ΔG=16.0480 CI=[-8.7073, 31.3114] normal=[-3.9060, 36.0020]"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C03",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:55:33+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "pch.com"
+            ],
+            "score": 53.67588509139023,
+            "gain": 53.67588509139023,
+            "G": -42.55958052308415,
+            "H": 15.872734294151629,
+            "n_users": 715,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "pch.com",
+                "g": -18.40185,
+                "h": 7.895805,
+                "n": 382,
+                "enrichment": 1.4136
+              }
+            ]
+          },
+          "naming": {
+            "status": "ok",
+            "source": "fallback_rule",
+            "task_id": "round-001-subgroup-3",
+            "error": "namer disabled (--no-llm)",
+            "duration_s": null,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "ok",
+              "name": "未命名子群（backpage.com 等 3 个 host）",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "axis": "topic",
+              "matcher": {
+                "matchers": [
+                  {
+                    "type": "host_dict",
+                    "expr": [
+                      "backpage.com",
+                      "bing.com",
+                      "pch.com"
+                    ],
+                    "matcher_v": 1
+                  }
+                ],
+                "matcher_combine": "any"
+              },
+              "positive_examples": [
+                "backpage.com",
+                "bing.com",
+                "pch.com"
+              ],
+              "counter_examples": [
+                {
+                  "host": "example.invalid",
+                  "reason": "占位反例：回退命名未经语义审查"
+                }
+              ],
+              "boundary_examples": [],
+              "mechanism": "未验证",
+              "confidence": 0.0,
+              "reason": "namer_error_fallback: namer disabled (--no-llm)"
+            },
+            "prompt_hash": "301743cb9ce61b430318577c56312349"
+          },
+          "proposal": {
+            "op": "split",
+            "node": {
+              "id": "mined.r1.backpage_com_3_host",
+              "name": "未命名子群（backpage.com 等 3 个 host）",
+              "parent": "topic.telecom",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "backpage.com",
+                    "bing.com",
+                    "pch.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [
+                  "backpage.com",
+                  "bing.com",
+                  "pch.com"
+                ],
+                "neg": [
+                  "example.invalid"
+                ],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 1,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "derive",
+                "from_nodes": [],
+                "round": 1,
+                "prompt_hash": "301743cb9ce61b430318577c56312349",
+                "mechanism": "未验证",
+                "namer_confidence": 0.0,
+                "direction": "risk_up"
+              }
+            },
+            "parent": "topic.telecom",
+            "rest_node": {
+              "id": "topic.telecom.other",
+              "name": "通信与网络接入·其他",
+              "parent": "topic.telecom",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "通信与网络接入 中未被候选子节点覆盖的其余 host（默认方向）。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "att.com",
+                    "centurylink.com",
+                    "charter.net",
+                    "comcast.com",
+                    "comcast.net",
+                    "cox.com",
+                    "cox.net",
+                    "earthlink.net",
+                    "opendns.com",
+                    "optimum.net",
+                    "rr.com",
+                    "skype.com",
+                    "sprint.com",
+                    "t-mobile.com",
+                    "verizon.com",
+                    "verizonwireless.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [],
+                "neg": [],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 0,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "split",
+                "from_nodes": [
+                  "topic.telecom"
+                ],
+                "round": 1,
+                "prompt_hash": null
+              }
+            }
+          },
+          "audit": {
+            "n_users": 715,
+            "n_events": 24787,
+            "matcher_host_jaccard": 1.0,
+            "mined_vs_compiled_user_jaccard": 1.0,
+            "n_matcher_hosts": 3,
+            "n_mined_hosts": 3,
+            "support_ok": true,
+            "overlap": {
+              "tag": "topic.telecom",
+              "jaccard": 0.3598389531957725,
+              "containment": 1.0
+            },
+            "heavy_users": {
+              "gain_ex_top1pct": 51.2568598578806,
+              "drop_ratio": 0.04506726306219118,
+              "n_heavy": 20
+            }
+          },
+          "evidence": {
+            "derive": {
+              "G_tag": {
+                "G": -42.55958052308415,
+                "H": 15.872734294151627,
+                "n": 715.0,
+                "w": 2.52238788219619,
+                "score": 53.67588509139023,
+                "gain": 53.67588509139023,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "placebo": {
+                "gain": 53.67588509139023,
+                "null_mean": 10.33257782346816,
+                "null_std": 4.993379015614038,
+                "null_q95": 19.230302417062433,
+                "null_q_corr": 24.54875385864283,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 53.67588509139023,
+                "G_ctl": 14.937966248905074,
+                "G_rand": 18.133885007218108,
+                "G_rand_q95": 29.21835479054984,
+                "G_rand_max": 38.236679064233996,
+                "p_rand": 0.004975124378109453,
+                "delta": 35.542000084172116,
+                "ci_low": 11.175634267994027,
+                "ci_high": 67.12313948356697,
+                "se": 14.612239982696387,
+                "normal_ci_low": 6.902535984631015,
+                "normal_ci_high": 64.18146418371322,
+                "ci_low_gate": 6.902535984631015,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 1,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 467,
+                "cardinality": {
+                  "candidate": [
+                    715
+                  ],
+                  "ctl": [
+                    715
+                  ],
+                  "rand_mean": [
+                    722.255
+                  ]
+                }
+              },
+              "threshold": 24.54875385864283,
+              "gain_net": 29.1271312327474,
+              "pass_placebo": true,
+              "pass_controls": true
+            },
+            "split": {
+              "parent": "topic.telecom",
+              "removed_columns": [
+                "topic.telecom__count__all",
+                "topic.telecom__share__all",
+                "topic.telecom__n_hosts__all",
+                "topic.telecom__n_sessions__all",
+                "topic.telecom__active_days__all",
+                "topic.telecom__night_frac__all",
+                "topic.telecom__weekend_frac__all",
+                "topic.telecom__revisit_rate__all",
+                "topic.telecom__recency__all"
+              ],
+              "oof_auc_without_parent": 0.5503376744828612,
+              "G_split": {
+                "gain": 25.73472286605149,
+                "children_score": 51.27602348191913,
+                "parent_score": 25.54130061586764,
+                "m": 2,
+                "n_leaves_added": 1,
+                "coverage": 1.0,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "children": [
+                {
+                  "G": -41.914729350071866,
+                  "H": 16.38787037488389,
+                  "n": 715.0,
+                  "w": 2.410572913553352,
+                  "score": 50.519255625101465
+                },
+                {
+                  "G": -6.731445782701485,
+                  "H": 28.9380859779083,
+                  "n": 1272.0,
+                  "w": 0.2248455625275679,
+                  "score": 0.75676785681767
+                }
+              ],
+              "placebo": {
+                "gain": 25.73472286605149,
+                "null_mean": 0.4137889933693208,
+                "null_std": 1.2959644365669363,
+                "null_q95": 3.2341624922456504,
+                "null_q_corr": 5.4399261529268665,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 25.7347228660515,
+                "G_ctl": -0.020484073499385858,
+                "G_rand": 7.555202481695346,
+                "G_rand_q95": 15.777621580925079,
+                "G_rand_max": 21.065167379713333,
+                "p_rand": 0.004975124378109453,
+                "delta": 18.179520384356152,
+                "ci_low": -14.142107296055249,
+                "ci_high": 31.345291444121983,
+                "se": 11.174425866408214,
+                "normal_ci_low": -3.721951861716736,
+                "normal_ci_high": 40.08099263042904,
+                "ci_low_gate": -14.142107296055249,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 2,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 16,
+                "cardinality": {
+                  "candidate": [
+                    715,
+                    1272
+                  ],
+                  "ctl": [
+                    707,
+                    1266
+                  ],
+                  "rand_mean": [
+                    810.01,
+                    1416.41
+                  ]
+                }
+              },
+              "threshold": 5.4399261529268665,
+              "gain_net": 20.294796713124626,
+              "pass_placebo": true,
+              "pass_controls": false
+            }
+          },
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-CTL",
+              "text": "does not beat the same-cardinality non-semantic controls (ΔG CI includes 0)",
+              "detail": "ΔG=18.1795 CI=[-14.1421, 31.3453] normal=[-3.7220, 40.0810]"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C04",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:55:34+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "rotoworld.com"
+            ],
+            "score": 44.47722102635159,
+            "gain": 44.47722102635159,
+            "G": -29.94217597617535,
+            "H": 9.07857372268244,
+            "n_users": 385,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              }
+            ]
+          },
+          "naming": {
+            "status": "ok",
+            "source": "fallback_rule",
+            "task_id": "round-001-subgroup-4",
+            "error": "namer disabled (--no-llm)",
+            "duration_s": null,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "ok",
+              "name": "未命名子群（backpage.com 等 2 个 host）",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "axis": "topic",
+              "matcher": {
+                "matchers": [
+                  {
+                    "type": "host_dict",
+                    "expr": [
+                      "backpage.com",
+                      "rotoworld.com"
+                    ],
+                    "matcher_v": 1
+                  }
+                ],
+                "matcher_combine": "any"
+              },
+              "positive_examples": [
+                "backpage.com",
+                "rotoworld.com"
+              ],
+              "counter_examples": [
+                {
+                  "host": "example.invalid",
+                  "reason": "占位反例：回退命名未经语义审查"
+                }
+              ],
+              "boundary_examples": [],
+              "mechanism": "未验证",
+              "confidence": 0.0,
+              "reason": "namer_error_fallback: namer disabled (--no-llm)"
+            },
+            "prompt_hash": "935034374c296a1f03e3e5c4fa29ca11"
+          },
+          "proposal": {
+            "op": "split",
+            "node": {
+              "id": "mined.r1.backpage_com_2_host",
+              "name": "未命名子群（backpage.com 等 2 个 host）",
+              "parent": "topic.hosting_webdev",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "backpage.com",
+                    "rotoworld.com"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [
+                  "backpage.com",
+                  "rotoworld.com"
+                ],
+                "neg": [
+                  "example.invalid"
+                ],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 1,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "derive",
+                "from_nodes": [],
+                "round": 1,
+                "prompt_hash": "935034374c296a1f03e3e5c4fa29ca11",
+                "mechanism": "未验证",
+                "namer_confidence": 0.0,
+                "direction": "risk_up"
+              }
+            },
+            "parent": "topic.hosting_webdev",
+            "rest_node": {
+              "id": "topic.hosting_webdev.other",
+              "name": "建站与主机域名·其他",
+              "parent": "topic.hosting_webdev",
+              "axis": "topic",
+              "partition": "exclusive",
+              "definition": "建站与主机域名 中未被候选子节点覆盖的其余 host（默认方向）。",
+              "definition_v": 1,
+              "matchers": [
+                {
+                  "type": "host_dict",
+                  "expr": [
+                    "1and1.com",
+                    "bluehost.com",
+                    "domaintools.com",
+                    "files.wordpress.com",
+                    "godaddy.com",
+                    "hostgator.com",
+                    "joomla.org",
+                    "networksolutions.com",
+                    "secureserver.net",
+                    "themeforest.net",
+                    "webs.com",
+                    "weebly.com",
+                    "wordpress.com",
+                    "wordpress.org"
+                  ],
+                  "matcher_v": 1
+                }
+              ],
+              "matcher_combine": "any",
+              "anchors": {
+                "pos": [],
+                "neg": [],
+                "boundary": []
+              },
+              "features": [],
+              "stats": {
+                "G_tag": null,
+                "G_split": null,
+                "G_ctl": null,
+                "G_rand": null,
+                "p_placebo": null,
+                "owen": null,
+                "group_perm": null,
+                "cov": null,
+                "prec": null,
+                "prec_ci": null,
+                "psi": null,
+                "n_events": null,
+                "n_users": null,
+                "importance_history": []
+              },
+              "axioms": {
+                "monotone": 0,
+                "allow_interact": [],
+                "deny_interact": []
+              },
+              "state": "proposed",
+              "lineage": {
+                "op": "split",
+                "from_nodes": [
+                  "topic.hosting_webdev"
+                ],
+                "round": 1,
+                "prompt_hash": null
+              }
+            }
+          },
+          "audit": {
+            "n_users": 385,
+            "n_events": 12623,
+            "matcher_host_jaccard": 1.0,
+            "mined_vs_compiled_user_jaccard": 1.0,
+            "n_matcher_hosts": 2,
+            "n_mined_hosts": 2,
+            "support_ok": true,
+            "overlap": {
+              "tag": "topic.hosting_webdev",
+              "jaccard": 0.1947395042994436,
+              "containment": 1.0
+            },
+            "heavy_users": {
+              "gain_ex_top1pct": 48.336407597285934,
+              "drop_ratio": -0.08676770899530493,
+              "n_heavy": 20
+            }
+          },
+          "evidence": {
+            "derive": {
+              "G_tag": {
+                "G": -29.94217597617535,
+                "H": 9.078573722682439,
+                "n": 385.0,
+                "w": 2.9708743320286155,
+                "score": 44.4772210263516,
+                "gain": 44.4772210263516,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "placebo": {
+                "gain": 44.4772210263516,
+                "null_mean": 5.441926038450852,
+                "null_std": 4.082677240628592,
+                "null_q95": 13.47351846421441,
+                "null_q_corr": 18.072616449766052,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 44.4772210263516,
+                "G_ctl": 4.782397118913162,
+                "G_rand": 16.090259580848297,
+                "G_rand_q95": 30.941111258989967,
+                "G_rand_max": 36.103272467077254,
+                "p_rand": 0.004975124378109453,
+                "delta": 28.386961445503303,
+                "ci_low": 5.940997604405305,
+                "ci_high": 62.71144107267011,
+                "se": 14.921256812715866,
+                "normal_ci_low": -0.8581645114927134,
+                "normal_ci_high": 57.63208740249932,
+                "ci_low_gate": -0.8581645114927134,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 1,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 467,
+                "cardinality": {
+                  "candidate": [
+                    385
+                  ],
+                  "ctl": [
+                    385
+                  ],
+                  "rand_mean": [
+                    389.715
+                  ]
+                }
+              },
+              "threshold": 18.072616449766052,
+              "gain_net": 26.404604576585548,
+              "pass_placebo": true,
+              "pass_controls": false
+            },
+            "split": {
+              "parent": "topic.hosting_webdev",
+              "removed_columns": [
+                "topic.hosting_webdev__count__all",
+                "topic.hosting_webdev__share__all",
+                "topic.hosting_webdev__n_hosts__all",
+                "topic.hosting_webdev__n_sessions__all",
+                "topic.hosting_webdev__active_days__all",
+                "topic.hosting_webdev__night_frac__all",
+                "topic.hosting_webdev__weekend_frac__all",
+                "topic.hosting_webdev__revisit_rate__all",
+                "topic.hosting_webdev__recency__all"
+              ],
+              "oof_auc_without_parent": 0.5784355921126042,
+              "G_split": {
+                "gain": 18.31749561365746,
+                "children_score": 44.781847462465976,
+                "parent_score": 26.464351848808516,
+                "m": 2,
+                "n_leaves_added": 1,
+                "coverage": 1.0,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "children": [
+                {
+                  "G": -29.002900740189943,
+                  "H": 9.730057395536925,
+                  "n": 385.0,
+                  "w": 2.702958583637535,
+                  "score": 39.196819753041915
+                },
+                {
+                  "G": -19.90024674794404,
+                  "H": 34.453702401585346,
+                  "n": 1592.0,
+                  "w": 0.5613023577208732,
+                  "score": 5.585027709424064
+                }
+              ],
+              "placebo": {
+                "gain": 18.31749561365746,
+                "null_mean": 0.46284803334825964,
+                "null_std": 1.3948319245555074,
+                "null_q95": 3.3786313954974903,
+                "null_q_corr": 6.329691884706121,
+                "p_value": 0.004975124378109453,
+                "n_perm": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "n_tests": 6,
+                "lam": 1.0,
+                "gamma": 0.0
+              },
+              "controls": {
+                "gain": 18.317495613657446,
+                "G_ctl": 6.216579462524461,
+                "G_rand": 9.82960479338899,
+                "G_rand_q95": 17.577155927585142,
+                "G_rand_max": 21.31487114521411,
+                "p_rand": 0.04975124378109453,
+                "delta": 8.487890820268456,
+                "ci_low": -24.529098331189115,
+                "ci_high": 24.246635171706206,
+                "se": 12.165489252501354,
+                "normal_ci_low": -15.356029968943302,
+                "normal_ci_high": 32.33181160948021,
+                "ci_low_gate": -24.529098331189115,
+                "n_boot": 2000,
+                "n_reps": 200,
+                "seed": 20261220,
+                "alpha": 0.05,
+                "m": 2,
+                "lam": 1.0,
+                "gamma": 0.0,
+                "pool_size": 14,
+                "cardinality": {
+                  "candidate": [
+                    385,
+                    1592
+                  ],
+                  "ctl": [
+                    418,
+                    1588
+                  ],
+                  "rand_mean": [
+                    592.48,
+                    1633.085
+                  ]
+                }
+              },
+              "threshold": 6.329691884706121,
+              "gain_net": 11.987803728951338,
+              "pass_placebo": true,
+              "pass_controls": false
+            }
+          },
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-CTL",
+              "text": "does not beat the same-cardinality non-semantic controls (ΔG CI includes 0)",
+              "detail": "ΔG=8.4879 CI=[-24.5291, 24.2466] normal=[-15.3560, 32.3318]"
+            }
+          ],
+          "retest": null
+        }
+      ],
+      "n_shadow": 0,
+      "n_rejected": 5,
+      "n_proposed": 0
+    }
+  ],
+  "namer": {
+    "calls": 0,
+    "cache_hits": 0,
+    "errors": 0,
+    "cache_path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.cache/agentxgb/namer_cache.json"
+  },
+  "out_dir": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_fallback_oof",
+  "case_library": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_case_library.jsonl",
+  "runtime_seconds": 43.4
+}

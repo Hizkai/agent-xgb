@@ -1,0 +1,1030 @@
+{
+  "meta": {
+    "generated_utc": "2026-12-19T19:52:28+00:00",
+    "stage": "B",
+    "experiment": "E3 semantic split vs same-cardinality controls",
+    "metrics_version": "v1",
+    "seeds": {
+      "model": 42,
+      "bootstrap": 20261220,
+      "fold": 42
+    },
+    "splits_used": [
+      "train"
+    ],
+    "oot_reads_stage_b": 0,
+    "test_reads_stage_b": 0,
+    "n": 2000,
+    "n_pos": 99,
+    "main": "B3 (B0 + seed taxonomy tag features)",
+    "main_oof_auc": 0.5500188630120245,
+    "main_columns": 292,
+    "lam": 1.0,
+    "n_boot": 2000,
+    "n_reps": 200,
+    "n_perm": 200,
+    "alpha": 0.05,
+    "placebo_n_tests": 16,
+    "runtime_seconds": 30.0
+  },
+  "summaries": {
+    "fixed_seed_split": {
+      "group": "fixed_seed_split",
+      "n": 1,
+      "selection_biased": false,
+      "n_pass_placebo": 1,
+      "n_pass_preregistered_ci_low_gt0": 0,
+      "n_pass_strict_gate": 0,
+      "n_delta_positive": 0,
+      "delta_summary": {
+        "mean": -3.0835523878696094,
+        "min": -3.0835523878696094,
+        "max": -3.0835523878696094
+      },
+      "ci_low_gate_summary": {
+        "max": -28.642279053264847,
+        "n_positive": 0
+      }
+    },
+    "heterogeneity_split": {
+      "group": "heterogeneity_split",
+      "n": 0,
+      "selection_biased": null,
+      "n_pass_placebo": 0,
+      "n_pass_preregistered_ci_low_gt0": 0,
+      "n_pass_strict_gate": 0,
+      "n_delta_positive": 0,
+      "delta_summary": {
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "ci_low_gate_summary": {
+        "max": null,
+        "n_positive": 0
+      }
+    },
+    "mined_narrow_derive": {
+      "group": "mined_narrow_derive",
+      "n": 10,
+      "selection_biased": true,
+      "n_pass_placebo": 9,
+      "n_pass_preregistered_ci_low_gt0": 2,
+      "n_pass_strict_gate": 0,
+      "n_delta_positive": 6,
+      "delta_summary": {
+        "mean": 11.714228915442046,
+        "min": -0.856978910976256,
+        "max": 28.386961445503303
+      },
+      "ci_low_gate_summary": {
+        "max": -0.8581645114927134,
+        "n_positive": 0
+      }
+    }
+  },
+  "verdict": {
+    "hypothesis": "semantic split gain exceeds same-cardinality non-semantic controls",
+    "criterion_preregistered": "\u0394G = G_sem \u2212 max(G_ctl, G_rand); user-level bootstrap 95% CI lower > 0",
+    "criterion_strict_w3": "ci_low_gate = min(percentile lower, normal-approx lower) > 0",
+    "n_candidates": 11,
+    "passed_preregistered_any": true,
+    "passed_strict_gate_any": false,
+    "fixed_unbiased_split_passed": false,
+    "supported": false,
+    "meaning_success": "semantic split beats same-cardinality non-semantic controls",
+    "meaning_failure": "semantic usefulness not shown beyond finer splitting; only engineering value (effort / explainability) remains",
+    "caveat": "heterogeneity and mined candidates are selected on the SAME residual (selection bias); their percentile CI_low can be positive simply because the candidate maximised the gain. The unbiased fixed seed split is the clean test; strict gate uses both CI forms."
+  },
+  "candidates": [
+    {
+      "candidate_id": "split:topic.cloud_storage",
+      "group": "fixed_seed_split",
+      "kind": "split",
+      "selection_biased": false,
+      "parent": "topic.cloud_storage",
+      "children": [
+        "topic.cloud_storage.cloud_drive",
+        "topic.cloud_storage.doc_sharing",
+        "topic.cloud_storage.file_sharing"
+      ],
+      "n_parent_hits": 1921,
+      "child_n_hits": [
+        683,
+        1472,
+        1669
+      ],
+      "child_coverages": [
+        0.3415,
+        0.736,
+        0.8345
+      ],
+      "removed_parent_columns": [
+        "topic.cloud_storage__count__all",
+        "topic.cloud_storage__share__all",
+        "topic.cloud_storage__n_hosts__all",
+        "topic.cloud_storage__n_sessions__all",
+        "topic.cloud_storage__active_days__all",
+        "topic.cloud_storage__night_frac__all",
+        "topic.cloud_storage__weekend_frac__all",
+        "topic.cloud_storage__revisit_rate__all",
+        "topic.cloud_storage__recency__all"
+      ],
+      "oof_auc_main": 0.5500188630120245,
+      "oof_auc_without_parent": 0.5638605943708521,
+      "G_sem": 36.561150480167576,
+      "G_split_detail": {
+        "gain": 36.561150480167576,
+        "children_score": 64.14907236346625,
+        "parent_score": 27.58792188329867,
+        "m": 3,
+        "n_leaves_added": 2,
+        "coverage": 1.9906298802706923,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 36.561150480167576,
+        "null_mean": 0.7192010796028717,
+        "null_std": 2.1776493487837993,
+        "null_q95": 5.611465480208174,
+        "null_q_corr": 11.191372192266739,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 36.561150480167576,
+        "G_ctl": 35.36927293065531,
+        "G_rand": 39.644702868037186,
+        "G_rand_q95": 46.6481500604801,
+        "G_rand_max": 48.47516730402601,
+        "p_rand": 0.8109452736318408,
+        "delta": -3.0835523878696094,
+        "ci_low": -28.642279053264847,
+        "ci_high": 0.6501406236590743,
+        "se": 7.608917991289991,
+        "normal_ci_low": -17.996757612116845,
+        "normal_ci_high": 11.829652836377626,
+        "ci_low_gate": -28.642279053264847,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 3,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 10,
+        "cardinality": {
+          "candidate": [
+            683,
+            1472,
+            1669
+          ],
+          "ctl": [
+            683,
+            1456,
+            1616
+          ],
+          "rand_mean": [
+            849.205,
+            1524.135,
+            1565.495
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "dropbox.com"
+          ],
+          [
+            "mediafire.com",
+            "megaupload.com",
+            "filesonic.com"
+          ],
+          [
+            "slideshare.net",
+            "yousendit.com",
+            "scribd.com"
+          ]
+        ]
+      },
+      "threshold": 11.191372192266739,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:0",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "backpage.com",
+        "rotoworld.com"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 385,
+      "coverage": 0.1925,
+      "G_sem": 44.4772210263516,
+      "G_detail": {
+        "G": -29.94217597617535,
+        "H": 9.078573722682439,
+        "n": 385.0,
+        "w": 2.9708743320286155,
+        "score": 44.4772210263516,
+        "gain": 44.4772210263516,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 44.4772210263516,
+        "null_mean": 5.441926038450852,
+        "null_std": 4.082677240628592,
+        "null_q95": 13.47351846421441,
+        "null_q_corr": 21.31852965391552,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 44.4772210263516,
+        "G_ctl": 4.782397118913162,
+        "G_rand": 16.090259580848297,
+        "G_rand_q95": 30.941111258989967,
+        "G_rand_max": 36.103272467077254,
+        "p_rand": 0.004975124378109453,
+        "delta": 28.386961445503303,
+        "ci_low": 5.940997604405305,
+        "ci_high": 62.71144107267011,
+        "se": 14.921256812715866,
+        "normal_ci_low": -0.8581645114927134,
+        "normal_ci_high": 57.63208740249932,
+        "ci_low_gate": -0.8581645114927134,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            385
+          ],
+          "ctl": [
+            385
+          ],
+          "rand_mean": [
+            389.715
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "blackboard.com",
+            "surveymonkey.com",
+            "weightwatchers.com"
+          ]
+        ]
+      },
+      "threshold": 21.31852965391552,
+      "pass_placebo": true,
+      "pass_preregistered": true,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:1",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "backpage.com",
+        "hollywoodreporter.com",
+        "metacafe.com",
+        "mgid.com",
+        "php.net"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 392,
+      "coverage": 0.196,
+      "G_sem": 42.14603516494077,
+      "G_detail": {
+        "G": -28.427785791194765,
+        "H": 8.587366899725676,
+        "n": 392.0,
+        "w": 2.965129642843664,
+        "score": 42.14603516494077,
+        "gain": 42.14603516494077,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 42.14603516494077,
+        "null_mean": 5.707348323730383,
+        "null_std": 4.344464401024829,
+        "null_q95": 13.068756953768657,
+        "null_q_corr": 24.36755842905503,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 42.14603516494077,
+        "G_ctl": 5.329376813959944,
+        "G_rand": 16.20683552663265,
+        "G_rand_q95": 30.51658500110167,
+        "G_rand_max": 38.08672624465697,
+        "p_rand": 0.004975124378109453,
+        "delta": 25.93919963830812,
+        "ci_low": 3.1571483383057455,
+        "ci_high": 57.61043108590854,
+        "se": 14.543619034208461,
+        "normal_ci_low": -2.565769873611668,
+        "normal_ci_high": 54.44416915022791,
+        "ci_low_gate": -2.565769873611668,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            392
+          ],
+          "ctl": [
+            392
+          ],
+          "rand_mean": [
+            398.815
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "egotastic.com"
+          ]
+        ]
+      },
+      "threshold": 24.36755842905503,
+      "pass_placebo": true,
+      "pass_preregistered": true,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:2",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "bitly.com",
+        "citi.com",
+        "hollywoodreporter.com",
+        "php.net",
+        "rotoworld.com"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 382,
+      "coverage": 0.191,
+      "G_sem": 37.58750345074687,
+      "G_detail": {
+        "G": -26.767583775450476,
+        "H": 8.531140344484923,
+        "n": 382.0,
+        "w": 2.8084345427710766,
+        "score": 37.58750345074687,
+        "gain": 37.58750345074687,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 37.58750345074687,
+        "null_mean": 5.718633207721937,
+        "null_std": 4.176830538218136,
+        "null_q95": 13.96854039341067,
+        "null_q_corr": 19.404623912788825,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 37.58750345074687,
+        "G_ctl": 19.03302091347962,
+        "G_rand": 16.048171600497028,
+        "G_rand_q95": 29.750332265351858,
+        "G_rand_max": 39.12154040901738,
+        "p_rand": 0.009950248756218905,
+        "delta": 18.55448253726725,
+        "ci_low": -11.366110408601667,
+        "ci_high": 48.15768166130752,
+        "se": 14.596997712822807,
+        "normal_ci_low": -10.055107262278995,
+        "normal_ci_high": 47.1640723368135,
+        "ci_low_gate": -11.366110408601667,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            382
+          ],
+          "ctl": [
+            382
+          ],
+          "rand_mean": [
+            389.775
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "pch.com"
+          ]
+        ]
+      },
+      "threshold": 19.404623912788825,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:3",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "bitly.com",
+        "fileserve.com",
+        "mgid.com"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 393,
+      "coverage": 0.1965,
+      "G_sem": 33.250501089984894,
+      "G_detail": {
+        "G": -24.423871179140406,
+        "H": 7.970172836807559,
+        "n": 393.0,
+        "w": 2.722787132809889,
+        "score": 33.250501089984894,
+        "gain": 33.250501089984894,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 33.250501089984894,
+        "null_mean": 5.549759780133021,
+        "null_std": 3.9973234739632044,
+        "null_q95": 13.476017152360367,
+        "null_q_corr": 20.998655341211727,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 33.250501089984894,
+        "G_ctl": 15.212216403381937,
+        "G_rand": 16.18960293287476,
+        "G_rand_q95": 31.2061688285009,
+        "G_rand_max": 38.08672624465697,
+        "p_rand": 0.029850746268656716,
+        "delta": 17.060898157110135,
+        "ci_low": -10.431540101756218,
+        "ci_high": 46.69247237340938,
+        "se": 14.629562470440014,
+        "normal_ci_low": -11.61251739453111,
+        "normal_ci_high": 45.73431370875138,
+        "ci_low_gate": -11.61251739453111,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            393
+          ],
+          "ctl": [
+            393
+          ],
+          "rand_mean": [
+            398.39
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "google.com"
+          ]
+        ]
+      },
+      "threshold": 20.998655341211727,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:4",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "backpage.com",
+        "bitly.com",
+        "citi.com"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 389,
+      "coverage": 0.1945,
+      "G_sem": 31.98660322982832,
+      "G_detail": {
+        "G": -24.606199939502403,
+        "H": 8.464354047105516,
+        "n": 389.0,
+        "w": 2.5998815996351827,
+        "score": 31.98660322982832,
+        "gain": 31.98660322982832,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 31.98660322982832,
+        "null_mean": 5.152315202250598,
+        "null_std": 3.5997175094840115,
+        "null_q95": 12.43045904272581,
+        "null_q_corr": 18.276000593757374,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 31.98660322982832,
+        "G_ctl": 6.112970997168891,
+        "G_rand": 15.811148967074837,
+        "G_rand_q95": 30.07874845838019,
+        "G_rand_max": 38.62894540359397,
+        "p_rand": 0.03980099502487562,
+        "delta": 16.175454262753483,
+        "ci_low": -4.421597227551046,
+        "ci_high": 46.24442193501893,
+        "se": 12.974253146541603,
+        "normal_ci_low": -9.25361463077353,
+        "normal_ci_high": 41.60452315628049,
+        "ci_low_gate": -9.25361463077353,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            389
+          ],
+          "ctl": [
+            389
+          ],
+          "rand_mean": [
+            396.775
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "gilt.com"
+          ]
+        ]
+      },
+      "threshold": 18.276000593757374,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:5",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "bing.com",
+        "rotoworld.com"
+      ],
+      "max_hit_rate_cap": 0.2,
+      "n_hits": 374,
+      "coverage": 0.187,
+      "G_sem": 29.02298163569888,
+      "G_detail": {
+        "G": -24.67257599491859,
+        "H": 9.487137639164455,
+        "n": 374.0,
+        "w": 2.3526511088000115,
+        "score": 29.02298163569888,
+        "gain": 29.02298163569888,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 29.02298163569888,
+        "null_mean": 5.339616153832074,
+        "null_std": 3.7062096036902563,
+        "null_q95": 11.73821630653771,
+        "null_q_corr": 17.129160227974033,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 29.02298163569888,
+        "G_ctl": 12.494631234120616,
+        "G_rand": 15.560596309042214,
+        "G_rand_q95": 29.408890812361406,
+        "G_rand_max": 42.354042514301774,
+        "p_rand": 0.06467661691542288,
+        "delta": 13.462385326656666,
+        "ci_low": -7.8326137291215,
+        "ci_high": 38.87539676142033,
+        "se": 11.675430874326437,
+        "normal_ci_low": -9.421038691010146,
+        "normal_ci_high": 36.34580934432348,
+        "ci_low_gate": -9.421038691010146,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            374
+          ],
+          "ctl": [
+            374
+          ],
+          "rand_mean": [
+            380.685
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "bhphotovideo.com"
+          ]
+        ]
+      },
+      "threshold": 17.129160227974033,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:6",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "custhelp.com",
+        "rotoworld.com"
+      ],
+      "max_hit_rate_cap": 0.1,
+      "n_hits": 174,
+      "coverage": 0.087,
+      "G_sem": 17.77844663367231,
+      "G_detail": {
+        "G": -14.470273738406831,
+        "H": 4.888839063921501,
+        "n": 174.0,
+        "w": 2.457237085499629,
+        "score": 17.77844663367231,
+        "gain": 17.77844663367231,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 17.77844663367231,
+        "null_mean": 2.743644651925464,
+        "null_std": 2.932359700113137,
+        "null_q95": 7.875405609961122,
+        "null_q_corr": 17.069899323183893,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 17.77844663367231,
+        "G_ctl": 2.3314985897359395,
+        "G_rand": 18.29316447924981,
+        "G_rand_q95": 37.74275144546319,
+        "G_rand_max": 45.243398384804216,
+        "p_rand": 0.48258706467661694,
+        "delta": -0.5147178455775006,
+        "ci_low": -18.80391721653442,
+        "ci_high": 21.701470195580388,
+        "se": 10.034960514188551,
+        "normal_ci_low": -20.182879039668602,
+        "normal_ci_high": 19.1534433485136,
+        "ci_low_gate": -20.182879039668602,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            174
+          ],
+          "ctl": [
+            174
+          ],
+          "rand_mean": [
+            183.3
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "examiner.com"
+          ]
+        ]
+      },
+      "threshold": 17.069899323183893,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:7",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "hollywoodreporter.com",
+        "metacafe.com",
+        "mgid.com",
+        "php.net"
+      ],
+      "max_hit_rate_cap": 0.1,
+      "n_hits": 181,
+      "coverage": 0.0905,
+      "G_sem": 17.538220034369292,
+      "G_detail": {
+        "G": -13.4225131260755,
+        "H": 4.136321082373401,
+        "n": 181.0,
+        "w": 2.613254294428416,
+        "score": 17.538220034369292,
+        "gain": 17.538220034369292,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 17.538220034369292,
+        "null_mean": 2.940744429726803,
+        "null_std": 3.482087393470132,
+        "null_q95": 8.659698387608024,
+        "null_q_corr": 22.053065867032444,
+        "p_value": 0.014925373134328358,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 17.538220034369292,
+        "G_ctl": 18.097918855731503,
+        "G_rand": 18.173413738160995,
+        "G_rand_q95": 38.352215457638,
+        "G_rand_max": 44.18569555470713,
+        "p_rand": 0.4975124378109453,
+        "delta": -0.6351937037917033,
+        "ci_low": -24.272144579244518,
+        "ci_high": 14.76675600559377,
+        "se": 9.80841748618346,
+        "normal_ci_low": -19.85933872204418,
+        "normal_ci_high": 18.588951314460772,
+        "ci_low_gate": -24.272144579244518,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            181
+          ],
+          "ctl": [
+            182
+          ],
+          "rand_mean": [
+            189.48
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "mgid.com",
+            "hollywoodreporter.com",
+            "aoltv.com",
+            "metacafe.com",
+            "posterous.com",
+            "custhelp.com",
+            "wikileaks.org"
+          ]
+        ]
+      },
+      "threshold": 22.053065867032444,
+      "pass_placebo": false,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:8",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "harris.com",
+        "php.net",
+        "tudou.com"
+      ],
+      "max_hit_rate_cap": 0.1,
+      "n_hits": 196,
+      "coverage": 0.098,
+      "G_sem": 15.533761666321965,
+      "G_detail": {
+        "G": -13.509170925244689,
+        "H": 4.8742274732829625,
+        "n": 196.0,
+        "w": 2.299735750221934,
+        "score": 15.533761666321965,
+        "gain": 15.533761666321965,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 15.533761666321965,
+        "null_mean": 3.5573543583423066,
+        "null_std": 3.0695154748923748,
+        "null_q95": 9.636947882676253,
+        "null_q_corr": 14.802096449200377,
+        "p_value": 0.004975124378109453,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 15.533761666321965,
+        "G_ctl": 3.4145231440709582,
+        "G_rand": 16.39074057729822,
+        "G_rand_q95": 33.072485773421676,
+        "G_rand_max": 39.45290036507803,
+        "p_rand": 0.47761194029850745,
+        "delta": -0.856978910976256,
+        "ci_low": -18.527658696008352,
+        "ci_high": 21.121767510593976,
+        "se": 9.841539910273891,
+        "normal_ci_low": -20.146042687526638,
+        "normal_ci_high": 18.432084865574126,
+        "ci_low_gate": -20.146042687526638,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            196
+          ],
+          "ctl": [
+            196
+          ],
+          "rand_mean": [
+            208.465
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "indiatimes.com",
+            "job-hunt.org"
+          ]
+        ]
+      },
+      "threshold": 14.802096449200377,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    },
+    {
+      "candidate_id": "derive:9",
+      "group": "mined_narrow_derive",
+      "kind": "derive",
+      "selection_biased": true,
+      "hosts": [
+        "hollywoodreporter.com",
+        "indiatimes.com",
+        "php.net"
+      ],
+      "max_hit_rate_cap": 0.1,
+      "n_hits": 198,
+      "coverage": 0.099,
+      "G_sem": 15.378103146156308,
+      "G_detail": {
+        "G": -13.047219492145814,
+        "H": 4.534815798097243,
+        "n": 198.0,
+        "w": 2.3572996768259538,
+        "score": 15.378103146156308,
+        "gain": 15.378103146156308,
+        "lam": 1.0,
+        "gamma": 0.0
+      },
+      "placebo": {
+        "gain": 15.378103146156308,
+        "null_mean": 3.2517015137698775,
+        "null_std": 3.23642308628363,
+        "null_q95": 10.371519317833627,
+        "null_q_corr": 14.920042733292126,
+        "p_value": 0.009950248756218905,
+        "n_perm": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "n_tests": 16
+      },
+      "controls": {
+        "gain": 15.378103146156308,
+        "G_ctl": 1.3144763782004272,
+        "G_rand": 15.808304898989354,
+        "G_rand_q95": 32.041375532200924,
+        "G_rand_max": 39.99263164211635,
+        "p_rand": 0.4527363184079602,
+        "delta": -0.43020175283304596,
+        "ci_low": -16.942478006630957,
+        "ci_high": 21.476687171678762,
+        "se": 9.68856075235688,
+        "normal_ci_low": -19.41943188948082,
+        "normal_ci_high": 18.559028383814727,
+        "ci_low_gate": -19.41943188948082,
+        "n_boot": 2000,
+        "n_reps": 200,
+        "seed": 20261220,
+        "alpha": 0.05,
+        "m": 1,
+        "lam": 1.0,
+        "gamma": 0.0,
+        "pool_size": 467,
+        "cardinality": {
+          "candidate": [
+            198
+          ],
+          "ctl": [
+            197
+          ],
+          "rand_mean": [
+            207.155
+          ]
+        },
+        "ctl_hosts": [
+          [
+            "charter.net"
+          ]
+        ]
+      },
+      "threshold": 14.920042733292126,
+      "pass_placebo": true,
+      "pass_preregistered": false,
+      "pass_strict_gate": false
+    }
+  ]
+}

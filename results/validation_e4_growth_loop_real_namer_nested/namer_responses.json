@@ -1,0 +1,138 @@
+{
+  "229adcd92f89f2b66e34fd73a0b634e5": {
+    "hosts": [
+      "buycostumes.com",
+      "comcast.net",
+      "fbcdn.net",
+      "indiatimes.com",
+      "rotoworld.com",
+      "scout.com"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "子组是跨品类混合集：buycostumes.com（垂直电商/购物）、comcast.net（宽带接入兼网页邮箱）、fbcdn.net（社交平台 CDN）、indiatimes.com（新闻门户）、rotoworld.com 与 scout.com（体育资讯）。六者分属现有 topic.shopping/topic.telecom/topic.webmail/topic.social/topic.news/topic.sports 等不同标签，除共同的 risk_up 方向外没有可业务审计的统一语义；高 n 的 comcast.net(189)、fbcdn.net(146)、scout.com(136) 与低 n 的 buycostumes.com(25) 也无法收敛到同一机制。按路径隔离亦缺证据（无任何 path 信息），故命名失败。"
+    }
+  },
+  "8a9db6727a79a051a687b72b99c8962e": {
+    "hosts": [
+      "buycostumes.com",
+      "google.com",
+      "pbskids.org",
+      "rotoworld.com",
+      "scout.com"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "该子组 5 个 host 分属互不相关的类目：buycostumes.com（服装零售，对应 topic.shopping）、google.com（搜索门户，对应 topic.search_portal）、pbskids.org（公共儿童教育/媒体，对应 topic.reference_education）、rotoworld.com 与 scout.com（体育资讯与招募，对应 topic.sports）。证据仅有统一的 direction=risk_up 与升高的 h/g，无任何共同路径、内容类型或行为机制支撑一个可审计的单一业务语义；任何命名只能是「非工作个人浏览」这类不可审计的杂类，且会与已有多条 topic 标签高度重叠（触犯 R-1）。缺少可区分于现有标签的差异化机制证据，故弃权。"
+    }
+  },
+  "8975c06713da8161367fbca0ac047e60": {
+    "hosts": [
+      "buycostumes.com",
+      "google.com",
+      "indiatimes.com",
+      "realtor.com"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "子组四个 host 分属完全不同的既有类目：google.com 属搜索与门户(topic.search_portal)、indiatimes.com 属新闻资讯(topic.news)、realtor.com 属房产(topic.realestate)、buycostumes.com 属综合与垂直电商(topic.shopping)。唯一共性只是 direction=risk_up 与中等 enrichment(1.5–3.2)，缺乏可审计的统一业务语义；若强行合并需跨四个类目做 host_dict 枚举，无法给出可解释定义且会与现有标签高度重叠（违反 R-3/R-1）。"
+    }
+  },
+  "6120216ac82c94e133e77e5856b25741": {
+    "hosts": [
+      "meetup.com",
+      "posterous.com"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.22,
+      "reason": "两个 host（meetup.com 活动社交、posterous.com 已关停的博客平台）均已被现有标签 topic.social「社交网络与博客」完整覆盖（Jaccard≈1，违反 R-1），且 parent_label 即为 topic.social，未给出任何差异化机制；此外证据薄弱：posterous.com 仅 n=11、enrichment=0.0，方向均为 risk_down，不构成可审计的独立业务品类。"
+    }
+  },
+  "5b1cfcf52bc70d8c0d0add54f433d537": {
+    "hosts": [
+      "bedbathandbeyond.com",
+      "dell.com",
+      "jcpenney.com"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "三个 host（bedbathandbeyond.com 家居百货、jcpenney.com 百货、dell.com 品牌官网直销）仅共享「综合/百货/品牌官网零售」这一层含义，已被现有 topic.shopping 定义完全覆盖（Jaccard 高度重叠，触犯 R-1），且三者品类异质（家居百货 vs 百货 vs IT 品牌直销），dedell.com 同时落入 topic.tech，无法提出可审计的差异化机制或稳定子标签。"
+    }
+  },
+  "aa8bd71b9b13f39056e403623d9c4a82": {
+    "hosts": [
+      "eversave.com",
+      "slickdeals.net"
+    ],
+    "source": "dsh",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "两个 host（eversave.com 优惠券/返利、slickdeals.net 折扣社区）均为 parent_label topic.deals_coupons 的既有定义（优惠券、返利、团购或比价站点）所完全覆盖，与现有标签命中集高度重叠（R-1），除「折扣优惠」外无差异化、可稳定审计的新语义轴；且 eversave.com 样本 n=48、enrichment=0.4167 偏弱，不足以支撑独立命名。"
+    }
+  }
+}

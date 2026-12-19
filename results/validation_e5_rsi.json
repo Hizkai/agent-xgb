@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "generated_utc": "2026-12-19T19:59:49+00:00",
+    "stage": "B",
+    "experiment": "E5 RSI feasibility",
+    "metrics_version": "v1",
+    "seeds": {
+      "model": 42,
+      "bootstrap": 20261220
+    },
+    "splits_used": [
+      "train"
+    ],
+    "oot_reads_stage_b": 0,
+    "test_reads_stage_b": 0,
+    "case_library_paths": [
+      "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/growth_smoke_case_library.jsonl",
+      "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_case_library.jsonl"
+    ],
+    "runtime_seconds": 0.3
+  },
+  "process_metrics": {
+    "n_case_rows": 33,
+    "n_unique_mined_hostsets": 11,
+    "n_unique_prompt_hashes": 11,
+    "rounds": [
+      1
+    ],
+    "verdicts": {
+      "rejected": 27,
+      "proposed": 6
+    },
+    "naming_status": {
+      "abstain": 11,
+      "ok": 22
+    },
+    "naming_source": {
+      "cache": 5,
+      "fallback_rule": 22,
+      "dsh": 6
+    },
+    "naming_pass_rate_dsh_real": {
+      "n_real_cases": 11,
+      "n_ok": 0,
+      "n_abstain": 11,
+      "pass_rate": 0.0,
+      "pre_registered_target": 0.3,
+      "note": "all real DSH namer responses abstained; fallback rows are NOT semantic names"
+    },
+    "reason_counts": {
+      "R-NAMER-ABSTAIN": 11,
+      "R-CTL": 16,
+      "R-NAMER-FALLBACK": 6,
+      "R-PLACEBO": 6
+    },
+    "rejection_reason_to_playbook": {
+      "reason_occurrences_total": 39,
+      "mapped_to_playbook_rule": 11,
+      "coverage_ratio": 0.28205128205128205,
+      "mapping": {
+        "R-NAMER-ABSTAIN": "R-4",
+        "R-CTL": null,
+        "R-NAMER-FALLBACK": null,
+        "R-PLACEBO": null
+      },
+      "unmapped_reasons": [
+        "R-CTL",
+        "R-NAMER-FALLBACK",
+        "R-PLACEBO"
+      ],
+      "playbook_n_rules": 5
+    },
+    "duplicate_proposal_rate": {
+      "n_unique_hostsets": 11,
+      "n_case_rows": 33,
+      "duplicate_share": 0.6666666666666667
+    },
+    "proxy_metric_failure_rate": {
+      "status": "not_measurable",
+      "reason": "requires expert adjudication of business value (no human labels in PoC)",
+      "redline": 0.5
+    }
+  },
+  "meta_layer": {
+    "n_unique_candidates": 11,
+    "n_rounds": 1,
+    "label_counts": {
+      "shadow_or_human_accepted": 0,
+      "proposed_fallback_only": 3,
+      "rejected": 8
+    },
+    "testable": false,
+    "status": "feasibility_only",
+    "reasons": [
+      "n_unique=11 < 100 (method \u00a75.7 needs ~150 proposals for SE\u22480.055)",
+      "n_rounds=1 -> leave-one-round-out CV has no training round",
+      "no human-accepted (shadow/signed) proposals: 0 positives for the accept/reject label"
+    ],
+    "criterion_if_testable": "permutation p < 0.05 or leave-one-round-out ranking AUC 95% CI lower > 0.5",
+    "note": "the meta-layer was NOT computed; doing so would be a fabricated statistic"
+  },
+  "judge_first": {
+    "status": "not_run",
+    "n_human_adjudications": 0,
+    "gate": {
+      "n_min": 200,
+      "auc_min": 0.8,
+      "ci_low_min": 0.7
+    },
+    "gate_met": false,
+    "reason": "requires >= 200 human adjudications incl. placebo negatives; none collected in the PoC (reviewer role not wired; same-model review is a method \u00a75.6 red line without human spot-check)",
+    "consequence": "no automated promotion; every promotion needs human sign-off (G6)"
+  },
+  "rollback": {
+    "success": true,
+    "seed_version": "d888889b5b0e3eb9",
+    "reloaded_version": "d888889b5b0e3eb9",
+    "version_equal": true,
+    "seed_joint_version": "569d02b66d1067e9",
+    "reloaded_joint_version": "569d02b66d1067e9",
+    "joint_version_equal": true,
+    "n_nodes": 33,
+    "featured_tags": 30,
+    "formal_loop_round1_snapshot": {
+      "path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_real_namer_nested/taxonomy_round_1.json",
+      "version": "d888889b5b0e3eb9",
+      "version_equals_seed": true,
+      "n_nodes": 33
+    },
+    "duration_s": 0.344
+  },
+  "feasibility_matrix": {
+    "asset_versioning_rollback": {
+      "status": "measured",
+      "result": {
+        "success": true,
+        "seed_version": "d888889b5b0e3eb9",
+        "reloaded_version": "d888889b5b0e3eb9",
+        "version_equal": true,
+        "seed_joint_version": "569d02b66d1067e9",
+        "reloaded_joint_version": "569d02b66d1067e9",
+        "joint_version_equal": true,
+        "n_nodes": 33,
+        "featured_tags": 30,
+        "formal_loop_round1_snapshot": {
+          "path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_real_namer_nested/taxonomy_round_1.json",
+          "version": "d888889b5b0e3eb9",
+          "version_equals_seed": true,
+          "n_nodes": 33
+        },
+        "duration_s": 0.344
+      }
+    },
+    "case_library_playbook": {
+      "status": "measured_process_metrics",
+      "summary": {
+        "n_case_rows": 33,
+        "naming_pass_rate_dsh_real": 0.0,
+        "rejection_reason_playbook_coverage": 0.28205128205128205
+      }
+    },
+    "meta_layer_boosting": {
+      "status": "feasibility_only",
+      "n_unique": 11,
+      "n_rounds": 1,
+      "testable": false
+    },
+    "judge_first_calibration": {
+      "status": "not_run",
+      "n": 0,
+      "gate_met": false
+    },
+    "product_strengthening": {
+      "status": "milestone_only",
+      "note": "one OOT read remains (final Go/No-Go); select-side B3 is reported in E4"
+    },
+    "strategy_strengthening": {
+      "status": "cannot_conclude (feasibility only)",
+      "reasons": [
+        "single task, one train window with a single label definition",
+        "test/oot users are 100% overlapping with train (no unseen-user / unseen-task population)",
+        "no L3 online feedback -> no reward signal beyond L1/L2"
+      ]
+    },
+    "hitl_invariant": {
+      "auto_promotion_occurred": false,
+      "note": "loop never promotes; G6 is always pending human sign-off"
+    }
+  },
+  "verdict": {
+    "rsI_established": false,
+    "what_is_measured": [
+      "asset versioning / rollback reproducibility",
+      "case-library / playbook process metrics",
+      "naming pass rate (real DSH/cached responses: 0 / 11)"
+    ],
+    "what_is_feasibility_only": [
+      "meta-layer Boosting (n<100, 1 round, 0 accepted labels)",
+      "judge-first calibration (0 human adjudications)",
+      "strategy strengthening (single task, overlapping users)",
+      "product strengthening (OOT final milestone only)"
+    ]
+  }
+}

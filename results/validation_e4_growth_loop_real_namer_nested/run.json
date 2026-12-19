@@ -1,0 +1,956 @@
+{
+  "schema": "agentxgb.growth_run.v1",
+  "generated_utc": "2026-12-19T19:54:03+00:00",
+  "metrics_version": "v1",
+  "config": {
+    "split": "train",
+    "rounds": 1,
+    "max_candidates": 6,
+    "beam_width": 30,
+    "max_hosts": 6,
+    "max_pool": 150,
+    "min_set_size": 2,
+    "max_hit_rate": 0.5,
+    "max_heterogeneity": 3,
+    "min_users": 10,
+    "min_child_weight": 1.0,
+    "beta": 1.0,
+    "lam": 1.0,
+    "gamma_cost": 0.0,
+    "pool_frac": 0.05,
+    "fdr": 0.01,
+    "n_placebo": 200,
+    "n_control_reps": 200,
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "max_jaccard": 0.6,
+    "per_size": 1,
+    "templates": [
+      "count",
+      "share",
+      "n_hosts",
+      "n_sessions",
+      "active_days",
+      "night_frac",
+      "weekend_frac",
+      "revisit_rate",
+      "recency"
+    ],
+    "windows": [
+      "all"
+    ],
+    "use_llm": true,
+    "namer_timeout_s": 180.0,
+    "namer_fallback": "rule",
+    "split_evaluation": true,
+    "retest": true,
+    "retest_B": 2000,
+    "retest_mode": "nested",
+    "force_retest": true,
+    "seed": 42,
+    "out_dir": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_real_namer_nested",
+    "case_library": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_case_library.jsonl",
+    "taxonomy_path": null,
+    "namer_cache": null,
+    "oof_cache": true
+  },
+  "seeds": {
+    "model": 42,
+    "fold": 42,
+    "bootstrap": 20261220
+  },
+  "data_fingerprint": {
+    "train": "9f4263d4573fd54d"
+  },
+  "splits_read": [
+    "train"
+  ],
+  "oot_read_count": "unchanged (this loop reads train only)",
+  "taxonomy": {
+    "version": "d888889b5b0e3eb9",
+    "n_nodes": 33,
+    "featured_tags": [
+      "intent.job_hunt",
+      "topic.adtech",
+      "topic.auto",
+      "topic.business",
+      "topic.cloud_storage",
+      "topic.deals_coupons",
+      "topic.employer_defense",
+      "topic.entertainment",
+      "topic.food_dining",
+      "topic.gaming",
+      "topic.government",
+      "topic.hosting_webdev",
+      "topic.job_career",
+      "topic.leak_site",
+      "topic.local_directory",
+      "topic.monitoring_software",
+      "topic.news",
+      "topic.photo_media",
+      "topic.realestate",
+      "topic.reference_education",
+      "topic.search_portal",
+      "topic.shipping",
+      "topic.shopping",
+      "topic.social",
+      "topic.sports",
+      "topic.tech",
+      "topic.telecom",
+      "topic.torrent",
+      "topic.travel",
+      "topic.webmail"
+    ],
+    "coverage": {
+      "tags": [
+        "intent.job_hunt",
+        "topic.adtech",
+        "topic.auto",
+        "topic.business",
+        "topic.cloud_storage",
+        "topic.deals_coupons",
+        "topic.employer_defense",
+        "topic.entertainment",
+        "topic.food_dining",
+        "topic.gaming",
+        "topic.government",
+        "topic.hosting_webdev",
+        "topic.job_career",
+        "topic.leak_site",
+        "topic.local_directory",
+        "topic.monitoring_software",
+        "topic.news",
+        "topic.photo_media",
+        "topic.realestate",
+        "topic.reference_education",
+        "topic.search_portal",
+        "topic.shipping",
+        "topic.shopping",
+        "topic.social",
+        "topic.sports",
+        "topic.tech",
+        "topic.telecom",
+        "topic.torrent",
+        "topic.travel",
+        "topic.webmail"
+      ],
+      "event_coverage": 0.9260797925072151,
+      "user_coverage": 1.0,
+      "n_events": 28797917.0,
+      "n_users": 2000
+    }
+  },
+  "templates_hash": "f4ef37435508f7a2",
+  "joint_version": "569d02b66d1067e9",
+  "main": {
+    "n_columns": 292,
+    "n_tag_columns": 270,
+    "oof_metrics": {
+      "roc_auc": 0.5500188630120245,
+      "average_precision": 0.07322336356911188,
+      "ks": 0.10347026286005773,
+      "recall_at_1pct": 0.030303030303030304,
+      "precision_at_1pct": 0.15,
+      "recall_at_2pct": 0.04040404040404041,
+      "precision_at_2pct": 0.1,
+      "recall_at_5pct": 0.08080808080808081,
+      "precision_at_5pct": 0.08,
+      "recall_at_100": 0.08080808080808081,
+      "n": 2000,
+      "n_pos": 99,
+      "n_neg": 1901,
+      "pos_rate": 0.0495,
+      "metrics_version": "v1"
+    },
+    "oof_cached": true
+  },
+  "playbook": [
+    {
+      "id": "R-1",
+      "text": "命中集与现有标签高度重叠（Jaccard > 0.7）的提案直接拒绝，除非附差异化机制。"
+    },
+    {
+      "id": "R-2",
+      "text": "敏感类目（医疗健康、宗教、博彩、成人、婚恋、金融账户）不入特征。"
+    },
+    {
+      "id": "R-3",
+      "text": "跨品类站点必须 host_dict + path_regex 且 matcher_combine=all。"
+    },
+    {
+      "id": "R-4",
+      "text": "命名失败（abstain）即丢弃，不做规则回退命名。"
+    },
+    {
+      "id": "R-5",
+      "text": "单轮 ΔAUC 低于实测 MDE80 时只记 shadow，不得进入裁决。"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "taxonomy_version_before": "d888889b5b0e3eb9",
+      "taxonomy_version_after": "d888889b5b0e3eb9",
+      "retest_mode": "nested",
+      "mine_set": {
+        "n": 1000,
+        "n_pos": 49,
+        "inner_oof_auc": 0.5493250928131506,
+        "eval_n": 1000,
+        "eval_n_pos": 50
+      },
+      "info": {
+        "n_candidates": 6,
+        "residual_pool": {
+          "n_users": 50,
+          "n_pos": 49
+        },
+        "n_enriched_hosts": 0,
+        "top_ledger": [
+          {
+            "host": "wikileaks.org",
+            "G": -5.864364129956812,
+            "H": 0.12613841509029827,
+            "n_users": 6,
+            "n_events": 12,
+            "mean_g": -0.9773940216594686,
+            "score": 15.26933376389905,
+            "hit_rate": 0.006
+          },
+          {
+            "host": "google.com",
+            "G": -11.24951548766694,
+            "H": 5.996740868286439,
+            "n_users": 192,
+            "n_events": 11848,
+            "mean_g": -0.058591226498265314,
+            "score": 9.043610524499238,
+            "hit_rate": 0.192
+          },
+          {
+            "host": "nasa.gov",
+            "G": -11.96199050944415,
+            "H": 7.729782097458923,
+            "n_users": 245,
+            "n_events": 9566,
+            "mean_g": -0.04882445105895571,
+            "score": 8.195463263033936,
+            "hit_rate": 0.245
+          },
+          {
+            "host": "officedepot.com",
+            "G": -17.110768706072122,
+            "H": 17.63852728092197,
+            "n_users": 621,
+            "n_events": 125259,
+            "mean_g": -0.02755357279560728,
+            "score": 7.854118549709108,
+            "hit_rate": 0.621
+          },
+          {
+            "host": "last.fm",
+            "G": -18.06583070740453,
+            "H": 20.773486176787817,
+            "n_users": 694,
+            "n_events": 26089,
+            "mean_g": -0.026031456350726987,
+            "score": 7.494763045720719,
+            "hit_rate": 0.694
+          },
+          {
+            "host": "icio.us",
+            "G": -16.27788045379566,
+            "H": 17.208446471942402,
+            "n_users": 536,
+            "n_events": 7775,
+            "mean_g": -0.030369179951111307,
+            "score": 7.2760021695523855,
+            "hit_rate": 0.536
+          },
+          {
+            "host": "pogo.com",
+            "G": -11.99115157383494,
+            "H": 9.264816956331229,
+            "n_users": 315,
+            "n_events": 24651,
+            "mean_g": -0.038067147853444255,
+            "score": 7.003910380398817,
+            "hit_rate": 0.315
+          },
+          {
+            "host": "comcast.net",
+            "G": -8.744167449243832,
+            "H": 4.724930207168228,
+            "n_users": 189,
+            "n_events": 7839,
+            "mean_g": -0.04626543623938536,
+            "score": 6.677851223817425,
+            "hit_rate": 0.189
+          },
+          {
+            "host": "megaupload.com",
+            "G": -12.455220457311952,
+            "H": 10.700830496315469,
+            "n_users": 367,
+            "n_events": 9753,
+            "mean_g": -0.033937930401394964,
+            "score": 6.629124175804982,
+            "hit_rate": 0.367
+          },
+          {
+            "host": "sfgate.com",
+            "G": -16.171419136837358,
+            "H": 19.86586705268079,
+            "n_users": 689,
+            "n_events": 153509,
+            "mean_g": -0.023470855060721853,
+            "score": 6.266569135109839,
+            "hit_rate": 0.689
+          }
+        ],
+        "top_enrichment": [
+          {
+            "host": "wikileaks.org",
+            "a": 6,
+            "b": 44,
+            "c": 0,
+            "d": 950,
+            "enrichment": 20.0,
+            "p_value": 1.161453743594708e-08,
+            "q_value": 5.423988982587287e-06,
+            "n_users": 6,
+            "significant": false
+          },
+          {
+            "host": "rotoworld.com",
+            "a": 11,
+            "b": 39,
+            "c": 65,
+            "d": 885,
+            "enrichment": 2.8947368421052633,
+            "p_value": 0.0007840964600286319,
+            "q_value": 0.18308652341668555,
+            "n_users": 76,
+            "significant": false
+          },
+          {
+            "host": "nasa.gov",
+            "a": 22,
+            "b": 28,
+            "c": 223,
+            "d": 727,
+            "enrichment": 1.7959183673469388,
+            "p_value": 0.0015254219847666121,
+            "q_value": 0.2374573556286693,
+            "n_users": 245,
+            "significant": false
+          },
+          {
+            "host": "answers.com",
+            "a": 11,
+            "b": 39,
+            "c": 83,
+            "d": 867,
+            "enrichment": 2.3404255319148937,
+            "p_value": 0.004727015362451118,
+            "q_value": 0.33785987042817794,
+            "n_users": 94,
+            "significant": false
+          },
+          {
+            "host": "google.com",
+            "a": 18,
+            "b": 32,
+            "c": 174,
+            "d": 776,
+            "enrichment": 1.875,
+            "p_value": 0.0031710374698449015,
+            "q_value": 0.33785987042817794,
+            "n_users": 192,
+            "significant": false
+          },
+          {
+            "host": "icio.us",
+            "a": 36,
+            "b": 14,
+            "c": 500,
+            "d": 450,
+            "enrichment": 1.3432835820895521,
+            "p_value": 0.005064280713056201,
+            "q_value": 0.33785987042817794,
+            "n_users": 536,
+            "significant": false
+          },
+          {
+            "host": "last.fm",
+            "a": 43,
+            "b": 7,
+            "c": 651,
+            "d": 299,
+            "enrichment": 1.239193083573487,
+            "p_value": 0.004787676728813052,
+            "q_value": 0.33785987042817794,
+            "n_users": 694,
+            "significant": false
+          },
+          {
+            "host": "1saleaday.com",
+            "a": 19,
+            "b": 31,
+            "c": 208,
+            "d": 742,
+            "enrichment": 1.6740088105726871,
+            "p_value": 0.008934808870549264,
+            "q_value": 0.5215694678183133,
+            "n_users": 227,
+            "significant": false
+          },
+          {
+            "host": "deviantart.com",
+            "a": 13,
+            "b": 37,
+            "c": 121,
+            "d": 829,
+            "enrichment": 1.9402985074626866,
+            "p_value": 0.010700816457004934,
+            "q_value": 0.5552534761579228,
+            "n_users": 134,
+            "significant": false
+          },
+          {
+            "host": "buycostumes.com",
+            "a": 4,
+            "b": 46,
+            "c": 21,
+            "d": 929,
+            "enrichment": 3.1999999999999997,
+            "p_value": 0.03213442424680197,
+            "q_value": 0.562754025409508,
+            "n_users": 25,
+            "significant": false
+          }
+        ]
+      },
+      "cases": [
+        {
+          "case_id": "R001-C00",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:06+00:00",
+          "mined": {
+            "hosts": [
+              "buycostumes.com",
+              "comcast.net",
+              "fbcdn.net",
+              "indiatimes.com",
+              "rotoworld.com",
+              "scout.com"
+            ],
+            "score": 20.033469257317915,
+            "gain": 20.033469257317915,
+            "G": -23.359340095252264,
+            "H": 12.618678888738641,
+            "n_users": 438,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "buycostumes.com",
+                "g": -2.709326,
+                "h": 1.031239,
+                "n": 25,
+                "enrichment": 3.2
+              },
+              {
+                "host": "comcast.net",
+                "g": -8.744167,
+                "h": 4.72493,
+                "n": 189,
+                "enrichment": 1.4815
+              },
+              {
+                "host": "fbcdn.net",
+                "g": -5.96258,
+                "h": 4.300436,
+                "n": 146,
+                "enrichment": 1.5068
+              },
+              {
+                "host": "indiatimes.com",
+                "g": -2.759203,
+                "h": 1.094992,
+                "n": 45,
+                "enrichment": 1.7778
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -6.733012,
+                "h": 2.758335,
+                "n": 76,
+                "enrichment": 2.8947
+              },
+              {
+                "host": "scout.com",
+                "g": -4.675533,
+                "h": 3.814917,
+                "n": 136,
+                "enrichment": 1.3235
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-0",
+            "error": null,
+            "duration_s": 2.89,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "子组是跨品类混合集：buycostumes.com（垂直电商/购物）、comcast.net（宽带接入兼网页邮箱）、fbcdn.net（社交平台 CDN）、indiatimes.com（新闻门户）、rotoworld.com 与 scout.com（体育资讯）。六者分属现有 topic.shopping/topic.telecom/topic.webmail/topic.social/topic.news/topic.sports 等不同标签，除共同的 risk_up 方向外没有可业务审计的统一语义；高 n 的 comcast.net(189)、fbcdn.net(146)、scout.com(136) 与低 n 的 buycostumes.com(25) 也无法收敛到同一机制。按路径隔离亦缺证据（无任何 path 信息），故命名失败。"
+            },
+            "prompt_hash": "229adcd92f89f2b66e34fd73a0b634e5"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "子组是跨品类混合集：buycostumes.com（垂直电商/购物）、comcast.net（宽带接入兼网页邮箱）、fbcdn.net（社交平台 CDN）、indiatimes.com（新闻门户）、rotoworld.com 与 scout.com（体育资讯）。六者分属现有 topic.shopping/topic.telecom/topic.webmail/topic.social/topic.news/topic.sports 等不同标签，除共同的 risk_up 方向外没有可业务审计的统一语义；高 n 的 comcast.net(189)、fbcdn.net(146)、scout.com(136) 与低 n 的 buycostumes.com(25) 也无法收敛到同一机制。按路径隔离亦缺证据（无任何 path 信息），故命名失败。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C01",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:09+00:00",
+          "mined": {
+            "hosts": [
+              "buycostumes.com",
+              "google.com",
+              "pbskids.org",
+              "rotoworld.com",
+              "scout.com"
+            ],
+            "score": 19.39045131016999,
+            "gain": 19.39045131016999,
+            "G": -23.197427129605785,
+            "H": 12.875918018244748,
+            "n_users": 434,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "buycostumes.com",
+                "g": -2.709326,
+                "h": 1.031239,
+                "n": 25,
+                "enrichment": 3.2
+              },
+              {
+                "host": "google.com",
+                "g": -11.249515,
+                "h": 5.996741,
+                "n": 192,
+                "enrichment": 1.875
+              },
+              {
+                "host": "pbskids.org",
+                "g": -4.404632,
+                "h": 3.905297,
+                "n": 152,
+                "enrichment": 1.1842
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -6.733012,
+                "h": 2.758335,
+                "n": 76,
+                "enrichment": 2.8947
+              },
+              {
+                "host": "scout.com",
+                "g": -4.675533,
+                "h": 3.814917,
+                "n": 136,
+                "enrichment": 1.3235
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-1",
+            "error": null,
+            "duration_s": 2.945,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "该子组 5 个 host 分属互不相关的类目：buycostumes.com（服装零售，对应 topic.shopping）、google.com（搜索门户，对应 topic.search_portal）、pbskids.org（公共儿童教育/媒体，对应 topic.reference_education）、rotoworld.com 与 scout.com（体育资讯与招募，对应 topic.sports）。证据仅有统一的 direction=risk_up 与升高的 h/g，无任何共同路径、内容类型或行为机制支撑一个可审计的单一业务语义；任何命名只能是「非工作个人浏览」这类不可审计的杂类，且会与已有多条 topic 标签高度重叠（触犯 R-1）。缺少可区分于现有标签的差异化机制证据，故弃权。"
+            },
+            "prompt_hash": "8a9db6727a79a051a687b72b99c8962e"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "该子组 5 个 host 分属互不相关的类目：buycostumes.com（服装零售，对应 topic.shopping）、google.com（搜索门户，对应 topic.search_portal）、pbskids.org（公共儿童教育/媒体，对应 topic.reference_education）、rotoworld.com 与 scout.com（体育资讯与招募，对应 topic.sports）。证据仅有统一的 direction=risk_up 与升高的 h/g，无任何共同路径、内容类型或行为机制支撑一个可审计的单一业务语义；任何命名只能是「非工作个人浏览」这类不可审计的杂类，且会与已有多条 topic 标签高度重叠（触犯 R-1）。缺少可区分于现有标签的差异化机制证据，故弃权。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C02",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:12+00:00",
+          "mined": {
+            "hosts": [
+              "buycostumes.com",
+              "google.com",
+              "indiatimes.com",
+              "realtor.com"
+            ],
+            "score": 19.28919689978065,
+            "gain": 19.28919689978065,
+            "G": -22.81537127311458,
+            "H": 12.493075140312904,
+            "n_users": 422,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "buycostumes.com",
+                "g": -2.709326,
+                "h": 1.031239,
+                "n": 25,
+                "enrichment": 3.2
+              },
+              {
+                "host": "google.com",
+                "g": -11.249515,
+                "h": 5.996741,
+                "n": 192,
+                "enrichment": 1.875
+              },
+              {
+                "host": "indiatimes.com",
+                "g": -2.759203,
+                "h": 1.094992,
+                "n": 45,
+                "enrichment": 1.7778
+              },
+              {
+                "host": "realtor.com",
+                "g": -9.742192,
+                "h": 7.265679,
+                "n": 236,
+                "enrichment": 1.5254
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-2",
+            "error": null,
+            "duration_s": 2.627,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "子组四个 host 分属完全不同的既有类目：google.com 属搜索与门户(topic.search_portal)、indiatimes.com 属新闻资讯(topic.news)、realtor.com 属房产(topic.realestate)、buycostumes.com 属综合与垂直电商(topic.shopping)。唯一共性只是 direction=risk_up 与中等 enrichment(1.5–3.2)，缺乏可审计的统一业务语义；若强行合并需跨四个类目做 host_dict 枚举，无法给出可解释定义且会与现有标签高度重叠（违反 R-3/R-1）。"
+            },
+            "prompt_hash": "8975c06713da8161367fbca0ac047e60"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "子组四个 host 分属完全不同的既有类目：google.com 属搜索与门户(topic.search_portal)、indiatimes.com 属新闻资讯(topic.news)、realtor.com 属房产(topic.realestate)、buycostumes.com 属综合与垂直电商(topic.shopping)。唯一共性只是 direction=risk_up 与中等 enrichment(1.5–3.2)，缺乏可审计的统一业务语义；若强行合并需跨四个类目做 host_dict 枚举，无法给出可解释定义且会与现有标签高度重叠（违反 R-3/R-1）。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C03",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:15+00:00",
+          "mined": {
+            "hosts": [
+              "meetup.com",
+              "posterous.com"
+            ],
+            "score": 0.32774497585127377,
+            "gain": 0.32774497585127377,
+            "G": 2.0062849191599526,
+            "H": 5.140718353338281,
+            "n_users": 191,
+            "sign": 1,
+            "direction": "risk_down",
+            "source": "heterogeneity",
+            "parent": "topic.social",
+            "evidence": [
+              {
+                "host": "meetup.com",
+                "g": 1.792657,
+                "h": 4.940598,
+                "n": 183,
+                "enrichment": 0.5464
+              },
+              {
+                "host": "posterous.com",
+                "g": 0.269337,
+                "h": 0.254716,
+                "n": 11,
+                "enrichment": 0.0
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-3",
+            "error": null,
+            "duration_s": 2.796,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.22,
+              "reason": "两个 host（meetup.com 活动社交、posterous.com 已关停的博客平台）均已被现有标签 topic.social「社交网络与博客」完整覆盖（Jaccard≈1，违反 R-1），且 parent_label 即为 topic.social，未给出任何差异化机制；此外证据薄弱：posterous.com 仅 n=11、enrichment=0.0，方向均为 risk_down，不构成可审计的独立业务品类。"
+            },
+            "prompt_hash": "6120216ac82c94e133e77e5856b25741"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "两个 host（meetup.com 活动社交、posterous.com 已关停的博客平台）均已被现有标签 topic.social「社交网络与博客」完整覆盖（Jaccard≈1，违反 R-1），且 parent_label 即为 topic.social，未给出任何差异化机制；此外证据薄弱：posterous.com 仅 n=11、enrichment=0.0，方向均为 risk_down，不构成可审计的独立业务品类。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C04",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:18+00:00",
+          "mined": {
+            "hosts": [
+              "bedbathandbeyond.com",
+              "dell.com",
+              "jcpenney.com"
+            ],
+            "score": 0.008056901857022245,
+            "gain": 0.008056901857022245,
+            "G": -0.5192801537923515,
+            "H": 15.734216384154209,
+            "n_users": 517,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "heterogeneity",
+            "parent": "topic.shopping",
+            "evidence": [
+              {
+                "host": "bedbathandbeyond.com",
+                "g": 1.385135,
+                "h": 7.281142,
+                "n": 223,
+                "enrichment": 0.7175
+              },
+              {
+                "host": "dell.com",
+                "g": 0.077195,
+                "h": 5.140448,
+                "n": 171,
+                "enrichment": 0.7018
+              },
+              {
+                "host": "jcpenney.com",
+                "g": 0.266424,
+                "h": 10.950617,
+                "n": 326,
+                "enrichment": 0.8589
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-4",
+            "error": null,
+            "duration_s": 3.02,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "三个 host（bedbathandbeyond.com 家居百货、jcpenney.com 百货、dell.com 品牌官网直销）仅共享「综合/百货/品牌官网零售」这一层含义，已被现有 topic.shopping 定义完全覆盖（Jaccard 高度重叠，触犯 R-1），且三者品类异质（家居百货 vs 百货 vs IT 品牌直销），dedell.com 同时落入 topic.tech，无法提出可审计的差异化机制或稳定子标签。"
+            },
+            "prompt_hash": "5b1cfcf52bc70d8c0d0add54f433d537"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "三个 host（bedbathandbeyond.com 家居百货、jcpenney.com 百货、dell.com 品牌官网直销）仅共享「综合/百货/品牌官网零售」这一层含义，已被现有 topic.shopping 定义完全覆盖（Jaccard 高度重叠，触犯 R-1），且三者品类异质（家居百货 vs 百货 vs IT 品牌直销），dedell.com 同时落入 topic.tech，无法提出可审计的差异化机制或稳定子标签。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C05",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:54:20+00:00",
+          "mined": {
+            "hosts": [
+              "eversave.com",
+              "slickdeals.net"
+            ],
+            "score": 0.007186805927895024,
+            "gain": 0.007186805927895024,
+            "G": 0.3424871052557137,
+            "H": 7.160608373405325,
+            "n_users": 227,
+            "sign": 1,
+            "direction": "risk_down",
+            "source": "heterogeneity",
+            "parent": "topic.deals_coupons",
+            "evidence": [
+              {
+                "host": "eversave.com",
+                "g": 1.248842,
+                "h": 1.828288,
+                "n": 48,
+                "enrichment": 0.4167
+              },
+              {
+                "host": "slickdeals.net",
+                "g": 0.349143,
+                "h": 6.35909,
+                "n": 201,
+                "enrichment": 0.796
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "dsh",
+            "task_id": "round-001-subgroup-5",
+            "error": null,
+            "duration_s": 2.479,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "两个 host（eversave.com 优惠券/返利、slickdeals.net 折扣社区）均为 parent_label topic.deals_coupons 的既有定义（优惠券、返利、团购或比价站点）所完全覆盖，与现有标签命中集高度重叠（R-1），除「折扣优惠」外无差异化、可稳定审计的新语义轴；且 eversave.com 样本 n=48、enrichment=0.4167 偏弱，不足以支撑独立命名。"
+            },
+            "prompt_hash": "aa8bd71b9b13f39056e403623d9c4a82"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "两个 host（eversave.com 优惠券/返利、slickdeals.net 折扣社区）均为 parent_label topic.deals_coupons 的既有定义（优惠券、返利、团购或比价站点）所完全覆盖，与现有标签命中集高度重叠（R-1），除「折扣优惠」外无差异化、可稳定审计的新语义轴；且 eversave.com 样本 n=48、enrichment=0.4167 偏弱，不足以支撑独立命名。"
+            }
+          ],
+          "retest": null
+        }
+      ],
+      "n_shadow": 0,
+      "n_rejected": 6,
+      "n_proposed": 0
+    }
+  ],
+  "namer": {
+    "calls": 6,
+    "cache_hits": 0,
+    "errors": 0,
+    "cache_path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.cache/agentxgb/namer_cache.json"
+  },
+  "out_dir": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_growth_loop_real_namer_nested",
+  "case_library": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/validation_e4_case_library.jsonl",
+  "runtime_seconds": 46.1
+}

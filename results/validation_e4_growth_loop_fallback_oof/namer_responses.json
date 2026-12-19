@@ -1,0 +1,237 @@
+{
+  "5ffcbd04e4d32f774f927709dffa8163": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "bitly.com",
+      "rotoworld.com",
+      "thefreedictionary.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（backpage.com 等 5 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "rotoworld.com",
+              "thefreedictionary.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "backpage.com",
+        "bing.com",
+        "bitly.com",
+        "rotoworld.com",
+        "thefreedictionary.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "ed9419e14f6a1296055adbfaa90756af": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "bitly.com",
+      "fbcdn.net",
+      "fileserve.com",
+      "rotoworld.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（backpage.com 等 6 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "fbcdn.net",
+              "fileserve.com",
+              "rotoworld.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "backpage.com",
+        "bing.com",
+        "bitly.com",
+        "fbcdn.net",
+        "fileserve.com",
+        "rotoworld.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "5506267b5c6a0278cec24e4e5b5aadc6": {
+    "hosts": [
+      "fbcdn.net",
+      "nasa.gov",
+      "rotoworld.com",
+      "soundcloud.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（fbcdn.net 等 4 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "fbcdn.net",
+              "nasa.gov",
+              "rotoworld.com",
+              "soundcloud.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "fbcdn.net",
+        "nasa.gov",
+        "rotoworld.com",
+        "soundcloud.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "301743cb9ce61b430318577c56312349": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "pch.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（backpage.com 等 3 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "backpage.com",
+              "bing.com",
+              "pch.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "backpage.com",
+        "bing.com",
+        "pch.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "935034374c296a1f03e3e5c4fa29ca11": {
+    "hosts": [
+      "backpage.com",
+      "rotoworld.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（backpage.com 等 2 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "backpage.com",
+              "rotoworld.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "backpage.com",
+        "rotoworld.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  }
+}
