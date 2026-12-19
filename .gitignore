@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data / caches (never commit data or derived event caches)
+*.parquet
+.cache/
+data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
