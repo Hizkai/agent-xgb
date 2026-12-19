@@ -1,0 +1,2016 @@
+{
+  "meta": {
+    "generated_utc": "2026-12-19T18:43:06+00:00",
+    "stage": "A",
+    "experiment": "E1 compression-loss gate (readable substitute)",
+    "metrics_version": "v1",
+    "seeds": {
+      "model": 42,
+      "bootstrap": 20261220,
+      "fold": 42
+    },
+    "splits_used": [
+      "train"
+    ],
+    "oot_reads_stage_a": 0,
+    "test_reads_stage_a": 0,
+    "n": 2000,
+    "n_pos": 99,
+    "protocol": "fold-clean distillation: for each of the 2 train OOF folds, teacher T_f is fit on train\\f; student (label-stub additive model) is fit on train\\f with soft target = T_f in-sample probability on train\\f; evaluated on held-out fold f. Student OOF scores pooled across folds.",
+    "teacher": "W1 B2b XGB (B0 structural + Top-200 train host bag, frozen params)",
+    "student": "F(u)=b+sum_k w_k*1[hit_k(u)], pure stubs, Newton/IRLS logistic, L2 lambda=1.0, no interactions, no structural features",
+    "candidate_dictionary": {
+      "seed_labels": 15,
+      "host_presence_labels": 100,
+      "total": 115,
+      "seed_detail": "5 B1 categories x {n_events>=1, >=3, >=10}",
+      "host_detail": "top-100 train hosts by user frequency, presence (visited>=1)"
+    },
+    "counts": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "bootstrap": {
+      "B": 2000,
+      "seed": 20261220
+    },
+    "runtime_seconds": 51.8
+  },
+  "teacher": {
+    "oof_auc_pooled": 0.5500294900610524,
+    "oof_ap_pooled": 0.06615222570747958,
+    "oof_recall_at_5pct": 0.10101010101010101,
+    "in_sample_auc_pooled": 1.0,
+    "per_fold": {
+      "fold0": {
+        "n_va": 1000,
+        "n_pos_va": 49,
+        "oof_auc": 0.5718577651880942,
+        "in_sample_auc_tr": 1.0
+      },
+      "fold1": {
+        "n_va": 1000,
+        "n_pos_va": 50,
+        "oof_auc": 0.5293684210526316,
+        "in_sample_auc_tr": 1.0
+      }
+    },
+    "baseline_crosscheck": {
+      "baseline_json_B2b_oof_auc": 0.5500294900610524,
+      "recomputed_teacher_oof_auc": 0.5500294900610524,
+      "abs_diff": 0.0
+    }
+  },
+  "curve": [
+    {
+      "m_labels": 5,
+      "student_oof_auc": 0.5800243359422739,
+      "student_oof_ap": 0.13245638887709152,
+      "student_oof_recall_at_5pct": 0.16161616161616163,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.029994845881221477,
+      "student_in_sample_auc_pooled": 0.7208407058485963,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.2791592941514037,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.5773621751539733,
+          "in_sample_auc_tr": 0.7046526315789473
+        },
+        "fold1": {
+          "oof_auc": 0.5930631578947368,
+          "in_sample_auc_tr": 0.7294255241528788
+        }
+      }
+    },
+    {
+      "m_labels": 10,
+      "student_oof_auc": 0.5740280235282866,
+      "student_oof_ap": 0.11065165605549351,
+      "student_oof_recall_at_5pct": 0.1111111111111111,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.02399853346723424,
+      "student_in_sample_auc_pooled": 0.786704498961206,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.21329550103879402,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.5535204618124853,
+          "in_sample_auc_tr": 0.7771052631578947
+        },
+        "fold1": {
+          "oof_auc": 0.5938947368421053,
+          "in_sample_auc_tr": 0.794405459344621
+        }
+      },
+      "paired_delta_student_minus_teacher": {
+        "roc_auc": {
+          "delta": 0.02399853346723424,
+          "ci_low": -0.05454664205740749,
+          "ci_high": 0.10231629471939264,
+          "se": 0.0394385845956434,
+          "mde80": 0.11042803686780152
+        },
+        "average_precision": {
+          "delta": 0.04449943034801393,
+          "ci_low": -0.006192477039840565,
+          "ci_high": 0.10035759487134323,
+          "se": 0.027332767848912143,
+          "mde80": 0.076531749976954
+        },
+        "recall_at_5pct": {
+          "delta": 0.010101010101010097,
+          "ci_low": -0.07207439398161047,
+          "ci_high": 0.0891089108910891,
+          "se": 0.0413562726018948,
+          "mde80": 0.11579756328530542
+        },
+        "B": 2000,
+        "n": 2000,
+        "n_pos": 99
+      },
+      "gap_ci_from_delta": {
+        "gap_point": -0.02399853346723424,
+        "ci_low": -0.10231629471939264,
+        "ci_high": 0.05454664205740749
+      }
+    },
+    {
+      "m_labels": 15,
+      "student_oof_auc": 0.5697267254342477,
+      "student_oof_ap": 0.10426566409471562,
+      "student_oof_recall_at_5pct": 0.08080808080808081,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.019697235373195343,
+      "student_in_sample_auc_pooled": 0.8225787597171079,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.17742124028289208,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.5638425717290071,
+          "in_sample_auc_tr": 0.8147578947368421
+        },
+        "fold1": {
+          "oof_auc": 0.5755894736842104,
+          "in_sample_auc_tr": 0.8312946629756004
+        }
+      }
+    },
+    {
+      "m_labels": 20,
+      "student_oof_auc": 0.5773091249156478,
+      "student_oof_ap": 0.09944015244513901,
+      "student_oof_recall_at_5pct": 0.08080808080808081,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.02727963485459539,
+      "student_in_sample_auc_pooled": 0.836558642713298,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.16344135728670195,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.5913324320264384,
+          "in_sample_auc_tr": 0.8214105263157895
+        },
+        "fold1": {
+          "oof_auc": 0.5653789473684211,
+          "in_sample_auc_tr": 0.8521320200004292
+        }
+      },
+      "paired_delta_student_minus_teacher": {
+        "roc_auc": {
+          "delta": 0.02727963485459539,
+          "ci_low": -0.04377365033378123,
+          "ci_high": 0.0957552648855594,
+          "se": 0.034737404956140805,
+          "mde80": 0.09726473387719425
+        },
+        "average_precision": {
+          "delta": 0.03328792673765943,
+          "ci_low": -0.013963276494323598,
+          "ci_high": 0.08897457157811663,
+          "se": 0.025698355754428238,
+          "mde80": 0.07195539611239907
+        },
+        "recall_at_5pct": {
+          "delta": -0.020202020202020193,
+          "ci_low": -0.09259736540664376,
+          "ci_high": 0.07018872939925563,
+          "se": 0.04208657406369136,
+          "mde80": 0.1178424073783358
+        },
+        "B": 2000,
+        "n": 2000,
+        "n_pos": 99
+      },
+      "gap_ci_from_delta": {
+        "gap_point": -0.02727963485459539,
+        "ci_low": -0.0957552648855594,
+        "ci_high": 0.04377365033378123
+      }
+    },
+    {
+      "m_labels": 25,
+      "student_oof_auc": 0.5721098411787524,
+      "student_oof_ap": 0.09737951843375908,
+      "student_oof_recall_at_5pct": 0.09090909090909091,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.022080351117700014,
+      "student_in_sample_auc_pooled": 0.8674328769015776,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.13256712309842245,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.591579218438164,
+          "in_sample_auc_tr": 0.8502526315789474
+        },
+        "fold1": {
+          "oof_auc": 0.5557157894736843,
+          "in_sample_auc_tr": 0.8835168136655294
+        }
+      }
+    },
+    {
+      "m_labels": 30,
+      "student_oof_auc": 0.5759063544439662,
+      "student_oof_ap": 0.09430846900799048,
+      "student_oof_recall_at_5pct": 0.13131313131313133,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.02587686438291381,
+      "student_in_sample_auc_pooled": 0.874005706725328,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.12599429327467204,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.6093907594583575,
+          "in_sample_auc_tr": 0.8598947368421053
+        },
+        "fold1": {
+          "oof_auc": 0.546778947368421,
+          "in_sample_auc_tr": 0.8874224768771861
+        }
+      },
+      "paired_delta_student_minus_teacher": {
+        "roc_auc": {
+          "delta": 0.02587686438291381,
+          "ci_low": -0.04127909896425572,
+          "ci_high": 0.0895183266045703,
+          "se": 0.03329237430781355,
+          "mde80": 0.09321864806187793
+        },
+        "average_precision": {
+          "delta": 0.02815624330051089,
+          "ci_low": -0.015501643850912787,
+          "ci_high": 0.08354330703149809,
+          "se": 0.02516797452707171,
+          "mde80": 0.07047032867580078
+        },
+        "recall_at_5pct": {
+          "delta": 0.030303030303030318,
+          "ci_low": -0.06523530817009078,
+          "ci_high": 0.11827956989247312,
+          "se": 0.0464744099341456,
+          "mde80": 0.13012834781560767
+        },
+        "B": 2000,
+        "n": 2000,
+        "n_pos": 99
+      },
+      "gap_ci_from_delta": {
+        "gap_point": -0.02587686438291381,
+        "ci_low": -0.0895183266045703,
+        "ci_high": 0.04127909896425572
+      }
+    },
+    {
+      "m_labels": 35,
+      "student_oof_auc": 0.574280415942699,
+      "student_oof_ap": 0.0941930451728353,
+      "student_oof_recall_at_5pct": 0.12121212121212122,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.024250925881646568,
+      "student_in_sample_auc_pooled": 0.8822416697219432,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.11775833027805682,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.592223009077448,
+          "in_sample_auc_tr": 0.8712421052631578
+        },
+        "fold1": {
+          "oof_auc": 0.5579157894736841,
+          "in_sample_auc_tr": 0.8914568982166998
+        }
+      }
+    },
+    {
+      "m_labels": 40,
+      "student_oof_auc": 0.5583557829744048,
+      "student_oof_ap": 0.0927721215555626,
+      "student_oof_recall_at_5pct": 0.10101010101010101,
+      "teacher_oof_auc": 0.5500294900610524,
+      "gap_teacher_minus_student": -0.008326292913352407,
+      "student_in_sample_auc_pooled": 0.8920823171217701,
+      "teacher_in_sample_auc_pooled": 1.0,
+      "in_sample_gap_teacher_minus_student": 0.10791768287822989,
+      "per_fold_student_oof_auc": {
+        "fold0": {
+          "oof_auc": 0.5622223652868087,
+          "in_sample_auc_tr": 0.8834105263157894
+        },
+        "fold1": {
+          "oof_auc": 0.5554947368421053,
+          "in_sample_auc_tr": 0.9002339105989399
+        }
+      },
+      "paired_delta_student_minus_teacher": {
+        "roc_auc": {
+          "delta": 0.008326292913352407,
+          "ci_low": -0.06016916911648851,
+          "ci_high": 0.07244919125125585,
+          "se": 0.03312172852673685,
+          "mde80": 0.09274083987486317
+        },
+        "average_precision": {
+          "delta": 0.02661989584808301,
+          "ci_low": -0.017922795746669155,
+          "ci_high": 0.07875413196485193,
+          "se": 0.02426286555645969,
+          "mde80": 0.06793602355808713
+        },
+        "recall_at_5pct": {
+          "delta": 0.0,
+          "ci_low": -0.07608695652173914,
+          "ci_high": 0.08861462728551332,
+          "se": 0.042678179174670886,
+          "mde80": 0.11949890168907847
+        },
+        "B": 2000,
+        "n": 2000,
+        "n_pos": 99
+      },
+      "gap_ci_from_delta": {
+        "gap_point": -0.008326292913352407,
+        "ci_low": -0.07244919125125585,
+        "ci_high": 0.06016916911648851
+      }
+    }
+  ],
+  "selected_labels": {
+    "fold0": [
+      "seed:leak_site:n_events>=1",
+      "seed:keylogger_monitor:n_events>=1",
+      "host:simplyhired.com",
+      "host:avg.com",
+      "host:sfgate.com",
+      "host:live.com",
+      "host:pandora.com",
+      "host:taleo.net",
+      "seed:leak_site:n_events>=3",
+      "host:m-w.com",
+      "seed:webmail:n_events>=10",
+      "host:redfin.com",
+      "host:cbssports.com",
+      "host:archive.org",
+      "host:googleusercontent.com",
+      "host:opendns.com",
+      "host:seomoz.org",
+      "host:careerbuilder.com",
+      "host:noaa.gov",
+      "host:ning.com",
+      "host:inbox.com",
+      "seed:job_search:n_events>=3",
+      "host:etsy.com",
+      "host:ezinearticles.com",
+      "host:hotwire.com",
+      "host:wordpress.org",
+      "host:bp.blogspot.com",
+      "host:babycenter.com",
+      "host:istockphoto.com",
+      "host:sourceforge.net",
+      "seed:keylogger_monitor:n_events>=3",
+      "host:walmart.com",
+      "host:telegraph.co.uk",
+      "host:livingrichwithcoupons.com",
+      "host:livejournal.com",
+      "host:imdb.com",
+      "host:cnn.com",
+      "host:hulu.com",
+      "seed:cloud_upload:n_events>=10",
+      "host:mediafire.com"
+    ],
+    "fold1": [
+      "seed:leak_site:n_events>=1",
+      "host:noaa.gov",
+      "host:icio.us",
+      "host:yahoo.com",
+      "seed:webmail:n_events>=10",
+      "host:avg.com",
+      "host:shareasale.com",
+      "host:simplyhired.com",
+      "host:craigslist.org",
+      "host:verizonwireless.com",
+      "host:officedepot.com",
+      "host:macys.com",
+      "host:livingrichwithcoupons.com",
+      "host:last.fm",
+      "host:opendns.com",
+      "host:cox.com",
+      "host:authorize.net",
+      "seed:cloud_upload:n_events>=10",
+      "host:mcssl.com",
+      "host:zillow.com",
+      "host:sourceforge.net",
+      "seed:webmail:n_events>=3",
+      "host:mediafire.com",
+      "host:istockphoto.com",
+      "host:city-data.com",
+      "host:amazon.com",
+      "host:conduit.com",
+      "host:etsy.com",
+      "host:picnik.com",
+      "host:ezinearticles.com",
+      "host:bp.blogspot.com",
+      "host:att.com",
+      "host:imgur.com",
+      "host:buy.com",
+      "host:goodreads.com",
+      "host:monster.com",
+      "host:cbslocal.com",
+      "host:optmd.com",
+      "host:ning.com",
+      "host:vistaprint.com"
+    ]
+  },
+  "selected_weights": {
+    "fold0": [
+      {
+        "m": 5,
+        "weights": [
+          -3.344230139543975,
+          1.332223247187649,
+          1.4436933355105066,
+          0.5668474524923096,
+          0.6906322421262486,
+          -0.5947891007050862
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com"
+        ]
+      },
+      {
+        "m": 10,
+        "weights": [
+          -3.5214365657686515,
+          1.1104408028927693,
+          1.4270827135873239,
+          0.5709975964572576,
+          0.6640249791458309,
+          -0.9484628579128425,
+          -0.5968383177695988,
+          0.44489939037564,
+          0.42345062575820674,
+          0.654260359568929,
+          0.394722024137265
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com"
+        ]
+      },
+      {
+        "m": 15,
+        "weights": [
+          -3.527287047982438,
+          1.104747107509648,
+          1.4857182644798894,
+          0.571761620573562,
+          0.7155546334497859,
+          -1.0005851313008305,
+          -0.5545386192154104,
+          0.4110720234498606,
+          0.44405351580352737,
+          0.6543447968320116,
+          0.4056125007619566,
+          -0.6348821485424793,
+          0.6171781568688053,
+          0.2510672327956412,
+          -0.3342852956636587,
+          0.2595097804046368
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com"
+        ]
+      },
+      {
+        "m": 20,
+        "weights": [
+          -3.4948395833772183,
+          1.094939345693986,
+          1.4391052746394004,
+          0.6593908462165562,
+          0.7437840504172422,
+          -0.9205418079149955,
+          -0.49945847517300124,
+          0.5434037855924008,
+          0.3773657005842722,
+          0.6442624801014222,
+          0.3916909906035024,
+          -0.673396340653611,
+          0.5610679149539491,
+          0.22934234714845755,
+          -0.3452958481250132,
+          0.3083831597851065,
+          -0.351762436802769,
+          0.2535117136271253,
+          -0.43108487967396775,
+          0.21984028149707247,
+          0.2493692926797327
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com",
+          "host:opendns.com",
+          "host:seomoz.org",
+          "host:careerbuilder.com",
+          "host:noaa.gov",
+          "host:ning.com"
+        ]
+      },
+      {
+        "m": 25,
+        "weights": [
+          -3.7540897129008766,
+          1.1133190460991587,
+          1.439324125964776,
+          0.5473529749540581,
+          0.6839129029768644,
+          -0.9673002963892398,
+          -0.4532055483263085,
+          0.5100872210037984,
+          0.27983536499378936,
+          0.6425387955311345,
+          0.3970108063142135,
+          -0.7574373515545502,
+          0.5525082926145831,
+          0.22654595880982412,
+          -0.3851027873936921,
+          0.26686718202213294,
+          -0.3919161935596797,
+          0.21505306190746182,
+          -0.6445696901503489,
+          0.27740521329155055,
+          0.18927586431469168,
+          0.4060425186744208,
+          0.6025628800977482,
+          -0.31099519901298767,
+          0.39336821278616074,
+          -0.23686623370375934
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com",
+          "host:opendns.com",
+          "host:seomoz.org",
+          "host:careerbuilder.com",
+          "host:noaa.gov",
+          "host:ning.com",
+          "host:inbox.com",
+          "seed:job_search:n_events>=3",
+          "host:etsy.com",
+          "host:ezinearticles.com",
+          "host:hotwire.com"
+        ]
+      },
+      {
+        "m": 30,
+        "weights": [
+          -3.699428641353153,
+          1.116823459783422,
+          1.3978872339131956,
+          0.5197044133710419,
+          0.7067722655436365,
+          -0.9529305652007559,
+          -0.42969841653928875,
+          0.48912863005576956,
+          0.288922953885134,
+          0.6577772409536051,
+          0.3769683583062725,
+          -0.7777850973714603,
+          0.5348817457567248,
+          0.26430326424960543,
+          -0.3821844113899998,
+          0.27236470382366634,
+          -0.40168025982018873,
+          0.1883615541300665,
+          -0.6094972302316515,
+          0.24192887497594406,
+          0.16839151711088018,
+          0.3751662704556309,
+          0.6360555742634263,
+          -0.2558871898069651,
+          0.4613927114490951,
+          -0.25547543536593753,
+          0.42104741916214766,
+          -0.2926300683822917,
+          0.22883133533085345,
+          -0.38117931461441834,
+          -0.1773443069948207
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com",
+          "host:opendns.com",
+          "host:seomoz.org",
+          "host:careerbuilder.com",
+          "host:noaa.gov",
+          "host:ning.com",
+          "host:inbox.com",
+          "seed:job_search:n_events>=3",
+          "host:etsy.com",
+          "host:ezinearticles.com",
+          "host:hotwire.com",
+          "host:wordpress.org",
+          "host:bp.blogspot.com",
+          "host:babycenter.com",
+          "host:istockphoto.com",
+          "host:sourceforge.net"
+        ]
+      },
+      {
+        "m": 35,
+        "weights": [
+          -3.57767011743509,
+          1.206060539188395,
+          1.3320495931985399,
+          0.47924113849078187,
+          0.7152173910602326,
+          -0.9907536440131947,
+          -0.458275264403388,
+          0.49182019424732937,
+          0.2568720556581123,
+          0.7376756532881726,
+          0.3412388960289292,
+          -0.7462568377876543,
+          0.5068299653398078,
+          0.2772706653022249,
+          -0.3806886214496759,
+          0.24812814864935642,
+          -0.35948517693619053,
+          0.1605283868882251,
+          -0.6015697017548653,
+          0.2543201771814313,
+          0.17875654811491568,
+          0.33846601192409215,
+          0.6396126233148695,
+          -0.2444078415383903,
+          0.4883231272130704,
+          -0.26475659788158673,
+          0.4837186151526348,
+          -0.3172278212294322,
+          0.26385909470740043,
+          -0.4163519709863428,
+          -0.17261952909987932,
+          0.3628620097399934,
+          0.2011295982083782,
+          -0.19640707991817954,
+          0.33748152715457164,
+          -0.37210678145166953
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com",
+          "host:opendns.com",
+          "host:seomoz.org",
+          "host:careerbuilder.com",
+          "host:noaa.gov",
+          "host:ning.com",
+          "host:inbox.com",
+          "seed:job_search:n_events>=3",
+          "host:etsy.com",
+          "host:ezinearticles.com",
+          "host:hotwire.com",
+          "host:wordpress.org",
+          "host:bp.blogspot.com",
+          "host:babycenter.com",
+          "host:istockphoto.com",
+          "host:sourceforge.net",
+          "seed:keylogger_monitor:n_events>=3",
+          "host:walmart.com",
+          "host:telegraph.co.uk",
+          "host:livingrichwithcoupons.com",
+          "host:livejournal.com"
+        ]
+      },
+      {
+        "m": 40,
+        "weights": [
+          -3.6127131194171445,
+          1.167334802482129,
+          1.3113470064693602,
+          0.48642245029610054,
+          0.691593498465687,
+          -0.9667624891721324,
+          -0.4305556958607159,
+          0.45862566510878844,
+          0.25845018372495204,
+          0.6732049947444346,
+          0.30880052821805243,
+          -0.7525005954412203,
+          0.47835433382698556,
+          0.31664646953199455,
+          -0.3285817031206085,
+          0.24754267404668603,
+          -0.33996149372314116,
+          0.1416122984990195,
+          -0.6206154247754859,
+          0.21787615840521762,
+          0.22463165566650056,
+          0.29765607084043555,
+          0.6849441370115129,
+          -0.2278346703233403,
+          0.49018111030585726,
+          -0.2329035578957343,
+          0.4874426217806416,
+          -0.292581530153255,
+          0.23882545700938237,
+          -0.4219023857425475,
+          -0.1833543138917748,
+          0.3936996954723361,
+          0.19946436525711458,
+          -0.2736351381581097,
+          0.34372110155174734,
+          -0.4335308382133938,
+          0.4295415788753576,
+          -0.40237940040554404,
+          0.24435197090772226,
+          -0.4129016709556156,
+          0.31477727862603194
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "seed:keylogger_monitor:n_events>=1",
+          "host:simplyhired.com",
+          "host:avg.com",
+          "host:sfgate.com",
+          "host:live.com",
+          "host:pandora.com",
+          "host:taleo.net",
+          "seed:leak_site:n_events>=3",
+          "host:m-w.com",
+          "seed:webmail:n_events>=10",
+          "host:redfin.com",
+          "host:cbssports.com",
+          "host:archive.org",
+          "host:googleusercontent.com",
+          "host:opendns.com",
+          "host:seomoz.org",
+          "host:careerbuilder.com",
+          "host:noaa.gov",
+          "host:ning.com",
+          "host:inbox.com",
+          "seed:job_search:n_events>=3",
+          "host:etsy.com",
+          "host:ezinearticles.com",
+          "host:hotwire.com",
+          "host:wordpress.org",
+          "host:bp.blogspot.com",
+          "host:babycenter.com",
+          "host:istockphoto.com",
+          "host:sourceforge.net",
+          "seed:keylogger_monitor:n_events>=3",
+          "host:walmart.com",
+          "host:telegraph.co.uk",
+          "host:livingrichwithcoupons.com",
+          "host:livejournal.com",
+          "host:imdb.com",
+          "host:cnn.com",
+          "host:hulu.com",
+          "seed:cloud_upload:n_events>=10",
+          "host:mediafire.com"
+        ]
+      }
+    ],
+    "fold1": [
+      {
+        "m": 5,
+        "weights": [
+          -3.628029634243007,
+          2.1105804722573733,
+          0.4616729345960637,
+          0.6087465259532233,
+          0.5082329862602954,
+          -0.42771077645324196
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10"
+        ]
+      },
+      {
+        "m": 10,
+        "weights": [
+          -3.848967225500612,
+          2.1173238037708373,
+          0.38932128823271156,
+          0.6091893584683288,
+          0.6966112208860669,
+          -0.7235270667902126,
+          0.4269681731187086,
+          0.46469545442355353,
+          -0.6699792588906164,
+          0.5524545474883397,
+          -0.4485652764760579
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com"
+        ]
+      },
+      {
+        "m": 15,
+        "weights": [
+          -4.285749865978556,
+          2.119024990953383,
+          0.481548147757342,
+          0.3897595835132423,
+          0.6439486015633875,
+          -0.7532731802504958,
+          0.4820621637322171,
+          0.4431861070913222,
+          -0.6707365135571108,
+          0.5892497119251336,
+          -0.5124073763220041,
+          0.5363965030909906,
+          0.35194945482617934,
+          -0.45926179556677177,
+          0.6914536243495084,
+          -0.44502292902140106
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com"
+        ]
+      },
+      {
+        "m": 20,
+        "weights": [
+          -4.995030127082863,
+          2.1265740724204547,
+          0.37240135299023164,
+          0.41825131597580245,
+          0.5965594574034286,
+          -0.7602729358476206,
+          0.4665143719446923,
+          0.3027047861796098,
+          -0.6243247559213072,
+          0.5872287294028576,
+          -0.5563590537711455,
+          0.577039888882936,
+          0.3755133968993182,
+          -0.45017217089690387,
+          0.702828924386095,
+          -0.458233245219995,
+          0.4012352886275041,
+          0.2904056232704429,
+          0.5338435810068765,
+          -0.3504524629783012,
+          0.30610493731333965
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com",
+          "host:cox.com",
+          "host:authorize.net",
+          "seed:cloud_upload:n_events>=10",
+          "host:mcssl.com",
+          "host:zillow.com"
+        ]
+      },
+      {
+        "m": 25,
+        "weights": [
+          -4.822167591282976,
+          2.1219223192893972,
+          0.4006178671025529,
+          0.43480541757226765,
+          0.6205209897074944,
+          -0.8962314122363143,
+          0.34668361486697297,
+          0.3502117680225364,
+          -0.6304869028138839,
+          0.5862943555451432,
+          -0.5566820836802462,
+          0.7056668808302528,
+          0.43164001977232896,
+          -0.5620703128145029,
+          0.665548173650659,
+          -0.5109841126048296,
+          0.3789000775579075,
+          0.328064403073038,
+          0.5879171343817147,
+          -0.33401929568901106,
+          0.30680757341868126,
+          -0.28345713687346485,
+          0.479250977690678,
+          -0.3131395704139,
+          -0.5474667043351086,
+          0.3504643543687562
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com",
+          "host:cox.com",
+          "host:authorize.net",
+          "seed:cloud_upload:n_events>=10",
+          "host:mcssl.com",
+          "host:zillow.com",
+          "host:sourceforge.net",
+          "seed:webmail:n_events>=3",
+          "host:mediafire.com",
+          "host:istockphoto.com",
+          "host:city-data.com"
+        ]
+      },
+      {
+        "m": 30,
+        "weights": [
+          -4.940073850680569,
+          2.06458636162345,
+          0.35942574032608676,
+          0.44591034141600355,
+          0.6476939350880362,
+          -0.8529265134782349,
+          0.3084444354489351,
+          0.3999297586433132,
+          -0.6321191068168488,
+          0.5609047180485486,
+          -0.5609810576849431,
+          0.6049451225365544,
+          0.3778296740643931,
+          -0.5783293589537086,
+          0.6261978338661808,
+          -0.5149847236938049,
+          0.3077543586113444,
+          0.35683895257883597,
+          0.6080721851321436,
+          -0.36280967646994194,
+          0.2963279360597197,
+          -0.3264431578577583,
+          0.4926955613410107,
+          -0.34414232580397575,
+          -0.5660976933639126,
+          0.36639545613671426,
+          0.25359386532664757,
+          -0.24837225472766605,
+          0.3429057471968225,
+          0.2815370835544365,
+          -0.2092351729890921
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com",
+          "host:cox.com",
+          "host:authorize.net",
+          "seed:cloud_upload:n_events>=10",
+          "host:mcssl.com",
+          "host:zillow.com",
+          "host:sourceforge.net",
+          "seed:webmail:n_events>=3",
+          "host:mediafire.com",
+          "host:istockphoto.com",
+          "host:city-data.com",
+          "host:amazon.com",
+          "host:conduit.com",
+          "host:etsy.com",
+          "host:picnik.com",
+          "host:ezinearticles.com"
+        ]
+      },
+      {
+        "m": 35,
+        "weights": [
+          -5.002214419387351,
+          2.166878787196471,
+          0.3743474864862469,
+          0.35218325561018965,
+          0.6196805327625404,
+          -0.8671451557657812,
+          0.2321539848125298,
+          0.40385124183974314,
+          -0.6015978307057643,
+          0.5396298405536207,
+          -0.5410917293151103,
+          0.5984566122512993,
+          0.3636095648871525,
+          -0.5977118188386205,
+          0.5825253760108249,
+          -0.5282212043208462,
+          0.3147979460493098,
+          0.3654786849865494,
+          0.6265038250976107,
+          -0.3630303030404473,
+          0.31190522287089395,
+          -0.3038761532542866,
+          0.4736914950470919,
+          -0.3104960761700967,
+          -0.5487229435986187,
+          0.3183599241150791,
+          0.26357362095515996,
+          -0.2549701283582641,
+          0.3577633150873894,
+          0.2516927419260131,
+          -0.19589506113411415,
+          -0.1891117613245663,
+          -0.12906999698157412,
+          0.19170689820445427,
+          0.24862213512281925,
+          0.16220941219199106
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com",
+          "host:cox.com",
+          "host:authorize.net",
+          "seed:cloud_upload:n_events>=10",
+          "host:mcssl.com",
+          "host:zillow.com",
+          "host:sourceforge.net",
+          "seed:webmail:n_events>=3",
+          "host:mediafire.com",
+          "host:istockphoto.com",
+          "host:city-data.com",
+          "host:amazon.com",
+          "host:conduit.com",
+          "host:etsy.com",
+          "host:picnik.com",
+          "host:ezinearticles.com",
+          "host:bp.blogspot.com",
+          "host:att.com",
+          "host:imgur.com",
+          "host:buy.com",
+          "host:goodreads.com"
+        ]
+      },
+      {
+        "m": 40,
+        "weights": [
+          -5.216312192488027,
+          2.1558474222841024,
+          0.36857687728007543,
+          0.44798140731108427,
+          0.5861989800500583,
+          -0.84829259914234,
+          0.24831000144748544,
+          0.4000762236433911,
+          -0.7338176621121059,
+          0.5070758301829553,
+          -0.5449342807606221,
+          0.4687568805928362,
+          0.3565668199915628,
+          -0.6089778156840755,
+          0.6642765091538817,
+          -0.5611387749955431,
+          0.31476770043467783,
+          0.3203780629256073,
+          0.6273897034994043,
+          -0.3569213693480184,
+          0.2636795420297479,
+          -0.3124527700467226,
+          0.49714194258473393,
+          -0.29399671922215215,
+          -0.5865141962444882,
+          0.30192495651882384,
+          0.26225950018917316,
+          -0.24164674481561338,
+          0.37325858156269653,
+          0.24535801683763395,
+          -0.2034266841838546,
+          -0.16630310888216923,
+          -0.1382533251626236,
+          0.23383930653538332,
+          0.26661797168878737,
+          0.19158336580771165,
+          0.25819183892941266,
+          0.26031923621086084,
+          -0.30183893307002563,
+          -0.1463476690924035,
+          0.33605877761768205
+        ],
+        "selected": [
+          "seed:leak_site:n_events>=1",
+          "host:noaa.gov",
+          "host:icio.us",
+          "host:yahoo.com",
+          "seed:webmail:n_events>=10",
+          "host:avg.com",
+          "host:shareasale.com",
+          "host:simplyhired.com",
+          "host:craigslist.org",
+          "host:verizonwireless.com",
+          "host:officedepot.com",
+          "host:macys.com",
+          "host:livingrichwithcoupons.com",
+          "host:last.fm",
+          "host:opendns.com",
+          "host:cox.com",
+          "host:authorize.net",
+          "seed:cloud_upload:n_events>=10",
+          "host:mcssl.com",
+          "host:zillow.com",
+          "host:sourceforge.net",
+          "seed:webmail:n_events>=3",
+          "host:mediafire.com",
+          "host:istockphoto.com",
+          "host:city-data.com",
+          "host:amazon.com",
+          "host:conduit.com",
+          "host:etsy.com",
+          "host:picnik.com",
+          "host:ezinearticles.com",
+          "host:bp.blogspot.com",
+          "host:att.com",
+          "host:imgur.com",
+          "host:buy.com",
+          "host:goodreads.com",
+          "host:monster.com",
+          "host:cbslocal.com",
+          "host:optmd.com",
+          "host:ning.com",
+          "host:vistaprint.com"
+        ]
+      }
+    ]
+  },
+  "diagnostics": {
+    "spearman_student40_vs_teacher_oof": 0.42703323175830793,
+    "candidate_meta_summary": {
+      "n_seed": 15,
+      "n_host": 100,
+      "n_hit_min": 0,
+      "n_hit_max": 1759
+    },
+    "candidate_meta": [
+      {
+        "family": "seed",
+        "category": "job_search",
+        "threshold": 1,
+        "n_hit": 1740
+      },
+      {
+        "family": "seed",
+        "category": "job_search",
+        "threshold": 3,
+        "n_hit": 1528
+      },
+      {
+        "family": "seed",
+        "category": "job_search",
+        "threshold": 10,
+        "n_hit": 1269
+      },
+      {
+        "family": "seed",
+        "category": "cloud_upload",
+        "threshold": 1,
+        "n_hit": 1752
+      },
+      {
+        "family": "seed",
+        "category": "cloud_upload",
+        "threshold": 3,
+        "n_hit": 1608
+      },
+      {
+        "family": "seed",
+        "category": "cloud_upload",
+        "threshold": 10,
+        "n_hit": 1471
+      },
+      {
+        "family": "seed",
+        "category": "leak_site",
+        "threshold": 1,
+        "n_hit": 9
+      },
+      {
+        "family": "seed",
+        "category": "leak_site",
+        "threshold": 3,
+        "n_hit": 3
+      },
+      {
+        "family": "seed",
+        "category": "leak_site",
+        "threshold": 10,
+        "n_hit": 0
+      },
+      {
+        "family": "seed",
+        "category": "webmail",
+        "threshold": 1,
+        "n_hit": 1759
+      },
+      {
+        "family": "seed",
+        "category": "webmail",
+        "threshold": 3,
+        "n_hit": 1540
+      },
+      {
+        "family": "seed",
+        "category": "webmail",
+        "threshold": 10,
+        "n_hit": 1220
+      },
+      {
+        "family": "seed",
+        "category": "keylogger_monitor",
+        "threshold": 1,
+        "n_hit": 3
+      },
+      {
+        "family": "seed",
+        "category": "keylogger_monitor",
+        "threshold": 3,
+        "n_hit": 1
+      },
+      {
+        "family": "seed",
+        "category": "keylogger_monitor",
+        "threshold": 10,
+        "n_hit": 0
+      },
+      {
+        "family": "host",
+        "host": "fatwallet.com",
+        "host_rank": 1743,
+        "n_hit": 1743
+      },
+      {
+        "family": "host",
+        "host": "istockphoto.com",
+        "host_rank": 1668,
+        "n_hit": 1668
+      },
+      {
+        "family": "host",
+        "host": "nfl.com",
+        "host_rank": 1618,
+        "n_hit": 1618
+      },
+      {
+        "family": "host",
+        "host": "vistaprint.com",
+        "host_rank": 1557,
+        "n_hit": 1557
+      },
+      {
+        "family": "host",
+        "host": "fiverr.com",
+        "host_rank": 1529,
+        "n_hit": 1529
+      },
+      {
+        "family": "host",
+        "host": "sidereel.com",
+        "host_rank": 1509,
+        "n_hit": 1509
+      },
+      {
+        "family": "host",
+        "host": "amazonaws.com",
+        "host_rank": 1502,
+        "n_hit": 1502
+      },
+      {
+        "family": "host",
+        "host": "cbslocal.com",
+        "host_rank": 1438,
+        "n_hit": 1438
+      },
+      {
+        "family": "host",
+        "host": "cbs.com",
+        "host_rank": 1432,
+        "n_hit": 1432
+      },
+      {
+        "family": "host",
+        "host": "city-data.com",
+        "host_rank": 1432,
+        "n_hit": 1432
+      },
+      {
+        "family": "host",
+        "host": "wordpress.org",
+        "host_rank": 1429,
+        "n_hit": 1429
+      },
+      {
+        "family": "host",
+        "host": "npr.org",
+        "host_rank": 1419,
+        "n_hit": 1419
+      },
+      {
+        "family": "host",
+        "host": "inbox.com",
+        "host_rank": 1417,
+        "n_hit": 1417
+      },
+      {
+        "family": "host",
+        "host": "td.com",
+        "host_rank": 1410,
+        "n_hit": 1410
+      },
+      {
+        "family": "host",
+        "host": "yfrog.com",
+        "host_rank": 1398,
+        "n_hit": 1398
+      },
+      {
+        "family": "host",
+        "host": "chicagotribune.com",
+        "host_rank": 1392,
+        "n_hit": 1392
+      },
+      {
+        "family": "host",
+        "host": "last.fm",
+        "host_rank": 1392,
+        "n_hit": 1392
+      },
+      {
+        "family": "host",
+        "host": "theblaze.com",
+        "host_rank": 1388,
+        "n_hit": 1388
+      },
+      {
+        "family": "host",
+        "host": "optmd.com",
+        "host_rank": 1373,
+        "n_hit": 1373
+      },
+      {
+        "family": "host",
+        "host": "hulu.com",
+        "host_rank": 1358,
+        "n_hit": 1358
+      },
+      {
+        "family": "host",
+        "host": "swagbucks.com",
+        "host_rank": 1350,
+        "n_hit": 1350
+      },
+      {
+        "family": "host",
+        "host": "slideshare.net",
+        "host_rank": 1349,
+        "n_hit": 1349
+      },
+      {
+        "family": "host",
+        "host": "sfgate.com",
+        "host_rank": 1346,
+        "n_hit": 1346
+      },
+      {
+        "family": "host",
+        "host": "networksolutions.com",
+        "host_rank": 1343,
+        "n_hit": 1343
+      },
+      {
+        "family": "host",
+        "host": "ign.com",
+        "host_rank": 1342,
+        "n_hit": 1342
+      },
+      {
+        "family": "host",
+        "host": "forbes.com",
+        "host_rank": 1340,
+        "n_hit": 1340
+      },
+      {
+        "family": "host",
+        "host": "msn.com",
+        "host_rank": 1340,
+        "n_hit": 1340
+      },
+      {
+        "family": "host",
+        "host": "imdb.com",
+        "host_rank": 1339,
+        "n_hit": 1339
+      },
+      {
+        "family": "host",
+        "host": "earthlink.net",
+        "host_rank": 1336,
+        "n_hit": 1336
+      },
+      {
+        "family": "host",
+        "host": "livejournal.com",
+        "host_rank": 1326,
+        "n_hit": 1326
+      },
+      {
+        "family": "host",
+        "host": "digitalpoint.com",
+        "host_rank": 1324,
+        "n_hit": 1324
+      },
+      {
+        "family": "host",
+        "host": "slate.com",
+        "host_rank": 1319,
+        "n_hit": 1319
+      },
+      {
+        "family": "host",
+        "host": "urbandictionary.com",
+        "host_rank": 1297,
+        "n_hit": 1297
+      },
+      {
+        "family": "host",
+        "host": "opendns.com",
+        "host_rank": 1292,
+        "n_hit": 1292
+      },
+      {
+        "family": "host",
+        "host": "careerbuilder.com",
+        "host_rank": 1285,
+        "n_hit": 1285
+      },
+      {
+        "family": "host",
+        "host": "buy.com",
+        "host_rank": 1282,
+        "n_hit": 1282
+      },
+      {
+        "family": "host",
+        "host": "cnn.com",
+        "host_rank": 1276,
+        "n_hit": 1276
+      },
+      {
+        "family": "host",
+        "host": "linkedin.com",
+        "host_rank": 1273,
+        "n_hit": 1273
+      },
+      {
+        "family": "host",
+        "host": "weebly.com",
+        "host_rank": 1266,
+        "n_hit": 1266
+      },
+      {
+        "family": "host",
+        "host": "officedepot.com",
+        "host_rank": 1260,
+        "n_hit": 1260
+      },
+      {
+        "family": "host",
+        "host": "etsy.com",
+        "host_rank": 1259,
+        "n_hit": 1259
+      },
+      {
+        "family": "host",
+        "host": "ancestry.com",
+        "host_rank": 1254,
+        "n_hit": 1254
+      },
+      {
+        "family": "host",
+        "host": "zendesk.com",
+        "host_rank": 1249,
+        "n_hit": 1249
+      },
+      {
+        "family": "host",
+        "host": "digg.com",
+        "host_rank": 1239,
+        "n_hit": 1239
+      },
+      {
+        "family": "host",
+        "host": "cracked.com",
+        "host_rank": 1203,
+        "n_hit": 1203
+      },
+      {
+        "family": "host",
+        "host": "seobook.com",
+        "host_rank": 1190,
+        "n_hit": 1190
+      },
+      {
+        "family": "host",
+        "host": "telegraph.co.uk",
+        "host_rank": 1178,
+        "n_hit": 1178
+      },
+      {
+        "family": "host",
+        "host": "m-w.com",
+        "host_rank": 1176,
+        "n_hit": 1176
+      },
+      {
+        "family": "host",
+        "host": "autotrader.com",
+        "host_rank": 1146,
+        "n_hit": 1146
+      },
+      {
+        "family": "host",
+        "host": "zillow.com",
+        "host_rank": 1144,
+        "n_hit": 1144
+      },
+      {
+        "family": "host",
+        "host": "live.com",
+        "host_rank": 1137,
+        "n_hit": 1137
+      },
+      {
+        "family": "host",
+        "host": "victoriassecret.com",
+        "host_rank": 1136,
+        "n_hit": 1136
+      },
+      {
+        "family": "host",
+        "host": "avg.com",
+        "host_rank": 1113,
+        "n_hit": 1113
+      },
+      {
+        "family": "host",
+        "host": "icio.us",
+        "host_rank": 1106,
+        "n_hit": 1106
+      },
+      {
+        "family": "host",
+        "host": "picnik.com",
+        "host_rank": 1106,
+        "n_hit": 1106
+      },
+      {
+        "family": "host",
+        "host": "pandora.com",
+        "host_rank": 1072,
+        "n_hit": 1072
+      },
+      {
+        "family": "host",
+        "host": "mediafire.com",
+        "host_rank": 1069,
+        "n_hit": 1069
+      },
+      {
+        "family": "host",
+        "host": "shopathome.com",
+        "host_rank": 1058,
+        "n_hit": 1058
+      },
+      {
+        "family": "host",
+        "host": "goodreads.com",
+        "host_rank": 1053,
+        "n_hit": 1053
+      },
+      {
+        "family": "host",
+        "host": "taleo.net",
+        "host_rank": 1043,
+        "n_hit": 1043
+      },
+      {
+        "family": "host",
+        "host": "accountonline.com",
+        "host_rank": 1030,
+        "n_hit": 1030
+      },
+      {
+        "family": "host",
+        "host": "walmart.com",
+        "host_rank": 1021,
+        "n_hit": 1021
+      },
+      {
+        "family": "host",
+        "host": "craigslist.org",
+        "host_rank": 991,
+        "n_hit": 991
+      },
+      {
+        "family": "host",
+        "host": "hotels.com",
+        "host_rank": 984,
+        "n_hit": 984
+      },
+      {
+        "family": "host",
+        "host": "livingrichwithcoupons.com",
+        "host_rank": 977,
+        "n_hit": 977
+      },
+      {
+        "family": "host",
+        "host": "ning.com",
+        "host_rank": 972,
+        "n_hit": 972
+      },
+      {
+        "family": "host",
+        "host": "yahoo.com",
+        "host_rank": 970,
+        "n_hit": 970
+      },
+      {
+        "family": "host",
+        "host": "ezinearticles.com",
+        "host_rank": 969,
+        "n_hit": 969
+      },
+      {
+        "family": "host",
+        "host": "conduit.com",
+        "host_rank": 957,
+        "n_hit": 957
+      },
+      {
+        "family": "host",
+        "host": "sourceforge.net",
+        "host_rank": 951,
+        "n_hit": 951
+      },
+      {
+        "family": "host",
+        "host": "time.com",
+        "host_rank": 940,
+        "n_hit": 940
+      },
+      {
+        "family": "host",
+        "host": "bp.blogspot.com",
+        "host_rank": 937,
+        "n_hit": 937
+      },
+      {
+        "family": "host",
+        "host": "espn.go.com",
+        "host_rank": 898,
+        "n_hit": 898
+      },
+      {
+        "family": "host",
+        "host": "ebay.com",
+        "host_rank": 894,
+        "n_hit": 894
+      },
+      {
+        "family": "host",
+        "host": "att.com",
+        "host_rank": 881,
+        "n_hit": 881
+      },
+      {
+        "family": "host",
+        "host": "imgur.com",
+        "host_rank": 880,
+        "n_hit": 880
+      },
+      {
+        "family": "host",
+        "host": "authorize.net",
+        "host_rank": 863,
+        "n_hit": 863
+      },
+      {
+        "family": "host",
+        "host": "cox.com",
+        "host_rank": 855,
+        "n_hit": 855
+      },
+      {
+        "family": "host",
+        "host": "googleusercontent.com",
+        "host_rank": 853,
+        "n_hit": 853
+      },
+      {
+        "family": "host",
+        "host": "mlb.com",
+        "host_rank": 846,
+        "n_hit": 846
+      },
+      {
+        "family": "host",
+        "host": "babycenter.com",
+        "host_rank": 845,
+        "n_hit": 845
+      },
+      {
+        "family": "host",
+        "host": "simplyhired.com",
+        "host_rank": 843,
+        "n_hit": 843
+      },
+      {
+        "family": "host",
+        "host": "costco.com",
+        "host_rank": 842,
+        "n_hit": 842
+      },
+      {
+        "family": "host",
+        "host": "hotwire.com",
+        "host_rank": 829,
+        "n_hit": 829
+      },
+      {
+        "family": "host",
+        "host": "shareasale.com",
+        "host_rank": 826,
+        "n_hit": 826
+      },
+      {
+        "family": "host",
+        "host": "mcssl.com",
+        "host_rank": 819,
+        "n_hit": 819
+      },
+      {
+        "family": "host",
+        "host": "redfin.com",
+        "host_rank": 809,
+        "n_hit": 809
+      },
+      {
+        "family": "host",
+        "host": "archive.org",
+        "host_rank": 808,
+        "n_hit": 808
+      },
+      {
+        "family": "host",
+        "host": "wellsfargo.com",
+        "host_rank": 799,
+        "n_hit": 799
+      },
+      {
+        "family": "host",
+        "host": "verizonwireless.com",
+        "host_rank": 794,
+        "n_hit": 794
+      },
+      {
+        "family": "host",
+        "host": "monster.com",
+        "host_rank": 792,
+        "n_hit": 792
+      },
+      {
+        "family": "host",
+        "host": "qq.com",
+        "host_rank": 791,
+        "n_hit": 791
+      },
+      {
+        "family": "host",
+        "host": "ca.gov",
+        "host_rank": 790,
+        "n_hit": 790
+      },
+      {
+        "family": "host",
+        "host": "macys.com",
+        "host_rank": 789,
+        "n_hit": 789
+      },
+      {
+        "family": "host",
+        "host": "stumbleupon.com",
+        "host_rank": 785,
+        "n_hit": 785
+      },
+      {
+        "family": "host",
+        "host": "amazon.com",
+        "host_rank": 783,
+        "n_hit": 783
+      },
+      {
+        "family": "host",
+        "host": "noaa.gov",
+        "host_rank": 777,
+        "n_hit": 777
+      },
+      {
+        "family": "host",
+        "host": "coupons.com",
+        "host_rank": 770,
+        "n_hit": 770
+      },
+      {
+        "family": "host",
+        "host": "seomoz.org",
+        "host_rank": 763,
+        "n_hit": 763
+      },
+      {
+        "family": "host",
+        "host": "cbssports.com",
+        "host_rank": 761,
+        "n_hit": 761
+      }
+    ]
+  },
+  "tier_at_40": {
+    "gap": -0.008326292913352407,
+    "tier": "\u6210\u7acb",
+    "thresholds": {
+      "success_le": 0.005,
+      "partial_le": 0.02
+    },
+    "note": "method \u00a76.3 illustrative target line, not a hard threshold"
+  },
+  "honesty_note": "The method \u00a76.3 tiers (<=0.005 success / 0.005-0.02 partial / >0.02 fail) are illustrative target lines, not hard thresholds. CRITICAL: the B2b teacher's train OOF AUC is near random (0.5500, unseen users); a small OOF gap is therefore a degenerate pass and does NOT by itself establish a useful readable substitute. The in-sample teacher-fidelity gap (teacher ~1.0 vs student) is the informative diagnostic about whether 40 additive stubs can represent the teacher's function.",
+  "runtime_seconds": null
+}
