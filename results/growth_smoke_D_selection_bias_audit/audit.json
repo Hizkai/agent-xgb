@@ -1,0 +1,97 @@
+{
+  "schema": "agentxgb.selection_bias_audit.v1",
+  "split": "train",
+  "B": 2000,
+  "seed": 20261220,
+  "data_fingerprint": "9f4263d4573fd54d",
+  "loop_style": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "bitly.com",
+      "rotoworld.com",
+      "thefreedictionary.com"
+    ],
+    "n_users": 952,
+    "roc_auc": {
+      "delta": 0.07431495385203968,
+      "ci_low": 0.04183222261863318,
+      "ci_high": 0.10591537274510322,
+      "se": 0.016163969670120994,
+      "mde80": 0.04525911507633878
+    }
+  },
+  "nested": {
+    "fold0": {
+      "hosts": [
+        "backpage.com",
+        "eversave.com",
+        "pbskids.org",
+        "php.net",
+        "rotoworld.com"
+      ],
+      "n_users": 334,
+      "n_eval": 1000,
+      "roc_auc": {
+        "delta": 0.026116440266958474,
+        "ci_low": -0.014864220913960283,
+        "ci_high": 0.06713903432228042,
+        "se": 0.020976416303101424,
+        "mde80": 0.05873396564868398
+      }
+    },
+    "fold1": {
+      "hosts": [
+        "buycostumes.com",
+        "comcast.net",
+        "fbcdn.net",
+        "indiatimes.com",
+        "rotoworld.com",
+        "scout.com"
+      ],
+      "n_users": 438,
+      "n_eval": 1000,
+      "roc_auc": {
+        "delta": 0.024694736842105214,
+        "ci_low": -0.024931309625237628,
+        "ci_high": 0.07342237048482969,
+        "se": 0.02534265766356411,
+        "mde80": 0.0709594414579795
+      }
+    }
+  },
+  "mined_on_all_scored_on_half": {
+    "fold0": {
+      "hosts": [
+        "backpage.com",
+        "bing.com",
+        "bitly.com",
+        "rotoworld.com",
+        "thefreedictionary.com"
+      ],
+      "roc_auc": {
+        "delta": 0.06742633962102174,
+        "ci_low": 0.02795340884824114,
+        "ci_high": 0.10951878015350877,
+        "se": 0.02111273168141432,
+        "mde80": 0.05911564870796009
+      }
+    },
+    "fold1": {
+      "hosts": [
+        "backpage.com",
+        "bing.com",
+        "bitly.com",
+        "rotoworld.com",
+        "thefreedictionary.com"
+      ],
+      "roc_auc": {
+        "delta": 0.08277894736842106,
+        "ci_low": 0.03461410621968983,
+        "ci_high": 0.13042860311812088,
+        "se": 0.025318831884080663,
+        "mde80": 0.07089272927542585
+      }
+    }
+  }
+}

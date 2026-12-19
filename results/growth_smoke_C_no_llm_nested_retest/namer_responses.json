@@ -1,0 +1,278 @@
+{
+  "229adcd92f89f2b66e34fd73a0b634e5": {
+    "hosts": [
+      "buycostumes.com",
+      "comcast.net",
+      "fbcdn.net",
+      "indiatimes.com",
+      "rotoworld.com",
+      "scout.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（buycostumes.com 等 6 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "buycostumes.com",
+              "comcast.net",
+              "fbcdn.net",
+              "indiatimes.com",
+              "rotoworld.com",
+              "scout.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "buycostumes.com",
+        "comcast.net",
+        "fbcdn.net",
+        "indiatimes.com",
+        "rotoworld.com",
+        "scout.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "8a9db6727a79a051a687b72b99c8962e": {
+    "hosts": [
+      "buycostumes.com",
+      "google.com",
+      "pbskids.org",
+      "rotoworld.com",
+      "scout.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（buycostumes.com 等 5 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "buycostumes.com",
+              "google.com",
+              "pbskids.org",
+              "rotoworld.com",
+              "scout.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "buycostumes.com",
+        "google.com",
+        "pbskids.org",
+        "rotoworld.com",
+        "scout.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "8975c06713da8161367fbca0ac047e60": {
+    "hosts": [
+      "buycostumes.com",
+      "google.com",
+      "indiatimes.com",
+      "realtor.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（buycostumes.com 等 4 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "buycostumes.com",
+              "google.com",
+              "indiatimes.com",
+              "realtor.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "buycostumes.com",
+        "google.com",
+        "indiatimes.com",
+        "realtor.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "6120216ac82c94e133e77e5856b25741": {
+    "hosts": [
+      "meetup.com",
+      "posterous.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（meetup.com 等 2 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "meetup.com",
+              "posterous.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "meetup.com",
+        "posterous.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "5b1cfcf52bc70d8c0d0add54f433d537": {
+    "hosts": [
+      "bedbathandbeyond.com",
+      "dell.com",
+      "jcpenney.com"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（bedbathandbeyond.com 等 3 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "bedbathandbeyond.com",
+              "dell.com",
+              "jcpenney.com"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "bedbathandbeyond.com",
+        "dell.com",
+        "jcpenney.com"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  },
+  "aa8bd71b9b13f39056e403623d9c4a82": {
+    "hosts": [
+      "eversave.com",
+      "slickdeals.net"
+    ],
+    "source": "fallback_rule",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "ok",
+      "name": "未命名子群（eversave.com 等 2 个 host）",
+      "definition": "LLM 命名失败后的规则回退：host 集合尚未获得语义命名与反例，需人工命名后方可进入 shadow。",
+      "axis": "topic",
+      "matcher": {
+        "matchers": [
+          {
+            "type": "host_dict",
+            "expr": [
+              "eversave.com",
+              "slickdeals.net"
+            ],
+            "matcher_v": 1
+          }
+        ],
+        "matcher_combine": "any"
+      },
+      "positive_examples": [
+        "eversave.com",
+        "slickdeals.net"
+      ],
+      "counter_examples": [
+        {
+          "host": "example.invalid",
+          "reason": "占位反例：回退命名未经语义审查"
+        }
+      ],
+      "boundary_examples": [],
+      "mechanism": "未验证",
+      "confidence": 0.0,
+      "reason": "namer_error_fallback: namer disabled (--no-llm)"
+    }
+  }
+}

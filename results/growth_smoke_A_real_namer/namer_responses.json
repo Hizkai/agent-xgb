@@ -1,0 +1,117 @@
+{
+  "5ffcbd04e4d32f774f927709dffa8163": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "bitly.com",
+      "rotoworld.com",
+      "thefreedictionary.com"
+    ],
+    "source": "cache",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "5 个 host 分属互不相关的品类（bing.com 搜索门户、bitly.com 短链跳转、rotoworld.com 体育资讯、thefreedictionary.com 词典参考、backpage.com 分类广告/含成人板块），除统一的 risk_up 统计信号与 ~1.1–2.3 的轻度富集外无共享行为机制；且分别落入现有 topic.search_portal / topic.sports / topic.reference_education / topic.local_directory，backpage.com 还触及 R-2 敏感类目，无法形成可审计的单一稳定语义。"
+    }
+  },
+  "ed9419e14f6a1296055adbfaa90756af": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "bitly.com",
+      "fbcdn.net",
+      "fileserve.com",
+      "rotoworld.com"
+    ],
+    "source": "cache",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "命中集跨品类且无共同机制：bing.com（通用搜索门户）、bitly.com（URL 短链跳转）、fbcdn.net（社交 CDN 静态资源域）、fileserve.com（文件分享/下载）、rotoworld.com（体育资讯）、backpage.com（分类信息，且涉及成人服务等敏感类目，按 R-2 不入特征）。既有标签 topic.search_portal、topic.cloud_storage、topic.social、topic.sports、topic.local_directory 各自只能覆盖单点，无法形成统一的业务审计定义；backpage.com 亦触发敏感类目排除，故命名失败。"
+    }
+  },
+  "5506267b5c6a0278cec24e4e5b5aadc6": {
+    "hosts": [
+      "fbcdn.net",
+      "nasa.gov",
+      "rotoworld.com",
+      "soundcloud.com"
+    ],
+    "source": "cache",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "四个主机分属互不相关的品类：fbcdn.net 是社交平台 CDN、nasa.gov 是政府/科研机构、rotoworld.com 是体育资讯、soundcloud.com 是音频/DJ 流媒体，不存在共同的可审计业务语义或行为机制；它们仅共享弱统计信号（risk_up，enrichment 1.40–2.30，n 165–491），且各自已被 topic.social、topic.government、topic.sports、topic.entertainment 等现有标签覆盖，缺少差异化机制，按 R-1/R-4 应弃权而非猜测命名。"
+    }
+  },
+  "301743cb9ce61b430318577c56312349": {
+    "hosts": [
+      "backpage.com",
+      "bing.com",
+      "pch.com"
+    ],
+    "source": "cache",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.8,
+      "reason": "三位主机跨不相关品类且无共享行为机制：bing.com 属通用搜索/门户（已被现有标签 topic.search_portal 覆盖），backpage.com 为分类信息/成人服务邻接的分类广告站（与 topic.local_directory 语义重叠且触及 R-2 敏感邻接），pch.com 为抽奖/彩票类促销站（接近 R-2 博彩类目）。三者仅在统计上共同表现为 risk_up 与中等 enrichment（1.41–1.76），无法归为单一可审计业务语义；拆分命名会与现有标签高度重叠，故弃权。"
+    }
+  },
+  "935034374c296a1f03e3e5c4fa29ca11": {
+    "hosts": [
+      "backpage.com",
+      "rotoworld.com"
+    ],
+    "source": "cache",
+    "response": {
+      "schema_version": "agentxgb.namer.v1",
+      "status": "abstain",
+      "name": null,
+      "definition": null,
+      "axis": null,
+      "matcher": null,
+      "positive_examples": [],
+      "counter_examples": [],
+      "boundary_examples": [],
+      "mechanism": null,
+      "confidence": 0.0,
+      "reason": "Hit set has only two hosts that belong to conflicting categories: backpage.com is a classified-ads site (adult/escort-ads adjacent, a sensitive category excluded by R-2) while rotoworld.com is a sports news / fantasy sports site. No coherent business-auditable meaning spans both; each is already covered by existing labels (topic.local_directory / topic.sports), so any merged host_dict label would be an arbitrary grouping. Naming fails by design (R-4)."
+    }
+  }
+}

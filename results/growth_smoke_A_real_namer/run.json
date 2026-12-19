@@ -1,0 +1,885 @@
+{
+  "schema": "agentxgb.growth_run.v1",
+  "generated_utc": "2026-12-19T19:32:16+00:00",
+  "metrics_version": "v1",
+  "config": {
+    "split": "train",
+    "rounds": 1,
+    "max_candidates": 6,
+    "beam_width": 30,
+    "max_hosts": 6,
+    "max_pool": 150,
+    "min_set_size": 2,
+    "max_hit_rate": 0.5,
+    "max_heterogeneity": 3,
+    "min_users": 10,
+    "min_child_weight": 1.0,
+    "beta": 1.0,
+    "lam": 1.0,
+    "gamma_cost": 0.0,
+    "pool_frac": 0.05,
+    "fdr": 0.01,
+    "n_placebo": 200,
+    "n_control_reps": 200,
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "max_jaccard": 0.6,
+    "per_size": 1,
+    "templates": [
+      "count",
+      "share",
+      "n_hosts",
+      "n_sessions",
+      "active_days",
+      "night_frac",
+      "weekend_frac",
+      "revisit_rate",
+      "recency"
+    ],
+    "windows": [
+      "all"
+    ],
+    "use_llm": true,
+    "namer_timeout_s": 180.0,
+    "namer_fallback": "rule",
+    "split_evaluation": true,
+    "retest": true,
+    "retest_B": 2000,
+    "retest_mode": "oof",
+    "force_retest": true,
+    "seed": 42,
+    "out_dir": "results/growth_smoke_A_real_namer",
+    "case_library": null,
+    "taxonomy_path": null,
+    "namer_cache": null,
+    "oof_cache": true
+  },
+  "seeds": {
+    "model": 42,
+    "fold": 42,
+    "bootstrap": 20261220
+  },
+  "data_fingerprint": {
+    "train": "9f4263d4573fd54d"
+  },
+  "splits_read": [
+    "train"
+  ],
+  "oot_read_count": "unchanged (this loop reads train only)",
+  "taxonomy": {
+    "version": "d888889b5b0e3eb9",
+    "n_nodes": 33,
+    "featured_tags": [
+      "intent.job_hunt",
+      "topic.adtech",
+      "topic.auto",
+      "topic.business",
+      "topic.cloud_storage",
+      "topic.deals_coupons",
+      "topic.employer_defense",
+      "topic.entertainment",
+      "topic.food_dining",
+      "topic.gaming",
+      "topic.government",
+      "topic.hosting_webdev",
+      "topic.job_career",
+      "topic.leak_site",
+      "topic.local_directory",
+      "topic.monitoring_software",
+      "topic.news",
+      "topic.photo_media",
+      "topic.realestate",
+      "topic.reference_education",
+      "topic.search_portal",
+      "topic.shipping",
+      "topic.shopping",
+      "topic.social",
+      "topic.sports",
+      "topic.tech",
+      "topic.telecom",
+      "topic.torrent",
+      "topic.travel",
+      "topic.webmail"
+    ],
+    "coverage": {
+      "tags": [
+        "intent.job_hunt",
+        "topic.adtech",
+        "topic.auto",
+        "topic.business",
+        "topic.cloud_storage",
+        "topic.deals_coupons",
+        "topic.employer_defense",
+        "topic.entertainment",
+        "topic.food_dining",
+        "topic.gaming",
+        "topic.government",
+        "topic.hosting_webdev",
+        "topic.job_career",
+        "topic.leak_site",
+        "topic.local_directory",
+        "topic.monitoring_software",
+        "topic.news",
+        "topic.photo_media",
+        "topic.realestate",
+        "topic.reference_education",
+        "topic.search_portal",
+        "topic.shipping",
+        "topic.shopping",
+        "topic.social",
+        "topic.sports",
+        "topic.tech",
+        "topic.telecom",
+        "topic.torrent",
+        "topic.travel",
+        "topic.webmail"
+      ],
+      "event_coverage": 0.9260797925072151,
+      "user_coverage": 1.0,
+      "n_events": 28797917.0,
+      "n_users": 2000
+    }
+  },
+  "templates_hash": "f4ef37435508f7a2",
+  "joint_version": "569d02b66d1067e9",
+  "main": {
+    "n_columns": 292,
+    "n_tag_columns": 270,
+    "oof_metrics": {
+      "roc_auc": 0.5500188630120245,
+      "average_precision": 0.07322336356911188,
+      "ks": 0.10347026286005773,
+      "recall_at_1pct": 0.030303030303030304,
+      "precision_at_1pct": 0.15,
+      "recall_at_2pct": 0.04040404040404041,
+      "precision_at_2pct": 0.1,
+      "recall_at_5pct": 0.08080808080808081,
+      "precision_at_5pct": 0.08,
+      "recall_at_100": 0.08080808080808081,
+      "n": 2000,
+      "n_pos": 99,
+      "n_neg": 1901,
+      "pos_rate": 0.0495,
+      "metrics_version": "v1"
+    },
+    "oof_cached": true
+  },
+  "playbook": [
+    {
+      "id": "R-1",
+      "text": "命中集与现有标签高度重叠（Jaccard > 0.7）的提案直接拒绝，除非附差异化机制。"
+    },
+    {
+      "id": "R-2",
+      "text": "敏感类目（医疗健康、宗教、博彩、成人、婚恋、金融账户）不入特征。"
+    },
+    {
+      "id": "R-3",
+      "text": "跨品类站点必须 host_dict + path_regex 且 matcher_combine=all。"
+    },
+    {
+      "id": "R-4",
+      "text": "命名失败（abstain）即丢弃，不做规则回退命名。"
+    },
+    {
+      "id": "R-5",
+      "text": "单轮 ΔAUC 低于实测 MDE80 时只记 shadow，不得进入裁决。"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "taxonomy_version_before": "d888889b5b0e3eb9",
+      "taxonomy_version_after": "d888889b5b0e3eb9",
+      "retest_mode": "oof",
+      "mine_set": {
+        "n": 2000,
+        "n_pos": 99,
+        "inner_oof_auc": 0.5500188630120245,
+        "eval_n": null,
+        "eval_n_pos": null
+      },
+      "info": {
+        "n_candidates": 5,
+        "residual_pool": {
+          "n_users": 100,
+          "n_pos": 99
+        },
+        "n_enriched_hosts": 0,
+        "top_ledger": [
+          {
+            "host": "last.fm",
+            "G": -44.296856544417096,
+            "H": 30.680388019759697,
+            "n_users": 1392,
+            "n_events": 53372,
+            "mean_g": -0.03182245441409274,
+            "score": 30.968867844876094,
+            "hit_rate": 0.696
+          },
+          {
+            "host": "battle.net",
+            "G": -25.85433468647534,
+            "H": 10.300129861192106,
+            "n_users": 493,
+            "n_events": 30870,
+            "mean_g": -0.05244286954660313,
+            "score": 29.576944260433667,
+            "hit_rate": 0.2465
+          },
+          {
+            "host": "nfl.com",
+            "G": -46.28132194578939,
+            "H": 35.282622378813684,
+            "n_users": 1618,
+            "n_events": 492246,
+            "mean_g": -0.028604030868843874,
+            "score": 29.51772254340345,
+            "hit_rate": 0.809
+          },
+          {
+            "host": "avg.com",
+            "G": -39.88470703546773,
+            "H": 26.064816520353002,
+            "n_users": 1113,
+            "n_events": 108085,
+            "mean_g": -0.03583531629422078,
+            "score": 29.388520962423662,
+            "hit_rate": 0.5565
+          },
+          {
+            "host": "fatwallet.com",
+            "G": -47.9054251161142,
+            "H": 38.976011043890196,
+            "n_users": 1743,
+            "n_events": 246124,
+            "mean_g": -0.027484466503794724,
+            "score": 28.703836321187616,
+            "hit_rate": 0.8715
+          },
+          {
+            "host": "digitalpoint.com",
+            "G": -40.33213374461047,
+            "H": 28.924619353148657,
+            "n_users": 1324,
+            "n_events": 315790,
+            "mean_g": -0.03046233666511365,
+            "score": 27.179644178531348,
+            "hit_rate": 0.662
+          },
+          {
+            "host": "icio.us",
+            "G": -37.258310382807394,
+            "H": 25.039161132256215,
+            "n_users": 1106,
+            "n_events": 18992,
+            "mean_g": -0.03368744157577522,
+            "score": 26.655653105160756,
+            "hit_rate": 0.553
+          },
+          {
+            "host": "buy.com",
+            "G": -40.531567121332046,
+            "H": 30.180575972429338,
+            "n_users": 1282,
+            "n_events": 113091,
+            "mean_g": -0.0316158869901186,
+            "score": 26.343450723355105,
+            "hit_rate": 0.641
+          },
+          {
+            "host": "fiverr.com",
+            "G": -43.291486178088235,
+            "H": 35.05955057360221,
+            "n_users": 1529,
+            "n_events": 219009,
+            "mean_g": -0.028313594622686875,
+            "score": 25.986912561239723,
+            "hit_rate": 0.7645
+          },
+          {
+            "host": "taleo.net",
+            "G": -34.59987766999984,
+            "H": 22.363973868750804,
+            "n_users": 1043,
+            "n_events": 74820,
+            "mean_g": -0.03317342058485124,
+            "score": 25.61960438545383,
+            "hit_rate": 0.5215
+          }
+        ],
+        "top_enrichment": [
+          {
+            "host": "wikileaks.org",
+            "a": 9,
+            "b": 91,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 1.3727293208407216e-12,
+            "q_value": 6.41064592832617e-10,
+            "n_users": 9,
+            "significant": false
+          },
+          {
+            "host": "rotoworld.com",
+            "a": 19,
+            "b": 81,
+            "c": 146,
+            "d": 1754,
+            "enrichment": 2.3030303030303028,
+            "p_value": 0.00033441151456708264,
+            "q_value": 0.0780850886514138,
+            "n_users": 165,
+            "significant": false
+          },
+          {
+            "host": "livestrong.com",
+            "a": 41,
+            "b": 59,
+            "c": 483,
+            "d": 1417,
+            "enrichment": 1.564885496183206,
+            "p_value": 0.00066673271838076,
+            "q_value": 0.08368332962469582,
+            "n_users": 524,
+            "significant": false
+          },
+          {
+            "host": "hp.com",
+            "a": 43,
+            "b": 57,
+            "c": 518,
+            "d": 1382,
+            "enrichment": 1.532976827094474,
+            "p_value": 0.0007167737012821913,
+            "q_value": 0.08368332962469582,
+            "n_users": 561,
+            "significant": false
+          },
+          {
+            "host": "www.relytec.com",
+            "a": 2,
+            "b": 98,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 0.0024762381190595296,
+            "q_value": 0.1652004573715429,
+            "n_users": 2,
+            "significant": false
+          },
+          {
+            "host": "www.softactivity.com",
+            "a": 2,
+            "b": 98,
+            "c": 0,
+            "d": 1900,
+            "enrichment": 20.0,
+            "p_value": 0.0024762381190595296,
+            "q_value": 0.1652004573715429,
+            "n_users": 2,
+            "significant": false
+          },
+          {
+            "host": "avg.com",
+            "a": 70,
+            "b": 30,
+            "c": 1043,
+            "d": 857,
+            "enrichment": 1.2578616352201257,
+            "p_value": 0.0018465225608241913,
+            "q_value": 0.1652004573715429,
+            "n_users": 1113,
+            "significant": false
+          },
+          {
+            "host": "battle.net",
+            "a": 37,
+            "b": 63,
+            "c": 456,
+            "d": 1444,
+            "enrichment": 1.5010141987829615,
+            "p_value": 0.0032458598492464985,
+            "q_value": 0.16842406106645721,
+            "n_users": 493,
+            "significant": false
+          },
+          {
+            "host": "facebook.com",
+            "a": 51,
+            "b": 49,
+            "c": 696,
+            "d": 1204,
+            "enrichment": 1.3654618473895583,
+            "p_value": 0.0029766208048714314,
+            "q_value": 0.16842406106645721,
+            "n_users": 747,
+            "significant": false
+          },
+          {
+            "host": "realclearpolitics.com",
+            "a": 33,
+            "b": 67,
+            "c": 394,
+            "d": 1506,
+            "enrichment": 1.5456674473067917,
+            "p_value": 0.003718041325746063,
+            "q_value": 0.17363252991234115,
+            "n_users": 427,
+            "significant": false
+          }
+        ]
+      },
+      "cases": [
+        {
+          "case_id": "R001-C00",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:32:17+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "rotoworld.com",
+              "thefreedictionary.com"
+            ],
+            "score": 62.91514435929216,
+            "gain": 62.91514435929216,
+            "G": -52.30924276204314,
+            "H": 20.745613923352902,
+            "n_users": 952,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "bitly.com",
+                "g": -9.760429,
+                "h": 3.01915,
+                "n": 156,
+                "enrichment": 1.6667
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              },
+              {
+                "host": "thefreedictionary.com",
+                "g": -17.449445,
+                "h": 11.591332,
+                "n": 548,
+                "enrichment": 1.0949
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "cache",
+            "task_id": "round-001-subgroup-0",
+            "error": null,
+            "duration_s": 7.849,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "5 个 host 分属互不相关的品类（bing.com 搜索门户、bitly.com 短链跳转、rotoworld.com 体育资讯、thefreedictionary.com 词典参考、backpage.com 分类广告/含成人板块），除统一的 risk_up 统计信号与 ~1.1–2.3 的轻度富集外无共享行为机制；且分别落入现有 topic.search_portal / topic.sports / topic.reference_education / topic.local_directory，backpage.com 还触及 R-2 敏感类目，无法形成可审计的单一稳定语义。"
+            },
+            "prompt_hash": "5ffcbd04e4d32f774f927709dffa8163"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "5 个 host 分属互不相关的品类（bing.com 搜索门户、bitly.com 短链跳转、rotoworld.com 体育资讯、thefreedictionary.com 词典参考、backpage.com 分类广告/含成人板块），除统一的 risk_up 统计信号与 ~1.1–2.3 的轻度富集外无共享行为机制；且分别落入现有 topic.search_portal / topic.sports / topic.reference_education / topic.local_directory，backpage.com 还触及 R-2 敏感类目，无法形成可审计的单一稳定语义。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C01",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:32:17+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "bitly.com",
+              "fbcdn.net",
+              "fileserve.com",
+              "rotoworld.com"
+            ],
+            "score": 59.16322186102846,
+            "gain": 59.16322186102846,
+            "G": -49.5266820587276,
+            "H": 19.729873717053607,
+            "n_users": 898,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "bitly.com",
+                "g": -9.760429,
+                "h": 3.01915,
+                "n": 156,
+                "enrichment": 1.6667
+              },
+              {
+                "host": "fbcdn.net",
+                "g": -14.974056,
+                "h": 5.659377,
+                "n": 299,
+                "enrichment": 1.4047
+              },
+              {
+                "host": "fileserve.com",
+                "g": -10.309865,
+                "h": 4.402735,
+                "n": 211,
+                "enrichment": 1.4218
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "cache",
+            "task_id": "round-001-subgroup-1",
+            "error": null,
+            "duration_s": 2.566,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "命中集跨品类且无共同机制：bing.com（通用搜索门户）、bitly.com（URL 短链跳转）、fbcdn.net（社交 CDN 静态资源域）、fileserve.com（文件分享/下载）、rotoworld.com（体育资讯）、backpage.com（分类信息，且涉及成人服务等敏感类目，按 R-2 不入特征）。既有标签 topic.search_portal、topic.cloud_storage、topic.social、topic.sports、topic.local_directory 各自只能覆盖单点，无法形成统一的业务审计定义；backpage.com 亦触发敏感类目排除，故命名失败。"
+            },
+            "prompt_hash": "ed9419e14f6a1296055adbfaa90756af"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "命中集跨品类且无共同机制：bing.com（通用搜索门户）、bitly.com（URL 短链跳转）、fbcdn.net（社交 CDN 静态资源域）、fileserve.com（文件分享/下载）、rotoworld.com（体育资讯）、backpage.com（分类信息，且涉及成人服务等敏感类目，按 R-2 不入特征）。既有标签 topic.search_portal、topic.cloud_storage、topic.social、topic.sports、topic.local_directory 各自只能覆盖单点，无法形成统一的业务审计定义；backpage.com 亦触发敏感类目排除，故命名失败。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C02",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:32:17+00:00",
+          "mined": {
+            "hosts": [
+              "fbcdn.net",
+              "nasa.gov",
+              "rotoworld.com",
+              "soundcloud.com"
+            ],
+            "score": 57.26956078693313,
+            "gain": 57.26956078693313,
+            "G": -49.40483336999023,
+            "H": 20.310077524406406,
+            "n_users": 913,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "fbcdn.net",
+                "g": -14.974056,
+                "h": 5.659377,
+                "n": 299,
+                "enrichment": 1.4047
+              },
+              {
+                "host": "nasa.gov",
+                "g": -22.175571,
+                "h": 11.411892,
+                "n": 491,
+                "enrichment": 1.4664
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              },
+              {
+                "host": "soundcloud.com",
+                "g": -14.242791,
+                "h": 6.127723,
+                "n": 283,
+                "enrichment": 1.4841
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "cache",
+            "task_id": "round-001-subgroup-2",
+            "error": null,
+            "duration_s": 2.482,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "四个主机分属互不相关的品类：fbcdn.net 是社交平台 CDN、nasa.gov 是政府/科研机构、rotoworld.com 是体育资讯、soundcloud.com 是音频/DJ 流媒体，不存在共同的可审计业务语义或行为机制；它们仅共享弱统计信号（risk_up，enrichment 1.40–2.30，n 165–491），且各自已被 topic.social、topic.government、topic.sports、topic.entertainment 等现有标签覆盖，缺少差异化机制，按 R-1/R-4 应弃权而非猜测命名。"
+            },
+            "prompt_hash": "5506267b5c6a0278cec24e4e5b5aadc6"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "四个主机分属互不相关的品类：fbcdn.net 是社交平台 CDN、nasa.gov 是政府/科研机构、rotoworld.com 是体育资讯、soundcloud.com 是音频/DJ 流媒体，不存在共同的可审计业务语义或行为机制；它们仅共享弱统计信号（risk_up，enrichment 1.40–2.30，n 165–491），且各自已被 topic.social、topic.government、topic.sports、topic.entertainment 等现有标签覆盖，缺少差异化机制，按 R-1/R-4 应弃权而非猜测命名。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C03",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:32:17+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "bing.com",
+              "pch.com"
+            ],
+            "score": 53.67588509139023,
+            "gain": 53.67588509139023,
+            "G": -42.55958052308415,
+            "H": 15.872734294151629,
+            "n_users": 715,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "bing.com",
+                "g": -14.78863,
+                "h": 6.637841,
+                "n": 260,
+                "enrichment": 1.6923
+              },
+              {
+                "host": "pch.com",
+                "g": -18.40185,
+                "h": 7.895805,
+                "n": 382,
+                "enrichment": 1.4136
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "cache",
+            "task_id": "round-001-subgroup-3",
+            "error": null,
+            "duration_s": 3.108,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.8,
+              "reason": "三位主机跨不相关品类且无共享行为机制：bing.com 属通用搜索/门户（已被现有标签 topic.search_portal 覆盖），backpage.com 为分类信息/成人服务邻接的分类广告站（与 topic.local_directory 语义重叠且触及 R-2 敏感邻接），pch.com 为抽奖/彩票类促销站（接近 R-2 博彩类目）。三者仅在统计上共同表现为 risk_up 与中等 enrichment（1.41–1.76），无法归为单一可审计业务语义；拆分命名会与现有标签高度重叠，故弃权。"
+            },
+            "prompt_hash": "301743cb9ce61b430318577c56312349"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "三位主机跨不相关品类且无共享行为机制：bing.com 属通用搜索/门户（已被现有标签 topic.search_portal 覆盖），backpage.com 为分类信息/成人服务邻接的分类广告站（与 topic.local_directory 语义重叠且触及 R-2 敏感邻接），pch.com 为抽奖/彩票类促销站（接近 R-2 博彩类目）。三者仅在统计上共同表现为 risk_up 与中等 enrichment（1.41–1.76），无法归为单一可审计业务语义；拆分命名会与现有标签高度重叠，故弃权。"
+            }
+          ],
+          "retest": null
+        },
+        {
+          "case_id": "R001-C04",
+          "round": 1,
+          "taxonomy_version": "d888889b5b0e3eb9",
+          "created_utc": "2026-12-19T19:32:17+00:00",
+          "mined": {
+            "hosts": [
+              "backpage.com",
+              "rotoworld.com"
+            ],
+            "score": 44.47722102635159,
+            "gain": 44.47722102635159,
+            "G": -29.94217597617535,
+            "H": 9.07857372268244,
+            "n_users": 385,
+            "sign": -1,
+            "direction": "risk_up",
+            "source": "beam",
+            "parent": null,
+            "evidence": [
+              {
+                "host": "backpage.com",
+                "g": -16.013665,
+                "h": 5.358882,
+                "n": 250,
+                "enrichment": 1.76
+              },
+              {
+                "host": "rotoworld.com",
+                "g": -14.045729,
+                "h": 4.513172,
+                "n": 165,
+                "enrichment": 2.303
+              }
+            ]
+          },
+          "naming": {
+            "status": "abstain",
+            "source": "cache",
+            "task_id": "round-001-subgroup-4",
+            "error": null,
+            "duration_s": 2.549,
+            "response": {
+              "schema_version": "agentxgb.namer.v1",
+              "status": "abstain",
+              "name": null,
+              "definition": null,
+              "axis": null,
+              "matcher": null,
+              "positive_examples": [],
+              "counter_examples": [],
+              "boundary_examples": [],
+              "mechanism": null,
+              "confidence": 0.0,
+              "reason": "Hit set has only two hosts that belong to conflicting categories: backpage.com is a classified-ads site (adult/escort-ads adjacent, a sensitive category excluded by R-2) while rotoworld.com is a sports news / fantasy sports site. No coherent business-auditable meaning spans both; each is already covered by existing labels (topic.local_directory / topic.sports), so any merged host_dict label would be an arbitrary grouping. Naming fails by design (R-4)."
+            },
+            "prompt_hash": "935034374c296a1f03e3e5c4fa29ca11"
+          },
+          "proposal": null,
+          "audit": {},
+          "evidence": {},
+          "verdict": "rejected",
+          "reasons": [
+            {
+              "code": "R-NAMER-ABSTAIN",
+              "text": "namer abstained (no coherent semantic for the host set)",
+              "detail": "Hit set has only two hosts that belong to conflicting categories: backpage.com is a classified-ads site (adult/escort-ads adjacent, a sensitive category excluded by R-2) while rotoworld.com is a sports news / fantasy sports site. No coherent business-auditable meaning spans both; each is already covered by existing labels (topic.local_directory / topic.sports), so any merged host_dict label would be an arbitrary grouping. Naming fails by design (R-4)."
+            }
+          ],
+          "retest": null
+        }
+      ],
+      "n_shadow": 0,
+      "n_rejected": 5,
+      "n_proposed": 0
+    }
+  ],
+  "namer": {
+    "calls": 0,
+    "cache_hits": 5,
+    "errors": 0,
+    "cache_path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.cache/agentxgb/namer_cache.json"
+  },
+  "out_dir": "results/growth_smoke_A_real_namer",
+  "case_library": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/growth_smoke_case_library.jsonl",
+  "runtime_seconds": 22.7
+}
