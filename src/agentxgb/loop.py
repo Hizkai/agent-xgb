@@ -10,7 +10,8 @@ One round::
       → compile matcher → user hits → residual gain + placebo + same-cardinality controls
                                                                      scoring.py
       → verdict: shadow / rejected (cheap pre-screen, never a promotion)
-      → best shadow candidate: paired OOF retrain vs main, gates G1–G5 (suggestive only)
+      → best shadow candidate: paired retrain vs main (nested by default; oof is
+        the biased option), gates G1–G5 (suggestive only)
       → case library (append-only JSONL) + taxonomy version + run JSON / report
 
 Discipline
@@ -135,11 +136,13 @@ class LoopConfig:
     split_evaluation: bool = True
     retest: bool = True
     retest_B: int = 2000
-    #: "oof": paired OOF retrain on all train users (docs/metrics.md §6.2) — the
-    #: candidate was mined on the same users' OOF residuals, so the number is
-    #: optimistically biased by selection.  "nested": mine and fit on one half
-    #: of train, score the untouched half (user-disjoint, unbiased, low power).
-    retest_mode: str = "oof"
+    #: "nested" (default): mine and fit on one half of train, score the
+    #: untouched half (user-disjoint, unbiased, low power).  "oof": paired OOF
+    #: retrain on all train users (docs/metrics.md §6.2) — the candidate was
+    #: mined on the same users' OOF residuals, so the number is optimistically
+    #: biased by selection (about 3x in the audit) and is only a ranking / gate
+    #: reference, never a generalisation estimate.
+    retest_mode: str = "nested"
     #: machinery check only: run the paired retest on the best scored candidate
     #: even when nothing entered shadow.  The result is flagged ``forced`` and
     #: never changes the taxonomy or a verdict.
@@ -695,14 +698,16 @@ def _fit_predict(X_tr: pd.DataFrame, y_tr: np.ndarray, X_te: pd.DataFrame) -> np
 def retest_candidate(ctx: RoundContext, case: dict) -> dict:
     """Paired retrain of the counterfactual model (main + candidate) vs main.
 
-    ``retest_mode="oof"`` (default): OOF predictions of both models on all train
-    users, paired bootstrap, gates G1–G5 of docs/metrics.md §6.2.  The
-    candidate was mined on the OOF residuals of *these same users*, so the
-    ΔAUC is optimistically biased by selection (see docs/growth.md).
+    ``retest_mode="nested"`` (default): the round was mined on one half of
+    train; both models are fitted on that half and scored on the untouched
+    half (user-disjoint, so no selection bias).  The direction check uses two
+    stratified sub-folds of the evaluation half.
 
-    ``retest_mode="nested"``: the round was mined on one half of train; both
-    models are fitted on that half and scored on the untouched half.  The
-    direction check uses two stratified sub-folds of the evaluation half.
+    ``retest_mode="oof"``: OOF predictions of both models on all train users,
+    paired bootstrap, gates G1–G5 of docs/metrics.md §6.2.  The candidate was
+    mined on the OOF residuals of *these same users*, so the ΔAUC is
+    optimistically biased by selection (see docs/growth.md §7.1) and is only a
+    ranking / gate reference.
     """
     cfg = ctx.cfg
     node = tx.TagNode.from_dict(case["proposal"]["node"])
@@ -1090,8 +1095,8 @@ def write_report(res: dict, path: Path) -> Path:
                    f"{rt['main_columns']} 列；B={d['B']}，seed={d['seed']}。")
                 if rt.get("mode", "oof") == "oof":
                     ap("- ⚠️ 候选是在**同一批 train 用户**的 OOF 残差上挖出来的，再在同一批用户上配对重训，"
-                       "ΔAUC 受选择偏差抬高（实测约 3 倍，见 `docs/growth.md` §已知限制）；"
-                       "需要无偏读数请用 `--retest-mode nested`。")
+                       "ΔAUC 受选择偏差抬高（实测约 3 倍，见 `docs/growth.md` §已知限制），只作排序 / 闸门参考；"
+                       "无偏读数请用缺省口径 `--retest-mode nested`（用户不相交）。")
                 else:
                     ap("- 候选在一半 train 用户上挖掘并拟合，在另一半（未参与挖掘）上打分：用户不相交，无选择偏差；"
                        "正例约减半，功效低。")
@@ -1135,9 +1140,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--namer-fallback", choices=["rule", "skip"], default="rule")
     ap.add_argument("--namer-timeout", type=float, default=180.0)
     ap.add_argument("--no-retest", action="store_true", help="skip the paired OOF retrain")
-    ap.add_argument("--retest-mode", choices=["oof", "nested"], default="oof",
-                    help="oof: paired OOF retest on all train users (selection-biased); "
-                         "nested: mine+fit on one half, score the untouched half")
+    ap.add_argument("--retest-mode", choices=["oof", "nested"], default="nested",
+                    help="nested (default): mine+fit on one half of train, score the untouched half "
+                         "(user-disjoint, unbiased); oof: paired OOF retest on all train users "
+                         "(selection-biased, ranking/gate reference only)")
     ap.add_argument("--force-retest", action="store_true",
                     help="machinery check: retest the best scored candidate even if nothing entered shadow")
     ap.add_argument("--no-split", action="store_true", help="skip split evaluation")

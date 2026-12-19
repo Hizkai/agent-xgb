@@ -79,8 +79,11 @@ def tiny(tmp_path: Path, monkeypatch):
 
 
 def _cfg(tmp_path: Path, **kw) -> L.LoopConfig:
+    """Tiny-split config.  ``retest_mode="oof"`` is pinned so the end-to-end
+    tests keep exercising the validated (biased) path; the unbiased nested
+    default has its own test below."""
     base = dict(rounds=1, max_candidates=2, min_users=3, n_placebo=50, n_control_reps=50, n_boot=500,
-                retest=True, retest_B=2000, out_dir=tmp_path / "out",
+                retest=True, retest_B=2000, retest_mode="oof", out_dir=tmp_path / "out",
                 case_library=tmp_path / "cases.jsonl", namer_cache=tmp_path / "namer_cache.json",
                 oof_cache=False)
     base.update(kw)
@@ -329,10 +332,19 @@ def test_matcher_that_hits_nothing_is_rejected(tiny, monkeypatch):
     assert all(any(r["code"] == "R-MATCHER-EMPTY" for r in c["reasons"]) for c in res["rounds"][0]["cases"])
 
 
-def test_nested_retest_scores_untouched_users(tiny, ok_namer):
-    res = L.run_growth_loop(_cfg(tiny, retest_mode="nested", max_candidates=1))
+def test_nested_is_the_default_retest_mode(tiny, ok_namer):
+    # the unbiased (user-disjoint) retest is the default everywhere; oof stays available
+    assert L.LoopConfig().retest_mode == "nested"
+    assert L.build_parser().parse_args([]).retest_mode == "nested"
+    assert L.build_parser().parse_args(["--retest-mode", "oof"]).retest_mode == "oof"
+    # a run that never mentions retest_mode mines + fits on one half and scores the other
+    cfg = L.LoopConfig(rounds=1, max_candidates=1, min_users=3, n_placebo=50, n_control_reps=50, n_boot=500,
+                       retest=True, retest_B=2000, out_dir=tiny / "out",
+                       case_library=tiny / "cases.jsonl", namer_cache=tiny / "namer_cache.json",
+                       oof_cache=False)
+    res = L.run_growth_loop(cfg)
     rd = res["rounds"][0]
-    assert rd["retest_mode"] == "nested"
+    assert res["config"]["retest_mode"] == "nested" and rd["retest_mode"] == "nested"
     assert rd["mine_set"]["n"] == 150 and rd["mine_set"]["eval_n"] == 150
     assert rd["mine_set"]["n_pos"] + rd["mine_set"]["eval_n_pos"] == 60
     rt = rd["cases"][0]["retest"]

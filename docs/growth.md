@@ -23,7 +23,7 @@ B3 = B0(22) + 标签特征  ──► 冻结 XGB + 分层 2 折 OOF ──► p_
    │        └─ 名称 / 定义 / matcher / 反例   （abstain → 丢弃）
    ├─► 编译 matcher → 用户命中 → 残差增益 + placebo + 同基数对照   scoring.py
    │        └─ 裁决：shadow / proposed / rejected（廉价预筛，不是晋升）
-   ├─► 最佳 shadow 候选：配对重训（oof 或 nested）+ 接受门 G1–G5   evaluation（W1）
+   ├─► 最佳 shadow 候选：配对重训（缺省 nested；oof 为有偏选项）+ 接受门 G1–G5   evaluation（W1）
    ▼
 案例库（JSONL，只追加） + 体系版本 S_{t+1}（每轮一个可回滚的 JSON） + run.json / report.md
 ```
@@ -114,7 +114,7 @@ res = run_growth_loop(cfg)          # 写 run.json / report.md / taxonomy_round_
 - `evaluate_candidate(ctx, cand, naming, …)` → 一个 case：命名结果、提案节点、审计（支撑、与现有标签重叠、去 top 1% 大户）、证据（`G_tag` 或 `G_split` + placebo + 对照）、裁决与原因码。
 - 裁决码：`R-NAMER-ABSTAIN` / `R-NAMER-ERROR` / `R-NAMER-FALLBACK` / `R-SENSITIVE` / `R-MATCHER` / `R-MATCHER-EMPTY` / `R-SUPPORT` / `R-DUP` / `R-PLACEBO` / `R-CTL` / `R-NOT-SELECTED`。
 - **每轮只把一个编辑 op 写进体系**（最佳 shadow 候选）；其余进案例库。
-- `retest_candidate`：`retest_mode="oof"`（缺省，`docs/metrics.md` §6.2）在全体 train 用户上配对重训；`retest_mode="nested"` 在一半用户上挖掘 + 拟合、另一半打分（用户不相交）。`check_gates` 给出 G1–G5，G6 恒为「待人工签署」，循环**永不自动晋升**。
+- `retest_candidate`：`retest_mode="nested"`（**缺省**）在一半 train 用户上挖掘 + 拟合、另一半打分（用户不相交，无偏）；`retest_mode="oof"` 在全体 train 用户上配对重训（`docs/metrics.md` §6.2 口径，**有选择偏差**，只作排序 / 闸门参考，不当泛化估计）。`check_gates` 给出 G1–G5，G6 恒为「待人工签署」，循环**永不自动晋升**。
 - `force_retest`：本轮没有候选进 shadow 时，仍对得分最高的候选跑一次配对重训，结果标 `forced=true`，**只是流程机械校验**，不改变裁决与体系。
 
 ---
@@ -124,18 +124,18 @@ res = run_growth_loop(cfg)          # 写 run.json / report.md / taxonomy_round_
 ```sh
 uv run pytest                                   # 全套单测（合成夹具 + 假 namer，不调 LLM）
 
-# 真实 DSH namer（DeepSeek-Flash · high · agentxgb-namer preset）
+# 真实 DSH namer（DeepSeek-Flash · high · agentxgb-namer preset）；配对重训缺省 nested（用户不相交）
 uv run python -m agentxgb.loop --rounds 1 --max-candidates 6 --force-retest
 
-# 流程机械校验：不调 LLM（规则回退命名，候选封顶 proposed），分别跑有偏 / 无偏重训
-uv run python -m agentxgb.loop --no-llm --force-retest --out-dir results/growth_smoke_B_no_llm_oof_retest
-uv run python -m agentxgb.loop --no-llm --force-retest --retest-mode nested --out-dir results/growth_smoke_C_no_llm_nested_retest
+# 流程机械校验：不调 LLM（规则回退命名，候选封顶 proposed）
+uv run python -m agentxgb.loop --no-llm --force-retest                    # 缺省 nested（无偏）
+uv run python -m agentxgb.loop --no-llm --force-retest --retest-mode oof  # 有偏口径，仅作排序 / 闸门参考
 
 # 选择偏差审计（train only）
 uv run python scripts/w3_selection_bias_audit.py
 ```
 
-常用参数：`--max-hosts`（|S| 上限）、`--min-users`（最小支撑）、`--namer-fallback {rule,skip}`、`--no-split`、`--taxonomy <json>`（从已存体系续跑）、`--case-library`、`--out-dir`。train 上一轮约 25–45 秒。
+常用参数：`--max-hosts`（|S| 上限）、`--min-users`（最小支撑）、`--namer-fallback {rule,skip}`、`--no-split`、`--retest-mode {nested,oof}`（缺省 `nested`）、`--taxonomy <json>`（从已存体系续跑）、`--case-library`、`--out-dir`。train 上一轮约 25–45 秒。
 
 产物（均在 `results/growth_smoke_*/`）：`run.json`（机器可读全量）、`report.md`（人读）、`taxonomy_round_<t>.json`（可回滚版本）、`namer_responses.json`；案例库默认 `results/growth_smoke_case_library.jsonl`（只追加）。`.cache/agentxgb/`（OOF、B0、namer 缓存）已被 `.gitignore` 忽略。
 
@@ -175,6 +175,7 @@ CERT 的 host 全集只有 467 个，语义类目天然是 host 集合。种子�
 - 廉价预筛（placebo + 对照）全在 train OOF 上；`K×T` 多重比较校正（`n_tests = max_candidates × round`）。
 - 候选被某个 active 标签包含（命中集包含度 ≥ 0.8，或来自异质性诊断）且双方都是纯 host 匹配器时，走 `Split`：移除父标签特征组重训取残差 → `G_split` + 分裂 placebo + 父内频次分位对照；「其余」子节点 = 父 host 减去候选 host。
 - 多轮：已评估候选的 host 不再进矿工（探索性排除）；真正的证据累积需要晋升，而晋升需要人工签署。
+- **配对重训口径**：缺省 `nested`（无偏，用户不相交；代价是正例减半、功效低）；`oof` 保留为有偏选项，**只作排序 / 闸门参考，不当泛化估计**（依据见 §7.1 与 `results/growth_smoke_D_selection_bias_audit/`）。
 - 审计三问实现了两问：与现有标签的重叠、去 top 1% 大户后的增益（`heavy_users.drop_ratio`）。「特征窗减半」需要过滤事件流，留给 W4 的稳健性实验。
 
 ---
@@ -195,7 +196,7 @@ main = B0(22) + 270 标签特征，train OOF ROC-AUC **0.5500**（AP 0.0732，R@
 
 | run | 设置 | 结果 |
 |---|---|---|
-| `growth_smoke_A_real_namer` | 真实 DSH namer，oof 模式 | 5 个候选 → **5 个 abstain**（`R-NAMER-ABSTAIN`），无候选进入评分；体系版本不变 |
+| `growth_smoke_A_real_namer` | 真实 DSH namer，oof 模式（当时缺省） | 5 个候选 → **5 个 abstain**（`R-NAMER-ABSTAIN`），无候选进入评分；体系版本不变 |
 | `growth_smoke_B_no_llm_oof_retest` | 规则回退命名 + forced 重训（oof） | 5 个候选都过 placebo（p=0.005）、都不过对照（`R-CTL`，ΔG 的 CI 含 0）；forced 配对重训 ΔAUC **+0.0655** [0.0319, 0.0981]，MDE80 0.0468（**有偏**，见 §7.1） |
 | `growth_smoke_C_no_llm_nested_retest` | 规则回退命名 + forced 重训（nested） | 一半用户（49 正例）上挖掘：3 个候选过预筛但因回退命名封顶 `proposed`，3 个被 `R-PLACEBO`+`R-CTL` 拒；forced nested 重训 ΔAUC **+0.0095** [−0.0401, 0.0560]，MDE80 0.0677 → `stay_shadow` |
 | `growth_smoke_D_selection_bias_audit` | `scripts/w3_selection_bias_audit.py` | 见下表 |
@@ -209,11 +210,13 @@ main = B0(22) + 270 标签特征，train OOF ROC-AUC **0.5500**（AP 0.0732，R@
 | 嵌套：fold1 挖掘 + 拟合，fold0 打分 | +0.0247 [−0.0249, +0.0734] |
 | 对照：全体用户挖掘（含评估半），在 fold0 / fold1 的另一半打分 | +0.0674 / +0.0828 |
 
+> 注：A / B / C 三次 run 产出时 `retest_mode` 的缺省还是 `oof`（B 显式 oof，C 显式 nested）；缺省改为 `nested` 之后没有重跑，`results/` 里的产物保持原样，各自的 `run.json` 里记有实际口径。
+
 ---
 
 ## 7. 已知限制与诚实边界
 
-1. **oof 配对重训有选择偏差（最重要）。** 候选是在同一批 train 用户的 OOF 残差上挖出来的，再在同一批用户上重训评估，`ΔAUC` 主要反映「候选见过评估用户的标签」：循环式 +0.074，嵌套（用户不相交）+0.025 且 CI 含 0，约 3 倍差。`retest_mode="oof"` 是 `docs/metrics.md` §6.2 的口径，保留为缺省，但**只能当排序 / 闸门，不能当泛化估计**；无偏读数用 `--retest-mode nested`（代价：正例减半、功效低）。**W4 的 E2（Spearman(G_tag, ΔAUC)）若在同一批用户上挖掘并重训，同样会偏高**，建议按嵌套口径重做或至少并列报告。
+1. **oof 配对重训有选择偏差（最重要）。** 候选是在同一批 train 用户的 OOF 残差上挖出来的，再在同一批用户上重训评估，`ΔAUC` 主要反映「候选见过评估用户的标签」：循环式 +0.074，嵌套（用户不相交）+0.025 且 CI 含 0，约 3 倍差。因此 `retest_mode` 的**缺省已改为 `nested`**（无偏；代价：正例减半、功效低）；`retest_mode="oof"`（`--retest-mode oof`）保留为 `docs/metrics.md` §6.2 口径的**有偏选项**，**只作排序 / 闸门参考，不当泛化估计**。**W4 的 E2（Spearman(G_tag, ΔAUC)）若在同一批用户上挖掘并重训，同样会偏高**，建议按嵌套口径重做或至少并列报告。
 2. **main 近随机 → 残差 ≈ 标签 → 矿工偏好宽集合。** OOF AUC≈0.55 时，`½G²/(H+λ)` 随「覆盖的正例数」增长，束搜索给出的是覆盖 45–75% 用户的 host 混合体，而不是语义一致的类目；namer 全部弃权，同基数对照也把它们拒了。这是本数据上「廉价粗筛 + 命名」链路的真实读数，不是实现缺陷——但也意味着**这一轮没有产出可进 shadow 的语义候选**。
 3. **语义候选的增量空间被种子层占掉了。** 5 个场景类目、24 个通用类目、1 个路径级求职意图都已在种子里，新提案大概率与现有标签重叠（`R-DUP`）或只是其分裂；后续生长应主要走 `Split` / `Refine`。
 4. **intent / tier 轴受限。** 只有 `intent.job_hunt` 一条路径级规则（见 §2.1）；tier 轴不适用。
@@ -234,4 +237,4 @@ main = B0(22) + 270 标签特征，train OOF ROC-AUC **0.5500**（AP 0.0732，R@
 - 现成的语义分裂示例：种子里的 `topic.cloud_storage` → `cloud_drive / file_sharing / doc_sharing`（`shadow`，host 互不相交且覆盖父）。
 - B3（种子）特征帧：`features.build_tag_features("train", taxonomy.seed_taxonomy(restrict_to_hosts=data.host_vocab("train", top_n=10**6)))`，与 `baselines.structural_features("train")` join 即 292 列；OOF 用 `loop.oof_predict`。
 - `miner.mine_candidates` 的候选在 CERT 上命中率偏高（45–75%），与 E2 预注册的「0.5%–20%」不同源；需要窄候选时调 `max_hit_rate` / `max_hosts`。
-- 选择偏差与嵌套口径见 §7.1 与 `results/growth_smoke_D_selection_bias_audit/`。
+- 选择偏差与嵌套口径见 §7.1 与 `results/growth_smoke_D_selection_bias_audit/`；循环的 `LoopConfig.retest_mode` 缺省是 `"nested"`（显式传参不受影响）。
