@@ -1,0 +1,63 @@
+[16:07:54] train (566826, 14) val (161950, 14); C2 val prob (161950, 14)
+[16:07:54] base OOF logits / val probs loaded from cache
+[16:07:54] max|my base val prob - C2 cached prob| = 2.98e-08
+[16:07:55] tokenized
+[16:07:59] block A: 60 columns (a-priori v1.1 predicates, top-60 by base residual gain)
+[16:08:01] block B: 60 columns (token pairs + TLD x token, top-60 by base residual gain)
+[16:08:06] block C: 60 columns (single tokens + within-token char bigrams, same budget and procedure)
+[16:08:06] candidate spaces: pairs+tldtok 587, tokens+bigrams 1661; rare (5..29): 342 + 9260
+[16:08:06] B_char_lr (C2 val prob): macro-F1 0.4473 micro 0.5363 mAP 0.4366
+[16:08:07] resid_A: macro-F1 0.4508 micro 0.5377 mAP 0.4399 (0s)
+[16:08:10] Δ resid_A - B_char_lr: macro-F1 +0.0036 [+0.0025,+0.0047] micro-F1 +0.0014 [+0.0009,+0.0018]
+[16:08:15] Δ resid_A+rules - resid_A: macro-F1 +0.0000 [+0.0000,+0.0001] micro-F1 +0.0001 [+0.0000,+0.0001]
+[16:08:15] rule layer: 60 specs -> macro-F1 0.4509
+[16:08:15] resid_B: macro-F1 0.4477 micro 0.5368 mAP 0.4367 (0s)
+[16:08:19] Δ resid_B - B_char_lr: macro-F1 +0.0004 [-0.0006,+0.0014] micro-F1 +0.0005 [+0.0002,+0.0007]
+[16:08:19] resid_C: macro-F1 0.4479 micro 0.5369 mAP 0.4369 (0s)
+[16:08:23] Δ resid_C - B_char_lr: macro-F1 +0.0006 [-0.0004,+0.0016] micro-F1 +0.0006 [+0.0004,+0.0009]
+[16:08:26] Δ resid_B - resid_C (composition vs lexical control): macro-F1 -0.0002 [-0.0005,+0.0001] micro-F1 -0.0002 [-0.0003,-0.0000]
+[16:08:30] Δ resid_A - resid_C (a-priori semantic vs lexical control): macro-F1 +0.0030 [+0.0021,+0.0039] micro-F1 +0.0007 [+0.0003,+0.0011]
+[16:08:33] Δ resid_A - resid_B (a-priori vs composition): macro-F1 +0.0032 [+0.0023,+0.0041] micro-F1 +0.0009 [+0.0005,+0.0013]
+[16:08:34] concat_A: macro-F1 0.4499 micro 0.5379 mAP 0.4390
+[16:08:37] Δ concat_A - B_char_lr: macro-F1 +0.0027 [+0.0015,+0.0039] micro-F1 +0.0016 [+0.0010,+0.0021]
+[16:08:38] concat_B: macro-F1 0.4475 micro 0.5363 mAP 0.4369
+[16:08:41] Δ concat_B - B_char_lr: macro-F1 +0.0002 [-0.0002,+0.0007] micro-F1 +0.0000 [-0.0003,+0.0003]
+[16:08:41] concat diagnostics done in 8s
+[16:08:41] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign2/curlie_semantic_v2.json in 47s
+{
+ "B_char_lr": {
+  "macro_f1": 0.4473,
+  "micro_f1": 0.5363,
+  "mAP": 0.4366
+ },
+ "resid_A": {
+  "macro_f1": 0.4508,
+  "micro_f1": 0.5377,
+  "mAP": 0.4399
+ },
+ "resid_A+rules": {
+  "macro_f1": 0.4509,
+  "micro_f1": 0.5377,
+  "mAP": 0.44
+ },
+ "resid_B": {
+  "macro_f1": 0.4477,
+  "micro_f1": 0.5368,
+  "mAP": 0.4367
+ },
+ "resid_C": {
+  "macro_f1": 0.4479,
+  "micro_f1": 0.5369,
+  "mAP": 0.4369
+ },
+ "concat_A": {
+  "macro_f1": 0.4499,
+  "micro_f1": 0.5379,
+  "mAP": 0.439
+ },
+ "concat_B": {
+  "macro_f1": 0.4475,
+  "micro_f1": 0.5363,
+  "mAP": 0.4369
+ }
+}
