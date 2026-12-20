@@ -1003,6 +1003,9 @@ def write_report(bf: dict):
            f"branch={s['branch']}, pass_S1_preview={s['pass_s1_preview']} ({s['reason']}), "
            f"abs_floor(≥0.90)_ok={s['absolute_floor_ok']}, S2_preview={s['s2_preview']}, "
            f"S3_preview={s['s3_preview']}, S4_preview={s['s4_preview']}")
+    ap("- **Ceiling / 退化判定说明（PROTOCOL_V2.1 §3.2）**：AUC_base ≥ 0.97 触发分支 C；"
+       "当 1 − AUC_base < 实测 MDE80 时按 §3.2 退化条款 S1 数学上不可达（see S1_preview reason）。"
+       "read3 沿用同一分支并以 B=5000 最终确认；最近候选是否超过最强基线见 §2.3。")
     ap("- **披露**：read2 的候选 T2/T1 是一次性里程碑披露（PROTOCOL_V2.1 §2.3）；不得进入发现循环/候选排序/冻结；"
        "read3 仍是唯一显著性裁决。T2 = 已知用户跨时间 cohort 识别，不是新用户泛化（U 轨见 §3）。")
     ap("")
@@ -1020,6 +1023,12 @@ def write_report(bf: dict):
     ap("- **偏差（硬披露）**：候选 `all_base` / `all_base+hist` 的 host/path 块仍为 Round-1 train-fit 管线，"
        "未做 U 折内 fold-local 重拟合；其 U 读数标注「exploratory_vocab_bias_per_v2.1_4.4」，"
        "不得进入 A 门判定/冻结报告。`struct` 全合规。B3 为历史参照（不计最强基线竞选），其 host 字典固定自 train 清单。")
+    ap("- **U 轨 cluster CI 实现说明**：read2 报告为中间读数，U 的 AUC 整簇 CI 用 AUC-only 快速 bootstrap"
+       "（`_fast_cluster_auc_ci`：复用 `evaluation._prepare_groups/_draw_indices`，抽取序列与 `evaluation(groups=)` "
+       "完全一致，B=2000，seed 20261220；仅跳过其余 9 个指标的逐次重算以节省时间）。最终 read3 用统一 "
+       "`evaluation` B=5000。T2/T1/U 候选−最强基线配对 Δ 全部走 `evaluation.paired_delta`（U 传 `groups=`）。")
+    ap("- **折哈希说明**：`campaign.user_folds` 的 sha256 对唯一 (user, fold) 映射做 canonical hash；"
+       "与 Round1 MODEL_1 的 row-multiset 哈希格式不同，但折分配逐行一致（seed42 已验证 assignment 相同）。")
     ap("")
     ap("## 2. 预注册基线家族 + 候选：T2 / T1（里程碑读数）")
     ap("")
