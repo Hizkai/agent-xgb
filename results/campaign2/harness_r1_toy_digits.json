@@ -1,0 +1,303 @@
+{
+  "harness": "campaign2.harness",
+  "harness_version": "r1",
+  "generated_utc": "2026-12-20T06:49:39+00:00",
+  "dataset": {
+    "name": "toy_digits",
+    "label_col": "label",
+    "n_rows": 1797,
+    "n_classes": 10,
+    "class_counts": {
+      "0": 178,
+      "1": 182,
+      "2": 177,
+      "3": 183,
+      "4": 181,
+      "5": 182,
+      "6": 181,
+      "7": 179,
+      "8": 174,
+      "9": 180
+    },
+    "text_cols": [],
+    "num_cols": [
+      "pixel_0",
+      "pixel_1",
+      "pixel_2",
+      "pixel_3",
+      "pixel_4",
+      "pixel_5",
+      "pixel_6",
+      "pixel_7",
+      "pixel_8",
+      "pixel_9",
+      "pixel_10",
+      "pixel_11",
+      "pixel_12",
+      "pixel_13",
+      "pixel_14",
+      "pixel_15",
+      "pixel_16",
+      "pixel_17",
+      "pixel_18",
+      "pixel_19",
+      "pixel_20",
+      "pixel_21",
+      "pixel_22",
+      "pixel_23",
+      "pixel_24",
+      "pixel_25",
+      "pixel_26",
+      "pixel_27",
+      "pixel_28",
+      "pixel_29",
+      "pixel_30",
+      "pixel_31",
+      "pixel_32",
+      "pixel_33",
+      "pixel_34",
+      "pixel_35",
+      "pixel_36",
+      "pixel_37",
+      "pixel_38",
+      "pixel_39",
+      "pixel_40",
+      "pixel_41",
+      "pixel_42",
+      "pixel_43",
+      "pixel_44",
+      "pixel_45",
+      "pixel_46",
+      "pixel_47",
+      "pixel_48",
+      "pixel_49",
+      "pixel_50",
+      "pixel_51",
+      "pixel_52",
+      "pixel_53",
+      "pixel_54",
+      "pixel_55",
+      "pixel_56",
+      "pixel_57",
+      "pixel_58",
+      "pixel_59",
+      "pixel_60",
+      "pixel_61",
+      "pixel_62",
+      "pixel_63"
+    ],
+    "emb_cols": [],
+    "has_embedding": false,
+    "group_col": null,
+    "time_col": null,
+    "id_col": "id"
+  },
+  "config": {
+    "models": [
+      "majority",
+      "num_lr"
+    ],
+    "split": "stratified",
+    "n_splits": 5,
+    "seed": 42,
+    "metric": "macro_f1",
+    "metrics_version": "v2",
+    "bootstrap_B": 2000,
+    "bootstrap_seed": 20261220,
+    "resample": "row",
+    "reference": "majority",
+    "per_fold": false,
+    "emb_model": null,
+    "model_params": {
+      "majority": {},
+      "num_lr": {
+        "C": 1.0
+      }
+    },
+    "fold_sizes": [
+      {
+        "fold": 0,
+        "n_train": 1437,
+        "n_val": 360
+      },
+      {
+        "fold": 1,
+        "n_train": 1437,
+        "n_val": 360
+      },
+      {
+        "fold": 2,
+        "n_train": 1438,
+        "n_val": 359
+      },
+      {
+        "fold": 3,
+        "n_train": 1438,
+        "n_val": 359
+      },
+      {
+        "fold": 4,
+        "n_train": 1438,
+        "n_val": 359
+      }
+    ]
+  },
+  "n_eval": 1797,
+  "eval_class_counts": {
+    "0": 178,
+    "1": 182,
+    "2": 177,
+    "3": 183,
+    "4": 181,
+    "5": 182,
+    "6": 181,
+    "7": 179,
+    "8": 174,
+    "9": 180
+  },
+  "models": {
+    "majority": {
+      "point": {
+        "metrics_version": "v2",
+        "metric": "macro_f1",
+        "value": 0.031322259484743334,
+        "metrics": {
+          "accuracy": 0.10127991096271564,
+          "f1": 0.031322259484743334
+        },
+        "n": 1797,
+        "n_classes": 10,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "per_class_f1": {
+          "0": 0.0,
+          "1": 0.133086876155268,
+          "2": 0.0,
+          "3": 0.18013571869216533,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0,
+          "7": 0.0,
+          "8": 0.0,
+          "9": 0.0
+        },
+        "support": {
+          "0": 178,
+          "1": 182,
+          "2": 177,
+          "3": 183,
+          "4": 181,
+          "5": 182,
+          "6": 181,
+          "7": 179,
+          "8": 174,
+          "9": 180
+        }
+      },
+      "ci": {
+        "metric": "macro_f1",
+        "value": 0.031322259484743334,
+        "ci_low": 0.02669944743996083,
+        "ci_high": 0.03602248393257826,
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220
+      }
+    },
+    "num_lr": {
+      "point": {
+        "metrics_version": "v2",
+        "metric": "macro_f1",
+        "value": 0.9710589852643012,
+        "metrics": {
+          "accuracy": 0.9710628825820813,
+          "f1": 0.9710589852643012
+        },
+        "n": 1797,
+        "n_classes": 10,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "per_class_f1": {
+          "0": 0.9971988795518207,
+          "1": 0.9539295392953929,
+          "2": 0.9859154929577465,
+          "3": 0.967032967032967,
+          "4": 0.9806094182825484,
+          "5": 0.9558011049723757,
+          "6": 0.9861495844875346,
+          "7": 0.9888268156424581,
+          "8": 0.9371428571428572,
+          "9": 0.957983193277311
+        },
+        "support": {
+          "0": 178,
+          "1": 182,
+          "2": 177,
+          "3": 183,
+          "4": 181,
+          "5": 182,
+          "6": 181,
+          "7": 179,
+          "8": 174,
+          "9": 180
+        }
+      },
+      "ci": {
+        "metric": "macro_f1",
+        "value": 0.9710589852643012,
+        "ci_low": 0.963221242320523,
+        "ci_high": 0.9782382756825156,
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220
+      }
+    }
+  },
+  "comparisons": {
+    "num_lr-majority": {
+      "metrics_version": "v2",
+      "metric": "macro_f1",
+      "delta": 0.9397367257795579,
+      "value_a": 0.9710589852643012,
+      "value_b": 0.031322259484743334,
+      "B": 2000,
+      "n_skipped": 0,
+      "seed": 20261220,
+      "n": 1797,
+      "n_classes": 10,
+      "ci_low": 0.9307676203300564,
+      "ci_high": 0.9484389775634743,
+      "se": 0.004559788630509771,
+      "mde80": 0.012767408165427357,
+      "p_two_sided": 0.0
+    }
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "runtime_seconds": 5.99
+}
