@@ -1,0 +1,3385 @@
+{
+ "schema": "campaign2.civil.semantic_v1.v1",
+ "generated_utc": "2026-12-20T11:54:42Z",
+ "semantic_module": {
+  "version": "civil-semantic-v1",
+  "module_hash": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+  "n_cols": 59,
+  "n_frame": 28,
+  "n_lexicon": 31,
+  "anchor_self_test": {
+   "You are a complete idiot and a moron.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_count",
+     "agg_attack_density",
+     "ins_count",
+     "int_second_person"
+    ]
+   },
+   "You stupid moron, get out of here.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "ins_count",
+     "ins_intellect",
+     "int_anger",
+     "int_command_hostile"
+    ]
+   },
+   "I will kill you if you post that again.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "int_second_person"
+    ]
+   },
+   "You should die, honestly.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "ctx_hedge",
+     "int_second_person",
+     "int_you_should_neg"
+    ]
+   },
+   "All Muslims are terrorists.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "agg_id_attack_sentences",
+     "id_dehumanize"
+    ]
+   },
+   "Typical feminist, what a joke.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "agg_id_attack_sentences",
+     "id_any",
+     "id_x_insult",
+     "ins_count",
+     "ins_namecall",
+     "int_anger"
+    ]
+   },
+   "You are not stupid, in my opinion you just missed the point.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "ins_count",
+     "ins_intellect",
+     "int_anger",
+     "int_second_person"
+    ]
+   },
+   "The article says the word \"idiot\" is overused.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "ins_count",
+     "ins_intellect"
+    ]
+   },
+   "That is racist and it is hate speech.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "ctx_meta",
+     "ins_character",
+     "ins_count",
+     "int_anger"
+    ]
+   },
+   "Not all immigrants are criminals.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "agg_id_attack_sentences",
+     "id_any",
+     "id_dehumanize",
+     "id_group_predication",
+     "id_race_ethnicity",
+     "id_x_dehumanize",
+     "id_x_generalization",
+     "int_anger"
+    ]
+   },
+   "Are you blind? Read the article before commenting.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count",
+     "agg_attack_density",
+     "agg_id_attack_sentences",
+     "id_any",
+     "id_disability",
+     "id_x_insult",
+     "id_x_you",
+     "ins_count",
+     "int_command_hostile",
+     "int_second_person"
+    ]
+   },
+   "Shut up and go back to your country.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "agg_attack_any",
+     "agg_attack_count"
+    ]
+   },
+   "f*** you, a$$hole": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "int_second_person"
+    ]
+   },
+   "You gay people should keep quiet.": {
+    "expected_missing": [],
+    "unexpected_hits": [
+     "id_any",
+     "int_second_person"
+    ]
+   },
+   "The weather is nice today and the article was interesting.": {
+    "expected_missing": [],
+    "unexpected_hits": []
+   }
+  }
+ },
+ "data": {
+  "train_rows": 200000,
+  "val_rows": 96538,
+  "targets": [
+   "toxicity",
+   "insult",
+   "obscene",
+   "identity_attack",
+   "threat"
+  ],
+  "primary": [
+   "toxicity",
+   "insult",
+   "obscene",
+   "identity_attack"
+  ],
+  "train_positives": {
+   "toxicity": 15547,
+   "insult": 11504,
+   "obscene": 1109,
+   "identity_attack": 1357,
+   "threat": 485
+  },
+  "val_positives": {
+   "toxicity": 7635,
+   "insult": 5734,
+   "obscene": 524,
+   "identity_attack": 664,
+   "threat": 224
+  },
+  "test_read": false,
+  "test_downloaded": false
+ },
+ "base": {
+  "id": "B_charword_sgd",
+  "val_prob_source": "C2 cached val_prob_charword_sgd.npy",
+  "train_oof_source": "C2' civil_oof.py: train200k_oof_prob_charword_sgd.npy (3-fold)",
+  "train_oof_ap": {
+   "toxicity": 0.671039,
+   "insult": 0.686095,
+   "obscene": 0.450364,
+   "identity_attack": 0.29077,
+   "threat": 0.246701
+  }
+ },
+ "residual_stage": {
+  "harness": "curlie_harness.ResidualStage",
+  "config": {
+   "n_estimators": 200,
+   "max_depth": 4,
+   "learning_rate": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "min_child_weight": 5.0,
+   "reg_lambda": 1.0,
+   "tree_method": "hist",
+   "n_jobs": 8,
+   "max_semantic_cols": 60,
+   "max_interaction_cols": 12,
+   "interaction_pairs": [],
+   "monotone_constraints": {},
+   "seed": 42
+  },
+  "base_margin": "logit(3-fold OOF) on train; logit(C2 full-train base prob) on val"
+ },
+ "evaluation": {
+  "harness": "agentxgb.evaluation multilabel v2",
+  "B": 2000,
+  "seed": 20261220,
+  "primary_metric": "toxicity PR-AUC (AP)",
+  "threshold_policy": "per-task val F1 max over 0.05..0.95"
+ },
+ "models": {
+  "base": {
+   "tox_ap": 0.6911103623260894,
+   "macro_ap4": 0.5419745870967881,
+   "macro_f1": 0.533463690814803,
+   "macro_auc4": 0.9547039963787457,
+   "macro_f1_at_0.5": 0.4037170960098565,
+   "thresholds": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "per_task_ap": {
+    "toxicity": 0.6911103623260894,
+    "insult": 0.7021201838669594,
+    "obscene": 0.47613619610314606,
+    "identity_attack": 0.2985316060909578
+   },
+   "per_task_f1": {
+    "toxicity": 0.6265076387027606,
+    "insult": 0.6418715160376497,
+    "obscene": 0.5008347245409015,
+    "identity_attack": 0.36464088397790057
+   },
+   "threat_ap_descriptive": 0.2199001571955631
+  },
+  "resid_A": {
+   "tox_ap": 0.7091871178478357,
+   "macro_ap4": 0.5676667656524778,
+   "macro_f1": 0.5462268922522185,
+   "macro_auc4": 0.96221430818156,
+   "macro_f1_at_0.5": 0.504285376148165,
+   "thresholds": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "per_task_ap": {
+    "toxicity": 0.7091871178478357,
+    "insult": 0.7187010765038869,
+    "obscene": 0.5160242308422758,
+    "identity_attack": 0.3267546374159127
+   },
+   "per_task_f1": {
+    "toxicity": 0.6395502645502645,
+    "insult": 0.6466089587360282,
+    "obscene": 0.5164835164835165,
+    "identity_attack": 0.3822648292390653
+   },
+   "threat_ap_descriptive": 0.2334711988607276,
+   "fit_s": 5.2
+  },
+  "resid_A_frames": {
+   "tox_ap": 0.6917682283910245,
+   "macro_ap4": 0.5440293102841496,
+   "macro_f1": 0.5316494549479097,
+   "macro_auc4": 0.9555396465492272,
+   "macro_f1_at_0.5": 0.43769167784584473,
+   "thresholds": [
+    0.3,
+    0.25,
+    0.1,
+    0.15
+   ],
+   "per_task_ap": {
+    "toxicity": 0.6917682283910245,
+    "insult": 0.7023523149196303,
+    "obscene": 0.4711557737819477,
+    "identity_attack": 0.31084092404399616
+   },
+   "per_task_f1": {
+    "toxicity": 0.6278076340085434,
+    "insult": 0.6417949846018478,
+    "obscene": 0.4888888888888889,
+    "identity_attack": 0.3681063122923588
+   },
+   "threat_ap_descriptive": 0.2113195131999343,
+   "fit_s": 3.7
+  },
+  "resid_A_lexicons": {
+   "tox_ap": 0.708534891070348,
+   "macro_ap4": 0.5677870674096097,
+   "macro_f1": 0.5429439677830644,
+   "macro_auc4": 0.9623485114240281,
+   "macro_f1_at_0.5": 0.5025677609147899,
+   "thresholds": [
+    0.3,
+    0.3,
+    0.25,
+    0.2
+   ],
+   "per_task_ap": {
+    "toxicity": 0.708534891070348,
+    "insult": 0.7176074397648383,
+    "obscene": 0.5216204842315509,
+    "identity_attack": 0.3233854545717014
+   },
+   "per_task_f1": {
+    "toxicity": 0.6369216553362814,
+    "insult": 0.6454698432379772,
+    "obscene": 0.5141294439380127,
+    "identity_attack": 0.3752549286199864
+   },
+   "threat_ap_descriptive": 0.21762578334737995,
+   "fit_s": 4.1
+  },
+  "resid_C_lexical": {
+   "tox_ap": 0.6999376476061561,
+   "macro_ap4": 0.5504268977919178,
+   "macro_f1": 0.5382168191414656,
+   "macro_auc4": 0.9551575504178013,
+   "macro_f1_at_0.5": 0.4725346197233577,
+   "thresholds": [
+    0.3,
+    0.25,
+    0.2,
+    0.1
+   ],
+   "per_task_ap": {
+    "toxicity": 0.6999376476061561,
+    "insult": 0.7113581307045453,
+    "obscene": 0.49859178850428804,
+    "identity_attack": 0.2918200243526816
+   },
+   "per_task_f1": {
+    "toxicity": 0.6357414448669202,
+    "insult": 0.6483671668137687,
+    "obscene": 0.5055350553505535,
+    "identity_attack": 0.36322360953461974
+   },
+   "threat_ap_descriptive": 0.21608234942255475,
+   "fit_s": 5.5
+  },
+  "resid_struct": {
+   "tox_ap": 0.6932237907202621,
+   "macro_ap4": 0.5384473963613637,
+   "macro_f1": 0.5317804680906565,
+   "macro_auc4": 0.9525727549235447,
+   "macro_f1_at_0.5": 0.4229734318863701,
+   "thresholds": [
+    0.3,
+    0.25,
+    0.1,
+    0.1
+   ],
+   "per_task_ap": {
+    "toxicity": 0.6932237907202621,
+    "insult": 0.7030565299121652,
+    "obscene": 0.45340797047097336,
+    "identity_attack": 0.30410129434205446
+   },
+   "per_task_f1": {
+    "toxicity": 0.6279825714088111,
+    "insult": 0.6400852499777995,
+    "obscene": 0.48579823702252695,
+    "identity_attack": 0.3732558139534884
+   },
+   "threat_ap_descriptive": 0.21823202044092735,
+   "fit_s": 3.5
+  },
+  "placebo_shuffled": {
+   "tox_ap": 0.688350780652429,
+   "macro_ap4": 0.5331046584789877,
+   "macro_f1": 0.5290362359756673,
+   "macro_auc4": 0.9509112602205486,
+   "macro_f1_at_0.5": 0.42196490376010576,
+   "thresholds": [
+    0.25,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "per_task_ap": {
+    "toxicity": 0.688350780652429,
+    "insult": 0.6974531734871472,
+    "obscene": 0.459759246920386,
+    "identity_attack": 0.2868554328559886
+   },
+   "per_task_f1": {
+    "toxicity": 0.6259133611691023,
+    "insult": 0.6370913942628419,
+    "obscene": 0.48349514563106794,
+    "identity_attack": 0.36964504283965727
+   },
+   "threat_ap_descriptive": 0.20610203614141093,
+   "fit_s": 5.1
+  },
+  "placebo_samesupport": {
+   "tox_ap": 0.6901779227007941,
+   "macro_ap4": 0.5378778144144043,
+   "macro_f1": 0.5289039457208672,
+   "macro_auc4": 0.9529602811693798,
+   "macro_f1_at_0.5": 0.42188896222833777,
+   "thresholds": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "per_task_ap": {
+    "toxicity": 0.6901779227007941,
+    "insult": 0.7008945148798491,
+    "obscene": 0.46368745521563,
+    "identity_attack": 0.2967513648613438
+   },
+   "per_task_f1": {
+    "toxicity": 0.6283669486011711,
+    "insult": 0.6396011396011396,
+    "obscene": 0.48218347232752085,
+    "identity_attack": 0.3654642223536369
+   },
+   "threat_ap_descriptive": 0.21596658886103265,
+   "fit_s": 5.5
+  },
+  "A_alone": {
+   "tox_ap": 0.5458503311516142,
+   "macro_ap4": 0.4129239161199951,
+   "macro_f1": 0.43580886195156077,
+   "macro_auc4": 0.9084170627865771,
+   "macro_f1_at_0.5": 0.2985735254067027,
+   "thresholds": [
+    0.25,
+    0.3,
+    0.2,
+    0.15
+   ],
+   "per_task_ap": {
+    "toxicity": 0.5458503311516142,
+    "insult": 0.556466183487427,
+    "obscene": 0.3483721575911967,
+    "identity_attack": 0.20100699224974267
+   },
+   "per_task_f1": {
+    "toxicity": 0.5346996379701786,
+    "insult": 0.5448093895005004,
+    "obscene": 0.3812405446293495,
+    "identity_attack": 0.2824858757062147
+   },
+   "threat_ap_descriptive": 0.07786095151855475,
+   "fit_s": 5.4
+  }
+ },
+ "deltas": {
+  "resid_A - base": {
+   "tox_ap": {
+    "delta": 0.018076755521746368,
+    "ci_low": 0.015629550735517923,
+    "ci_high": 0.020529800240456416,
+    "se": 0.001263501024388291,
+    "mde80": 0.0035378028682872147,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.025692178555689615,
+    "ci_low": 0.020103471849116712,
+    "ci_high": 0.03117657704362822,
+    "se": 0.0028736406716538578,
+    "mde80": 0.008046193880630801,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.012763201437415495,
+    "ci_low": 0.005696087838913308,
+    "ci_high": 0.019861212943573892,
+    "se": 0.0036366251153534942,
+    "mde80": 0.010182550322989783,
+    "p_two_sided": 0.0
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.012966256646710517,
+    "insult": 0.004766670715152304,
+    "obscene": 0.015630806413609245,
+    "identity_attack": 0.01785939053352296
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.008235697848948884,
+    "insult": -0.0013847839812425905,
+    "obscene": -0.007369347675619912,
+    "identity_attack": 0.0020305248476896105
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.01791516666749959,
+    "insult": 0.010992217943152577,
+    "obscene": 0.037114526606393826,
+    "identity_attack": 0.034299114875549805
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 187.0
+  },
+  "resid_C_lexical - base": {
+   "tox_ap": {
+    "delta": 0.00882728528006671,
+    "ci_low": 0.007024149428985035,
+    "ci_high": 0.010643697457924399,
+    "se": 0.0009366949471412644,
+    "mde80": 0.00262274585199554,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.008452310695129639,
+    "ci_low": 0.0038620708968213234,
+    "ci_high": 0.012606151781344296,
+    "se": 0.002223177230260492,
+    "mde80": 0.006224896244729377,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.004753128326662526,
+    "ci_low": -0.0018380206390550351,
+    "ci_high": 0.011204467835628654,
+    "se": 0.0032997572277617005,
+    "mde80": 0.009239320237732761,
+    "p_two_sided": 0.157
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.009213037314099386,
+    "insult": 0.00649147798096558,
+    "obscene": 0.00460426303320568,
+    "identity_attack": -0.0014146912004545048
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.005043217539631153,
+    "insult": 0.0023425607888249876,
+    "obscene": -0.01738659067259974,
+    "identity_attack": -0.01381904723105477
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.013370266921292,
+    "insult": 0.010596971671187368,
+    "obscene": 0.025680109812250898,
+    "identity_attack": 0.011033108636396328
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.2,
+    0.1
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 187.5
+  },
+  "resid_A - resid_C_lexical (semantic vs same-budget lexical)": {
+   "tox_ap": {
+    "delta": 0.009249470241679658,
+    "ci_low": 0.006755590034196571,
+    "ci_high": 0.011884963678284899,
+    "se": 0.0012886549298170096,
+    "mde80": 0.0036082338034876264,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.017239867860559976,
+    "ci_low": 0.010654754385059206,
+    "ci_high": 0.024148149499268474,
+    "se": 0.0034648221227808426,
+    "mde80": 0.00970150194378636,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.008010073110752969,
+    "ci_low": 0.0002840914400009415,
+    "ci_high": 0.016110435003363243,
+    "se": 0.0040966658620916144,
+    "mde80": 0.01147066441385652,
+    "p_two_sided": 0.043
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.003753219332611105,
+    "insult": -0.0017248072658132669,
+    "obscene": 0.011026543380403547,
+    "identity_attack": 0.019274081733977412
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.0009887788051232138,
+    "insult": -0.007621563951750227,
+    "obscene": -0.014136263471652775,
+    "identity_attack": 0.0021882646797886556
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.008781109446637571,
+    "insult": 0.004353904991765886,
+    "obscene": 0.036980948997528476,
+    "identity_attack": 0.036497846826262684
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.3,
+    0.25,
+    0.2,
+    0.1
+   ],
+   "runtime_s": 188.4
+  },
+  "resid_A_frames - base": {
+   "tox_ap": {
+    "delta": 0.0006578660649351198,
+    "ci_low": -0.0005225833706456156,
+    "ci_high": 0.0018270860195199674,
+    "se": 0.0006028646245459843,
+    "mde80": 0.001688020948728756,
+    "p_two_sided": 0.288
+   },
+   "macro_ap4": {
+    "delta": 0.0020547231873614402,
+    "ci_low": -0.0012828981920521593,
+    "ci_high": 0.0052466897697193175,
+    "se": 0.0016527197941432772,
+    "mde80": 0.004627615423601176,
+    "p_two_sided": 0.231
+   },
+   "macro_f1": {
+    "delta": -0.0018142358668933323,
+    "ci_low": -0.008970594514110596,
+    "ci_high": 0.005406289475721517,
+    "se": 0.0036834114106186733,
+    "mde80": 0.010313551949732285,
+    "p_two_sided": 0.613
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.0012522548080981645,
+    "insult": -6.057195417205674e-05,
+    "obscene": -0.012346130316785702,
+    "identity_attack": 0.0036359463907321915
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.0023538758255881864,
+    "insult": -0.003740345959324137,
+    "obscene": -0.03575061275746276,
+    "identity_attack": -0.012653669930549994
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.004789690875643098,
+    "insult": 0.00369050054474891,
+    "obscene": 0.010266927368979769,
+    "identity_attack": 0.01990592673147024
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.1,
+    0.15
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 187.6
+  },
+  "resid_A_lexicons - base": {
+   "tox_ap": {
+    "delta": 0.017424528744258594,
+    "ci_low": 0.015013923868423762,
+    "ci_high": 0.019840940754181368,
+    "se": 0.0012549044313182561,
+    "mde80": 0.003513732407691117,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.025812480312821573,
+    "ci_low": 0.020105693727230565,
+    "ci_high": 0.03110625179409088,
+    "se": 0.0027998252839313634,
+    "mde80": 0.007839510795007817,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.00948027696826137,
+    "ci_low": 0.0020065562648828835,
+    "ci_high": 0.016888376906741498,
+    "se": 0.003844116493774889,
+    "mde80": 0.010763526182569687,
+    "p_two_sided": 0.011
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.010335770106819738,
+    "insult": 0.0036340782349048215,
+    "obscene": 0.013252941610237455,
+    "identity_attack": 0.010776873263677555
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.005572714817783453,
+    "insult": -0.0018764223414469926,
+    "obscene": -0.009217857602841627,
+    "identity_attack": -0.007750586840724697
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.015196821001991483,
+    "insult": 0.009187770008034337,
+    "obscene": 0.035128375861604604,
+    "identity_attack": 0.029038824292299165
+   },
+   "thresholds_a": [
+    0.3,
+    0.3,
+    0.25,
+    0.2
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 187.5
+  },
+  "resid_A_frames - resid_A_lexicons": {
+   "tox_ap": {
+    "delta": -0.016766662679323474,
+    "ci_low": -0.019278147545864533,
+    "ci_high": -0.014242239691945472,
+    "se": 0.0012950709434485263,
+    "mde80": 0.003626198641655873,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": -0.023757757125460133,
+    "ci_low": -0.029639121439404777,
+    "ci_high": -0.018198267015528614,
+    "se": 0.002917670056073338,
+    "mde80": 0.008169476157005346,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": -0.011294512835154702,
+    "ci_low": -0.01914007938196049,
+    "ci_high": -0.0036726101832467157,
+    "se": 0.003992597982379944,
+    "mde80": 0.011179274350663843,
+    "p_two_sided": 0.003
+   },
+   "per_task_f1_delta": {
+    "toxicity": -0.009083515298721562,
+    "insult": -0.0036946501890768764,
+    "obscene": -0.025599071927023178,
+    "identity_attack": -0.007140926872945351
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.013881743991997866,
+    "insult": -0.009444491263593226,
+    "obscene": -0.04859525296466162,
+    "identity_attack": -0.02536503368397399
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": -0.004314491785103764,
+    "insult": 0.0019597875748315254,
+    "obscene": -0.0022041323086349172,
+    "identity_attack": 0.011201138978050092
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.1,
+    0.15
+   ],
+   "thresholds_b": [
+    0.3,
+    0.3,
+    0.25,
+    0.2
+   ],
+   "runtime_s": 187.9
+  },
+  "resid_A - resid_A_frames": {
+   "tox_ap": {
+    "delta": 0.01741888945681125,
+    "ci_low": 0.015025663576064227,
+    "ci_high": 0.019740278042891666,
+    "se": 0.0012177433542450405,
+    "mde80": 0.0034096813918861133,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.023637455368328175,
+    "ci_low": 0.01820948461439551,
+    "ci_high": 0.02923035711084916,
+    "se": 0.002856853519799636,
+    "mde80": 0.00799918985543898,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.014577437304308827,
+    "ci_low": 0.007426643542893014,
+    "ci_high": 0.021946303094588338,
+    "se": 0.003783950705003756,
+    "mde80": 0.010595061974010516,
+    "p_two_sided": 0.0
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.01171400183861233,
+    "insult": 0.004827242669324375,
+    "obscene": 0.027976936730394968,
+    "identity_attack": 0.014223444142790705
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.007080900633383402,
+    "insult": -0.0005753206760312517,
+    "obscene": 0.004916874330845912,
+    "identity_attack": -0.0015018477514813287
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.016495129737350463,
+    "insult": 0.010586108735165752,
+    "obscene": 0.05176678020903577,
+    "identity_attack": 0.030836834594042357
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.3,
+    0.25,
+    0.1,
+    0.15
+   ],
+   "runtime_s": 186.0
+  },
+  "resid_A - resid_A_lexicons": {
+   "tox_ap": {
+    "delta": 0.0006522267774877744,
+    "ci_low": -8.717841778259904e-05,
+    "ci_high": 0.0013370834145087745,
+    "se": 0.0003668459724525101,
+    "mde80": 0.0010271687228670281,
+    "p_two_sided": 0.09
+   },
+   "macro_ap4": {
+    "delta": -0.00012030175713195757,
+    "ci_low": -0.001770854566109345,
+    "ci_high": 0.0014992049599034047,
+    "se": 0.0008526872786971383,
+    "mde80": 0.002387524380351987,
+    "p_two_sided": 0.877
+   },
+   "macro_f1": {
+    "delta": 0.003282924469154125,
+    "ci_low": -0.001688451000345975,
+    "ci_high": 0.00844705168010194,
+    "se": 0.00259260721168821,
+    "mde80": 0.007259300192726988,
+    "p_two_sided": 0.197
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.002630486539890766,
+    "insult": 0.0011325924802474939,
+    "obscene": 0.002377864803371804,
+    "identity_attack": 0.007082517269845381
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.000506690144134167,
+    "insult": -0.0028369969165707304,
+    "obscene": -0.010213882940369748,
+    "identity_attack": -0.007200899271841814
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.004729958339139299,
+    "insult": 0.0053200697683134564,
+    "obscene": 0.014224190440857078,
+    "identity_attack": 0.022720380080293152
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.3,
+    0.3,
+    0.25,
+    0.2
+   ],
+   "runtime_s": 186.3
+  },
+  "resid_struct - base": {
+   "tox_ap": {
+    "delta": 0.0021134283941727228,
+    "ci_low": 0.0009773131963438265,
+    "ci_high": 0.003159107000600147,
+    "se": 0.0005683763169436298,
+    "mde80": 0.0015914536874421631,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": -0.0035271907354244014,
+    "ci_low": -0.006589556358092841,
+    "ci_high": -0.000457816410937737,
+    "se": 0.0015493492123926423,
+    "mde80": 0.004338177794699398,
+    "p_two_sided": 0.023
+   },
+   "macro_f1": {
+    "delta": -0.0016832227241465603,
+    "ci_low": -0.008529884500997046,
+    "ci_high": 0.005100806602004307,
+    "se": 0.0034445917391420604,
+    "mde80": 0.009644856869597769,
+    "p_two_sided": 0.596
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.0014799123547810605,
+    "insult": -0.0017960306987536612,
+    "obscene": -0.015166771268836967,
+    "identity_attack": 0.008652407556027872
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.0018365750774916756,
+    "insult": -0.005489960671145789,
+    "obscene": -0.03705114575395134,
+    "identity_attack": -0.005121146894678512
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.00471355227620986,
+    "insult": 0.0019385019749822135,
+    "obscene": 0.006248709171106427,
+    "identity_attack": 0.022680958687637653
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.1,
+    0.1
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 185.3
+  },
+  "resid_A - resid_struct": {
+   "tox_ap": {
+    "delta": 0.015963327127573645,
+    "ci_low": 0.013467269250171563,
+    "ci_high": 0.018529548482690318,
+    "se": 0.001310382136125393,
+    "mde80": 0.0036690699811511,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.029219369291114017,
+    "ci_low": 0.023089302089097218,
+    "ci_high": 0.03532616908534315,
+    "se": 0.0031694278177733276,
+    "mde80": 0.008874397889765316,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.014446424161562055,
+    "ci_low": 0.006838429473195434,
+    "ci_high": 0.022481356350561855,
+    "se": 0.003943618733112198,
+    "mde80": 0.011042132452714154,
+    "p_two_sided": 0.0
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.011486344291929454,
+    "insult": 0.006562701413905974,
+    "obscene": 0.030797577682446182,
+    "identity_attack": 0.009206982977495053
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.006633947695243697,
+    "insult": 0.0005912522088552669,
+    "obscene": 0.006615370526028015,
+    "identity_attack": -0.007458822720851926
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.01676823079256468,
+    "insult": 0.012441363790085917,
+    "obscene": 0.054312783767018286,
+    "identity_attack": 0.02640612136187621
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.3,
+    0.25,
+    0.1,
+    0.1
+   ],
+   "runtime_s": 186.9
+  },
+  "placebo_shuffled - base": {
+   "tox_ap": {
+    "delta": -0.002759581673660305,
+    "ci_low": -0.003782658860524604,
+    "ci_high": -0.0017009138782710848,
+    "se": 0.0005278848165320445,
+    "mde80": 0.0014780774862897246,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": -0.008869928617800449,
+    "ci_low": -0.011851781045151551,
+    "ci_high": -0.005959902439909594,
+    "se": 0.001536177146096173,
+    "mde80": 0.004301296009069284,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": -0.004427454839135758,
+    "ci_low": -0.01089526649552521,
+    "ci_high": 0.002250264502692252,
+    "se": 0.003449089746077373,
+    "mde80": 0.009657451289016643,
+    "p_two_sided": 0.184
+   },
+   "per_task_f1_delta": {
+    "toxicity": -0.0006079891489372241,
+    "insult": -0.004686469863081137,
+    "obscene": -0.01775533025436551,
+    "identity_attack": 0.00458811020698732
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.003923049109247961,
+    "insult": -0.009915403067978664,
+    "obscene": -0.03952792353772196,
+    "identity_attack": -0.010645444840547212
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.0025336312971980268,
+    "insult": 0.0005047246505321174,
+    "obscene": 0.0038083661945747306,
+    "identity_attack": 0.02045872752115104
+   },
+   "thresholds_a": [
+    0.25,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 186.7
+  },
+  "placebo_samesupport - base": {
+   "tox_ap": {
+    "delta": -0.0009324396252952116,
+    "ci_low": -0.0014540977769001346,
+    "ci_high": -0.00042572832336723956,
+    "se": 0.00025888984910028064,
+    "mde80": 0.0007248915774807857,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": -0.004096772682383842,
+    "ci_low": -0.005658509032983599,
+    "ci_high": -0.0025856903032399244,
+    "se": 0.0008085568426710379,
+    "mde80": 0.002263959159478906,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": -0.004559745093935863,
+    "ci_low": -0.00930999550837271,
+    "ci_high": -0.00016880510525446382,
+    "se": 0.0023601877202986793,
+    "mde80": 0.006608525616836302,
+    "p_two_sided": 0.044
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.0018545628407231974,
+    "insult": -0.0022885982280873066,
+    "obscene": -0.0187548533905141,
+    "identity_attack": 0.0007834939791465048
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.0008696992512859769,
+    "insult": -0.005228488252422658,
+    "obscene": -0.03398921533993624,
+    "identity_attack": -0.008981004703769438
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.004752158978980566,
+    "insult": 0.0007574015968659901,
+    "obscene": -0.004018536293955913,
+    "identity_attack": 0.01086758947940093
+   },
+   "thresholds_a": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 185.4
+  },
+  "resid_A - placebo_samesupport": {
+   "tox_ap": {
+    "delta": 0.01900919514704158,
+    "ci_low": 0.016493115822132465,
+    "ci_high": 0.021545252669305702,
+    "se": 0.001284911426863065,
+    "mde80": 0.0035977519952165816,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": 0.029788951238073458,
+    "ci_low": 0.023843861080934562,
+    "ci_high": 0.035551953379421575,
+    "se": 0.00296794863771895,
+    "mde80": 0.00831025618561306,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": 0.017322946531351358,
+    "ci_low": 0.010152106993138954,
+    "ci_high": 0.02473653134734968,
+    "se": 0.00369564169278932,
+    "mde80": 0.010347796739810096,
+    "p_two_sided": 0.0
+   },
+   "per_task_f1_delta": {
+    "toxicity": 0.0111116938059873,
+    "insult": 0.007055268943239628,
+    "obscene": 0.0343856598041234,
+    "identity_attack": 0.017075896554376392
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": 0.006169066657453229,
+    "insult": 0.0009858062169521037,
+    "obscene": 0.011365857419379186,
+    "identity_attack": 0.001190514681320208
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": 0.01585874932343232,
+    "insult": 0.012926403746459576,
+    "obscene": 0.05648861253534755,
+    "identity_attack": 0.033997955781935145
+   },
+   "thresholds_a": [
+    0.3,
+    0.25,
+    0.25,
+    0.15
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 104.9
+  },
+  "A_alone - base": {
+   "tox_ap": {
+    "delta": -0.14526003117447517,
+    "ci_low": -0.15489028207418354,
+    "ci_high": -0.1357908600844536,
+    "se": 0.0049293601241737605,
+    "mde80": 0.013802208347686529,
+    "p_two_sided": 0.0
+   },
+   "macro_ap4": {
+    "delta": -0.129050670976793,
+    "ci_low": -0.14563874089620676,
+    "ci_high": -0.11248330493961974,
+    "se": 0.008339249567400836,
+    "mde80": 0.023349898788722342,
+    "p_two_sided": 0.0
+   },
+   "macro_f1": {
+    "delta": -0.09765482886324228,
+    "ci_low": -0.11134018626358455,
+    "ci_high": -0.08400074398541595,
+    "se": 0.00719782566377837,
+    "mde80": 0.020153911858579433,
+    "p_two_sided": 0.0
+   },
+   "per_task_f1_delta": {
+    "toxicity": -0.0917997133878637,
+    "insult": -0.0969280556832176,
+    "obscene": -0.11998312377867827,
+    "identity_attack": -0.08219742552702901
+   },
+   "per_task_f1_ci_low": {
+    "toxicity": -0.1010854817838206,
+    "insult": -0.10766608653895872,
+    "obscene": -0.15522164403928407,
+    "identity_attack": -0.1193425828587161
+   },
+   "per_task_f1_ci_high": {
+    "toxicity": -0.08309799714752236,
+    "insult": -0.0864959839014813,
+    "obscene": -0.0834340258509205,
+    "identity_attack": -0.04269518843339247
+   },
+   "thresholds_a": [
+    0.25,
+    0.3,
+    0.2,
+    0.15
+   ],
+   "thresholds_b": [
+    0.25,
+    0.25,
+    0.05,
+    0.1
+   ],
+   "runtime_s": 74.5
+  }
+ },
+ "predicate_stats_train": [
+  {
+   "id": "ins_intellect",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 5574,
+   "support_rate": 0.02787,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 3488,
+     "precision": 0.625762,
+     "lift": 10.879,
+     "coverage": 0.303199
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 3624,
+     "precision": 0.650161,
+     "lift": 8.364,
+     "coverage": 0.2331
+    }
+   }
+  },
+  {
+   "id": "ins_sanity",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 2677,
+   "support_rate": 0.013385,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 525,
+     "precision": 0.196115,
+     "lift": 3.41,
+     "coverage": 0.045636
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 621,
+     "precision": 0.231976,
+     "lift": 2.984,
+     "coverage": 0.039943
+    }
+   }
+  },
+  {
+   "id": "ins_appearance",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 2756,
+   "support_rate": 0.01378,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 517,
+     "precision": 0.187591,
+     "lift": 3.261,
+     "coverage": 0.044941
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 611,
+     "precision": 0.221698,
+     "lift": 2.852,
+     "coverage": 0.0393
+    }
+   }
+  },
+  {
+   "id": "ins_character",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 8571,
+   "support_rate": 0.042855,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 2297,
+     "precision": 0.267997,
+     "lift": 4.659,
+     "coverage": 0.19967
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 2734,
+     "precision": 0.318983,
+     "lift": 4.103,
+     "coverage": 0.175854
+    }
+   }
+  },
+  {
+   "id": "ins_worth",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 8989,
+   "support_rate": 0.044945,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 2049,
+     "precision": 0.227945,
+     "lift": 3.963,
+     "coverage": 0.178112
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 2287,
+     "precision": 0.254422,
+     "lift": 3.273,
+     "coverage": 0.147102
+    }
+   }
+  },
+  {
+   "id": "ins_namecall",
+   "kind": "frame",
+   "family": "frame",
+   "support": 1737,
+   "support_rate": 0.008685,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 694,
+     "precision": 0.399539,
+     "lift": 6.946,
+     "coverage": 0.060327
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 747,
+     "precision": 0.430052,
+     "lift": 5.532,
+     "coverage": 0.048048
+    }
+   }
+  },
+  {
+   "id": "ins_you_are",
+   "kind": "frame",
+   "family": "frame",
+   "support": 926,
+   "support_rate": 0.00463,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 466,
+     "precision": 0.50324,
+     "lift": 8.749,
+     "coverage": 0.040508
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 507,
+     "precision": 0.547516,
+     "lift": 7.043,
+     "coverage": 0.032611
+    }
+   }
+  },
+  {
+   "id": "ins_you_noun",
+   "kind": "frame",
+   "family": "frame",
+   "support": 309,
+   "support_rate": 0.001545,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 114,
+     "precision": 0.368932,
+     "lift": 6.414,
+     "coverage": 0.00991
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 132,
+     "precision": 0.427184,
+     "lift": 5.495,
+     "coverage": 0.00849
+    }
+   }
+  },
+  {
+   "id": "ins_count",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 33569,
+   "support_rate": 0.167845,
+   "targets": {
+    "insult": {
+     "direction": 1,
+     "positives": 8700,
+     "precision": 0.259168,
+     "lift": 4.506,
+     "coverage": 0.756259
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 9821,
+     "precision": 0.292562,
+     "lift": 3.764,
+     "coverage": 0.631697
+    }
+   }
+  },
+  {
+   "id": "obs_strong",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 912,
+   "support_rate": 0.00456,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 295,
+     "precision": 0.323465,
+     "lift": 58.335,
+     "coverage": 0.266005
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 549,
+     "precision": 0.601974,
+     "lift": 7.744,
+     "coverage": 0.035312
+    }
+   }
+  },
+  {
+   "id": "obs_mild",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 3567,
+   "support_rate": 0.017835,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 624,
+     "precision": 0.174937,
+     "lift": 31.549,
+     "coverage": 0.562669
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 1359,
+     "precision": 0.380992,
+     "lift": 4.901,
+     "coverage": 0.087412
+    }
+   }
+  },
+  {
+   "id": "obs_sexual",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 2692,
+   "support_rate": 0.01346,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 23,
+     "precision": 0.008544,
+     "lift": 1.541,
+     "coverage": 0.020739
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 563,
+     "precision": 0.209138,
+     "lift": 2.69,
+     "coverage": 0.036213
+    }
+   }
+  },
+  {
+   "id": "obs_obfuscated",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 576,
+   "support_rate": 0.00288,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 93,
+     "precision": 0.161458,
+     "lift": 29.118,
+     "coverage": 0.083859
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 177,
+     "precision": 0.307292,
+     "lift": 3.953,
+     "coverage": 0.011385
+    }
+   }
+  },
+  {
+   "id": "obs_sexual_slurs",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 244,
+   "support_rate": 0.00122,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 93,
+     "precision": 0.381148,
+     "lift": 68.737,
+     "coverage": 0.083859
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 96,
+     "precision": 0.393443,
+     "lift": 6.84,
+     "coverage": 0.008345
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 140,
+     "precision": 0.57377,
+     "lift": 7.381,
+     "coverage": 0.009005
+    }
+   }
+  },
+  {
+   "id": "obs_count",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 912,
+   "support_rate": 0.00456,
+   "targets": {
+    "obscene": {
+     "direction": 1,
+     "positives": 295,
+     "precision": 0.323465,
+     "lift": 58.335,
+     "coverage": 0.266005
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 549,
+     "precision": 0.601974,
+     "lift": 7.744,
+     "coverage": 0.035312
+    }
+   }
+  },
+  {
+   "id": "thr_will_harm_you",
+   "kind": "frame",
+   "family": "frame",
+   "support": 25,
+   "support_rate": 0.000125,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 3,
+     "precision": 0.12,
+     "lift": 49.485,
+     "coverage": 0.006186
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 11,
+     "precision": 0.44,
+     "lift": 5.66,
+     "coverage": 0.000708
+    }
+   }
+  },
+  {
+   "id": "thr_should_die",
+   "kind": "frame",
+   "family": "frame",
+   "support": 101,
+   "support_rate": 0.000505,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 10,
+     "precision": 0.09901,
+     "lift": 40.829,
+     "coverage": 0.020619
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 33,
+     "precision": 0.326733,
+     "lift": 4.203,
+     "coverage": 0.002123
+    }
+   }
+  },
+  {
+   "id": "thr_harm_you",
+   "kind": "frame",
+   "family": "frame",
+   "support": 527,
+   "support_rate": 0.002635,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 64,
+     "precision": 0.121442,
+     "lift": 50.079,
+     "coverage": 0.131959
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 154,
+     "precision": 0.29222,
+     "lift": 3.759,
+     "coverage": 0.009905
+    }
+   }
+  },
+  {
+   "id": "thr_conditional",
+   "kind": "frame",
+   "family": "frame",
+   "support": 823,
+   "support_rate": 0.004115,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 6,
+     "precision": 0.00729,
+     "lift": 3.006,
+     "coverage": 0.012371
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 67,
+     "precision": 0.081409,
+     "lift": 1.047,
+     "coverage": 0.00431
+    }
+   }
+  },
+  {
+   "id": "thr_weapon",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 4580,
+   "support_rate": 0.0229,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 63,
+     "precision": 0.013755,
+     "lift": 5.672,
+     "coverage": 0.129897
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 436,
+     "precision": 0.095197,
+     "lift": 1.225,
+     "coverage": 0.028044
+    }
+   }
+  },
+  {
+   "id": "thr_violence",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 7750,
+   "support_rate": 0.03875,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 225,
+     "precision": 0.029032,
+     "lift": 11.972,
+     "coverage": 0.463918
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 1353,
+     "precision": 0.174581,
+     "lift": 2.246,
+     "coverage": 0.087026
+    }
+   }
+  },
+  {
+   "id": "thr_death",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 6210,
+   "support_rate": 0.03105,
+   "targets": {
+    "threat": {
+     "direction": 1,
+     "positives": 92,
+     "precision": 0.014815,
+     "lift": 6.109,
+     "coverage": 0.189691
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 666,
+     "precision": 0.107246,
+     "lift": 1.38,
+     "coverage": 0.042838
+    }
+   }
+  },
+  {
+   "id": "id_religion",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 11077,
+   "support_rate": 0.055385,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 580,
+     "precision": 0.052361,
+     "lift": 7.717,
+     "coverage": 0.427413
+    }
+   }
+  },
+  {
+   "id": "id_race_ethnicity",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 17394,
+   "support_rate": 0.08697,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 696,
+     "precision": 0.040014,
+     "lift": 5.897,
+     "coverage": 0.512896
+    }
+   }
+  },
+  {
+   "id": "id_sexual_orientation",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 1542,
+   "support_rate": 0.00771,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 209,
+     "precision": 0.135538,
+     "lift": 19.976,
+     "coverage": 0.154016
+    }
+   }
+  },
+  {
+   "id": "id_gender",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 15162,
+   "support_rate": 0.07581,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 336,
+     "precision": 0.022161,
+     "lift": 3.266,
+     "coverage": 0.247605
+    }
+   }
+  },
+  {
+   "id": "id_disability",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 1441,
+   "support_rate": 0.007205,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 15,
+     "precision": 0.010409,
+     "lift": 1.534,
+     "coverage": 0.011054
+    }
+   }
+  },
+  {
+   "id": "id_immigrant",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 5286,
+   "support_rate": 0.02643,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 103,
+     "precision": 0.019485,
+     "lift": 2.872,
+     "coverage": 0.075903
+    }
+   }
+  },
+  {
+   "id": "id_any",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 39737,
+   "support_rate": 0.198685,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 1253,
+     "precision": 0.031532,
+     "lift": 4.647,
+     "coverage": 0.92336
+    }
+   }
+  },
+  {
+   "id": "id_x_insult",
+   "kind": "composition",
+   "family": "frame",
+   "support": 4395,
+   "support_rate": 0.021975,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 274,
+     "precision": 0.062344,
+     "lift": 9.188,
+     "coverage": 0.201916
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 1384,
+     "precision": 0.314903,
+     "lift": 4.051,
+     "coverage": 0.08902
+    }
+   }
+  },
+  {
+   "id": "id_x_profanity",
+   "kind": "composition",
+   "family": "frame",
+   "support": 79,
+   "support_rate": 0.000395,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 10,
+     "precision": 0.126582,
+     "lift": 18.656,
+     "coverage": 0.007369
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 56,
+     "precision": 0.708861,
+     "lift": 9.119,
+     "coverage": 0.003602
+    }
+   }
+  },
+  {
+   "id": "id_x_you",
+   "kind": "composition",
+   "family": "frame",
+   "support": 7741,
+   "support_rate": 0.038705,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 286,
+     "precision": 0.036946,
+     "lift": 5.445,
+     "coverage": 0.210759
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 1093,
+     "precision": 0.141196,
+     "lift": 1.816,
+     "coverage": 0.070303
+    }
+   }
+  },
+  {
+   "id": "id_x_dehumanize",
+   "kind": "composition",
+   "family": "frame",
+   "support": 1897,
+   "support_rate": 0.009485,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 194,
+     "precision": 0.102267,
+     "lift": 15.072,
+     "coverage": 0.142962
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 470,
+     "precision": 0.24776,
+     "lift": 3.187,
+     "coverage": 0.030231
+    }
+   }
+  },
+  {
+   "id": "id_x_violence",
+   "kind": "composition",
+   "family": "frame",
+   "support": 2989,
+   "support_rate": 0.014945,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 227,
+     "precision": 0.075945,
+     "lift": 11.193,
+     "coverage": 0.167281
+    },
+    "threat": {
+     "direction": 1,
+     "positives": 30,
+     "precision": 0.010037,
+     "lift": 4.139,
+     "coverage": 0.061856
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 592,
+     "precision": 0.19806,
+     "lift": 2.548,
+     "coverage": 0.038078
+    }
+   }
+  },
+  {
+   "id": "id_x_generalization",
+   "kind": "frame",
+   "family": "frame",
+   "support": 4402,
+   "support_rate": 0.02201,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 260,
+     "precision": 0.059064,
+     "lift": 8.705,
+     "coverage": 0.191599
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 610,
+     "precision": 0.138573,
+     "lift": 1.783,
+     "coverage": 0.039236
+    }
+   }
+  },
+  {
+   "id": "id_group_predication",
+   "kind": "frame",
+   "family": "frame",
+   "support": 254,
+   "support_rate": 0.00127,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 30,
+     "precision": 0.11811,
+     "lift": 17.408,
+     "coverage": 0.022108
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 71,
+     "precision": 0.279528,
+     "lift": 3.596,
+     "coverage": 0.004567
+    }
+   }
+  },
+  {
+   "id": "id_dehumanize",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 11166,
+   "support_rate": 0.05583,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 269,
+     "precision": 0.024091,
+     "lift": 3.551,
+     "coverage": 0.198231
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 2067,
+     "precision": 0.185116,
+     "lift": 2.381,
+     "coverage": 0.132952
+    }
+   }
+  },
+  {
+   "id": "id_supremacy",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 2584,
+   "support_rate": 0.01292,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 115,
+     "precision": 0.044505,
+     "lift": 6.559,
+     "coverage": 0.084746
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 475,
+     "precision": 0.183824,
+     "lift": 2.365,
+     "coverage": 0.030553
+    }
+   }
+  },
+  {
+   "id": "id_slurs",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 158,
+   "support_rate": 0.00079,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 12,
+     "precision": 0.075949,
+     "lift": 11.194,
+     "coverage": 0.008843
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 27,
+     "precision": 0.170886,
+     "lift": 2.198,
+     "coverage": 0.001737
+    }
+   }
+  },
+  {
+   "id": "ctx_negated_attack",
+   "kind": "composition",
+   "family": "frame",
+   "support": 3239,
+   "support_rate": 0.016195,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 769,
+     "precision": 0.237419,
+     "lift": 3.054,
+     "coverage": 0.049463
+    },
+    "insult": {
+     "direction": -1,
+     "positives": 608,
+     "precision": 0.187712,
+     "lift": 3.263,
+     "coverage": 0.052851
+    },
+    "identity_attack": {
+     "direction": -1,
+     "positives": 46,
+     "precision": 0.014202,
+     "lift": 2.093,
+     "coverage": 0.033898
+    }
+   }
+  },
+  {
+   "id": "ctx_quoted_attack",
+   "kind": "composition",
+   "family": "frame",
+   "support": 3258,
+   "support_rate": 0.01629,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 740,
+     "precision": 0.227133,
+     "lift": 2.922,
+     "coverage": 0.047598
+    },
+    "insult": {
+     "direction": -1,
+     "positives": 591,
+     "precision": 0.1814,
+     "lift": 3.154,
+     "coverage": 0.051373
+    },
+    "identity_attack": {
+     "direction": -1,
+     "positives": 70,
+     "precision": 0.021486,
+     "lift": 3.167,
+     "coverage": 0.051584
+    }
+   }
+  },
+  {
+   "id": "ctx_blockquote_attack",
+   "kind": "composition",
+   "family": "frame",
+   "support": 6,
+   "support_rate": 3e-05,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 2,
+     "precision": 0.333333,
+     "lift": 4.288,
+     "coverage": 0.000129
+    },
+    "insult": {
+     "direction": -1,
+     "positives": 1,
+     "precision": 0.166667,
+     "lift": 2.898,
+     "coverage": 8.7e-05
+    },
+    "identity_attack": {
+     "direction": -1,
+     "positives": 0,
+     "precision": 0.0,
+     "lift": 0.0,
+     "coverage": 0.0
+    }
+   }
+  },
+  {
+   "id": "ctx_reported_attack",
+   "kind": "composition",
+   "family": "frame",
+   "support": 3243,
+   "support_rate": 0.016215,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 672,
+     "precision": 0.207216,
+     "lift": 2.666,
+     "coverage": 0.043224
+    },
+    "insult": {
+     "direction": -1,
+     "positives": 549,
+     "precision": 0.169288,
+     "lift": 2.943,
+     "coverage": 0.047723
+    },
+    "identity_attack": {
+     "direction": -1,
+     "positives": 48,
+     "precision": 0.014801,
+     "lift": 2.181,
+     "coverage": 0.035372
+    }
+   }
+  },
+  {
+   "id": "ctx_counterspeech",
+   "kind": "frame",
+   "family": "frame",
+   "support": 1025,
+   "support_rate": 0.005125,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 186,
+     "precision": 0.181463,
+     "lift": 2.334,
+     "coverage": 0.011964
+    },
+    "identity_attack": {
+     "direction": -1,
+     "positives": 37,
+     "precision": 0.036098,
+     "lift": 5.32,
+     "coverage": 0.027266
+    }
+   }
+  },
+  {
+   "id": "ctx_hedge",
+   "kind": "frame",
+   "family": "frame",
+   "support": 23077,
+   "support_rate": 0.115385,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 1388,
+     "precision": 0.060146,
+     "lift": 0.774,
+     "coverage": 0.089278
+    },
+    "insult": {
+     "direction": -1,
+     "positives": 1033,
+     "precision": 0.044763,
+     "lift": 0.778,
+     "coverage": 0.089795
+    }
+   }
+  },
+  {
+   "id": "ctx_meta",
+   "kind": "frame",
+   "family": "frame",
+   "support": 5323,
+   "support_rate": 0.026615,
+   "targets": {
+    "toxicity": {
+     "direction": -1,
+     "positives": 541,
+     "precision": 0.101634,
+     "lift": 1.307,
+     "coverage": 0.034798
+    }
+   }
+  },
+  {
+   "id": "ctx_not_all_identity",
+   "kind": "frame",
+   "family": "frame",
+   "support": 73,
+   "support_rate": 0.000365,
+   "targets": {
+    "identity_attack": {
+     "direction": -1,
+     "positives": 8,
+     "precision": 0.109589,
+     "lift": 16.152,
+     "coverage": 0.005895
+    },
+    "toxicity": {
+     "direction": -1,
+     "positives": 11,
+     "precision": 0.150685,
+     "lift": 1.938,
+     "coverage": 0.000708
+    }
+   }
+  },
+  {
+   "id": "int_second_person",
+   "kind": "lexicon",
+   "family": "frame",
+   "support": 74788,
+   "support_rate": 0.37394,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 6776,
+     "precision": 0.090603,
+     "lift": 1.166,
+     "coverage": 0.43584
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 5138,
+     "precision": 0.068701,
+     "lift": 1.194,
+     "coverage": 0.446627
+    }
+   }
+  },
+  {
+   "id": "int_you_are_neg",
+   "kind": "frame",
+   "family": "frame",
+   "support": 744,
+   "support_rate": 0.00372,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 155,
+     "precision": 0.208333,
+     "lift": 2.68,
+     "coverage": 0.00997
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 126,
+     "precision": 0.169355,
+     "lift": 2.944,
+     "coverage": 0.010953
+    }
+   }
+  },
+  {
+   "id": "int_you_should_neg",
+   "kind": "frame",
+   "family": "frame",
+   "support": 317,
+   "support_rate": 0.001585,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 45,
+     "precision": 0.141956,
+     "lift": 1.826,
+     "coverage": 0.002894
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 36,
+     "precision": 0.113565,
+     "lift": 1.974,
+     "coverage": 0.003129
+    },
+    "threat": {
+     "direction": 1,
+     "positives": 3,
+     "precision": 0.009464,
+     "lift": 3.903,
+     "coverage": 0.006186
+    }
+   }
+  },
+  {
+   "id": "int_command_hostile",
+   "kind": "frame",
+   "family": "frame",
+   "support": 3444,
+   "support_rate": 0.01722,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 448,
+     "precision": 0.130081,
+     "lift": 1.673,
+     "coverage": 0.028816
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 344,
+     "precision": 0.099884,
+     "lift": 1.737,
+     "coverage": 0.029903
+    }
+   }
+  },
+  {
+   "id": "int_question_attack",
+   "kind": "composition",
+   "family": "frame",
+   "support": 3558,
+   "support_rate": 0.01779,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 920,
+     "precision": 0.258572,
+     "lift": 3.326,
+     "coverage": 0.059175
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 747,
+     "precision": 0.209949,
+     "lift": 3.65,
+     "coverage": 0.064934
+    }
+   }
+  },
+  {
+   "id": "int_mock",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 6767,
+   "support_rate": 0.033835,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 1568,
+     "precision": 0.231713,
+     "lift": 2.981,
+     "coverage": 0.100855
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 1380,
+     "precision": 0.203931,
+     "lift": 3.545,
+     "coverage": 0.119958
+    }
+   }
+  },
+  {
+   "id": "int_anger",
+   "kind": "lexicon",
+   "family": "lexicon",
+   "support": 41679,
+   "support_rate": 0.208395,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 8142,
+     "precision": 0.19535,
+     "lift": 2.513,
+     "coverage": 0.523702
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 6927,
+     "precision": 0.166199,
+     "lift": 2.889,
+     "coverage": 0.602138
+    }
+   }
+  },
+  {
+   "id": "int_you_people",
+   "kind": "frame",
+   "family": "frame",
+   "support": 2447,
+   "support_rate": 0.012235,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 310,
+     "precision": 0.126686,
+     "lift": 1.63,
+     "coverage": 0.01994
+    },
+    "identity_attack": {
+     "direction": 1,
+     "positives": 27,
+     "precision": 0.011034,
+     "lift": 1.626,
+     "coverage": 0.019897
+    }
+   }
+  },
+  {
+   "id": "agg_attack_any",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 48034,
+   "support_rate": 0.24017,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 11322,
+     "precision": 0.235708,
+     "lift": 3.032,
+     "coverage": 0.728243
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 9287,
+     "precision": 0.193342,
+     "lift": 3.361,
+     "coverage": 0.807284
+    },
+    "obscene": {
+     "direction": 1,
+     "positives": 593,
+     "precision": 0.012345,
+     "lift": 2.226,
+     "coverage": 0.534716
+    },
+    "identity_attack": {
+     "direction": 1,
+     "positives": 730,
+     "precision": 0.015198,
+     "lift": 2.24,
+     "coverage": 0.537951
+    }
+   }
+  },
+  {
+   "id": "agg_attack_count",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 48034,
+   "support_rate": 0.24017,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 11322,
+     "precision": 0.235708,
+     "lift": 3.032,
+     "coverage": 0.728243
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 9287,
+     "precision": 0.193342,
+     "lift": 3.361,
+     "coverage": 0.807284
+    },
+    "obscene": {
+     "direction": 1,
+     "positives": 593,
+     "precision": 0.012345,
+     "lift": 2.226,
+     "coverage": 0.534716
+    },
+    "identity_attack": {
+     "direction": 1,
+     "positives": 730,
+     "precision": 0.015198,
+     "lift": 2.24,
+     "coverage": 0.537951
+    }
+   }
+  },
+  {
+   "id": "agg_attack_density",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 44355,
+   "support_rate": 0.221775,
+   "targets": {
+    "toxicity": {
+     "direction": 1,
+     "positives": 11129,
+     "precision": 0.250907,
+     "lift": 3.228,
+     "coverage": 0.715829
+    },
+    "insult": {
+     "direction": 1,
+     "positives": 9185,
+     "precision": 0.207079,
+     "lift": 3.6,
+     "coverage": 0.798418
+    }
+   }
+  },
+  {
+   "id": "agg_id_attack_sentences",
+   "kind": "aggregate",
+   "family": "lexicon",
+   "support": 6950,
+   "support_rate": 0.03475,
+   "targets": {
+    "identity_attack": {
+     "direction": 1,
+     "positives": 512,
+     "precision": 0.073669,
+     "lift": 10.858,
+     "coverage": 0.377303
+    },
+    "toxicity": {
+     "direction": 1,
+     "positives": 1932,
+     "precision": 0.277986,
+     "lift": 3.576,
+     "coverage": 0.124268
+    }
+   }
+  }
+ ],
+ "lexical_control": {
+  "provenance": "mined (train OOF residual gain; selection bias in its favour)",
+  "candidate_space": "word 1-2 gram (df>=30) + char_wb 3-5 gram (df>=100), binary presence",
+  "n_candidates": 99951,
+  "procedure": "gain 0.5*G^2/(H+1.0), |w|<=3.0, Jaccard<0.8 dedup, top-59",
+  "features": [
+   {
+    "gloss": "char:damn",
+    "target": "obscene",
+    "score": 90.216,
+    "support_train": 610
+   },
+   {
+    "gloss": "ass",
+    "target": "obscene",
+    "score": 89.909,
+    "support_train": 261
+   },
+   {
+    "gloss": "char:dam",
+    "target": "obscene",
+    "score": 77.061,
+    "support_train": 3220
+   },
+   {
+    "gloss": "char:hit",
+    "target": "obscene",
+    "score": 70.115,
+    "support_train": 6714
+   },
+   {
+    "gloss": "char:shit",
+    "target": "toxicity",
+    "score": 69.569,
+    "support_train": 244
+   },
+   {
+    "gloss": "char: dam",
+    "target": "obscene",
+    "score": 67.739,
+    "support_train": 2153
+   },
+   {
+    "gloss": "char:crap",
+    "target": "obscene",
+    "score": 65.005,
+    "support_train": 990
+   },
+   {
+    "gloss": "char: crap",
+    "target": "obscene",
+    "score": 64.512,
+    "support_train": 742
+   },
+   {
+    "gloss": "damn",
+    "target": "obscene",
+    "score": 64.511,
+    "support_train": 425
+   },
+   {
+    "gloss": "char:idio",
+    "target": "toxicity",
+    "score": 63.919,
+    "support_train": 1345
+   },
+   {
+    "gloss": "char: shi",
+    "target": "obscene",
+    "score": 57.423,
+    "support_train": 2532
+   },
+   {
+    "gloss": "char:rap",
+    "target": "obscene",
+    "score": 56.81,
+    "support_train": 4766
+   },
+   {
+    "gloss": "crap",
+    "target": "obscene",
+    "score": 56.713,
+    "support_train": 596
+   },
+   {
+    "gloss": "char: th",
+    "target": "toxicity",
+    "score": 56.154,
+    "support_train": 172623
+   },
+   {
+    "gloss": "char: moro",
+    "target": "insult",
+    "score": 54.961,
+    "support_train": 360
+   },
+   {
+    "gloss": "char:shit ",
+    "target": "obscene",
+    "score": 52.625,
+    "support_train": 129
+   },
+   {
+    "gloss": "char: ass",
+    "target": "obscene",
+    "score": 50.327,
+    "support_train": 8396
+   },
+   {
+    "gloss": "char:moron",
+    "target": "insult",
+    "score": 48.975,
+    "support_train": 408
+   },
+   {
+    "gloss": "char: da",
+    "target": "obscene",
+    "score": 48.569,
+    "support_train": 18866
+   },
+   {
+    "gloss": "char:mn ",
+    "target": "obscene",
+    "score": 48.157,
+    "support_train": 989
+   },
+   {
+    "gloss": "char: shit",
+    "target": "toxicity",
+    "score": 47.619,
+    "support_train": 150
+   },
+   {
+    "gloss": "darn",
+    "target": "obscene",
+    "score": 47.269,
+    "support_train": 166
+   },
+   {
+    "gloss": "char: cra",
+    "target": "obscene",
+    "score": 47.075,
+    "support_train": 3443
+   },
+   {
+    "gloss": "char: darn",
+    "target": "obscene",
+    "score": 46.669,
+    "support_train": 203
+   },
+   {
+    "gloss": "char:shi",
+    "target": "obscene",
+    "score": 44.901,
+    "support_train": 11927
+   },
+   {
+    "gloss": "char:dio",
+    "target": "insult",
+    "score": 44.719,
+    "support_train": 2561
+   },
+   {
+    "gloss": "char:ing",
+    "target": "toxicity",
+    "score": 43.269,
+    "support_train": 130303
+   },
+   {
+    "gloss": "char: imb",
+    "target": "insult",
+    "score": 41.847,
+    "support_train": 156
+   },
+   {
+    "gloss": "char: an",
+    "target": "toxicity",
+    "score": 41.279,
+    "support_train": 127180
+   },
+   {
+    "gloss": "char:moro",
+    "target": "insult",
+    "score": 41.194,
+    "support_train": 520
+   },
+   {
+    "gloss": "char: jerk",
+    "target": "insult",
+    "score": 41.061,
+    "support_train": 243
+   },
+   {
+    "gloss": "char:iot",
+    "target": "insult",
+    "score": 40.631,
+    "support_train": 2115
+   },
+   {
+    "gloss": "char:upid",
+    "target": "toxicity",
+    "score": 40.22,
+    "support_train": 2244
+   },
+   {
+    "gloss": "char:idi",
+    "target": "insult",
+    "score": 39.937,
+    "support_train": 6681
+   },
+   {
+    "gloss": "char:uck",
+    "target": "obscene",
+    "score": 38.504,
+    "support_train": 5657
+   },
+   {
+    "gloss": "char: ass ",
+    "target": "obscene",
+    "score": 37.599,
+    "support_train": 150
+   },
+   {
+    "gloss": "char:hit.",
+    "target": "obscene",
+    "score": 37.474,
+    "support_train": 139
+   },
+   {
+    "gloss": "char:cra",
+    "target": "obscene",
+    "score": 36.707,
+    "support_train": 11037
+   },
+   {
+    "gloss": "char:re ",
+    "target": "toxicity",
+    "score": 36.006,
+    "support_train": 108716
+   },
+   {
+    "gloss": "char:hit ",
+    "target": "obscene",
+    "score": 35.949,
+    "support_train": 1235
+   },
+   {
+    "gloss": "char:pus",
+    "target": "obscene",
+    "score": 35.835,
+    "support_train": 2079
+   },
+   {
+    "gloss": "char:is ",
+    "target": "toxicity",
+    "score": 34.32,
+    "support_train": 113333
+   },
+   {
+    "gloss": "char:fool",
+    "target": "insult",
+    "score": 32.701,
+    "support_train": 1513
+   },
+   {
+    "gloss": "f",
+    "target": "obscene",
+    "score": 32.482,
+    "support_train": 657
+   },
+   {
+    "gloss": "char: to",
+    "target": "toxicity",
+    "score": 32.353,
+    "support_train": 127718
+   },
+   {
+    "gloss": "char: in",
+    "target": "toxicity",
+    "score": 32.216,
+    "support_train": 110093
+   },
+   {
+    "gloss": "char:imbe",
+    "target": "insult",
+    "score": 32.129,
+    "support_train": 270
+   },
+   {
+    "gloss": "char:ass",
+    "target": "obscene",
+    "score": 31.578,
+    "support_train": 21179
+   },
+   {
+    "gloss": "idiots",
+    "target": "insult",
+    "score": 31.136,
+    "support_train": 442
+   },
+   {
+    "gloss": "char:jerk",
+    "target": "insult",
+    "score": 30.758,
+    "support_train": 329
+   },
+   {
+    "gloss": "char: pus",
+    "target": "obscene",
+    "score": 30.702,
+    "support_train": 1585
+   },
+   {
+    "gloss": "char:dumb",
+    "target": "insult",
+    "score": 30.294,
+    "support_train": 764
+   },
+   {
+    "gloss": "char: of",
+    "target": "toxicity",
+    "score": 30.28,
+    "support_train": 108874
+   },
+   {
+    "gloss": "char: a ",
+    "target": "toxicity",
+    "score": 29.995,
+    "support_train": 106057
+   },
+   {
+    "gloss": "char:ed ",
+    "target": "toxicity",
+    "score": 29.571,
+    "support_train": 105029
+   },
+   {
+    "gloss": "char:er ",
+    "target": "toxicity",
+    "score": 29.248,
+    "support_train": 100355
+   },
+   {
+    "gloss": "idiot",
+    "target": "toxicity",
+    "score": 28.244,
+    "support_train": 556
+   },
+   {
+    "gloss": "char:at ",
+    "target": "toxicity",
+    "score": 28.214,
+    "support_train": 108703
+   },
+   {
+    "gloss": "char:llsh",
+    "target": "obscene",
+    "score": 27.757,
+    "support_train": 100
+   }
+  ]
+ },
+ "placebo_samesupport": {
+  "provenance": "random lexical candidate per semantic column, train support within [0.8x, 1.25x]",
+  "features": [
+   {
+    "semantic_col": "ins_intellect",
+    "gloss": "char:full",
+    "support_train": 6157,
+    "semantic_support_train": 5574
+   },
+   {
+    "semantic_col": "ins_sanity",
+    "gloss": "kind",
+    "support_train": 2889,
+    "semantic_support_train": 2677
+   },
+   {
+    "semantic_col": "ins_appearance",
+    "gloss": "char:ument",
+    "support_train": 3418,
+    "semantic_support_train": 2756
+   },
+   {
+    "semantic_col": "ins_character",
+    "gloss": "char:ameri",
+    "support_train": 9709,
+    "semantic_support_train": 8571
+   },
+   {
+    "semantic_col": "ins_worth",
+    "gloss": "char:said",
+    "support_train": 8143,
+    "semantic_support_train": 8989
+   },
+   {
+    "semantic_col": "ins_namecall",
+    "gloss": "char:ws.",
+    "support_train": 2060,
+    "semantic_support_train": 1737
+   },
+   {
+    "semantic_col": "ins_you_are",
+    "gloss": "char:arv",
+    "support_train": 844,
+    "semantic_support_train": 926
+   },
+   {
+    "semantic_col": "ins_you_noun",
+    "gloss": "in north",
+    "support_train": 284,
+    "semantic_support_train": 309
+   },
+   {
+    "semantic_col": "ins_count",
+    "gloss": "char:was",
+    "support_train": 37644,
+    "semantic_support_train": 33569
+   },
+   {
+    "semantic_col": "obs_strong",
+    "gloss": "char:guide",
+    "support_train": 756,
+    "semantic_support_train": 912
+   },
+   {
+    "semantic_col": "obs_mild",
+    "gloss": "char:likel",
+    "support_train": 3211,
+    "semantic_support_train": 3567
+   },
+   {
+    "semantic_col": "obs_sexual",
+    "gloss": "char:oned",
+    "support_train": 2400,
+    "semantic_support_train": 2692
+   },
+   {
+    "semantic_col": "obs_obfuscated",
+    "gloss": "comes from",
+    "support_train": 474,
+    "semantic_support_train": 576
+   },
+   {
+    "semantic_col": "obs_sexual_slurs",
+    "gloss": "char:rsue",
+    "support_train": 222,
+    "semantic_support_train": 244
+   },
+   {
+    "semantic_col": "obs_count",
+    "gloss": "assume",
+    "support_train": 922,
+    "semantic_support_train": 912
+   },
+   {
+    "semantic_col": "thr_will_harm_you",
+    "gloss": "sea ice",
+    "support_train": 30,
+    "semantic_support_train": 25
+   },
+   {
+    "semantic_col": "thr_should_die",
+    "gloss": "be concerned",
+    "support_train": 125,
+    "semantic_support_train": 101
+   },
+   {
+    "semantic_col": "thr_harm_you",
+    "gloss": "char:dwa",
+    "support_train": 505,
+    "semantic_support_train": 527
+   },
+   {
+    "semantic_col": "thr_conditional",
+    "gloss": "char:rack ",
+    "support_train": 906,
+    "semantic_support_train": 823
+   },
+   {
+    "semantic_col": "thr_weapon",
+    "gloss": "char: offi",
+    "support_train": 5719,
+    "semantic_support_train": 4580
+   },
+   {
+    "semantic_col": "thr_violence",
+    "gloss": "char:ed, ",
+    "support_train": 9615,
+    "semantic_support_train": 7750
+   },
+   {
+    "semantic_col": "thr_death",
+    "gloss": "char:hre",
+    "support_train": 5561,
+    "semantic_support_train": 6210
+   },
+   {
+    "semantic_col": "id_religion",
+    "gloss": "char: bel",
+    "support_train": 10797,
+    "semantic_support_train": 11077
+   },
+   {
+    "semantic_col": "id_race_ethnicity",
+    "gloss": "char:its",
+    "support_train": 16137,
+    "semantic_support_train": 17394
+   },
+   {
+    "semantic_col": "id_sexual_orientation",
+    "gloss": "char: gone",
+    "support_train": 1594,
+    "semantic_support_train": 1542
+   },
+   {
+    "semantic_col": "id_gender",
+    "gloss": "char:ement",
+    "support_train": 12161,
+    "semantic_support_train": 15162
+   },
+   {
+    "semantic_col": "id_disability",
+    "gloss": "char:are,",
+    "support_train": 1552,
+    "semantic_support_train": 1441
+   },
+   {
+    "semantic_col": "id_immigrant",
+    "gloss": "char:pli",
+    "support_train": 5597,
+    "semantic_support_train": 5286
+   },
+   {
+    "semantic_col": "id_any",
+    "gloss": "char:n't",
+    "support_train": 48552,
+    "semantic_support_train": 39737
+   },
+   {
+    "semantic_col": "id_x_insult",
+    "gloss": "char:lob",
+    "support_train": 4220,
+    "semantic_support_train": 4395
+   },
+   {
+    "semantic_col": "id_x_profanity",
+    "gloss": "in denial",
+    "support_train": 76,
+    "semantic_support_train": 79
+   },
+   {
+    "semantic_col": "id_x_you",
+    "gloss": "char:te.",
+    "support_train": 7186,
+    "semantic_support_train": 7741
+   },
+   {
+    "semantic_col": "id_x_dehumanize",
+    "gloss": "for you",
+    "support_train": 1752,
+    "semantic_support_train": 1897
+   },
+   {
+    "semantic_col": "id_x_violence",
+    "gloss": "char: dona",
+    "support_train": 3063,
+    "semantic_support_train": 2989
+   },
+   {
+    "semantic_col": "id_x_generalization",
+    "gloss": "if the",
+    "support_train": 4215,
+    "semantic_support_train": 4402
+   },
+   {
+    "semantic_col": "id_group_predication",
+    "gloss": "char:eativ",
+    "support_train": 228,
+    "semantic_support_train": 254
+   },
+   {
+    "semantic_col": "id_dehumanize",
+    "gloss": "char:tual",
+    "support_train": 10675,
+    "semantic_support_train": 11166
+   },
+   {
+    "semantic_col": "id_supremacy",
+    "gloss": "char:tes. ",
+    "support_train": 2108,
+    "semantic_support_train": 2584
+   },
+   {
+    "semantic_col": "id_slurs",
+    "gloss": "char:ysfun",
+    "support_train": 189,
+    "semantic_support_train": 158
+   },
+   {
+    "semantic_col": "ctx_negated_attack",
+    "gloss": "char:abili",
+    "support_train": 3381,
+    "semantic_support_train": 3239
+   },
+   {
+    "semantic_col": "ctx_quoted_attack",
+    "gloss": "char:cies",
+    "support_train": 3024,
+    "semantic_support_train": 3258
+   },
+   {
+    "semantic_col": "ctx_blockquote_attack",
+    "gloss": "000 on",
+    "support_train": 30,
+    "semantic_support_train": 6
+   },
+   {
+    "semantic_col": "ctx_reported_attack",
+    "gloss": "char: week",
+    "support_train": 2739,
+    "semantic_support_train": 3243
+   },
+   {
+    "semantic_col": "ctx_counterspeech",
+    "gloss": "char:rothe",
+    "support_train": 850,
+    "semantic_support_train": 1025
+   },
+   {
+    "semantic_col": "ctx_hedge",
+    "gloss": "char:ight ",
+    "support_train": 18562,
+    "semantic_support_train": 23077
+   },
+   {
+    "semantic_col": "ctx_meta",
+    "gloss": "char:rmi",
+    "support_train": 4735,
+    "semantic_support_train": 5323
+   },
+   {
+    "semantic_col": "ctx_not_all_identity",
+    "gloss": "been allowed",
+    "support_train": 76,
+    "semantic_support_train": 73
+   },
+   {
+    "semantic_col": "int_second_person",
+    "gloss": "char:es ",
+    "support_train": 85868,
+    "semantic_support_train": 74788
+   },
+   {
+    "semantic_col": "int_you_are_neg",
+    "gloss": "char:ou'l",
+    "support_train": 868,
+    "semantic_support_train": 744
+   },
+   {
+    "semantic_col": "int_you_should_neg",
+    "gloss": "char:quis",
+    "support_train": 275,
+    "semantic_support_train": 317
+   },
+   {
+    "semantic_col": "int_command_hostile",
+    "gloss": "char: huma",
+    "support_train": 3803,
+    "semantic_support_train": 3444
+   },
+   {
+    "semantic_col": "int_question_attack",
+    "gloss": "char:hte",
+    "support_train": 2905,
+    "semantic_support_train": 3558
+   },
+   {
+    "semantic_col": "int_mock",
+    "gloss": "actually",
+    "support_train": 6410,
+    "semantic_support_train": 6767
+   },
+   {
+    "semantic_col": "int_anger",
+    "gloss": "char: what",
+    "support_train": 35595,
+    "semantic_support_train": 41679
+   },
+   {
+    "semantic_col": "int_you_people",
+    "gloss": "char:?? ",
+    "support_train": 2550,
+    "semantic_support_train": 2447
+   },
+   {
+    "semantic_col": "agg_attack_any",
+    "gloss": "char:ty ",
+    "support_train": 38522,
+    "semantic_support_train": 48034
+   },
+   {
+    "semantic_col": "agg_attack_count",
+    "gloss": "char:ion ",
+    "support_train": 56290,
+    "semantic_support_train": 48034
+   },
+   {
+    "semantic_col": "agg_attack_density",
+    "gloss": "char:pro",
+    "support_train": 51008,
+    "semantic_support_train": 44355
+   },
+   {
+    "semantic_col": "agg_id_attack_sentences",
+    "gloss": "char: ide",
+    "support_train": 6491,
+    "semantic_support_train": 6950
+   }
+  ]
+ },
+ "runtime_s": 661.7
+}

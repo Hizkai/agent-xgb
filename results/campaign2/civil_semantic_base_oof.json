@@ -1,0 +1,78 @@
+{
+  "schema": "campaign2.civil.semantic_base_oof.v1",
+  "note": "C3' fallback OOF (C2' official OOF file was not on disk at run time); same split/config as civil_oof.py",
+  "file": ".cache/campaign2/civil_comments/c3_train_oof3f_prob_primary5.npy",
+  "shape": [
+    200000,
+    5
+  ],
+  "targets": [
+    "toxicity",
+    "insult",
+    "obscene",
+    "identity_attack",
+    "threat"
+  ],
+  "target_indices_in_LABELS": [
+    0,
+    4,
+    2,
+    5,
+    3
+  ],
+  "alpha": 3e-06,
+  "folds": [
+    {
+      "fold": 1,
+      "fit_rows": 133333,
+      "held_rows": 66667,
+      "held_positives": [
+        5182,
+        3863,
+        371,
+        459,
+        160
+      ],
+      "held_rowkeys_sha256_int64_le": "c19ce7ec0fa9c1f38b18f952507d5025cb51f7d5562292f8e4605ca787b75d1f",
+      "runtime_s": 74.9
+    },
+    {
+      "fold": 2,
+      "fit_rows": 133333,
+      "held_rows": 66667,
+      "held_positives": [
+        5183,
+        3803,
+        358,
+        443,
+        156
+      ],
+      "held_rowkeys_sha256_int64_le": "9408ef355e1088bfccc2eb13b0bfeb78fbe6b7bd3f158bc6b549d1f986e05897",
+      "runtime_s": 74.7
+    },
+    {
+      "fold": 3,
+      "fit_rows": 133334,
+      "held_rows": 66666,
+      "held_positives": [
+        5182,
+        3838,
+        380,
+        455,
+        169
+      ],
+      "held_rowkeys_sha256_int64_le": "d3467d529fa29a4dd7eae043710fc8f1bb50e304828c695c1e7191350b5dd7e8",
+      "runtime_s": 73.6
+    }
+  ],
+  "train_oof_average_precision": {
+    "toxicity": 0.671039,
+    "insult": 0.686095,
+    "obscene": 0.450364,
+    "identity_attack": 0.29077,
+    "threat": 0.246701
+  },
+  "test_read": false,
+  "validation_used_for_fit": false,
+  "runtime_s": 77.2
+}

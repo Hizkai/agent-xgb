@@ -1,0 +1,40 @@
+[19:43:41] train 200000 val 96538; targets ['toxicity', 'insult', 'obscene', 'identity_attack', 'threat']; positives train [15547, 11504, 1109, 1357, 485] val [7635, 5734, 524, 664, 224]
+[19:43:41] base OOF source: C2' civil_oof.py: train200k_oof_prob_charword_sgd.npy (3-fold); train OOF AP {'toxicity': 0.671, 'insult': 0.6861, 'obscene': 0.4504, 'identity_attack': 0.2908, 'threat': 0.2467}
+[19:44:23] semantic features train: (200000, 59) in 41.7s
+[19:44:44] semantic features val: (96538, 59) in 21.0s
+[19:44:44] semantic block: 59 columns; train support min 6 / median 3243 / max 74788; columns with zero train support: []
+[19:45:55] lexical control: 99951 candidates (word 1-2g df>=30 + char_wb 3-5g df>=100) -> 59 columns in 71.5s; top: ['char:damn', 'ass', 'char:dam', 'char:hit', 'char:shit', 'char: dam', 'char:crap', 'char: crap']
+[19:46:03] controls built: same-support random 59 cols; shuffled permutation; struct 8 cols
+[19:46:08] resid_A: 59 cols fitted in 5.2s
+[19:46:12] resid_A_frames: 28 cols fitted in 3.7s
+[19:46:16] resid_A_lexicons: 31 cols fitted in 4.1s
+[19:46:21] resid_C_lexical: 59 cols fitted in 5.5s
+[19:46:25] resid_struct: 8 cols fitted in 3.5s
+[19:46:30] placebo_shuffled: 59 cols fitted in 5.1s
+[19:46:35] placebo_samesupport: 59 cols fitted in 5.5s
+[19:46:41] A_alone: 59 cols fitted in 5.4s
+[19:46:41] base: tox AP 0.6911 | macro-AP4 0.5420 | macro-F1 0.5335 | threat AP 0.2199
+[19:46:41] resid_A: tox AP 0.7092 | macro-AP4 0.5677 | macro-F1 0.5462 | threat AP 0.2335
+[19:46:41] resid_A_frames: tox AP 0.6918 | macro-AP4 0.5440 | macro-F1 0.5316 | threat AP 0.2113
+[19:46:41] resid_A_lexicons: tox AP 0.7085 | macro-AP4 0.5678 | macro-F1 0.5429 | threat AP 0.2176
+[19:46:42] resid_C_lexical: tox AP 0.6999 | macro-AP4 0.5504 | macro-F1 0.5382 | threat AP 0.2161
+[19:46:42] resid_struct: tox AP 0.6932 | macro-AP4 0.5384 | macro-F1 0.5318 | threat AP 0.2182
+[19:46:42] placebo_shuffled: tox AP 0.6884 | macro-AP4 0.5331 | macro-F1 0.5290 | threat AP 0.2061
+[19:46:42] placebo_samesupport: tox AP 0.6902 | macro-AP4 0.5379 | macro-F1 0.5289 | threat AP 0.2160
+[19:46:42] A_alone: tox AP 0.5459 | macro-AP4 0.4129 | macro-F1 0.4358 | threat AP 0.0779
+[19:49:51] Δ resid_A - base: tox AP +0.0181 [+0.0156,+0.0205] MDE80 0.0035 | macro-AP4 +0.0257 [+0.0201,+0.0312] | macro-F1 +0.0128 [+0.0057,+0.0199]
+[19:49:51] Δ resid_C_lexical - base: tox AP +0.0088 [+0.0070,+0.0106] MDE80 0.0026 | macro-AP4 +0.0085 [+0.0039,+0.0126] | macro-F1 +0.0048 [-0.0018,+0.0112]
+[19:49:52] Δ resid_A - resid_C_lexical (semantic vs same-budget lexical): tox AP +0.0092 [+0.0068,+0.0119] MDE80 0.0036 | macro-AP4 +0.0172 [+0.0107,+0.0241] | macro-F1 +0.0080 [+0.0003,+0.0161]
+[19:49:52] Δ resid_A_frames - base: tox AP +0.0007 [-0.0005,+0.0018] MDE80 0.0017 | macro-AP4 +0.0021 [-0.0013,+0.0052] | macro-F1 -0.0018 [-0.0090,+0.0054]
+[19:49:52] Δ resid_A_lexicons - base: tox AP +0.0174 [+0.0150,+0.0198] MDE80 0.0035 | macro-AP4 +0.0258 [+0.0201,+0.0311] | macro-F1 +0.0095 [+0.0020,+0.0169]
+[19:49:52] Δ resid_A_frames - resid_A_lexicons: tox AP -0.0168 [-0.0193,-0.0142] MDE80 0.0036 | macro-AP4 -0.0238 [-0.0296,-0.0182] | macro-F1 -0.0113 [-0.0191,-0.0037]
+[19:52:57] Δ resid_A - resid_A_frames: tox AP +0.0174 [+0.0150,+0.0197] MDE80 0.0034 | macro-AP4 +0.0236 [+0.0182,+0.0292] | macro-F1 +0.0146 [+0.0074,+0.0219]
+[19:52:58] Δ resid_A - resid_A_lexicons: tox AP +0.0007 [-0.0001,+0.0013] MDE80 0.0010 | macro-AP4 -0.0001 [-0.0018,+0.0015] | macro-F1 +0.0033 [-0.0017,+0.0084]
+[19:52:58] Δ resid_struct - base: tox AP +0.0021 [+0.0010,+0.0032] MDE80 0.0016 | macro-AP4 -0.0035 [-0.0066,-0.0005] | macro-F1 -0.0017 [-0.0085,+0.0051]
+[19:52:58] Δ resid_A - resid_struct: tox AP +0.0160 [+0.0135,+0.0185] MDE80 0.0037 | macro-AP4 +0.0292 [+0.0231,+0.0353] | macro-F1 +0.0144 [+0.0068,+0.0225]
+[19:52:59] Δ placebo_shuffled - base: tox AP -0.0028 [-0.0038,-0.0017] MDE80 0.0015 | macro-AP4 -0.0089 [-0.0119,-0.0060] | macro-F1 -0.0044 [-0.0109,+0.0023]
+[19:52:59] Δ placebo_samesupport - base: tox AP -0.0009 [-0.0015,-0.0004] MDE80 0.0007 | macro-AP4 -0.0041 [-0.0057,-0.0026] | macro-F1 -0.0046 [-0.0093,-0.0002]
+[19:54:42] Δ resid_A - placebo_samesupport: tox AP +0.0190 [+0.0165,+0.0215] MDE80 0.0036 | macro-AP4 +0.0298 [+0.0238,+0.0356] | macro-F1 +0.0173 [+0.0102,+0.0247]
+[19:54:42] Δ A_alone - base: tox AP -0.1453 [-0.1549,-0.1358] MDE80 0.0138 | macro-AP4 -0.1291 [-0.1456,-0.1125] | macro-F1 -0.0977 [-0.1113,-0.0840]
+[19:54:42] paired bootstrap (14 comparisons, B=2000) in 480.1s
+[19:54:42] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign2/civil_semantic_v1.json in 661.7s

@@ -1,0 +1,68 @@
+[
+ {
+  "tercile": "short (<=p33)",
+  "n": 32420,
+  "char_len_range": [
+   2,
+   127
+  ],
+  "tox_rate": 0.07757557063541023,
+  "toxicity_base": 0.7490388100787603,
+  "toxicity_A": 0.7618213315201892,
+  "toxicity_C": 0.7517479417340888,
+  "insult_base": 0.7744279496385799,
+  "insult_A": 0.786522966288172,
+  "insult_C": 0.7767006413830415,
+  "obscene_base": 0.6116738128457228,
+  "obscene_A": 0.6283621121285343,
+  "obscene_C": 0.6206017701450923,
+  "identity_attack_base": 0.30940986160818856,
+  "identity_attack_A": 0.359745419508553,
+  "identity_attack_C": 0.2942319777456491,
+  "attack_vocab_rate": 0.12146822948797038
+ },
+ {
+  "tercile": "medium",
+  "n": 31950,
+  "char_len_range": [
+   128,
+   326
+  ],
+  "tox_rate": 0.0881377151799687,
+  "toxicity_base": 0.7171608524264268,
+  "toxicity_A": 0.7354743687902329,
+  "toxicity_C": 0.7258549489489146,
+  "insult_base": 0.7232147636168627,
+  "insult_A": 0.7410759602028887,
+  "insult_C": 0.7348524995012103,
+  "obscene_base": 0.4486899258013785,
+  "obscene_A": 0.49959328247559465,
+  "obscene_C": 0.4738266449991209,
+  "identity_attack_base": 0.32855095165493836,
+  "identity_attack_A": 0.3564499137669275,
+  "identity_attack_C": 0.3202654394767987,
+  "attack_vocab_rate": 0.2201564945226917
+ },
+ {
+  "tercile": "long (>p66)",
+  "n": 32168,
+  "char_len_range": [
+   327,
+   1971
+  ],
+  "tox_rate": 0.07162397413578711,
+  "toxicity_base": 0.5851871252984859,
+  "toxicity_A": 0.6078572105595419,
+  "toxicity_C": 0.6036358193014445,
+  "insult_base": 0.5822879412590664,
+  "insult_A": 0.5994189474730319,
+  "insult_C": 0.5990105757456085,
+  "obscene_base": 0.30021914075574485,
+  "obscene_A": 0.36821918174824253,
+  "obscene_C": 0.3390856673305449,
+  "identity_attack_base": 0.27595076305431177,
+  "identity_attack_A": 0.2791387232191627,
+  "identity_attack_C": 0.27632205008187544,
+  "attack_vocab_rate": 0.3753730415319572
+ }
+]
