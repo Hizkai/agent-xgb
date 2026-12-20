@@ -57,7 +57,7 @@
    "anchors": {
     "pos": [
      "/Climate_of_Florida/suniest/NNXrlybttre643582172.html",
-     "/computer-monitoring/Climate_of_Alabama/windiest/NNXrlybttre316167347.html"
+     "/free-keylogger/Climate_of_Utah/dryest/NNXrlybttre757488686.php"
     ],
     "neg": [
      "/free-keylogger/Climate_of_Utah/dryest/xrl2007081932.php"
@@ -68,13 +68,13 @@
   {
    "id": "intent.keylogger_plaintext",
    "name": "键盘记录 / 监控软件明文路径词",
-   "definition": "路径里出现明文产品词 keylogger / spectorpro / webwatcher / spyware / computer-monitoring / employee-monitoring 的页面（产品页、下载页、评测页）。",
-   "mechanism": "与 intent.keylogger_token 互补：厂商页面的路径常带明文产品名（'/free-keylogger/'、'/products/SpectorPro_Windows/'、'/computer-monitoring/'），可覆盖 token 规则漏掉的页面。",
+   "definition": "路径里出现明文产品词 keylogger / spectorpro / webwatcher / spyware 的页面（产品页、下载页、评测页）。",
+   "mechanism": "与 intent.keylogger_token 互补：厂商页面的路径常带明文产品名（'/free-keylogger/'、'/products/SpectorPro_Windows/'），可覆盖 token 规则漏掉的页面。",
    "level": "path",
    "matchers": [
     {
      "type": "path_regex",
-     "expr": "(?i)keylog|spectorpro|webwatcher|spyware|computer-monitoring|employee-monitoring"
+     "expr": "(?i)keylog|spectorpro|webwatcher|spyware"
     }
    ],
    "matcher_combine": "any",
@@ -104,7 +104,7 @@
     },
     {
      "type": "path_regex",
-     "expr": "(?i)keylog|spectorpro|webwatcher|spyware|computer-monitoring|employee-monitoring"
+     "expr": "(?i)keylog|spectorpro|webwatcher|spyware"
     },
     {
      "type": "host_regex",

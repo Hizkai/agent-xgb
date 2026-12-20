@@ -1,0 +1,37 @@
+    struct train: (2000, 48) in 4.4s
+    struct train: (1940, 48) in 1.5s
+[11:27:38] D1 2010-06-30: fit 2000 rows/99 pos, score 1940 rows/98 pos; hits {'sem_leak_hit': {'fit': 0, 'score': 9}, 'sem_keylogger_hit': {'fit': 1, 'score': 2}, 'sem_job_hit': {'fit': 503, 'score': 645}, 'sem_scenario_hit': {'fit': 504, 'score': 652}}
+[11:27:40] D1 2010-06-30 struct               fixed  AUC=0.7055 AP=0.1640
+[11:27:41] D1 2010-06-30 struct+sem           fixed  AUC=0.7097 AP=0.1836
+[11:27:43] D1 2010-06-30 struct+scen          fixed  AUC=0.7028 AP=0.1397
+[11:27:44] D1 2010-06-30 struct+sem_placebo   fixed  AUC=0.6676 AP=0.1308
+[11:27:45] D1 2010-06-30 struct               mcw1   AUC=0.7604 AP=0.2160
+[11:27:46] D1 2010-06-30 struct+sem           mcw1   AUC=0.7411 AP=0.1656
+[11:27:47] D1 2010-06-30 struct+scen          mcw1   AUC=0.7601 AP=0.2172
+[11:27:48] D1 2010-06-30 struct+sem_placebo   mcw1   AUC=0.7119 AP=0.1413
+[11:28:01] D1 2010-06-30 Δ struct+sem|fixed - struct|fixed: +0.0043 [-0.0280,+0.0384]
+[11:28:13] D1 2010-06-30 Δ struct+scen|fixed - struct|fixed: -0.0026 [-0.0241,+0.0184]
+[11:28:26] D1 2010-06-30 Δ struct+sem_placebo|fixed - struct|fixed: -0.0379 [-0.0688,-0.0073]
+[11:28:38] D1 2010-06-30 Δ struct+sem|mcw1 - struct|mcw1: -0.0193 [-0.0575,+0.0180]
+[11:28:50] D1 2010-06-30 Δ struct+scen|mcw1 - struct|mcw1: -0.0003 [-0.0213,+0.0212]
+[11:29:03] D1 2010-06-30 Δ struct+sem_placebo|mcw1 - struct|mcw1: -0.0485 [-0.0783,-0.0181]
+[11:29:15] D1 2010-06-30 Δ struct|mcw1 - struct|fixed: +0.0550 [+0.0191,+0.0933]
+    struct train: (2000, 48) in 2.6s
+    struct train: (1964, 48) in 2.6s
+[11:29:23] D1 2010-04-30: fit 2000 rows/99 pos, score 1964 rows/99 pos; hits {'sem_leak_hit': {'fit': 0, 'score': 9}, 'sem_keylogger_hit': {'fit': 0, 'score': 3}, 'sem_job_hit': {'fit': 323, 'score': 652}, 'sem_scenario_hit': {'fit': 323, 'score': 660}}
+[11:29:23] D1 2010-04-30 struct               fixed  AUC=0.7166 AP=0.1365
+[11:29:24] D1 2010-04-30 struct+sem           fixed  AUC=0.7451 AP=0.1593
+[11:29:25] D1 2010-04-30 struct+scen          fixed  AUC=0.7289 AP=0.1337
+[11:29:25] D1 2010-04-30 struct+sem_placebo   fixed  AUC=0.6960 AP=0.1287
+[11:29:26] D1 2010-04-30 struct               mcw1   AUC=0.7133 AP=0.1440
+[11:29:26] D1 2010-04-30 struct+sem           mcw1   AUC=0.7489 AP=0.1691
+[11:29:27] D1 2010-04-30 struct+scen          mcw1   AUC=0.7285 AP=0.1403
+[11:29:28] D1 2010-04-30 struct+sem_placebo   mcw1   AUC=0.6961 AP=0.1205
+[11:29:40] D1 2010-04-30 Δ struct+sem|fixed - struct|fixed: +0.0284 [+0.0009,+0.0565]
+[11:29:59] D1 2010-04-30 Δ struct+scen|fixed - struct|fixed: +0.0123 [-0.0066,+0.0309]
+[11:30:17] D1 2010-04-30 Δ struct+sem_placebo|fixed - struct|fixed: -0.0207 [-0.0439,+0.0022]
+[11:30:34] D1 2010-04-30 Δ struct+sem|mcw1 - struct|mcw1: +0.0357 [-0.0035,+0.0780]
+[11:30:47] D1 2010-04-30 Δ struct+scen|mcw1 - struct|mcw1: +0.0153 [-0.0135,+0.0410]
+[11:31:02] D1 2010-04-30 Δ struct+sem_placebo|mcw1 - struct|mcw1: -0.0172 [-0.0475,+0.0145]
+[11:31:16] D1 2010-04-30 Δ struct|mcw1 - struct|fixed: -0.0034 [-0.0282,+0.0209]
+[11:31:16] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign/c3_round2_d1_mcw.json in 228.4s

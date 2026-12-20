@@ -1,0 +1,285 @@
+{
+ "protocol": "v2 U discovery pool (train+test); struct OOF seed 42; user-level residuals",
+ "fold_hash": "7cf0b5d71dde5b38",
+ "struct_u_auc": 0.6541208053691275,
+ "residual_pool_size": 100,
+ "n_hosts": 467,
+ "significant_enriched_hosts": [],
+ "ledger_top_risk_up": [
+  {
+   "host": "last.fm",
+   "G": -22.796906313989894,
+   "H": 45.75069894535805,
+   "n_users": 1411,
+   "n_events": 59747
+  },
+  {
+   "host": "avg.com",
+   "G": -22.714808636155794,
+   "H": 39.367279241724404,
+   "n_users": 1134,
+   "n_events": 120860
+  },
+  {
+   "host": "fatwallet.com",
+   "G": -20.651539636179223,
+   "H": 56.93095812465407,
+   "n_users": 1752,
+   "n_events": 274988
+  },
+  {
+   "host": "vistaprint.com",
+   "G": -19.91096023087448,
+   "H": 50.701218351666114,
+   "n_users": 1567,
+   "n_events": 452557
+  },
+  {
+   "host": "nfl.com",
+   "G": -19.910612916908576,
+   "H": 52.801810942267906,
+   "n_users": 1626,
+   "n_events": 549435
+  },
+  {
+   "host": "fiverr.com",
+   "G": -19.689201527638943,
+   "H": 50.319654993722835,
+   "n_users": 1538,
+   "n_events": 244777
+  },
+  {
+   "host": "ning.com",
+   "G": -18.661078356803046,
+   "H": 33.81564840385372,
+   "n_users": 1002,
+   "n_events": 75200
+  },
+  {
+   "host": "yahoo.com",
+   "G": -18.64573248423403,
+   "H": 33.725062652540295,
+   "n_users": 1040,
+   "n_events": 43240
+  },
+  {
+   "host": "buy.com",
+   "G": -18.49948284633865,
+   "H": 44.18654757060973,
+   "n_users": 1294,
+   "n_events": 126095
+  },
+  {
+   "host": "icio.us",
+   "G": -18.10286789003294,
+   "H": 37.0181515240025,
+   "n_users": 1127,
+   "n_events": 21364
+  }
+ ],
+ "candidates": [
+  {
+   "task_id": "c3-r2-u-0",
+   "hosts": [
+    "hollywoodreporter.com",
+    "indiatimes.com",
+    "local.com",
+    "php.net",
+    "rotoworld.com"
+   ],
+   "source": "beam",
+   "direction": "risk_up",
+   "n_users": 397,
+   "score": 14.860656268037033,
+   "evidence": [
+    {
+     "host": "hollywoodreporter.com",
+     "g": -2.316477,
+     "h": 2.00554,
+     "n": 49,
+     "enrichment": 2.0408
+    },
+    {
+     "host": "indiatimes.com",
+     "g": -5.643909,
+     "h": 2.234555,
+     "n": 102,
+     "enrichment": 1.5686
+    },
+    {
+     "host": "local.com",
+     "g": -1.18997,
+     "h": 2.534091,
+     "n": 75,
+     "enrichment": 1.0667
+    },
+    {
+     "host": "php.net",
+     "g": -3.517279,
+     "h": 3.226675,
+     "n": 64,
+     "enrichment": 2.1875
+    },
+    {
+     "host": "rotoworld.com",
+     "g": -10.447325,
+     "h": 7.349092,
+     "n": 172,
+     "enrichment": 2.3256
+    }
+   ],
+   "namer": {
+    "status": "abstain",
+    "source": "dsh",
+    "task_id": "c3-r2-u-0",
+    "error": null,
+    "duration_s": 3.537,
+    "response": {
+     "schema_version": "agentxgb.namer.v1",
+     "status": "abstain",
+     "name": null,
+     "definition": null,
+     "axis": null,
+     "matcher": null,
+     "positive_examples": [],
+     "counter_examples": [],
+     "boundary_examples": [],
+     "mechanism": null,
+     "confidence": 0.0,
+     "reason": "Hosts span unrelated categories (entertainment trade news, Indian general news portal, local business directory, PHP developer documentation, fantasy sports news) with no shared vertical, path pattern, or portal rule; evidence is only host-level risk_up lift with modest enrichment (1.07–2.33) and no path or content signal, so no stable business-auditable definition can be named without guessing."
+    }
+   }
+  },
+  {
+   "task_id": "c3-r2-u-1",
+   "hosts": [
+    "backpage.com",
+    "rotoworld.com"
+   ],
+   "source": "beam",
+   "direction": "risk_up",
+   "n_users": 400,
+   "score": 12.3434544140062,
+   "evidence": [
+    {
+     "host": "backpage.com",
+     "g": -9.630681,
+     "h": 10.067393,
+     "n": 262,
+     "enrichment": 1.7557
+    },
+    {
+     "host": "rotoworld.com",
+     "g": -10.447325,
+     "h": 7.349092,
+     "n": 172,
+     "enrichment": 2.3256
+    }
+   ],
+   "namer": {
+    "status": "abstain",
+    "source": "dsh",
+    "task_id": "c3-r2-u-1",
+    "error": null,
+    "duration_s": 4.004,
+    "response": {
+     "schema_version": "agentxgb.namer.v1",
+     "status": "abstain",
+     "name": null,
+     "definition": null,
+     "axis": null,
+     "matcher": null,
+     "positive_examples": [],
+     "counter_examples": [],
+     "boundary_examples": [],
+     "mechanism": null,
+     "confidence": 0.0,
+     "reason": "Only two hosts (backpage.com 分类广告平台, rotoworld.com 体育资讯站) 语义域互不相关；证据仅给出 risk_up 方向与聚合 g/h/enrichment 数值，缺少任何共同的路径/内容/机制信号（如关停接管、重定向、特定 token），据此命名只会是猜测。"
+    }
+   }
+  },
+  {
+   "task_id": "c3-r2-u-2",
+   "hosts": [
+    "gotomeeting.com",
+    "logmein.com"
+   ],
+   "source": "eda_c2_remote",
+   "direction": "risk_up",
+   "n_users": 557,
+   "score": 3.9129764627946035,
+   "evidence": [
+    {
+     "host": "gotomeeting.com",
+     "g": -8.227529,
+     "h": 12.93478,
+     "n": 396,
+     "enrichment": 1.2626
+    },
+    {
+     "host": "logmein.com",
+     "g": -6.550936,
+     "h": 8.198957,
+     "n": 243,
+     "enrichment": 1.3992
+    }
+   ],
+   "namer": {
+    "status": "ok",
+    "source": "dsh",
+    "task_id": "c3-r2-u-2",
+    "error": null,
+    "duration_s": 6.223,
+    "response": {
+     "schema_version": "agentxgb.namer.v1",
+     "status": "ok",
+     "name": "GoTo/LogMeIn 远程会议与远程支持 SaaS 厂商域",
+     "definition": "主机名为 GoTo（原 LogMeIn）旗下远程会议与远程支持 SaaS 服务的官方域名（gotomeeting.com、logmein.com），风险信号升高，表征经由远程会议/远程支持工具被外联、会话接管或凭证外泄的下游风险。",
+     "axis": "厂商域名 · 远程协作/远程支持 SaaS",
+     "matcher": {
+      "matchers": [
+       {
+        "type": "host_dict",
+        "expr": [
+         "gotomeeting.com",
+         "logmein.com"
+        ],
+        "matcher_v": 1
+       }
+      ],
+      "matcher_combine": "any"
+     },
+     "positive_examples": [
+      "gotomeeting.com",
+      "logmein.com"
+     ],
+     "counter_examples": [
+      {
+       "host": "zoom.us",
+       "reason": "同为远程会议 SaaS 但属 Zoom 厂商，不在 GoTo/LogMeIn 域名族内，应由其它规则覆盖"
+      },
+      {
+       "host": "teamviewer.com",
+       "reason": "远程支持工具但为独立厂商 TeamViewer，非本次共现的同一厂商族"
+      },
+      {
+       "host": "goto.com",
+       "reason": "GoTo 企业官网域，非证据中出现的两个产品服务域，且未见独立证据支撑"
+      }
+     ],
+     "boundary_examples": [
+      "gotomeeting.com/join/123456789",
+      "logmein.com/products/rescue"
+     ],
+     "mechanism": "攻击者或风险用户利用远程会议/远程支持 SaaS 建立会话、规避网络层检测或诱导受害者共享屏幕与凭证；该类官方域在日志中作为出站/外联目标出现，导致相关请求风险分上升。",
+     "confidence": 0.61,
+     "reason": null
+    }
+   }
+  }
+ ],
+ "namer_calls": 3,
+ "namer_cache_hits": 0,
+ "namer_errors": 0,
+ "runtime_s": 17.9
+}

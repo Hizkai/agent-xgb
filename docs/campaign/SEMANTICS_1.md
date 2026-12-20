@@ -4,6 +4,10 @@
 > `docs/campaign/semantics_v2.json`（机器可读谓词表）、`results/campaign/c3_*.{json,csv,txt}`（评估读数）。
 > 数据纪律：只读 train 的 `flag`；test / oot 只看**无标签**的 unit 清单（覆盖漂移），没有读任何 test/oot 标签。
 > 谓词本身按**先验语义**书写（站点功能 / 路径 token），没有用 train 标签去挑 host 集合；评估阶段才看标签。
+> **勘误（Round 2 追加，2026-12-20）**：本报告 §1 / §2 提到的明文路径词 `/computer-monitoring/` 来自 Round 1 对 **oot 无标签 unit 清单**的查看，
+> 而 PROTOCOL_V2 §3.5.4 规定 agent 不得目视 oot URL 来定制规则。Round 2 已把它从 `intent.keylogger_plaintext` / `intent.keylogger_any` 的正则中删除
+> （train/test 命中完全不变：train 4 unit / 3 用户，test 0）；其余所有匹配器都只来自 train。其余 oot 相关句子（§0.6、§1、§5）是对无标签覆盖的描述，
+> 没有从 oot 派生任何规则，保留作记录；评估与选择一律只用 train+test。
 
 ---
 

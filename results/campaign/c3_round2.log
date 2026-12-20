@@ -1,0 +1,85 @@
+[11:17:40] loading struct (C4 cache) + building sem block for train/test ...
+[11:17:42] struct (2000, 48), sem (2000, 15)
+[11:17:43] U pool ready; fold hashes {42: '7cf0b5d71dde5b38', 20261220: 'cca3c972a49bd532', 7: '033244c46535cebd'}
+[11:17:50] U42 struct               nf= 48 AUC=0.6541 AP=0.2346 R@5%=0.211 CI=[0.5976,0.7073]
+[11:17:58] U42 struct+sem           nf= 63 AUC=0.6364 AP=0.2352 R@5%=0.227 CI=[0.5777,0.6928]
+[11:18:06] U42 struct+sem-scen      nf= 58 AUC=0.6270 AP=0.2301 R@5%=0.227 CI=[0.5688,0.6833]
+[11:18:15] U42 struct+sem-job       nf= 55 AUC=0.6307 AP=0.2368 R@5%=0.227 CI=[0.5736,0.6868]
+[11:18:22] U42 struct+sem-remote    nf= 61 AUC=0.6346 AP=0.2260 R@5%=0.205 CI=[0.5778,0.6896]
+[11:18:28] U42 struct+scen          nf= 53 AUC=0.6370 AP=0.2230 R@5%=0.200 CI=[0.5799,0.6912]
+[11:18:34] U42 struct+job           nf= 56 AUC=0.6346 AP=0.2219 R@5%=0.211 CI=[0.5782,0.6898]
+[11:18:41] U42 struct+remote        nf= 50 AUC=0.6528 AP=0.2314 R@5%=0.227 CI=[0.5955,0.7070]
+[11:18:46] U42 sem                  nf= 15 AUC=0.5816 AP=0.1644 R@5%=0.173 CI=[0.5268,0.6370]
+[11:18:52] U42 struct+sem_placebo   nf= 63 AUC=0.6347 AP=0.2228 R@5%=0.205 CI=[0.5771,0.6911]
+[11:23:27] U42 Δ struct+sem           - struct: -0.0178 [-0.0457,+0.0095] MDE80=0.0386
+[11:23:27] U42 Δ struct+sem-scen      - struct: -0.0271 [-0.0530,-0.0020] MDE80=0.0372
+[11:23:27] U42 Δ struct+sem-job       - struct: -0.0234 [-0.0474,+0.0009] MDE80=0.0340
+[11:23:27] U42 Δ struct+sem-remote    - struct: -0.0195 [-0.0381,-0.0006] MDE80=0.0266
+[11:23:27] U42 Δ struct+scen          - struct: -0.0172 [-0.0300,-0.0051] MDE80=0.0182
+[11:23:27] U42 Δ struct+job           - struct: -0.0195 [-0.0379,-0.0008] MDE80=0.0265
+[11:23:27] U42 Δ struct+remote        - struct: -0.0013 [-0.0214,+0.0184] MDE80=0.0283
+[11:23:27] U42 Δ sem                  - struct: -0.0725 [-0.1471,+0.0034] MDE80=0.1078
+[11:23:27] U42 Δ struct+sem_placebo   - struct: -0.0194 [-0.0386,-0.0000] MDE80=0.0276
+[11:23:27] U42 S5a struct+sem - struct+sem-scen      : +0.0094 [-0.0001,+0.0190]
+[11:23:27] U42 S5a struct+sem - struct+sem-job       : +0.0056 [-0.0064,+0.0181]
+[11:23:27] U42 S5a struct+sem - struct+sem-remote    : +0.0017 [-0.0192,+0.0240]
+[11:23:38] U 3-seed struct             0.6541 / 0.6051 / 0.6583
+[11:24:06] U 3-seed struct+sem         0.6364 / 0.6031 / 0.6335  Δmean=-0.0148 (0/3 >0)
+[11:24:32] U 3-seed struct+sem-scen    0.6270 / 0.6067 / 0.6421  Δmean=-0.0139 (1/3 >0)
+[11:24:55] U 3-seed struct+scen        0.6370 / 0.5947 / 0.6469  Δmean=-0.0130 (0/3 >0)
+[11:25:20] U 3-seed struct+job         0.6346 / 0.5886 / 0.6473  Δmean=-0.0157 (0/3 >0)
+[11:25:21] D3 (train 2-fold OOF) ...
+[11:25:22] D3 struct               AUC=0.6493 AP=0.2002
+[11:25:23] D3 struct+sem           AUC=0.6487 AP=0.2102
+[11:25:24] D3 struct+sem-scen      AUC=0.6492 AP=0.2118
+[11:25:25] D3 struct+sem-job       AUC=0.6532 AP=0.2133
+[11:25:26] D3 struct+sem-remote    AUC=0.6351 AP=0.2383
+[11:25:27] D3 struct+scen          AUC=0.6393 AP=0.2188
+[11:25:28] D3 struct+job           AUC=0.6370 AP=0.2261
+[11:25:29] D3 struct+remote        AUC=0.6535 AP=0.1813
+[11:25:30] D3 sem                  AUC=0.6124 AP=0.2099
+[11:25:31] D3 struct+sem_placebo   AUC=0.6520 AP=0.1920
+[11:25:43] D3 Δ struct+sem           - struct: -0.0005 [-0.0245,+0.0246]
+[11:25:55] D3 Δ struct+sem-scen      - struct: -0.0001 [-0.0222,+0.0235]
+[11:26:06] D3 Δ struct+scen          - struct: -0.0100 [-0.0282,+0.0089]
+[11:26:19] D3 Δ struct+job           - struct: -0.0122 [-0.0338,+0.0099]
+[11:26:37] D3 Δ struct+remote        - struct: +0.0043 [-0.0114,+0.0195]
+[11:26:49] D3 Δ struct+sem_placebo   - struct: +0.0028 [-0.0117,+0.0165]
+[11:27:35] D1 (temporal proxy) ...
+    struct train: (2000, 48) in 5.0s
+    struct train: (1940, 48) in 1.6s
+[11:27:45] D1 2010-06-30 struct               AUC=0.7055 AP=0.1640
+[11:27:46] D1 2010-06-30 struct+sem           AUC=0.7097 AP=0.1836
+[11:27:47] D1 2010-06-30 struct+sem-scen      AUC=0.7025 AP=0.1661
+[11:27:48] D1 2010-06-30 struct+sem-job       AUC=0.7164 AP=0.1900
+[11:27:48] D1 2010-06-30 struct+sem-remote    AUC=0.6879 AP=0.1503
+[11:27:49] D1 2010-06-30 struct+scen          AUC=0.7028 AP=0.1397
+[11:27:50] D1 2010-06-30 struct+job           AUC=0.6882 AP=0.1471
+[11:27:50] D1 2010-06-30 struct+remote        AUC=0.7177 AP=0.1794
+[11:27:51] D1 2010-06-30 sem                  AUC=0.5024 AP=0.0751
+[11:27:51] D1 2010-06-30 struct+sem_placebo   AUC=0.6676 AP=0.1308
+[11:28:04] D1 2010-06-30 Δ struct+sem           - struct: +0.0043 [-0.0280,+0.0384]
+[11:28:17] D1 2010-06-30 Δ struct+sem-scen      - struct: -0.0030 [-0.0336,+0.0268]
+[11:28:29] D1 2010-06-30 Δ struct+scen          - struct: -0.0026 [-0.0241,+0.0184]
+[11:28:41] D1 2010-06-30 Δ struct+job           - struct: -0.0173 [-0.0422,+0.0063]
+[11:28:54] D1 2010-06-30 Δ struct+remote        - struct: +0.0123 [-0.0163,+0.0389]
+[11:29:06] D1 2010-06-30 Δ struct+sem_placebo   - struct: -0.0379 [-0.0688,-0.0073]
+    struct train: (2000, 48) in 2.5s
+    struct train: (1964, 48) in 2.6s
+[11:29:58] D1 2010-04-30 struct               AUC=0.7166 AP=0.1365
+[11:30:00] D1 2010-04-30 struct+sem           AUC=0.7451 AP=0.1593
+[11:30:01] D1 2010-04-30 struct+sem-scen      AUC=0.7412 AP=0.1501
+[11:30:02] D1 2010-04-30 struct+sem-job       AUC=0.7484 AP=0.1836
+[11:30:04] D1 2010-04-30 struct+sem-remote    AUC=0.7324 AP=0.1308
+[11:30:05] D1 2010-04-30 struct+scen          AUC=0.7289 AP=0.1337
+[11:30:05] D1 2010-04-30 struct+job           AUC=0.7134 AP=0.1224
+[11:30:06] D1 2010-04-30 struct+remote        AUC=0.7303 AP=0.1727
+[11:30:07] D1 2010-04-30 sem                  AUC=0.6015 AP=0.1534
+[11:30:09] D1 2010-04-30 struct+sem_placebo   AUC=0.6960 AP=0.1287
+[11:30:26] D1 2010-04-30 Δ struct+sem           - struct: +0.0284 [+0.0009,+0.0565]
+[11:30:41] D1 2010-04-30 Δ struct+sem-scen      - struct: +0.0246 [-0.0010,+0.0506]
+[11:30:55] D1 2010-04-30 Δ struct+scen          - struct: +0.0123 [-0.0066,+0.0309]
+[11:31:09] D1 2010-04-30 Δ struct+job           - struct: -0.0032 [-0.0239,+0.0181]
+[11:31:24] D1 2010-04-30 Δ struct+remote        - struct: +0.0136 [-0.0078,+0.0359]
+[11:31:38] D1 2010-04-30 Δ struct+sem_placebo   - struct: -0.0207 [-0.0439,+0.0022]
+[11:32:22] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign/c3_round2.json in 882.4s
