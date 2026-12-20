@@ -1,0 +1,73 @@
+{
+  "generated_utc": "2026-12-20T06:33:47Z",
+  "curlie_single_label_proxy": {
+    "rows_single_label": 79522,
+    "train_test": [
+      59641,
+      19881
+    ],
+    "majority_baseline": 0.305,
+    "tfidf_char_sgd": {
+      "accuracy": 0.4806599265630501,
+      "macro_f1": 0.311559817387754,
+      "fit_predict_s": 0.4
+    },
+    "note": "proxy: single-label rows only (98.2%); TF-IDF char 2-5 + SGD log-loss; not a multi-label benchmark number"
+  },
+  "banking77": {
+    "rows_train_test": [
+      10003,
+      3080
+    ],
+    "majority_baseline": 0.0187,
+    "tfidf_sgd": {
+      "accuracy": 0.9113636363636364,
+      "macro_f1": 0.9115635367499265,
+      "fit_predict_s": 0.4
+    }
+  },
+  "dbpedia14_test_split": {
+    "rows_train_test": [
+      49000,
+      21000
+    ],
+    "majority_baseline": 0.071,
+    "tfidf_word_sgd": {
+      "accuracy": 0.9768571428571429,
+      "macro_f1": 0.9768675330698328,
+      "fit_predict_s": 0.2
+    },
+    "note": "split within test split only (70k -> 49k/21k); quick difficulty probe, not official split"
+  },
+  "phiusiil_url_only_probe": {
+    "rows": [
+      176527,
+      58843
+    ],
+    "positive_rate": 0.4270722691931852,
+    "majority_baseline": 0.573,
+    "tfidf_char_sgd": {
+      "accuracy": 0.9962442431555155,
+      "macro_f1": 0.9961582427751973,
+      "fit_predict_s": 0.5,
+      "roc_auc": 0.9988931757689782
+    },
+    "note": "URL string only (no 54 handcrafted features); indicative only; full feature baseline expected higher"
+  },
+  "civil_comments_toxicity_probe": {
+    "rows_train_test": [
+      9216,
+      3072
+    ],
+    "positive_rate": 0.0807,
+    "majority_baseline_acc": 0.919,
+    "tfidf_word_sgd": {
+      "accuracy": 0.9293619791666666,
+      "macro_f1": 0.6136532103126422,
+      "fit_predict_s": 0.0,
+      "roc_auc": 0.8303167550031983
+    },
+    "note": "test split sample (~12k rows, first 6 row groups); toxicity>=0.5 binary; quick difficulty probe"
+  },
+  "runtime_s": 79.0
+}

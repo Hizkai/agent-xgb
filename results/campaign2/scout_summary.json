@@ -1,0 +1,585 @@
+{
+  "generated_utc": "2026-12-20T06:31:27Z",
+  "datasets": {
+    "tasksource/curlie-domains": {
+      "name": "tasksource/curlie-domains",
+      "source": "https://huggingface.co/datasets/tasksource/curlie-domains",
+      "download_url": "https://hf-mirror.com/datasets/tasksource/curlie-domains/resolve/main/test.parquet",
+      "sampled_file": "test.parquet (80,976 rows; full file read via local cache)",
+      "rows": {
+        "train": 566826,
+        "validation": 161950,
+        "test": 80976
+      },
+      "fields": [
+        "domain (str)",
+        "labels (list[int], 0..13)"
+      ],
+      "label_names": [
+        "Arts",
+        "Business",
+        "Computers",
+        "Games",
+        "Health",
+        "Home",
+        "Kids and Teens",
+        "News",
+        "Recreation",
+        "Reference",
+        "Science",
+        "Shopping",
+        "Society",
+        "Sports"
+      ],
+      "label_cardinality": 14,
+      "labels_per_row": {
+        "1": 79522,
+        "2": 1411,
+        "3": 40,
+        "4": 3
+      },
+      "label_counts_test": {
+        "Business": 24713,
+        "Society": 11353,
+        "Arts": 7283,
+        "Recreation": 6994,
+        "Shopping": 6880,
+        "Sports": 5618,
+        "Health": 4984,
+        "Computers": 4733,
+        "Science": 3286,
+        "Reference": 2589,
+        "Games": 1180,
+        "Home": 1174,
+        "News": 921,
+        "Kids and Teens": 768
+      },
+      "missing": {
+        "domain": 0,
+        "labels": 0
+      },
+      "sample_rows": [
+        {
+          "domain": "0-1.ru",
+          "labels": "[1]"
+        },
+        {
+          "domain": "0-700.pl",
+          "labels": "[10]"
+        },
+        {
+          "domain": "001yourtranslationservice.com",
+          "labels": "[1]"
+        },
+        {
+          "domain": "007.info",
+          "labels": "[0]"
+        },
+        {
+          "domain": "008000.com",
+          "labels": "[1]"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "notes": "Apex domain -> Curlie top-level multi-label categories; 2% multi-label; human-edited directory; 14 classes. Domain-only text (no page content)."
+    },
+    "PolyAI/banking77": {
+      "name": "PolyAI/banking77",
+      "source": "https://huggingface.co/datasets/PolyAI/banking77",
+      "download_url": "https://hf-mirror.com/datasets/PolyAI/banking77/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "sampled_file": "train.parquet + test.parquet (full read)",
+      "rows": {
+        "train": 10003,
+        "test": 3080
+      },
+      "fields": [
+        "text (str)",
+        "label (int, 0..76)"
+      ],
+      "label_cardinality": 77,
+      "label_counts_test_top": {
+        "11": 40,
+        "13": 40,
+        "32": 40,
+        "17": 40,
+        "34": 40,
+        "46": 40,
+        "36": 40,
+        "12": 40
+      },
+      "missing": {
+        "text": 0,
+        "label": 0
+      },
+      "sample_rows": [
+        {
+          "text": "How do I locate my card?",
+          "label": "11"
+        },
+        {
+          "text": "I still have not received my new card, I ordered over a week ago.",
+          "label": "11"
+        },
+        {
+          "text": "I ordered a card but it has not arrived. Help please!",
+          "label": "11"
+        },
+        {
+          "text": "Is there a way to know when my card will arrive?",
+          "label": "11"
+        },
+        {
+          "text": "My card has not arrived yet.",
+          "label": "11"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "notes": "Fine-grained banking customer-service intent classification; 77 classes; balanced; small (~13k rows) but strong semantic labels / headroom."
+    },
+    "mdonigian/iab-news-classification": {
+      "name": "mdonigian/iab-news-classification",
+      "source": "https://huggingface.co/datasets/mdonigian/iab-news-classification",
+      "download_url": "https://hf-mirror.com/datasets/mdonigian/iab-news-classification/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "sampled_file": "train parquet via HTTP range: full iab_category column + first rows url/domain (maintext not fully downloaded)",
+      "rows": {
+        "train": 106280,
+        "test": 0
+      },
+      "fields": [
+        "url",
+        "domain",
+        "maintext",
+        "iab_category"
+      ],
+      "label_cardinality": 35,
+      "label_counts_top": {
+        "Politics": 16867,
+        "Sports": 11401,
+        "Business and Finance": 8157,
+        "Entertainment": 7092,
+        "Medical Health": 5686,
+        "Crime": 5447,
+        "Technology & Computing": 4927,
+        "Food & Drink": 4740,
+        "Science": 4576,
+        "Travel": 3474,
+        "Home & Garden": 3417,
+        "Pop Culture": 3259,
+        "Law": 2212,
+        "War and Conflicts": 2157,
+        "Disasters": 2102
+      },
+      "label_counts_all": {
+        "Politics": 16867,
+        "Sports": 11401,
+        "Business and Finance": 8157,
+        "Entertainment": 7092,
+        "Medical Health": 5686,
+        "Crime": 5447,
+        "Technology & Computing": 4927,
+        "Food & Drink": 4740,
+        "Science": 4576,
+        "Travel": 3474,
+        "Home & Garden": 3417,
+        "Pop Culture": 3259,
+        "Law": 2212,
+        "War and Conflicts": 2157,
+        "Disasters": 2102,
+        "Healthy Living": 2065,
+        "Style & Fashion": 1613,
+        "Automotive": 1596,
+        "Education": 1551,
+        "Personal Finance": 1501,
+        "Shopping": 1379,
+        "Pets": 1304,
+        "Fine Art": 1290,
+        "Family and Relationships": 1213,
+        "Real Estate": 1035,
+        "Video Gaming": 1018,
+        "Events": 836,
+        "Religion & Spirituality": 753,
+        "Hobbies & Interests": 711,
+        "Books and Literature": 653,
+        "Personal Celebrations & Life Events": 620,
+        "Attractions": 538,
+        "Careers": 515,
+        "Communication": 376,
+        "Holidays": 199
+      },
+      "missing_stats_rg0": {
+        "url": 0,
+        "domain": 0,
+        "maintext": 0,
+        "iab_category": 0
+      },
+      "sample_rows": [
+        {
+          "url": "https://www.fodors.com/world/north-america/usa/hawaii/big-island/gallery/japanese-garden-hilo-big-island-hawaii-usa?slideshow=true",
+          "domain": "fodors.com",
+          "iab_category": "Travel"
+        },
+        {
+          "url": "https://www.cbsnews.com/miami/news/spotify-price-increase-duo-streaming-service/",
+          "domain": "cbsnews.com",
+          "iab_category": "Business and Finance"
+        },
+        {
+          "url": "https://www.indiatimes.com/health/recipes/thai-mango-sticky-rice-recipe-summers-636096.html",
+          "domain": "indiatimes.com",
+          "iab_category": "Food & Drink"
+        },
+        {
+          "url": "https://www.forbes.com/sites/noelburgess/2024/06/20/xander-soren-wines-launches-at-3-star-michelin-singlethread-restaurant/",
+          "domain": "forbes.com",
+          "iab_category": "Food & Drink"
+        },
+        {
+          "url": "https://www.forbes.com/sites/giacomotognini/2024/06/11/what-this-real-estate-billionaire-larry-connorand-triton-sub-entrepreneur-are-hoping-to-find-on-planned-mission-to-the-titani…",
+          "domain": "forbes.com",
+          "iab_category": "Science"
+        }
+      ],
+      "license": "MIT",
+      "notes": "106,280 English news articles -> 35 IAB Content Taxonomy 3.1 Tier-1 categories; labels LLM-generated (GPT-5-nano, not human-verified); strong semantic text + URL/domain; maintext ~58MB compressed in row group 0 (not downloaded here; schema + null_count=0 verified)."
+    },
+    "PhiUSIIL Phishing URL Dataset": {
+      "name": "PhiUSIIL Phishing URL Dataset",
+      "source": "UCI ML Repository id=967; HF cleaned mirror it4lia/PhiUSIIL_cleaned",
+      "download_url": "https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip",
+      "sampled_file": "HF cleaned metadata parquet via HTTP range: full label_str column + first rows url/tld (original UCI zip 54.2MB not downloaded; UCI page reports 235,795 rows / 54 features)",
+      "rows": {
+        "uci_original": 235795,
+        "hf_cleaned": 235370
+      },
+      "fields": [
+        "phiusiil_url",
+        "phiusiil_domain",
+        "phiusiil_tld",
+        "phiusiil_title",
+        "label_int/label_str",
+        "+ 54 extracted URL/HTML features"
+      ],
+      "label_cardinality": 2,
+      "label_counts": {
+        "legitimate": 134850,
+        "phishing": 100520
+      },
+      "missing_stats_rg0": {
+        "sample_id": 0,
+        "sha256": 0,
+        "label_int": 0,
+        "label_str": 0,
+        "timestamp": 235370,
+        "phiusiil_filename": 0,
+        "phiusiil_url": 0,
+        "phiusiil_domain": 0,
+        "phiusiil_tld": 0,
+        "phiusiil_title": 0,
+        "phiusiil_url_norm": 0,
+        "flag_timestamp_missing": 0,
+        "hash_type": 0,
+        "feature_fingerprint_sha256": 0,
+        "_group_key": 0,
+        "_group_key_type": 0,
+        "_is_duplicate_group": 0,
+        "_keep_row": 0,
+        "_dedup_reason": 0
+      },
+      "sample_rows": [
+        {
+          "label_str": "legitimate",
+          "phiusiil_url": "https://www.southbankmosaics.com",
+          "phiusiil_tld": "com"
+        },
+        {
+          "label_str": "legitimate",
+          "phiusiil_url": "https://www.uni-mainz.de",
+          "phiusiil_tld": "de"
+        },
+        {
+          "label_str": "legitimate",
+          "phiusiil_url": "https://www.voicefmradio.co.uk",
+          "phiusiil_tld": "uk"
+        },
+        {
+          "label_str": "legitimate",
+          "phiusiil_url": "https://www.sfnmjournal.com",
+          "phiusiil_tld": "com"
+        },
+        {
+          "label_str": "legitimate",
+          "phiusiil_url": "https://www.rewildingargentina.org",
+          "phiusiil_tld": "org"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "notes": "235k URLs, 54 URL/HTML features, binary phishing vs legitimate; strong tabular+URL text; UCI says 134,850 legitimate / 100,945 phishing; cleaned HF labels: 1=legitimate, 0=phishing (see label_counts)."
+    },
+    "bedead/website-industry-13m (13M Website Domains with Industry Labels)": {
+      "name": "bedead/website-industry-13m (13M Website Domains with Industry Labels)",
+      "source": "https://huggingface.co/datasets/bedead/website-industry-13m (Kaggle DOI 10.34740/kaggle/dsv/9734207)",
+      "download_url": "https://hf-mirror.com/datasets/bedead/website-industry-13m/resolve/main/cleaned_company_data.csv",
+      "sampled_file": "first 800KB of 543,680,382-byte CSV (15,000 rows parsed)",
+      "rows": {
+        "total": 13642052
+      },
+      "fields": [
+        "website (str)",
+        "industry (str, ~5% null)"
+      ],
+      "label_cardinality_sample": 344,
+      "label_counts_sample_top": {
+        "<MISSING>": 733,
+        "it services and it consulting": 710,
+        "advertising services": 644,
+        "construction": 618,
+        "business consulting and services": 461,
+        "real estate": 383,
+        "software development": 364,
+        "retail": 359,
+        "financial services": 318,
+        "architecture and planning": 275,
+        "hospitals and health care": 240,
+        "non-profit organizations": 226
+      },
+      "missing": {
+        "industry": 733,
+        "rows_sampled": 15000
+      },
+      "sample_rows": [
+        {
+          "website": "andshayna.com",
+          "industry": "retail"
+        },
+        {
+          "website": "baden-regio.ch",
+          "industry": null
+        },
+        {
+          "website": "vriendenmetrijst.nl",
+          "industry": "philanthropic fundraising services"
+        },
+        {
+          "website": "kaps.nl",
+          "industry": "hospitality"
+        },
+        {
+          "website": "haasjeoosterhout.nl",
+          "industry": "recreational facilities"
+        }
+      ],
+      "license": "CC BY 4.0",
+      "notes": "13.64M domains -> industry strings (long tail, ~5% missing per card; heuristic mapping; sample 15k shows thousands of distinct industries). Huge but direct CSV; ideal scale for domain classification; no train/test split provided."
+    },
+    "FredZhang7/malicious-website-features-2.4M": {
+      "name": "FredZhang7/malicious-website-features-2.4M",
+      "source": "https://huggingface.co/datasets/FredZhang7/malicious-website-features-2.4M",
+      "download_url": "https://hf-mirror.com/datasets/FredZhang7/malicious-website-features-2.4M/resolve/main/phishing_url_val.csv",
+      "sampled_file": "first 700KB of phishing_url_val.csv; first 4KB of phishing_features_val.csv (header)",
+      "rows": {
+        "card_claim": "2,436,727 legitimate and malicious URLs; 911,180 websites with extracted features",
+        "val_file_bytes": 33060300
+      },
+      "fields": [
+        "url (str)",
+        "is_malicious (0/1)",
+        "phishing_features_val.csv: url-derived numeric features"
+      ],
+      "label_cardinality": 2,
+      "malicious_share_sample": 0.4496,
+      "feature_header": [
+        "url,redirects,not_indexed_by_google,issuer,certificate_age,email_submission,request_url_percentage,url_anchor_percentage,meta_percentage,script_percentage,link_percentage,mouseover_changes,right_click_disabled,popup_window_has_text_field,use_iframe,has_suspicious_port,external_favicons,TTL,ip_address_count,TXT_record,check_sfh,count_domain_occurrences,domain_registration_length,abnormal_url,age_of_domain,is_malicious,page_rank_decimal",
+        "https://www.uscurrency.gov/about-us/social-media-disclosure,0,0,US,-42,0,0.0,0.0,0.0,0.3333333333333333,0.6666666666666666,0,0,0,1,1,4,30,4,0,0.0,3,0,0,-1,0.0,5.47"
+      ],
+      "missing": {
+        "sample": 1
+      },
+      "sample_rows": [
+        {
+          "url": "http://huskasitu.com/New directory/k9G5zscreenname.aol.com/",
+          "is_malicious": "1.0"
+        },
+        {
+          "url": "http://pcweek.ru/themes/detail.php?id=48440",
+          "is_malicious": "0.0"
+        },
+        {
+          "url": "https://ariumliving.com/houston/crossroads/arium-crossroads",
+          "is_malicious": "0.0"
+        },
+        {
+          "url": "https://www.tajhotels.com/luxury/city-hotels/taj-boston-boston/special-offers.html",
+          "is_malicious": "0.0"
+        },
+        {
+          "url": "http://www.konami.jp/mgs_pw/en/index2.html",
+          "is_malicious": "0.0"
+        }
+      ],
+      "license": "Apache-2.0",
+      "notes": "2.4M URL rows + ~911k feature rows (URL source list: Moz, PhishTank, Kaggle, PhishDataset, JPCERT, Discord phishing); README warns ~10–15% Kaggle labels may be mislabelled; good scale but label-noise caveat."
+    },
+    "fancyzhx/dbpedia_14": {
+      "name": "fancyzhx/dbpedia_14",
+      "source": "https://huggingface.co/datasets/fancyzhx/dbpedia_14",
+      "download_url": "https://hf-mirror.com/datasets/fancyzhx/dbpedia_14/resolve/refs%2Fconvert%2Fparquet/dbpedia_14/test/0000.parquet",
+      "sampled_file": "test.parquet full (70,000 rows) via local cache",
+      "rows": {
+        "train": 560000,
+        "test": 70000
+      },
+      "fields": [
+        "title (str)",
+        "content (str)",
+        "label (int, 0..13)"
+      ],
+      "label_cardinality": 14,
+      "label_counts_test": {
+        "0": 5000,
+        "1": 5000,
+        "2": 5000,
+        "3": 5000,
+        "4": 5000,
+        "5": 5000,
+        "6": 5000,
+        "7": 5000,
+        "8": 5000,
+        "9": 5000,
+        "10": 5000,
+        "11": 5000,
+        "12": 5000,
+        "13": 5000
+      },
+      "missing": {
+        "label": 0,
+        "title": 0,
+        "content": 0
+      },
+      "sample_rows": [
+        {
+          "label": "0",
+          "title": "TY KU",
+          "content": " TY KU /taɪkuː/ is an American alcoholic beverage company that specializes in sake and other spirits. The privately-held company was founded in 2004 and is headquartered in New Yor…"
+        },
+        {
+          "label": "0",
+          "title": "Odd Lot Entertainment",
+          "content": " OddLot Entertainment founded in 2001 by longtime producers Gigi Pritzker and Deborah Del Prete (The Wedding Planner) is a film production and financing company based in Culver Cit…"
+        },
+        {
+          "label": "0",
+          "title": "Henkel",
+          "content": " Henkel AG & Company KGaA operates worldwide with leading brands and technologies in three business areas: Laundry & Home Care Beauty Care and Adhesive Technologies. Henkel is the …"
+        },
+        {
+          "label": "0",
+          "title": "GOAT Store",
+          "content": " The GOAT Store (Games Of All Type Store) LLC is one of the largest retro gaming online stores and an Independent Video Game Publishing Label. Additionally they are one of the prim…"
+        },
+        {
+          "label": "0",
+          "title": "RagWing Aircraft Designs",
+          "content": " RagWing Aircraft Designs (also called the RagWing Aeroplane Company and RagWing Aviation) was an American aircraft design and manufacturing company based in Belton South Carolina."
+        }
+      ],
+      "license": "CC BY-SA 3.0",
+      "notes": "DBpedia ontology 14-class topic classification (560k/70k); clean title+content; likely easy for TF-IDF/BERT (limited headroom) but excellent taxonomy/semantic labels for tag-growth experiments."
+    },
+    "google/civil_comments": {
+      "name": "google/civil_comments",
+      "source": "https://huggingface.co/datasets/google/civil_comments",
+      "download_url": "https://hf-mirror.com/datasets/google/civil_comments/resolve/refs%2Fconvert%2Fparquet/default/test/0000.parquet",
+      "sampled_file": "test parquet via HTTP range: first 4 batches (~8k rows, 8 columns)",
+      "rows": {
+        "train": 1804874,
+        "validation": 97320,
+        "test": 97320
+      },
+      "fields": [
+        "text (str)",
+        "8 float32 labels: toxicity, severe_toxicity, obscene, threat, insult, identity_attack, sexual_explicit"
+      ],
+      "label_cardinality": 8,
+      "positive_rates_sample_ge_0.5": {
+        "toxicity": 0.0818,
+        "severe_toxicity": 0.0,
+        "obscene": 0.0062,
+        "threat": 0.002,
+        "insult": 0.061,
+        "identity_attack": 0.0071,
+        "sexual_explicit": 0.0021
+      },
+      "missing": {
+        "text": 0,
+        "toxicity": 0,
+        "severe_toxicity": 0,
+        "obscene": 0,
+        "threat": 0,
+        "insult": 0,
+        "identity_attack": 0,
+        "sexual_explicit": 0
+      },
+      "sample_rows": [
+        {
+          "text": "[ Integrity means that you pay your debts.]\n\nDoes this apply to President Trump too?",
+          "toxicity": "0.0",
+          "obscene": "0.0",
+          "insult": "0.0"
+        },
+        {
+          "text": "This is malfeasance by the Administrator and the Board.  They are wasting our money!",
+          "toxicity": "0.10000000149011612",
+          "obscene": "0.0",
+          "insult": "0.10000000149011612"
+        },
+        {
+          "text": "@Rmiller101 - Spoken like a true elitist. But look out bud. The re-awakening in Europe, Brexit and now the Trump victory are just the beginning. The unwashed masses are coming for …",
+          "toxicity": "0.30000001192092896",
+          "obscene": "0.0",
+          "insult": "0.20000000298023224"
+        },
+        {
+          "text": "Paul: Thank you for your kind words.  I do, indeed, have strong beliefs and don't hide them.  They are based on both facts and values.  I think the question of \"bias\" and \"prejudic…",
+          "toxicity": "0.0",
+          "obscene": "0.0",
+          "insult": "0.0"
+        },
+        {
+          "text": "Sorry you missed high school. Eisenhower sent troops to Vietnam after the French withdrew in 1954 and before that America was providing 50% of the cost of that war. WWI & WWII were…",
+          "toxicity": "0.0",
+          "obscene": "0.0",
+          "insult": "0.0"
+        }
+      ],
+      "license": "CC0-1.0",
+      "notes": "1.8M train / 97k val / 97k test comments; 8 toxicity attributes; human-annotated (Civil Comments/Jigsaw); text-only comments; multi-label/multi-task semantic risk tagging; strong headroom (TF-IDF baseline ~0.85-0.9 AUC, transformer ~0.93-0.95)."
+    }
+  },
+  "excluded": [
+    {
+      "name": "fancyzhx/ag_news",
+      "reason": "license unknown on HF; 4-class news topic is easy (~0.90+ keyword/TF-IDF baselines) => limited headroom; no semantic taxonomy beyond 4 classes"
+    },
+    {
+      "name": "VALUABLY-net/iab-taxonomy-multilang-content",
+      "reason": "data files are large CSV (train 150MB/val 17MB) and license CC BY-SA 4.0 derivative; 392 fine labels; kept as backup only (not sampled)"
+    },
+    {
+      "name": "Kaggle 12M Website Domains / Malicious URLs",
+      "reason": "Kaggle requires login/API auth; mirrored equivalents sampled here (bedead/website-industry-13m; FredZhang7/malicious-website-features-2.4M)"
+    },
+    {
+      "name": "surajshelke/malicious_url, EustassKidman/malicious-url",
+      "reason": "HF repo tree contains only README/.gitattributes (no data files)"
+    },
+    {
+      "name": "AmazonScience/massive",
+      "reason": "per-language size ~19.5k (60 intents), data loader script / S3 rather than direct parquet; kept as optional small/medium multilingual backup"
+    },
+    {
+      "name": "TheBritishLibrary/web_archive_classification",
+      "reason": "license 'other' and 10k–100k size; lower priority than CC-licensed candidates"
+    }
+  ],
+  "runtime_s": 71.0
+}
