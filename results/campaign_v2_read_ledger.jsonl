@@ -1,0 +1,1 @@
+{"ts": "2026-12-20T02:48:29+00:00", "track": "T1+T2", "purpose": "C4 MODEL_1 Round-1 strong-baseline milestone read (T1 train->test, T2 train+test->oot; aggregate only)", "candidate_hash": "model1_r1_struct", "aggregate_only": true, "read_index": 1, "budget_max": 3}
