@@ -1,0 +1,819 @@
+{
+  "generated_utc": "2026-12-20T03:52:28+00:00",
+  "data_dir": "/Users/hizkai/orca/agent-xgb/CERT_R52",
+  "no_oot_flag_read": true,
+  "parquet_files": {
+    "train": {
+      "bytes": 565730558,
+      "rows": 2000,
+      "row_groups": 1,
+      "created_by": "parquet-cpp-arrow version 24.0.0",
+      "columns": [
+        "sample_id",
+        "urls",
+        "timestamps",
+        "flag"
+      ]
+    },
+    "test": {
+      "bytes": 70479713,
+      "rows": 1910,
+      "row_groups": 1,
+      "created_by": "parquet-cpp-arrow version 24.0.0",
+      "columns": [
+        "sample_id",
+        "urls",
+        "timestamps",
+        "flag"
+      ]
+    },
+    "oot": {
+      "bytes": 519737606,
+      "rows": 1888,
+      "row_groups": 1,
+      "created_by": "parquet-cpp-arrow version 24.0.0",
+      "columns": [
+        "sample_id",
+        "urls",
+        "timestamps",
+        "flag"
+      ]
+    }
+  },
+  "raw_url_sample": {
+    "rows_sampled": 200,
+    "urls_sampled": 2720149,
+    "http_share": 1.0,
+    "https_share": 0.0,
+    "query_share": 0.0,
+    "fragment_share": 0.0028171250913093366,
+    "standard_template_share": 0.9687932536048577,
+    "example": [
+      "http://gamestop.com/Ancient_Egyptian_literature/ostraca/nppbhagvatflfgrzjneenagl855258665.jsp",
+      "http://abcnews.go.com/Lactarius_indigo/indigo/orneuhagvatrdhvczragfrysurycgeniryntrapl1874713056.jsp",
+      "http://ign.com/Shakespeare_authorship_question/oxfordians/nffrgfjneenagl827700984.asp"
+    ]
+  },
+  "path_templates": {
+    "unique_paths": 6300,
+    "unique_hosts": 467,
+    "unique_titles": 2740,
+    "unique_mids": 2759,
+    "unique_decoded_tokens": 5778,
+    "pattern_counts": {
+      "standard": 6270,
+      "len1": 14,
+      "no_ext": 3,
+      "placeholder_p": 8,
+      "len4": 3,
+      "len2": 2
+    },
+    "ext_counts": {
+      "asp": 1026,
+      "htm": 998,
+      "php": 1101,
+      "aspx": 1059,
+      "html": 1067,
+      "jsp": 1038
+    },
+    "special_token_families": [
+      [
+        "Gur_Erny_Fgbel_Nobhg_QGNN",
+        "The_Real_Story_About_DTAA"
+      ],
+      [
+        "NNXrlybttre",
+        "AAKeylogger"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting"
+      ]
+    ],
+    "special_token_hosts": [
+      [
+        "Gur_Erny_Fgbel_Nobhg_QGNN",
+        "The_Real_Story_About_DTAA",
+        "wikileaks.org"
+      ],
+      [
+        "NNXrlybttre",
+        "AAKeylogger",
+        "www.refog.com"
+      ],
+      [
+        "NNXrlybttre",
+        "AAKeylogger",
+        "www.relytec.com"
+      ],
+      [
+        "NNXrlybttre",
+        "AAKeylogger",
+        "www.softactivity.com"
+      ],
+      [
+        "NNXrlybttre",
+        "AAKeylogger",
+        "www.spectorsoft.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "aol.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "boeing.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "careerbuilder.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "craigslist.org"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "harris.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "hp.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "indeed.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "job-hunt.org"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "jobhuntersbible.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "linkedin.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "lockheedmartin.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "monster.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "northropgrumman.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "raytheon.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "simplyhired.com"
+      ],
+      [
+        "WboUhagvat",
+        "JobHunting",
+        "yahoo.com"
+      ]
+    ],
+    "n_special_token_paths": 21,
+    "tokens_on_one_host": 5449,
+    "tokens_on_ge4_hosts": [
+      {
+        "t": "jobhunting",
+        "n_hosts": 16
+      },
+      {
+        "t": "cartoon",
+        "n_hosts": 5
+      },
+      {
+        "t": "firstaid",
+        "n_hosts": 5
+      },
+      {
+        "t": "windowshopping",
+        "n_hosts": 5
+      },
+      {
+        "t": "musket",
+        "n_hosts": 5
+      }
+    ],
+    "titles_across_hosts": [
+      {
+        "title": "Germanium",
+        "n_hosts": 11
+      },
+      {
+        "title": "Achtung_Baby",
+        "n_hosts": 8
+      },
+      {
+        "title": "Aradia_or_the_Gospel_of_the_Witches",
+        "n_hosts": 8
+      },
+      {
+        "title": "Alain_Prost",
+        "n_hosts": 8
+      },
+      {
+        "title": "2003_Insight_Bowl",
+        "n_hosts": 8
+      }
+    ],
+    "titles_per_host_mean": 13.464668094218416
+  },
+  "pool_and_sequence": {
+    "random_pair_path_overlap_mean": 26.837333333333333,
+    "random_pair_path_overlap_median": 24.0,
+    "random_pair_jaccard_mean": 0.09110035942011847,
+    "users_per_path_quantiles": [
+      1.0,
+      1.0,
+      7.75,
+      21.0,
+      49.0,
+      195.04999999999927,
+      1260.0
+    ],
+    "ngram_sample_users": 120,
+    "ngram_10_total": 16851,
+    "ngram_10_shared_across_users": 0,
+    "ngram_20_total": 16844,
+    "ngram_20_shared_across_users": 0
+  },
+  "time_volume_traces": {
+    "user_events_quantiles": [
+      240.0,
+      1690.0,
+      4901.0,
+      16038.5,
+      19266.0,
+      27604.149999999994,
+      50000.0
+    ],
+    "user_days_quantiles": [
+      22.0,
+      168.0,
+      169.0,
+      169.0,
+      169.0,
+      204.0,
+      242.0
+    ],
+    "events_per_active_day_quantiles": [
+      8.994082840236686,
+      10.0,
+      29.0,
+      95.0,
+      114.0,
+      162.0,
+      471.6981132075472
+    ],
+    "share_user_days_n_equals_95": 0.26516567870824065,
+    "share_user_days_n_multiple_of_5": 0.5215120932609126,
+    "top_user_day_counts": [
+      {
+        "n": 95,
+        "days": 89779
+      },
+      {
+        "n": 10,
+        "days": 55258
+      },
+      {
+        "n": 29,
+        "days": 54676
+      },
+      {
+        "n": 162,
+        "days": 44668
+      },
+      {
+        "n": 114,
+        "days": 29105
+      },
+      {
+        "n": 143,
+        "days": 14758
+      },
+      {
+        "n": 90,
+        "days": 7083
+      },
+      {
+        "n": 48,
+        "days": 6467
+      },
+      {
+        "n": 100,
+        "days": 6246
+      },
+      {
+        "n": 190,
+        "days": 5644
+      },
+      {
+        "n": 27,
+        "days": 3178
+      },
+      {
+        "n": 153,
+        "days": 3165
+      }
+    ],
+    "top_user_total_event_counts": [
+      {
+        "n": 16055,
+        "users": 269
+      },
+      {
+        "n": 1690,
+        "users": 245
+      },
+      {
+        "n": 4901,
+        "users": 208
+      },
+      {
+        "n": 27378,
+        "users": 207
+      },
+      {
+        "n": 19266,
+        "users": 68
+      },
+      {
+        "n": 32110,
+        "users": 29
+      },
+      {
+        "n": 24167,
+        "users": 25
+      },
+      {
+        "n": 15960,
+        "users": 22
+      },
+      {
+        "n": 1680,
+        "users": 21
+      },
+      {
+        "n": 15210,
+        "users": 17
+      },
+      {
+        "n": 16900,
+        "users": 14
+      },
+      {
+        "n": 4872,
+        "users": 11
+      }
+    ],
+    "weekend_event_share_overall": 0.020784767176042628,
+    "users_with_night_event": 11,
+    "night_event_count": 201,
+    "hour_counts": [
+      {
+        "h": 0,
+        "len": 12
+      },
+      {
+        "h": 1,
+        "len": 51
+      },
+      {
+        "h": 2,
+        "len": 61
+      },
+      {
+        "h": 3,
+        "len": 15
+      },
+      {
+        "h": 4,
+        "len": 24
+      },
+      {
+        "h": 5,
+        "len": 38
+      },
+      {
+        "h": 6,
+        "len": 48172
+      },
+      {
+        "h": 7,
+        "len": 821217
+      },
+      {
+        "h": 8,
+        "len": 2888885
+      },
+      {
+        "h": 9,
+        "len": 3173072
+      },
+      {
+        "h": 10,
+        "len": 2846005
+      },
+      {
+        "h": 11,
+        "len": 2677396
+      },
+      {
+        "h": 12,
+        "len": 2658474
+      },
+      {
+        "h": 13,
+        "len": 2819823
+      },
+      {
+        "h": 14,
+        "len": 3004727
+      },
+      {
+        "h": 15,
+        "len": 3027512
+      },
+      {
+        "h": 16,
+        "len": 2192587
+      },
+      {
+        "h": 17,
+        "len": 1536633
+      },
+      {
+        "h": 18,
+        "len": 763325
+      },
+      {
+        "h": 19,
+        "len": 267570
+      },
+      {
+        "h": 20,
+        "len": 39604
+      },
+      {
+        "h": 21,
+        "len": 9484
+      },
+      {
+        "h": 22,
+        "len": 11476
+      },
+      {
+        "h": 23,
+        "len": 11754
+      }
+    ]
+  },
+  "presence_pattern_train_label": {
+    "train_only": {
+      "users": 90,
+      "positives": 13,
+      "pos_rate": 0.14444444444444443,
+      "lift": 2.918069584736251,
+      "p": 0.00033244167898463387
+    },
+    "train+test_only": {
+      "users": 22,
+      "positives": 10,
+      "pos_rate": 0.45454545454545453,
+      "lift": 9.182736455463727,
+      "p": 2.218343110933902e-08
+    },
+    "all_three": {
+      "users": 1888,
+      "positives": 76,
+      "pos_rate": 0.04025423728813559,
+      "lift": 0.81321691491183,
+      "p": 0.9999999998415895
+    }
+  },
+  "label_structure_note": "Train labels only in this script; positive nesting oot(76) subset test(86) subset train(99), 1->0/0->1=0 persistence are documented in EDA_1 / PROTOCOL_V2 (C1 audit).",
+  "clue_stats": [
+    {
+      "clue": "night_00_05",
+      "users": 11,
+      "positives": 11,
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "lift": 20.2020202020202,
+      "p": 2.5254250389415942e-15
+    },
+    {
+      "clue": "wikileaks_special",
+      "users": 9,
+      "positives": 9,
+      "precision": 1.0,
+      "recall": 0.09090909090909091,
+      "lift": 20.2020202020202,
+      "p": 1.2491836819650565e-12
+    },
+    {
+      "clue": "keylogger_special",
+      "users": 3,
+      "positives": 3,
+      "precision": 1.0,
+      "recall": 0.030303030303030304,
+      "lift": 20.2020202020202,
+      "p": 0.00011781341121010953
+    },
+    {
+      "clue": "jobhunt_any",
+      "users": 655,
+      "positives": 41,
+      "precision": 0.06259541984732825,
+      "recall": 0.41414141414141414,
+      "lift": 1.2645539363096616,
+      "p": 0.03971805743571992
+    },
+    {
+      "clue": "jobhunt_late_JulAug",
+      "users": 152,
+      "positives": 17,
+      "precision": 0.1118421052631579,
+      "recall": 0.1717171717171717,
+      "lift": 2.2594364699627856,
+      "p": 0.0009004189785986892
+    },
+    {
+      "clue": "remote_high_gm100_lm20",
+      "users": 119,
+      "positives": 15,
+      "precision": 0.12605042016806722,
+      "recall": 0.15151515151515152,
+      "lift": 2.5464731347084286,
+      "p": 0.0005232567971069185
+    },
+    {
+      "clue": "early_stop_heavy",
+      "users": 35,
+      "positives": 8,
+      "precision": 0.22857142857142856,
+      "recall": 0.08080808080808081,
+      "lift": 4.617604617604617,
+      "p": 0.00021051346018414652
+    },
+    {
+      "clue": "employer_any",
+      "users": 991,
+      "positives": 62,
+      "precision": 0.06256306760847628,
+      "recall": 0.6262626262626263,
+      "lift": 1.2639003557267936,
+      "p": 0.005003505201394768
+    },
+    {
+      "clue": "dropbox_any",
+      "users": 683,
+      "positives": 38,
+      "precision": 0.055636896046852125,
+      "recall": 0.3838383838383838,
+      "lift": 1.1239776979162044,
+      "p": 0.2101118612657841
+    },
+    {
+      "clue": "union_eda6",
+      "users": 289,
+      "positives": 35,
+      "precision": 0.12110726643598616,
+      "recall": 0.35353535353535354,
+      "lift": 2.446611443151235,
+      "p": 7.364179532085488e-08
+    },
+    {
+      "clue": "broad_semantic_union",
+      "users": 738,
+      "positives": 54,
+      "precision": 0.07317073170731707,
+      "recall": 0.5454545454545454,
+      "lift": 1.4781966001478195,
+      "p": 0.00018560073015546754
+    }
+  ],
+  "clue_union_detail": {
+    "union_eda6_users": 289,
+    "union_eda6_pos": 35,
+    "broad_semantic_users": 738,
+    "broad_semantic_pos": 54,
+    "broad_semantic_recall": 0.5454545454545454,
+    "uncovered_positives": 45
+  },
+  "uncovered_positives_profile": {
+    "n": 45,
+    "dropbox_any": 16,
+    "dropbox_rate_uncovered_pos": 0.35555555555555557,
+    "dropbox_rate_negatives": 0.33929510783798,
+    "employer_any": 15,
+    "night_any": 0,
+    "keylog_any": 0,
+    "wiki_any": 0,
+    "top_hosts_by_precision_n_ge_2": [
+      {
+        "host": "tudou.com",
+        "uncovered_pos_users": 5,
+        "neg_users": 82,
+        "users": 91,
+        "precision": 0.054945054945054944
+      },
+      {
+        "host": "indiatimes.com",
+        "uncovered_pos_users": 5,
+        "neg_users": 94,
+        "users": 101,
+        "precision": 0.04950495049504951
+      },
+      {
+        "host": "citi.com",
+        "uncovered_pos_users": 5,
+        "neg_users": 93,
+        "users": 101,
+        "precision": 0.04950495049504951
+      },
+      {
+        "host": "battle.net",
+        "uncovered_pos_users": 23,
+        "neg_users": 456,
+        "users": 493,
+        "precision": 0.04665314401622718
+      },
+      {
+        "host": "marriott.com",
+        "uncovered_pos_users": 9,
+        "neg_users": 195,
+        "users": 206,
+        "precision": 0.043689320388349516
+      },
+      {
+        "host": "deviantart.com",
+        "uncovered_pos_users": 12,
+        "neg_users": 255,
+        "users": 277,
+        "precision": 0.04332129963898917
+      },
+      {
+        "host": "fileserve.com",
+        "uncovered_pos_users": 9,
+        "neg_users": 196,
+        "users": 211,
+        "precision": 0.04265402843601896
+      },
+      {
+        "host": "hollywoodreporter.com",
+        "uncovered_pos_users": 2,
+        "neg_users": 43,
+        "users": 47,
+        "precision": 0.0425531914893617
+      }
+    ],
+    "host_precision_max": 0.054945054945054944,
+    "group_rates": {
+      "dropbox": {
+        "uncovered_pos_rate": 0.35555555555555557,
+        "negatives_rate": 0.33929510783798,
+        "uncovered_pos_users": 16,
+        "neg_users": 645
+      },
+      "email": {
+        "uncovered_pos_rate": 0.9333333333333333,
+        "negatives_rate": 0.9037348763808521,
+        "uncovered_pos_users": 42,
+        "neg_users": 1718
+      },
+      "fileshare": {
+        "uncovered_pos_rate": 0.9555555555555556,
+        "negatives_rate": 0.9558127301420305,
+        "uncovered_pos_users": 43,
+        "neg_users": 1817
+      },
+      "remote_any": {
+        "uncovered_pos_rate": 0.4444444444444444,
+        "negatives_rate": 0.4371383482377696,
+        "uncovered_pos_users": 20,
+        "neg_users": 831
+      }
+    }
+  },
+  "placebo_label_permutation": {
+    "night_00_05": {
+      "users": 11,
+      "observed_positives": 11,
+      "null_mean": 0.5485,
+      "null_p95": 2.0,
+      "null_max": 4,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "wikileaks_special": {
+      "users": 9,
+      "observed_positives": 9,
+      "null_mean": 0.4425,
+      "null_p95": 2.0,
+      "null_max": 3,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "keylogger_special": {
+      "users": 3,
+      "observed_positives": 3,
+      "null_mean": 0.154,
+      "null_p95": 1.0,
+      "null_max": 3,
+      "empirical_p_ge_obs": 0.0009995002498750624,
+      "B": 2000
+    },
+    "jobhunt_late_JulAug": {
+      "users": 152,
+      "observed_positives": 17,
+      "null_mean": 7.431,
+      "null_p95": 12.0,
+      "null_max": 17,
+      "empirical_p_ge_obs": 0.0009995002498750624,
+      "B": 2000
+    },
+    "remote_high_gm100_lm20": {
+      "users": 119,
+      "observed_positives": 15,
+      "null_mean": 5.9235,
+      "null_p95": 10.0,
+      "null_max": 14,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "early_stop_heavy": {
+      "users": 35,
+      "observed_positives": 8,
+      "null_mean": 1.728,
+      "null_p95": 4.0,
+      "null_max": 7,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "union_eda6": {
+      "users": 289,
+      "observed_positives": 35,
+      "null_mean": 14.2645,
+      "null_p95": 20.0,
+      "null_max": 26,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "broad_semantic_union": {
+      "users": 738,
+      "observed_positives": 54,
+      "null_mean": 36.5755,
+      "null_p95": 44.0,
+      "null_max": 52,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    },
+    "dropbox_any (noise control)": {
+      "users": 683,
+      "observed_positives": 38,
+      "null_mean": 33.8685,
+      "null_p95": 42.0,
+      "null_max": 48,
+      "empirical_p_ge_obs": 0.2098950524737631,
+      "B": 2000
+    },
+    "automotivetravel (weak filler)": {
+      "users": 418,
+      "observed_positives": 35,
+      "null_mean": 20.738,
+      "null_p95": 27.0,
+      "empirical_p_ge_obs": 0.0004997501249375312,
+      "B": 2000
+    }
+  },
+  "runtime_s": 4.8
+}
