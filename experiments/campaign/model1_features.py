@@ -152,9 +152,9 @@ def _user_path_matrix(split: str, pidx: PathIndex) -> tuple[sp.csr_matrix, list[
 # --------------------------------------------------------------------------
 # structural features (st_)
 # --------------------------------------------------------------------------
-def structural_features(split: str) -> pd.DataFrame:
+def structural_features(split: str, events: pl.DataFrame | None = None) -> pd.DataFrame:
     t0 = time.time()
-    lf = data.scan_events(split)
+    lf = events.lazy() if events is not None else data.scan_events(split)
     evs = data.sessionize(lf)  # lazy: sample_id, ts, host, path, gap_s, session_id
 
     base = (

@@ -127,8 +127,9 @@ HIST_MEAN_COLS = {
 def build_asof_history_features(feats: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     """Strictly as-of history features: row (u, split) uses only events of u
     from windows strictly earlier than split (train < test < oot). No flags."""
+    present = [s for s in data.SPLITS if s in feats]
     parts = []
-    for s in data.SPLITS:
+    for s in present:
         df = feats[s].copy()
         df["_split"] = s
         df["_sid"] = df.index
@@ -147,14 +148,14 @@ def build_asof_history_features(feats: dict[str, pd.DataFrame]) -> dict[str, pd.
              "hs_diff_log_n_events", "hs_ratio_n_events", "hs_diff_host_entropy",
              "hs_diff_night_frac", "hs_diff_tail_event_frac",
              "hs_host_cos_hist", "hs_host_jaccard_hist", "hs_new_host_frac"])
-    data_out = {s: np.full((len(feats[s]), len(cols)), np.nan, np.float32) for s in data.SPLITS}
+    data_out = {s: np.full((len(feats[s]), len(cols)), np.nan, np.float32) for s in present}
     offsets = {}
     off = 0
-    for s in data.SPLITS:
+    for s in present:
         offsets[s] = off
         off += len(feats[s])
     by_user: dict[str, list[tuple[int, str, int]]] = {}
-    for s in data.SPLITS:
+    for s in present:
         for i, sid in enumerate(feats[s].index):
             by_user.setdefault(sid, []).append((SPLIT_ORDER[s], s, i))
     for sid, rows in by_user.items():
@@ -192,7 +193,7 @@ def build_asof_history_features(feats: dict[str, pd.DataFrame]) -> dict[str, pd.
             vals.append(float(1.0 - inter / cur_n_hosts) if cur_n_hosts else np.nan)
             data_out[s][i] = np.asarray(vals, np.float32)
     out = {}
-    for s in data.SPLITS:
+    for s in present:
         df = pd.DataFrame(data_out[s], index=feats[s].index, columns=cols).astype(np.float32)
         df.index.name = "sample_id"
         out[s] = df
