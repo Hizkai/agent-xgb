@@ -1,0 +1,1727 @@
+{
+ "schema": "campaign2.civil.semantic_v1.supp.v1",
+ "generated_utc": "2026-12-20T12:41:46Z",
+ "semantic_module_hash": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+ "base": {
+  "id": "B_charword_sgd",
+  "train_oof_source": "C2' train200k_oof_prob_charword_sgd.npy (3-fold)",
+  "outer_folds": "StratifiedKFold(3, shuffle, random_state=42) on y_toxicity (same as C2' OOF)"
+ },
+ "data": {
+  "train_rows": 200000,
+  "val_rows": 96538,
+  "test_read": false,
+  "test_downloaded": false
+ },
+ "evaluation": {
+  "B": 2000,
+  "seed": 20261220,
+  "primary_metric": "toxicity PR-AUC (AP)",
+  "bootstrap_source": "log of the first run (point + percentile CI; SE / MDE80 / p not logged; mde80_approx_from_ci = 2.8 * CI width / 3.92)"
+ },
+ "nested": {
+  "procedure": "per outer fold: CountVectorizers (word 1-2g df>=30, char_wb 3-5g df>=100, binary), residual gains, top-59 selection and residual fit use the inner rows only; held rows and val are only scored. Semantic block: same folds / inner rows / averaging, no selection.",
+  "val_prediction": "mean of the 3 fold models' final logits",
+  "folds": [
+   {
+    "fold": 1,
+    "fit_rows": 133333,
+    "held_rows": 66667,
+    "n_candidates": 75001,
+    "selected": [
+     "char:damn",
+     "char:dam",
+     "char: dam",
+     "damn",
+     "char:hit",
+     "ass",
+     "char:idio",
+     "char: th",
+     "char: shi",
+     "char:shit",
+     "char:uck",
+     "char: moro",
+     "char:dio",
+     "char:crap",
+     "char:mn ",
+     "char: da",
+     "char: crap",
+     "char:ing",
+     "char:hit ",
+     "char: jerk",
+     "char:suck",
+     "char:rap",
+     "char:re ",
+     "char:moron",
+     "char:darn",
+     "char:idi",
+     "char: an",
+     "char:shi",
+     "char:fool",
+     "char:ssy",
+     "char: shit",
+     "char:iot",
+     "char: kil",
+     "crap",
+     "char:kil",
+     "morons",
+     "char:is ",
+     "char: ass",
+     "char:moro",
+     "char:imbe",
+     "idiot",
+     "char: imb",
+     "char: a ",
+     "char: cra",
+     "char:at ",
+     "char:thi",
+     "char: ki",
+     "char:paras",
+     "char:ed ",
+     "fools",
+     "char:bulls",
+     "char:lsh",
+     "char: ha",
+     "char:jerk",
+     "char:upid",
+     "char: of",
+     "char: to",
+     "char:ulls",
+     "char:bul"
+    ],
+    "runtime_s": 85.7,
+    "overlap_with_full_train_top59": 44
+   },
+   {
+    "fold": 2,
+    "fit_rows": 133333,
+    "held_rows": 66667,
+    "n_candidates": 74892,
+    "selected": [
+     "char:damn",
+     "char:dam",
+     "char:shit",
+     "char: dam",
+     "char:crap",
+     "damn",
+     "char: crap",
+     "char: moro",
+     "ass",
+     "char:idio",
+     "char:rap",
+     "char:hit",
+     "char: da",
+     "char:upid",
+     "char:mn ",
+     "char:moron",
+     "char:pid",
+     "char:moro",
+     "char: cra",
+     "char:dumb",
+     "shit",
+     "char:pus",
+     "char: shi",
+     "char: th",
+     "stupid",
+     "char:shi",
+     "char:scum",
+     "char:uck",
+     "char: ass",
+     "char:dio",
+     "f",
+     "char:cra",
+     "char: pus",
+     "char:iot",
+     "char:itch",
+     "dumb",
+     "char: imb",
+     "char:dum",
+     "char: trol",
+     "char:ap. ",
+     "char:ed ",
+     "moron",
+     "char:dar",
+     "char:ing",
+     "char: dar",
+     "char:oron",
+     "char:rap. ",
+     "char: sh",
+     "char: cr",
+     "char:imbe",
+     "char:re ",
+     "char: an",
+     "char: stu",
+     "wtf",
+     "scum",
+     "char:troll",
+     "char: gay",
+     "troll",
+     "fools"
+    ],
+    "runtime_s": 81.5,
+    "overlap_with_full_train_top59": 36
+   },
+   {
+    "fold": 3,
+    "fit_rows": 133334,
+    "held_rows": 66666,
+    "n_candidates": 75084,
+    "selected": [
+     "char: ass",
+     "char: crap",
+     "char:hit",
+     "char:damn",
+     "char:crap",
+     "char:idiot",
+     "crap",
+     "char:shit",
+     "char: th",
+     "char: shi",
+     "char:rap",
+     "char: ass ",
+     "char:dam",
+     "char: cra",
+     "char: jerk",
+     "char:shi",
+     "char: an",
+     "char: dam",
+     "char:ing",
+     "damn",
+     "char: shit",
+     "ass",
+     "char:idi",
+     "char:iot",
+     "char:jerk",
+     "char:dio",
+     "char:darn",
+     "char: no",
+     "char: in",
+     "char:er ",
+     "char:is ",
+     "char:cra",
+     "char: be",
+     "char:moron",
+     "char:ass",
+     "char: to",
+     "char: moro",
+     "char:upid",
+     "char: is",
+     "char:in ",
+     "char:ed ",
+     "char:ion",
+     "char: da",
+     "char: wh",
+     "char:at ",
+     "char:ll ",
+     "char:mn ",
+     "idiots",
+     "char: wi",
+     "char:not",
+     "char: of",
+     "char:moro",
+     "i",
+     "char:pus",
+     "darn",
+     "char: tha",
+     "char:ass.",
+     "char: ha",
+     "a"
+    ],
+    "runtime_s": 84.7,
+    "overlap_with_full_train_top59": 43
+   }
+  ],
+  "val_models": {
+   "nested_semantic": {
+    "tox_ap": 0.7092394458007286,
+    "macro_ap4": 0.5692547130781181,
+    "macro_f1": 0.5498597841319436,
+    "per_task_ap": {
+     "toxicity": 0.7092394458007286,
+     "insult": 0.719016456673043,
+     "obscene": 0.5218300718692118,
+     "identity_attack": 0.326932877969489
+    },
+    "threat_ap_descriptive": 0.2330707130173547
+   },
+   "nested_lexical": {
+    "tox_ap": 0.7007310323070312,
+    "macro_ap4": 0.5526131704446846,
+    "macro_f1": 0.540593368940927,
+    "per_task_ap": {
+     "toxicity": 0.7007310323070312,
+     "insult": 0.7119827155072851,
+     "obscene": 0.502175467126755,
+     "identity_attack": 0.29556346683766704
+    },
+    "threat_ap_descriptive": 0.21413238997333356
+   }
+  },
+  "train_oof_models": {
+   "base_oof": {
+    "tox_ap": 0.6710392241409892,
+    "macro_ap4": 0.5245670537305656,
+    "macro_f1": 0.5240365339193997,
+    "per_task_ap": {
+     "toxicity": 0.6710392241409892,
+     "insult": 0.6860947318925947,
+     "obscene": 0.45036419398421573,
+     "identity_attack": 0.2907700649044622
+    },
+    "threat_ap_descriptive": 0.2467006735490663
+   },
+   "nested_semantic": {
+    "tox_ap": 0.6888244866371365,
+    "macro_ap4": 0.5502477187418053,
+    "macro_f1": 0.5390855039471338,
+    "per_task_ap": {
+     "toxicity": 0.6888244866371365,
+     "insult": 0.703378175923673,
+     "obscene": 0.5034502562215573,
+     "identity_attack": 0.30533795618485465
+    },
+    "threat_ap_descriptive": 0.24939779690140765
+   },
+   "nested_lexical": {
+    "tox_ap": 0.677262773752335,
+    "macro_ap4": 0.5301970972577722,
+    "macro_f1": 0.527654072680732,
+    "per_task_ap": {
+     "toxicity": 0.677262773752335,
+     "insult": 0.6910474129595843,
+     "obscene": 0.46646477841773193,
+     "identity_attack": 0.2860134239014375
+    },
+    "threat_ap_descriptive": 0.22135992824836895
+   }
+  }
+ },
+ "seeds": {
+  "semantic": {
+   "42": {
+    "tox_ap": 0.7091871204260721,
+    "macro_ap4": 0.5676667662970369,
+    "macro_f1": 0.5462268922522185,
+    "per_task_ap": {
+     "toxicity": 0.7091871204260721,
+     "insult": 0.7187010765038871,
+     "obscene": 0.5160242308422758,
+     "identity_attack": 0.3267546374159127
+    },
+    "threat_ap_descriptive": 0.2334711988607276
+   },
+   "43": {
+    "tox_ap": 0.7091604609517544,
+    "macro_ap4": 0.5678163386340773,
+    "macro_f1": 0.5464850756188722,
+    "per_task_ap": {
+     "toxicity": 0.7091604609517544,
+     "insult": 0.7189559098849934,
+     "obscene": 0.5177778499553506,
+     "identity_attack": 0.3253711337442107
+    },
+    "threat_ap_descriptive": 0.22989895102010915
+   },
+   "44": {
+    "tox_ap": 0.7090965110626962,
+    "macro_ap4": 0.5674808483539665,
+    "macro_f1": 0.5467997759221217,
+    "per_task_ap": {
+     "toxicity": 0.7090965110626962,
+     "insult": 0.7187413991593506,
+     "obscene": 0.5174633531550543,
+     "identity_attack": 0.32462213003876483
+    },
+    "threat_ap_descriptive": 0.2284512572099125
+   }
+  },
+  "lexical": {
+   "42": {
+    "tox_ap": 0.6999376521776242,
+    "macro_ap4": 0.5504268989347848,
+    "macro_f1": 0.5382168191414656,
+    "per_task_ap": {
+     "toxicity": 0.6999376521776242,
+     "insult": 0.7113581307045453,
+     "obscene": 0.49859178850428804,
+     "identity_attack": 0.2918200243526816
+    },
+    "threat_ap_descriptive": 0.21608234942255475
+   },
+   "43": {
+    "tox_ap": 0.7000441827081259,
+    "macro_ap4": 0.5504602311084054,
+    "macro_f1": 0.5373709259907263,
+    "per_task_ap": {
+     "toxicity": 0.7000441827081259,
+     "insult": 0.7113710221224688,
+     "obscene": 0.49858199807619236,
+     "identity_attack": 0.29184372152683474
+    },
+    "threat_ap_descriptive": 0.21603586094074514
+   },
+   "44": {
+    "tox_ap": 0.7001960507585568,
+    "macro_ap4": 0.5503881537722646,
+    "macro_f1": 0.537907115880812,
+    "per_task_ap": {
+     "toxicity": 0.7001960507585568,
+     "insult": 0.7111941054079493,
+     "obscene": 0.49866085680105005,
+     "identity_attack": 0.2915016021215024
+    },
+    "threat_ap_descriptive": 0.21223467160393134
+   }
+  },
+  "delta_tox_ap_semantic_vs_base": {
+   "42": 0.018076755521746368,
+   "43": 0.0181,
+   "44": 0.018
+  },
+  "delta_tox_ap_lexical_vs_base": {
+   "42": 0.00882728528006671,
+   "43": 0.0089,
+   "44": 0.0091
+  },
+  "delta_tox_ap_semantic_minus_lexical": {
+   "42": 0.0092,
+   "43": 0.0091,
+   "44": 0.0089
+  },
+  "p4_semantic": {
+   "n_positive": 3,
+   "mean_delta": 0.018058918507248792
+  },
+  "p4_semantic_minus_lexical": {
+   "n_positive": 3,
+   "mean_delta": 0.009066666666666667
+  }
+ },
+ "placebos": {
+  "same_support": {
+   "new_draws": [
+    {
+     "seed": 1,
+     "features": [
+      "char:evel",
+      "char:hind",
+      "char:payer",
+      "char:uct",
+      "new",
+      "char: -- ",
+      "char:rdle",
+      "char:uke ",
+      "char: sta",
+      "char:-elec",
+      "char:sk ",
+      "char:em,",
+      "char: gor",
+      "char:pici",
+      "char: marc",
+      "improvements in",
+      "char:/fo",
+      "char:forum",
+      "it but",
+      "free",
+      "char:sinc",
+      "char:oor",
+      "char:rs.",
+      "char:ich",
+      "char:rfec",
+      "char:bac",
+      "char:eme ",
+      "char:prof",
+      "char: ev",
+      "char:atter",
+      "back a",
+      "char:eres",
+      "char:wards",
+      "char: corp",
+      "char:ditio",
+      "char:(i.",
+      "char:them ",
+      "char: pie",
+      "char:amazo",
+      "char:,000",
+      "countries",
+      "000 on",
+      "char:oted ",
+      "hell",
+      "char: whi",
+      "char:gree ",
+      "m curious",
+      "char: ca",
+      "char:warmi",
+      "char:nfes",
+      "char:ursel",
+      "char: \"s",
+      "char:offic",
+      "char: sh",
+      "char:ige",
+      "char:tin",
+      "char: po",
+      "char:ort",
+      "char: id"
+     ]
+    },
+    {
+     "seed": 2,
+     "features": [
+      "char:rong",
+      "char:abu",
+      "young",
+      "char:ants",
+      "char:ece",
+      "char:rial ",
+      "char:drea",
+      "for free",
+      "char:abou",
+      "char:ingin",
+      "char:riend",
+      "char:ore.",
+      "char:y'll ",
+      "please don",
+      "char:sking",
+      "air quality",
+      "young men",
+      "char: fos",
+      "char: \"..",
+      "char:mply",
+      "char:ates ",
+      "char:imm",
+      "char:aid ",
+      "char: jo",
+      "char:orin",
+      "char:eing",
+      "char:ng\"",
+      "char:name",
+      "char:was ",
+      "char:elv",
+      "creepy",
+      "char:lled",
+      "char:ults ",
+      "char:vir",
+      "char:sil",
+      "char:itiga",
+      "char:dic",
+      "char:dual",
+      "at you",
+      "char: love",
+      "char:bje",
+      "000 on",
+      "char:canno",
+      "char:ill. ",
+      "char:har",
+      "char:nity",
+      "to self",
+      "char:that",
+      "char:orum",
+      "char:volvi",
+      "char:bama ",
+      "char:teri",
+      "char:tical",
+      "char: lo",
+      "char:fend",
+      "char:hin",
+      "char:not ",
+      "char:ome",
+      "char: can'"
+     ]
+    },
+    {
+     "seed": 3,
+     "features": [
+      "char:rds ",
+      "that was",
+      "char: lack",
+      "char: thro",
+      "char: mean",
+      "char:recti",
+      "char:se? ",
+      "char:fab",
+      "in the",
+      "meet",
+      "char:cans ",
+      "char:epen",
+      "char:ins. ",
+      "char:asham",
+      "char: one,",
+      "blvd",
+      "char:boot ",
+      "char:nsane",
+      "choices",
+      "char: char",
+      "char:eres",
+      "char:dif",
+      "char:suppo",
+      "char:hink ",
+      "char:eah",
+      "char:ega",
+      "char:ncie",
+      "char:ives ",
+      "char: if",
+      "char:orce",
+      "suitable",
+      "char:untr",
+      "char:rack",
+      "char:alli",
+      "char:betwe",
+      "char:ibing",
+      "char:mber",
+      "char:ock ",
+      "char:reted",
+      "char:amen",
+      "char:uess",
+      "000 on",
+      "4",
+      "it i",
+      "char:whi",
+      "char:ty,",
+      "feel they",
+      "char: fo",
+      "char: ven",
+      "britain",
+      "char:subs",
+      "char:ncy",
+      "char:job",
+      "char: or",
+      "char:fess",
+      "char: ho",
+      "char:our",
+      "char:ect",
+      "i don"
+     ]
+    },
+    {
+     "seed": 4,
+     "features": [
+      "char:ocia",
+      "char:ups",
+      "char:sui",
+      "char:hange",
+      "char:tuall",
+      "char:volu",
+      "char:vea",
+      "er",
+      "char:e, ",
+      "char:ipeli",
+      "char:an.",
+      "char:deri",
+      "char:iots ",
+      "char:oo!",
+      "char:icket",
+      "cahoots",
+      "char:as: ",
+      "char:sees ",
+      "char: are.",
+      "char:iew",
+      "char:bor",
+      "char:stem",
+      "with the",
+      "char:fac",
+      "char:suran",
+      "char:eed ",
+      "wants to",
+      "char:prog",
+      "char:whe",
+      "char:ween",
+      "voters to",
+      "char:cour",
+      "char:orag",
+      "char:voi",
+      "char:iso",
+      "char:tier ",
+      "char:ita",
+      "char: it,",
+      "char:.g.,",
+      "char:late ",
+      "char:appl",
+      "000 on",
+      "char:ocke",
+      "char:come.",
+      "char:unt",
+      "char: pow",
+      "really going",
+      "char: al",
+      "professional",
+      "char:did, ",
+      "char:ght. ",
+      "char:gisla",
+      "char:gar",
+      "char:ted ",
+      "char:gua",
+      "char:'t ",
+      "char:uld ",
+      "char:this",
+      "char:cco"
+     ]
+    },
+    {
+     "seed": 5,
+     "features": [
+      "char:muni",
+      "char:resul",
+      "did not",
+      "char:resid",
+      "char:eti",
+      "char:gone",
+      "char:kic",
+      "wish to",
+      "char:wou",
+      "five",
+      "char:ally,",
+      "char:dog",
+      "char:haha",
+      "char:(un",
+      "s what",
+      "ad nauseum",
+      "180",
+      "d like",
+      "statements",
+      "char:zed ",
+      "char: noth",
+      "char:maybe",
+      "char:orr",
+      "char: sup",
+      "char:abli",
+      "char:eing ",
+      "char: ut",
+      "char:vest",
+      "char: if ",
+      "char:t..",
+      "the bike",
+      "char:ry.",
+      "this article",
+      "char:dire",
+      "char:ma ",
+      "char:boat ",
+      "char:mone",
+      "char:nort",
+      "char:he’",
+      "past",
+      "char:ut.",
+      "000 on",
+      "char:ignor",
+      "char:tack ",
+      "char: trum",
+      "char:crat",
+      "to day",
+      "char: ha",
+      "full of",
+      "char: towe",
+      "char:nion ",
+      "char: cut",
+      "char:sinc",
+      "char: what",
+      "char: sex",
+      "char:have ",
+      "char:they ",
+      "char:this ",
+      "char:someo"
+     ]
+    },
+    {
+     "seed": 6,
+     "features": [
+      "char:epo",
+      "char:iend",
+      "char:hrea",
+      "char:blem",
+      "char:uall",
+      "char:cienc",
+      "char:lpi",
+      "char: sun ",
+      "char:ds ",
+      "char:worry",
+      "char: nam",
+      "char:mitte",
+      "char:brig",
+      "char:ink?",
+      "char:onsta",
+      "friggin",
+      "char:ar:",
+      "char:lted ",
+      "char:disgu",
+      "char: cut",
+      "char:lic ",
+      "news",
+      "char:suc",
+      "char:say",
+      "char:rter ",
+      "for the",
+      "char:versa",
+      "char:w, ",
+      "char:ill ",
+      "char:rod",
+      "t provide",
+      "char:ract",
+      "char: assu",
+      "local",
+      "char:al,",
+      "run by",
+      "char:ict",
+      "char:sect",
+      "char:mal. ",
+      "char:eiv",
+      "char:idate",
+      "000 on",
+      "char:lmo",
+      "char:ouch",
+      "char: get ",
+      "char:pit",
+      "chenault",
+      "char:en ",
+      "char:elong",
+      "char:rment",
+      "char:paid",
+      "char: land",
+      "char:idi",
+      "t",
+      "voted",
+      "char:ent ",
+      "char:t. ",
+      "char: ne",
+      "char: fre"
+     ]
+    },
+    {
+     "seed": 7,
+     "features": [
+      "char:ty,",
+      "char:mana",
+      "char:nts, ",
+      "char:such",
+      "char:ist ",
+      "char:pment",
+      "char:revie",
+      "t tell",
+      "their",
+      "char: volu",
+      "char:and, ",
+      "char:stanc",
+      "char:teer",
+      "a direct",
+      "char:eny",
+      "the butt",
+      "debunked",
+      "char:penal",
+      "people like",
+      "char:exam",
+      "char:rld",
+      "char:atc",
+      "char:cer",
+      "char:ace",
+      "char:offen",
+      "char: way",
+      "char:xte",
+      "char:ers,",
+      "char:ere ",
+      "char:havin",
+      "only make",
+      "char:ifi",
+      "char:gs. ",
+      "char:youn",
+      "char:rega",
+      "char:omed ",
+      "char:ngs ",
+      "char:lts",
+      "would suggest",
+      "char:xpa",
+      "char:et. ",
+      "000 on",
+      "char: refu",
+      "char:ronic",
+      "char: kno",
+      "char:s...",
+      "penalty for",
+      "char: ca",
+      "defend",
+      "char:amu",
+      "hope",
+      "char: extr",
+      "char:hile",
+      "char:wha",
+      "char:exu",
+      "char:per",
+      "char:this ",
+      "char:ry ",
+      "char:log"
+     ]
+    },
+    {
+     "seed": 8,
+     "features": [
+      "char:nyo",
+      "char:brea",
+      "char: ten",
+      "char:wing",
+      "char: loo",
+      "char:ard. ",
+      "char:led. ",
+      "char:onito",
+      "char:iti",
+      "char:sen ",
+      "more than",
+      "char:dus",
+      "char:hatre",
+      "char:2011",
+      "char:below",
+      "hawaiian kingdom",
+      "an insult",
+      "junior",
+      "char:frast",
+      "char:ffo",
+      "char:untry",
+      "char: uni",
+      "char:s? ",
+      "char: want",
+      "when i",
+      "char: our",
+      "char:dates",
+      "char: obam",
+      "char:ting ",
+      "char:rest ",
+      "the dogs",
+      "char:efu",
+      "due",
+      "char:\", ",
+      "char:ern ",
+      "char:etly",
+      "char:eren",
+      "char:likel",
+      "char: curb",
+      "char:migr",
+      "federal",
+      "000 on",
+      "char:time.",
+      "char:go,",
+      "char: jus",
+      "char:req",
+      "him at",
+      "char:that",
+      "char: outl",
+      "char:song",
+      "case",
+      "char:emse",
+      "char: may ",
+      "char:ce ",
+      "char:ducti",
+      "char:with",
+      "char:ave",
+      "char:ould",
+      "char:list"
+     ]
+    },
+    {
+     "seed": 9,
+     "features": [
+      "char:elli",
+      "char:ss,",
+      "char:vert",
+      "char:ameri",
+      "char: dem",
+      "char:knows",
+      "char:mart ",
+      "char:oes,",
+      "char:ity",
+      "char:noun",
+      "char:tives",
+      "char:true ",
+      "char:tml",
+      "char:rime,",
+      "char:nt'",
+      "until their",
+      "a horrible",
+      "be on",
+      "char:perma",
+      "char:epa",
+      "char:othin",
+      "char:fec",
+      "char:ters",
+      "when",
+      "char:ndat",
+      "been",
+      "wow",
+      "char:rodu",
+      "char: un",
+      "char:wal",
+      "hand is",
+      "char:qua",
+      "char:utely",
+      "char:atem",
+      "char:versi",
+      "char:lexi",
+      "char:ved",
+      "char:ar,",
+      "char:ardia",
+      "char:orkin",
+      "char:ve, ",
+      "000 on",
+      "char:ages",
+      "char:engin",
+      "char:por",
+      "char:rovi",
+      "york and",
+      "char: in ",
+      "char:wife ",
+      "how he",
+      "char:spea",
+      "char:slat",
+      "char:tely",
+      "char:this",
+      "char:omis",
+      "char:hin",
+      "char:her ",
+      "char: as",
+      "char:ties "
+     ]
+    },
+    {
+     "seed": 10,
+     "features": [
+      "char:pass",
+      "char:uture",
+      "char:accep",
+      "char: put",
+      "char:pti",
+      "char:rok",
+      "char:esus ",
+      "males",
+      "char:ss ",
+      "char:essf",
+      "char: gues",
+      "char: comi",
+      "char:ave, ",
+      "char:iver.",
+      "char:caref",
+      "the offensive",
+      "a bear",
+      "char:blue",
+      "char:evels",
+      "char:ult ",
+      "char: try",
+      "char:respo",
+      "char: amer",
+      "char:call",
+      "char:ories",
+      "char:imp",
+      "char:uff ",
+      "char:osit",
+      "char:uld ",
+      "char:roc",
+      "be saying",
+      "char:tory",
+      "char:scal",
+      "char: duri",
+      "char:veryo",
+      "char:nake",
+      "char:avi",
+      "char: cred",
+      "char: gab",
+      "char:terr",
+      "char:ppose",
+      "000 on",
+      "char: scr",
+      "char:ero ",
+      "char:sen",
+      "char:mati",
+      "folks have",
+      "char: ar",
+      "char:utrag",
+      "the full",
+      "char:her.",
+      "char:ocu",
+      "char:bal",
+      "char:ever",
+      "char:ain.",
+      "char:rea",
+      "char:ill",
+      "char: hav",
+      "char:bla"
+     ]
+    }
+   ],
+   "v1_draw_seed": 20261220,
+   "delta_vs_base": [
+    -0.0006,
+    -0.0004,
+    -0.0005,
+    -0.0006,
+    -0.0012,
+    -0.0003,
+    -0.0003,
+    -0.0003,
+    -0.0005,
+    -0.0002,
+    -0.0009324396252952116
+   ],
+   "semantic_minus_placebo": [
+    0.0187,
+    0.0185,
+    0.0186,
+    0.0186,
+    0.0193,
+    0.0184,
+    0.0184,
+    0.0184,
+    0.0186,
+    0.0182,
+    0.01900919514704158
+   ]
+  },
+  "shuffled": {
+   "new_draws": [
+    {
+     "seed": 1
+    },
+    {
+     "seed": 2
+    },
+    {
+     "seed": 3
+    },
+    {
+     "seed": 4
+    },
+    {
+     "seed": 5
+    }
+   ],
+   "v1_draw_seed": 20261221,
+   "delta_vs_base": [
+    -0.0031,
+    -0.0019,
+    -0.0012,
+    -0.0015,
+    -0.0014,
+    -0.002759581673660305
+   ],
+   "semantic_minus_placebo": [
+    0.0211,
+    0.0199,
+    0.0193,
+    0.0195,
+    0.0194
+   ]
+  }
+ },
+ "deltas": {
+  "nested_semantic - base (val)": {
+   "tox_ap": {
+    "delta": 0.0181,
+    "ci_low": 0.0157,
+    "ci_high": 0.0206,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.0035,
+    "source": "log"
+   },
+   "macro_ap4": {
+    "delta": 0.0273,
+    "ci_low": 0.0218,
+    "ci_high": 0.0327,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.007786,
+    "source": "log"
+   },
+   "macro_f1": {
+    "delta": 0.0164,
+    "ci_low": 0.0091,
+    "ci_high": 0.0236,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.010357,
+    "source": "log"
+   }
+  },
+  "nested_lexical - base (val)": {
+   "tox_ap": {
+    "delta": 0.0096,
+    "ci_low": 0.008,
+    "ci_high": 0.0113,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.002357,
+    "source": "log"
+   },
+   "macro_ap4": {
+    "delta": 0.0106,
+    "ci_low": 0.0064,
+    "ci_high": 0.0147,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.005929,
+    "source": "log"
+   },
+   "macro_f1": {
+    "delta": 0.0071,
+    "ci_low": 0.0007,
+    "ci_high": 0.0135,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.009143,
+    "source": "log"
+   }
+  },
+  "nested_semantic - nested_lexical (val)": {
+   "tox_ap": {
+    "delta": 0.0085,
+    "ci_low": 0.0062,
+    "ci_high": 0.0109,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003357,
+    "source": "log"
+   },
+   "macro_ap4": {
+    "delta": 0.0166,
+    "ci_low": 0.0101,
+    "ci_high": 0.0233,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.009429,
+    "source": "log"
+   },
+   "macro_f1": {
+    "delta": 0.0093,
+    "ci_low": 0.0013,
+    "ci_high": 0.0175,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.011571,
+    "source": "log"
+   }
+  },
+  "nested_semantic_oof - base_oof (train)": {
+   "tox_ap": {
+    "delta": 0.0178,
+    "ci_low": 0.016,
+    "ci_high": 0.0196,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.002571,
+    "source": "log"
+   }
+  },
+  "nested_lexical_oof - base_oof (train)": {
+   "tox_ap": {
+    "delta": 0.0062,
+    "ci_low": 0.0049,
+    "ci_high": 0.0075,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001857,
+    "source": "log"
+   }
+  },
+  "nested_semantic_oof - nested_lexical_oof (train)": {
+   "tox_ap": {
+    "delta": 0.0116,
+    "ci_low": 0.0099,
+    "ci_high": 0.0133,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.002429,
+    "source": "log"
+   }
+  },
+  "sem_s43 - base": {
+   "tox_ap": {
+    "delta": 0.0181,
+    "ci_low": 0.0156,
+    "ci_high": 0.0205,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.0035,
+    "source": "log"
+   },
+   "macro_ap4": {
+    "delta": 0.0258,
+    "ci_low": 0.0202,
+    "ci_high": 0.0312,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.007857,
+    "source": "log"
+   },
+   "macro_f1": {
+    "delta": 0.013,
+    "ci_low": 0.0059,
+    "ci_high": 0.0202,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.010214,
+    "source": "log"
+   }
+  },
+  "sem_s44 - base": {
+   "tox_ap": {
+    "delta": 0.018,
+    "ci_low": 0.0155,
+    "ci_high": 0.0204,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.0035,
+    "source": "log"
+   },
+   "macro_ap4": {
+    "delta": 0.0255,
+    "ci_low": 0.0199,
+    "ci_high": 0.031,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.007929,
+    "source": "log"
+   },
+   "macro_f1": {
+    "delta": 0.0133,
+    "ci_low": 0.0064,
+    "ci_high": 0.0206,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.010143,
+    "source": "log"
+   }
+  },
+  "sem_s42 - lex_s42": {
+   "tox_ap": {
+    "delta": 0.0092,
+    "ci_low": 0.0068,
+    "ci_high": 0.0119,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003643,
+    "source": "log"
+   }
+  },
+  "sem_s43 - lex_s43": {
+   "tox_ap": {
+    "delta": 0.0091,
+    "ci_low": 0.0066,
+    "ci_high": 0.0118,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003714,
+    "source": "log"
+   }
+  },
+  "lex_s43 - base": {
+   "tox_ap": {
+    "delta": 0.0089,
+    "ci_low": 0.0071,
+    "ci_high": 0.0108,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.002643,
+    "source": "log"
+   }
+  },
+  "sem_s44 - lex_s44": {
+   "tox_ap": {
+    "delta": 0.0089,
+    "ci_low": 0.0064,
+    "ci_high": 0.0115,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003643,
+    "source": "log"
+   }
+  },
+  "lex_s44 - base": {
+   "tox_ap": {
+    "delta": 0.0091,
+    "ci_low": 0.0073,
+    "ci_high": 0.0109,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.002571,
+    "source": "log"
+   }
+  },
+  "ss1 - base": {
+   "tox_ap": {
+    "delta": -0.0006,
+    "ci_low": -0.0012,
+    "ci_high": -0.0,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000857,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss1": {
+   "tox_ap": {
+    "delta": 0.0187,
+    "ci_low": 0.0162,
+    "ci_high": 0.0212,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "ss2 - base": {
+   "tox_ap": {
+    "delta": -0.0004,
+    "ci_low": -0.0009,
+    "ci_high": 0.0,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000643,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss2": {
+   "tox_ap": {
+    "delta": 0.0185,
+    "ci_low": 0.016,
+    "ci_high": 0.021,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "ss3 - base": {
+   "tox_ap": {
+    "delta": -0.0005,
+    "ci_low": -0.001,
+    "ci_high": -0.0,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000714,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss3": {
+   "tox_ap": {
+    "delta": 0.0186,
+    "ci_low": 0.0161,
+    "ci_high": 0.0211,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "ss4 - base": {
+   "tox_ap": {
+    "delta": -0.0006,
+    "ci_low": -0.0011,
+    "ci_high": -0.0,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000786,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss4": {
+   "tox_ap": {
+    "delta": 0.0186,
+    "ci_low": 0.0161,
+    "ci_high": 0.0211,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "ss5 - base": {
+   "tox_ap": {
+    "delta": -0.0012,
+    "ci_low": -0.0018,
+    "ci_high": -0.0007,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000786,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss5": {
+   "tox_ap": {
+    "delta": 0.0193,
+    "ci_low": 0.0168,
+    "ci_high": 0.0218,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "ss6 - base": {
+   "tox_ap": {
+    "delta": -0.0003,
+    "ci_low": -0.0009,
+    "ci_high": 0.0003,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000857,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss6": {
+   "tox_ap": {
+    "delta": 0.0184,
+    "ci_low": 0.0158,
+    "ci_high": 0.0209,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003643,
+    "source": "log"
+   }
+  },
+  "ss7 - base": {
+   "tox_ap": {
+    "delta": -0.0003,
+    "ci_low": -0.0008,
+    "ci_high": 0.0002,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000714,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss7": {
+   "tox_ap": {
+    "delta": 0.0184,
+    "ci_low": 0.016,
+    "ci_high": 0.0208,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003429,
+    "source": "log"
+   }
+  },
+  "ss8 - base": {
+   "tox_ap": {
+    "delta": -0.0003,
+    "ci_low": -0.0008,
+    "ci_high": 0.0002,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000714,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss8": {
+   "tox_ap": {
+    "delta": 0.0184,
+    "ci_low": 0.016,
+    "ci_high": 0.0209,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.0035,
+    "source": "log"
+   }
+  },
+  "ss9 - base": {
+   "tox_ap": {
+    "delta": -0.0005,
+    "ci_low": -0.001,
+    "ci_high": -0.0,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000714,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss9": {
+   "tox_ap": {
+    "delta": 0.0186,
+    "ci_low": 0.0161,
+    "ci_high": 0.021,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.0035,
+    "source": "log"
+   }
+  },
+  "ss10 - base": {
+   "tox_ap": {
+    "delta": -0.0002,
+    "ci_low": -0.0007,
+    "ci_high": 0.0004,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.000786,
+    "source": "log"
+   }
+  },
+  "sem_s42 - ss10": {
+   "tox_ap": {
+    "delta": 0.0182,
+    "ci_low": 0.0157,
+    "ci_high": 0.0207,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "sh1 - base": {
+   "tox_ap": {
+    "delta": -0.0031,
+    "ci_low": -0.004,
+    "ci_high": -0.0021,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001357,
+    "source": "log"
+   }
+  },
+  "sem_s42 - sh1": {
+   "tox_ap": {
+    "delta": 0.0211,
+    "ci_low": 0.0184,
+    "ci_high": 0.0238,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003857,
+    "source": "log"
+   }
+  },
+  "sh2 - base": {
+   "tox_ap": {
+    "delta": -0.0019,
+    "ci_low": -0.0029,
+    "ci_high": -0.0009,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001429,
+    "source": "log"
+   }
+  },
+  "sem_s42 - sh2": {
+   "tox_ap": {
+    "delta": 0.0199,
+    "ci_low": 0.0173,
+    "ci_high": 0.0225,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003714,
+    "source": "log"
+   }
+  },
+  "sh3 - base": {
+   "tox_ap": {
+    "delta": -0.0012,
+    "ci_low": -0.0022,
+    "ci_high": -0.0002,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001429,
+    "source": "log"
+   }
+  },
+  "sem_s42 - sh3": {
+   "tox_ap": {
+    "delta": 0.0193,
+    "ci_low": 0.0168,
+    "ci_high": 0.0218,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  },
+  "sh4 - base": {
+   "tox_ap": {
+    "delta": -0.0015,
+    "ci_low": -0.0025,
+    "ci_high": -0.0005,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001429,
+    "source": "log"
+   }
+  },
+  "sem_s42 - sh4": {
+   "tox_ap": {
+    "delta": 0.0195,
+    "ci_low": 0.017,
+    "ci_high": 0.0222,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003714,
+    "source": "log"
+   }
+  },
+  "sh5 - base": {
+   "tox_ap": {
+    "delta": -0.0014,
+    "ci_low": -0.0023,
+    "ci_high": -0.0004,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.001357,
+    "source": "log"
+   }
+  },
+  "sem_s42 - sh5": {
+   "tox_ap": {
+    "delta": 0.0194,
+    "ci_low": 0.0169,
+    "ci_high": 0.0219,
+    "se": null,
+    "mde80": null,
+    "p_two_sided": null,
+    "mde80_approx_from_ci": 0.003571,
+    "source": "log"
+   }
+  }
+ },
+ "runtime_s": 250.5
+}

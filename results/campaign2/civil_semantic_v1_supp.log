@@ -1,0 +1,62 @@
+[20:23:13] train 200000 val 96538; semantic module 17d12952f12e0024
+[20:24:36] nested fold 1: 75001 candidates -> 59 fold-local lexical columns in 80.9s
+[20:24:36] nested fold 2: 74892 candidates -> 59 fold-local lexical columns in 80.5s
+[20:24:37] nested fold 3: 75084 candidates -> 59 fold-local lexical columns in 80.2s
+[20:24:38] nested: overlap of fold-local top-59 with full-train top-59: [44, 36, 43]
+[20:26:02] full-train lexical block (99951 candidates) + seeds [42, 43, 44] fitted in 84.0s
+[20:27:20] placebos: 10 same-support draws + 5 shuffled draws fitted in 78.2s
+[20:33:27] Δ nested_semantic - base (val): tox AP +0.0181 [+0.0157,+0.0206] | macro-AP4 +0.0273 [+0.0218,+0.0327] | macro-F1 +0.0164 [+0.0091,+0.0236]
+[20:33:27] Δ nested_lexical - base (val): tox AP +0.0096 [+0.0080,+0.0113] | macro-AP4 +0.0106 [+0.0064,+0.0147] | macro-F1 +0.0071 [+0.0007,+0.0135]
+[20:33:27] Δ nested_semantic - nested_lexical (val): tox AP +0.0085 [+0.0062,+0.0109] | macro-AP4 +0.0166 [+0.0101,+0.0233] | macro-F1 +0.0093 [+0.0013,+0.0175]
+[20:33:27] Δ nested_semantic_oof - base_oof (train): tox AP +0.0178 [+0.0160,+0.0196]
+[20:33:27] Δ nested_lexical_oof - base_oof (train): tox AP +0.0062 [+0.0049,+0.0075]
+[20:33:27] Δ nested_semantic_oof - nested_lexical_oof (train): tox AP +0.0116 [+0.0099,+0.0133]
+[20:33:27] Δ sem_s43 - base: tox AP +0.0181 [+0.0156,+0.0205] | macro-AP4 +0.0258 [+0.0202,+0.0312] | macro-F1 +0.0130 [+0.0059,+0.0202]
+[20:33:27] Δ sem_s44 - base: tox AP +0.0180 [+0.0155,+0.0204] | macro-AP4 +0.0255 [+0.0199,+0.0310] | macro-F1 +0.0133 [+0.0064,+0.0206]
+[20:33:27] Δ sem_s42 - lex_s42: tox AP +0.0092 [+0.0068,+0.0119]
+[20:33:27] Δ sem_s43 - lex_s43: tox AP +0.0091 [+0.0066,+0.0118]
+[20:33:27] Δ lex_s43 - base: tox AP +0.0089 [+0.0071,+0.0108]
+[20:33:47] Δ sem_s44 - lex_s44: tox AP +0.0089 [+0.0064,+0.0115]
+[20:33:50] Δ lex_s44 - base: tox AP +0.0091 [+0.0073,+0.0109]
+[20:33:52] Δ ss1 - base: tox AP -0.0006 [-0.0012,-0.0000]
+[20:34:09] Δ sem_s42 - ss1: tox AP +0.0187 [+0.0162,+0.0212]
+[20:34:17] Δ ss2 - base: tox AP -0.0004 [-0.0009,+0.0000]
+[20:34:18] Δ sem_s42 - ss2: tox AP +0.0185 [+0.0160,+0.0210]
+[20:34:22] Δ ss3 - base: tox AP -0.0005 [-0.0010,-0.0000]
+[20:34:22] Δ sem_s42 - ss3: tox AP +0.0186 [+0.0161,+0.0211]
+[20:34:46] Δ ss4 - base: tox AP -0.0006 [-0.0011,-0.0000]
+[20:34:47] Δ sem_s42 - ss4: tox AP +0.0186 [+0.0161,+0.0211]
+[20:34:51] Δ ss5 - base: tox AP -0.0012 [-0.0018,-0.0007]
+[20:35:10] Δ sem_s42 - ss5: tox AP +0.0193 [+0.0168,+0.0218]
+[20:35:18] Δ ss6 - base: tox AP -0.0003 [-0.0009,+0.0003]
+[20:35:18] Δ sem_s42 - ss6: tox AP +0.0184 [+0.0158,+0.0209]
+[20:35:25] Δ ss7 - base: tox AP -0.0003 [-0.0008,+0.0002]
+[20:35:25] Δ sem_s42 - ss7: tox AP +0.0184 [+0.0160,+0.0208]
+[20:35:46] Δ ss8 - base: tox AP -0.0003 [-0.0008,+0.0002]
+[20:35:48] Δ sem_s42 - ss8: tox AP +0.0184 [+0.0160,+0.0209]
+[20:35:51] Δ ss9 - base: tox AP -0.0005 [-0.0010,-0.0000]
+[20:36:05] Δ sem_s42 - ss9: tox AP +0.0186 [+0.0161,+0.0210]
+[20:36:11] Δ ss10 - base: tox AP -0.0002 [-0.0007,+0.0004]
+[20:36:11] Δ sem_s42 - ss10: tox AP +0.0182 [+0.0157,+0.0207]
+[20:36:17] Δ sh1 - base: tox AP -0.0031 [-0.0040,-0.0021]
+[20:36:17] Δ sem_s42 - sh1: tox AP +0.0211 [+0.0184,+0.0238]
+[20:36:32] Δ sh2 - base: tox AP -0.0019 [-0.0029,-0.0009]
+[20:36:34] Δ sem_s42 - sh2: tox AP +0.0199 [+0.0173,+0.0225]
+[20:36:35] Δ sh3 - base: tox AP -0.0012 [-0.0022,-0.0002]
+[20:36:43] Δ sem_s42 - sh3: tox AP +0.0193 [+0.0168,+0.0218]
+[20:36:47] Δ sh4 - base: tox AP -0.0015 [-0.0025,-0.0005]
+[20:36:47] Δ sem_s42 - sh4: tox AP +0.0195 [+0.0170,+0.0222]
+[20:36:50] Δ sh5 - base: tox AP -0.0014 [-0.0023,-0.0004]
+[20:36:50] Δ sem_s42 - sh5: tox AP +0.0194 [+0.0169,+0.0219]
+[20:36:51] paired bootstrap (43 comparisons, B=2000) in 570.9s
+
+# --- rerun --reuse-log 20:37:37: fits recomputed, deltas parsed from the log above (bootstrap skipped) ---
+[20:37:37] train 200000 val 96538; semantic module 17d12952f12e0024
+[20:39:04] nested fold 1: 75001 candidates -> 59 fold-local lexical columns in 85.7s
+[20:39:04] nested fold 2: 74892 candidates -> 59 fold-local lexical columns in 81.5s
+[20:39:05] nested fold 3: 75084 candidates -> 59 fold-local lexical columns in 84.7s
+[20:39:05] nested: overlap of fold-local top-59 with full-train top-59: [44, 36, 43]
+[20:40:33] full-train lexical block (99951 candidates) + seeds [42, 43, 44] fitted in 88.2s
+[20:41:46] placebos: 10 same-support draws + 5 shuffled draws fitted in 72.6s
+[20:41:46] --reuse-log: 43 deltas parsed from the previous run log; bootstrap skipped
+[20:41:47] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign2/civil_semantic_v1_supp.json in 250.5s
