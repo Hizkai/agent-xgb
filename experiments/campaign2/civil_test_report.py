@@ -30,8 +30,8 @@ def ci4(d, m):
 
 def row_main(label, d, m, fmt=f6):
     va, vb = d["value_a"][m], d["value_b"][m]
-    return (f"| {label} | {fmt(vb)} | {fmt(va)} | **{fmt(d['delta'][m])}** | {ci(d, m)} | "
-            f"{fmt(d['mde80'][m])} | {d['se'][m]:.5f} | {d['p_two_sided'][m]:.3g} |")
+    return (f"| {label} | {float(vb):.5f} | {float(va):.5f} | **{fmt(d['delta'][m])}** | {ci(d, m)} | "
+            f"{float(d['mde80'][m]):.5f} | {d['se'][m]:.5f} | {d['p_two_sided'][m]:.3g} |")
 
 
 def render() -> str:
@@ -45,8 +45,8 @@ def render() -> str:
     mp = r["evaluation"]["models_point"]
     pt = r["evaluation"]["per_task_candidate_vs_base"]
     sens = r["evaluation"]["sensitivity"]
-    reg = r["evaluation"]["bemb_registry"]
-    bembl_ref = g["B_emb_reference"]
+    reg = r.get("bemb_reference_freeze") or r["evaluation"]["bemb_registry"]
+    bemb_ref = g["B_emb_reference"]
     main = comp["candidate_seed42_vs_base"]
     tox = main["toxicity"]
     four = main["four_task"]
@@ -76,7 +76,7 @@ def render() -> str:
     A(f"- **P4 多 seed**：seeds 42/43/44 Δtox-AP = {p4['deltas_toxicity_pr_auc']['42']:+.5f} / {p4['deltas_toxicity_pr_auc']['43']:+.5f} / {p4['deltas_toxicity_pr_auc']['44']:+.5f}（{p4['n_positive']}/3 正，均值 {p4['mean_delta_toxicity_pr_auc']:+.5f}）→ {'PASS' if p4['passed'] else 'FAIL'}；账本 1/1、审计零未决")
     A(f"- **P2（第二任务族复现）**：**FAIL** — Curlie 同方法语义封顶 +0.00326 < 0.01（DS 档、test SKIP、账本 0/1、不同数据集特定方法哈希）；IAB News 未启动。**campaign 级结论 = 单点显著、未复现（V3 §4.5，idea 级 suggestive），非「跑通」**")
     A(f"- **B_emb 参考线（同批）**：potion-base-32M primary（val tox AP 0.5628 / C=10）test vs base Δtox-AP **{bemb_ref['bemb_vs_base_toxicity']:+.5f}** [{bemb_ref['bemb_vs_base_toxicity_ci'][0]:+.5f}, {bemb_ref['bemb_vs_base_toxicity_ci'][1]:+.5f}]；candidate − B_emb(32M) **{bemb_ref['candidate_vs_bemb_toxicity']:+.5f}** [{bemb_ref['candidate_vs_bemb_toxicity_ci'][0]:+.5f}, {bemb_ref['candidate_vs_bemb_toxicity_ci'][1]:+.5f}]")
-    if "bemb_8M_vs_base_toxicity" in bembl_ref:
+    if "bemb_8M_vs_base_toxicity" in bemb_ref:
         A(f"  - potion-base-8M sensitivity（val tox AP 0.4911 / C=1）vs base Δtox-AP **{bemb_ref['bemb_8M_vs_base_toxicity']:+.5f}** [{bemb_ref['bemb_8M_vs_base_toxicity_ci'][0]:+.5f}, {bemb_ref['bemb_8M_vs_base_toxicity_ci'][1]:+.5f}]")
     A(f"- **范围/去重**：fit domain = train200k（v1.1 范围豁免，commit `248a15b`）；test 读取前 label-free 去重 vs train200k 移除 **{tr['test_dedup_removed_rows']}/{tr['test_rows_raw']} ({tr['test_dedup_removed_rate']*100:.2f}%)** → primary analysis n = **{tr['test_rows_primary_analysis']}**（raw 敏感性与长度敏感性见 §3.5）")
     A(f"- **sign→read 间隔**：**{tr['sign_to_read_minutes']:.1f} 分钟**（≥60 要求；freeze signed {fz['signed_ts']}）")
@@ -105,7 +105,7 @@ def render() -> str:
         for s in sup_chain:
             A(f"  - `{s['version']}`：freeze_hash `{s['freeze_hash']}`，signed_ts `{s['signed_ts']}` — {s['reason']}")
     A("- 冻结成分（v1_2，最终）：base = `B_charword_sgd`（C2 冻结身份/7 阈值 `[0.25,0.05,0.05,0.05,0.25,0.10,0.05]`；主任务 4 阈值 `[0.25,0.25,0.05,0.10]`）；train base_margin = C2' 3 折 OOF；语义 = C3 `civil-semantic-v1` 59 谓词 → **57 列树块**（2 稀有列 support 25/6 走规则层；规则层 accepted 0）；ResidualStage 固定配置（200 树/depth4/lr0.05/subsample 0.8/colsample 0.8/mcw5/λ1/hist）；候选阈值 **`[0.30, 0.25, 0.30, 0.15]`**（seed 42；seed 43 `[0.30,0.35,0.30,0.15]`、seed 44 `[0.30,0.25,0.25,0.15]`）；全部阈值在 test 上未重选。")
-    A(f"- **B_emb 最终参考线（freeze 内嵌，registry_hash `{reg['registry_hash']}`）**：`potion-base-32M` primary（C=10，thresholds primary `{reg['primary_config']['thresholds_primary']}`，val tox AP 0.5628 / 4-task macro AP 0.4262 / macro-F1 0.4439）与 `potion-base-8M` sensitivity（C=1，val tox AP 0.4911）；Model2Vec 静态句嵌入（distilled from sentence-transformers；非 transformer 推理，非 TF-IDF/SVD 代理）；来源 `CIVIL_BEMB.md` + C2 commit `9006975`，json sha `{reg['source']['civil_bemb_json_sha256'][:16]}…`。**supersession**：freeze v1.1 曾含 8M-only 初步快照（params `813586…`、val_prob `3259af…`、thresholds `[0.2,0.2,0.1,0.15]`）；C2 在 freeze 后收敛为 32M+8M 并覆盖旧产物；本次重签（协调者 12:40Z 续授权）仅更新 B_emb 字段与去重 registry，**候选/阈值/范围/对照零改动**；未发生任何 test 标签读取。")
+    A(f"- **B_emb 最终参考线（freeze 内嵌，registry_hash `{reg['registry_hash']}`）**：`potion-base-32M` primary（C=10，thresholds primary `{reg['primary_config']['thresholds_primary']}`，val tox AP 0.5628 / 4-task macro AP 0.4262 / macro-F1 0.4439）与 `potion-base-8M` sensitivity（C=1，val tox AP 0.4911）；Model2Vec 静态句嵌入（distilled from sentence-transformers；非 transformer 推理，非 TF-IDF/SVD 代理）；来源 `CIVIL_BEMB.md` + C2 commit `9006975`，json sha `{reg['source']['civil_bemb_json_sha256'][:16]}…`。**supersession**：freeze v1.1 曾含 8M-only 初步快照（params `813586…`、val_prob `3259af…`、thresholds `[0.2,0.2,0.1,0.15]`）；C2 在 freeze 后收敛为 32M+8M 并覆盖旧产物；本次重签（协调者 12:40Z 续授权）更新 B_emb 字段（v1_1 已含去重 registry 与范围修订；**候选/阈值/范围/对照零改动**）；未发生任何 test 标签读取。")
     A(f"- **范围豁免（annex-civil-v1.1，DECISIONS_T2 §2.1）**：commit `{fz['scope_exemption_commit']}`；fit domain = **train200k**（native train shard 0 分层 seed42），candidate 与全部基线/对照对称同域；**全 1.8M train 未拟合、shard 1 未下载、全 train 去重豁免**；外推限于该拟合域。")
     A(f"- **测试集预去重（DECISIONS_T2 §2.2，label-free，读取前）**：raw test `{tr['test_rows_raw']}` 行 → 与 train200k normalized exact 匹配移除 **{tr['test_dedup_removed_rows']} 行 ({tr['test_dedup_removed_rate']*100:.4f}%)** → primary **{tr['test_rows_primary_analysis']} 行**；registry `results/campaign2/civil_test_dedup.json`；keep_mask sha `{tr['test_dedup_keep_mask_sha256'][:16]}…`，dedup_text sha `{tr['test_dedup_text_sha256'][:16]}…`；标签列在账本追加前未读。")
     A(f"- **数据指纹**：raw test `{tr['test_sha256']}`（{tr['test_bytes']} B）；train200k `58b7cc0c…`；validation_dedup `3983983b…`；val_prob `0b5945bb…`。")
@@ -217,7 +217,7 @@ def render() -> str:
             continue
         m4 = mp[k]["four_task"]["metrics"]
         mt = mp[k]["toxicity"]["metrics"]
-        A(f"| {label} | {mt['mAP']:.5f} | {m4['mAP']:.5f} | {m4['macro_f1']:.5f} | {m4['micro_f1']:.5f} | {m4['macro_auc']:.5f} | {m4['exact_match']:.5f} | {m4['hamming_accuracy']:.5f} | {mt['recall_at_1pct_toxicity']:.4f} |")
+        A(f"| {label} | {mt['mAP']:.5f} | {m4['mAP']:.5f} | {m4['macro_f1']:.5f} | {m4['micro_f1']:.5f} | {m4['macro_auc']:.5f} | {m4['exact_match']:.5f} | {m4['hamming_accuracy']:.5f} | {mp[k]['toxicity']['recall_at_1pct_toxicity']:.4f} |")
     A("")
     A("### 3.5 敏感性（descriptive；非主裁决）")
     A("")
@@ -276,8 +276,21 @@ def render() -> str:
     A("")
     A("## 5. 强制披露与限制")
     A("")
+    repl = {
+        "B_emb reference lines evaluated same-batch": "B_emb reference lines evaluated same-batch (real pretrained frozen Model2Vec static encoders; non-transformer token-lookup inference): potion-base-32M primary (val tox AP 0.5628, C=10) and potion-base-8M sensitivity (val tox AP 0.4911, C=1); finalized by C2 (commit 9006975) and embedded in freeze v1_2 (mirrored at results/campaign2/civil_bemb_test_freeze.json, registry_hash 6255ee41…); evaluated same-batch on dedup test with frozen thresholds; does not alter the frozen candidate.",
+    }
     for i, d in enumerate(r["disclosures"], 1):
-        A(f"{i}. {d}")
+        if d.startswith("freeze v1_1 B_emb entry superseded"):
+            A(f"{i}. **freeze 版本链**：v1 `f597d162…` (12:24:32Z) → v1_1 `1312a807…` (12:31:05Z) → **v1_2 `8b7eb17f…` (12:40:31Z, 最终 B_emb 32M+8M 内嵌，协调者 12:40Z 续授权重签)**；全部 supersession 发生在任何 test 标签读取之前（ledger 0）；候选/阈值/范围/对照零改动，详见 §1.1。")
+        elif d.startswith("harness bugfixes after freeze v1.1"):
+            A(f"{i}. **harness bugfix（在最终 freeze v1_2 之前完成并随 v1_2 锁定）**：执行器 B_emb 打分自包含（用冻结 encoder+params，避开 C2 `score_parquet` 的 `.npy.tmp` 文件名 bug）；validator 仅校验非 B_emb 指纹 + freeze 内嵌 B_emb 规格；`civil_test_confirm.py` SHA `0919e5c8…` 与 freeze v1_2 `confirm_script_sha256` 一致；候选/阈值/特征/判据零改动；test 标签读取前完成。")
+        elif d.startswith("freeze v1_1 supersedes never-used v1 freeze"):
+            A(f"{i}. 说明：freeze v1 由 C4 在 12:24:32Z 签发（早于 v1.1/v1.2 重签），从未用于任何 test 读取；v1_2 文件内 `supersedes` 记录两代（v1、v1_1）的 hash/时间/原因。")
+        else:
+            txt = replace_ok = d
+            for k, v in repl.items():
+                if d.startswith(k): txt = v
+            A(f"{i}. {txt}")
     A(f"{len(r['disclosures'])+1}. **C3 补充 val 证据（非 test）**：嵌套词法对照（3 折折内选择）nested semantic − nested lexical tox AP +0.0085 [+0.0062, +0.0109]；nested lexical − base +0.0096 [+0.0080, +0.0113]；语义 seeds 43/44 − base +0.0181/+0.0180；同支撑随机 10 draws Δ ∈ [−0.0012, −0.0002]，洗牌 5 draws Δ ∈ [−0.0031, −0.0012]；机制分解（lexicon 31 列 +0.0174，frame 28 列 +0.0007 ns）——**test 批仅评估完整 57 列块，未做 test 上 lexicon/frame 消融**（披露）。")
     A(f"{len(r['disclosures'])+2}. **强词法对照（C3 resid_C 59 列）**：val-only 支持性读数 semantic − resid_C tox AP +0.00902 [+0.00653, +0.01162]（`civil_residual_v1_stronglex.json`）；test 批未重跑 resid_C（时间盒）；test 批使用预注册 C4 lexical control。")
     A(f"{len(r['disclosures'])+3}. **Curlie 背景（P2 缺失）**：Curlie 发现 val Δmacro-F1 +0.00326（B_char_lr + 语义残差）< 0.01，T1=PIVOT，test SKIP（账本 0/1，预算保留）；与 Civil 非同方法哈希，不构成复现。")

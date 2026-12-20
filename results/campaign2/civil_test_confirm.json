@@ -1,0 +1,3627 @@
+{
+  "schema": "campaign2.civil.test_confirm.v1",
+  "generated_utc": "2026-12-20T13:56:46+00:00",
+  "dataset": "civil_comments",
+  "freeze": {
+    "path": "results/campaign2/civil_method_freeze.json",
+    "schema": "campaign2.civil.method_freeze.v1_2",
+    "freeze_hash": "8b7eb17fa2d54673fbfa5de56e98af8903af4c4a2b01296e6af1769e985fb3f3",
+    "method_hash": "baad2300a456b9c9ac68183ac0f10a140d20fd9d41989dbdc0de85094aa9dae0",
+    "candidate_component_hash": "6af844aa3023979d634b99781cf8e3cb0e7870b769741d23b7ca6565f903bab1",
+    "candidate_thresholds_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+    "base_id": "B_charword_sgd",
+    "base_thresholds_hash_primary": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+    "signed_by": "orca助手（协调者）",
+    "signed_ts": "2026-12-20T12:40:31+00:00",
+    "supersedes": [
+      {
+        "version": "v1",
+        "freeze_hash": "f597d162c84d9807d3c449dccb4ef419d829272b0e2b8dca26d2c4b57d500cab",
+        "signed_ts": "2026-12-20T12:24:32+00:00",
+        "reason": "v1 signed 48s after DECISIONS_T2 commit 248a15b, before §2.2 pre-read test dedup registry, v1.1 scope citation and B_emb line were incorporated; never used for any test read."
+      },
+      {
+        "version": "v1_1",
+        "freeze_hash": "1312a807c615adbf4f447f9b93ed71dcb6abddbc80957626d3f88a280c92960e",
+        "signed_ts": "2026-12-20T12:31:05+00:00",
+        "reason": "v1_1 carried a preliminary B_emb 8M-only snapshot (params 813586..., val_prob 3259af..., thresholds [0.2,0.2,0.1,0.15]); C2 then finalized the two-encoder B_emb line (commit 9006975: 32M primary + 8M sensitivity, new artifacts/thresholds) and overwrote those files; v1_2 re-signs with final B_emb hashes (coordinator renewed A5 at 12:40Z); no test labels read before supersession."
+      }
+    ],
+    "scope_exemption_commit": "248a15b (docs/campaign2/DECISIONS_T2.md, 2026-12-20 20:23:44 +0800; committed before this freeze)"
+  },
+  "test_read": {
+    "ledger_path": "results/campaign2/civil_test_ledger.jsonl",
+    "ledger_entries": [
+      {
+        "baseline_id": "B_charword_sgd",
+        "baseline_thresholds_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+        "bemb_primary_model": "potion-base-32M",
+        "bemb_registry_hash": "6255ee41a128bd45847ee4f67cb0560141d50622a9cd4584df7c9a757046d0f7",
+        "budget_max": 1,
+        "candidate_hash": "6af844aa3023979d634b99781cf8e3cb0e7870b769741d23b7ca6565f903bab1",
+        "candidate_thresholds_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+        "dataset": "civil",
+        "dataset_name": "civil_comments",
+        "evaluator": "experiments/campaign2/civil_test_confirm.py",
+        "freeze_hash": "8b7eb17fa2d54673fbfa5de56e98af8903af4c4a2b01296e6af1769e985fb3f3",
+        "harness_version": "civil_test_confirm.v1_1",
+        "method_hash": "baad2300a456b9c9ac68183ac0f10a140d20fd9d41989dbdc0de85094aa9dae0",
+        "read_index": 1,
+        "schema": "campaign2.test_ledger.v1",
+        "signed_by": "orca助手（协调者）",
+        "signed_ts": "2026-12-20T12:40:31+00:00",
+        "test_bytes": 20800265,
+        "test_dedup_keep_mask_sha256": "8901e758a5b3939561dd74146b032c24bbb1107d20ca73a829b0c07f765b71ad",
+        "test_dedup_removed": 768,
+        "test_dedup_rows": 96552,
+        "test_dedup_rule": "DECISIONS_T2 §2.2 / annex B §1: NFKC + lowercase + collapse whitespace exact match vs train200k; train priority; test rows matching train200k removed unconditionally before hash lock/read; label-free",
+        "test_dedup_text_sha256": "ce6bb75fa619f8d60fe71a85966146a6fc610a629d31f0535f5b4482928e3a49",
+        "test_file_raw": "test-00000-of-00001.parquet",
+        "test_rows_raw": 97320,
+        "test_sha256": "410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08",
+        "timestamp_utc": "2026-12-20T13:41:12+00:00"
+      }
+    ],
+    "entries_civil": 1,
+    "budget_max": 1,
+    "test_sha256": "410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08",
+    "test_bytes": 20800265,
+    "test_rows_raw": 97320,
+    "test_dedup_removed_rows": 768,
+    "test_dedup_removed_rate": 0.007891,
+    "test_rows_primary_analysis": 96552,
+    "test_dedup_text_sha256": "ce6bb75fa619f8d60fe71a85966146a6fc610a629d31f0535f5b4482928e3a49",
+    "test_dedup_keep_mask_sha256": "8901e758a5b3939561dd74146b032c24bbb1107d20ca73a829b0c07f765b71ad",
+    "test_dedup_rule": "DECISIONS_T2 §2.2 / annex B §1: NFKC + lowercase + collapse whitespace exact match vs train200k; train priority; test rows matching train200k removed unconditionally before hash lock/read; label-free",
+    "resumed_from_checkpoint": false,
+    "recovered_after_ledger": false,
+    "sign_to_read_seconds": 3641.0,
+    "sign_to_read_minutes": 60.68,
+    "buffer_required_minutes": 60,
+    "early_read_flag_used": false
+  },
+  "audit": {
+    "rows_raw": 97320,
+    "rows_primary_analysis_after_dedup": 96552,
+    "labels_order": [
+      "toxicity",
+      "severe_toxicity",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_attack",
+      "sexual_explicit"
+    ],
+    "positives_primary_analysis": {
+      "toxicity": 7736,
+      "severe_toxicity": 0,
+      "obscene": 538,
+      "threat": 218,
+      "insult": 5743,
+      "identity_attack": 685,
+      "sexual_explicit": 239
+    },
+    "positive_rates_primary_analysis": {
+      "toxicity": 0.080123,
+      "severe_toxicity": 0.0,
+      "obscene": 0.005572,
+      "threat": 0.002258,
+      "insult": 0.059481,
+      "identity_attack": 0.007095,
+      "sexual_explicit": 0.002475
+    },
+    "primary_task_positives": {
+      "toxicity": 7736,
+      "insult": 5743,
+      "obscene": 538,
+      "identity_attack": 685
+    },
+    "positives_raw_all_rows_descriptive": {
+      "toxicity": 7777,
+      "severe_toxicity": 0,
+      "obscene": 543,
+      "threat": 221,
+      "insult": 5776,
+      "identity_attack": 687,
+      "sexual_explicit": 240
+    },
+    "text_null_or_empty": 0,
+    "rows_with_any_label": 7951,
+    "rows_with_any_primary_label": 7919,
+    "multi_primary_label_rows": 6272,
+    "multi_label_rows": 6565,
+    "char_length": {
+      "min": 1,
+      "p01": 14,
+      "p50": 203,
+      "p99": 999,
+      "max": 1535
+    },
+    "word_length": {
+      "p50": 35,
+      "p99": 179
+    },
+    "url_share": 0.028275,
+    "shortcut_probes_auc_vs_toxicity": {
+      "char_length": 0.486605,
+      "uppercase_ratio": 0.503951,
+      "exclamation_count": 0.525635,
+      "url_share": 0.491938
+    },
+    "exact_duplicates": {
+      "normalization": "NFKC + lowercase + collapse whitespace (blake2b-96 digests)",
+      "pre_read_dedup_rule": "DECISIONS_T2 §2.2 / annex B §1: NFKC + lowercase + collapse whitespace exact match vs train200k; train priority; test rows matching train200k removed unconditionally before hash lock/read; label-free",
+      "labels_read_for_dedup": false,
+      "test_rows_raw": 97320,
+      "removed_rows_matching_train200k": 768,
+      "removed_rate": 0.007891,
+      "rows_after_dedup_primary": 96552,
+      "removed_unique_normalized_texts": 463,
+      "within_test_duplicate_rows_raw": 573,
+      "within_test_duplicate_rows_primary": 268,
+      "test_rows_matching_val_dedup_exact": 529,
+      "recomputed_mask_equals_pre_read_mask": true,
+      "note": "removal unconditional per DECISIONS_T2 §2.2; exact dup audit verified after read"
+    },
+    "near_duplicate_audit": "not run on test (time-box; exact dedup + C2 val MinHash audit disclosed)",
+    "length_top1pct_primary_analysis": {
+      "char_length_threshold": 999.0,
+      "rows": 596,
+      "share": 0.006173,
+      "positives_toxicity": 24,
+      "toxicity_positive_share_in_top1pct": 0.003102
+    },
+    "audit_runtime_s": 4.63,
+    "dup_audit_s": 3.19
+  },
+  "bemb_reference_freeze": {
+    "path": "results/campaign2/civil_bemb_test_freeze.json",
+    "registry_hash": "6255ee41a128bd45847ee4f67cb0560141d50622a9cd4584df7c9a757046d0f7",
+    "primary_model": "potion-base-32M",
+    "sensitivity_model": "potion-base-8M",
+    "primary_config": {
+      "role": "primary",
+      "encoder": {
+        "id": "minishlab/potion-base-32M",
+        "revision": "1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 512,
+        "vocab_size": 63091,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 512,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-32M @ 1e5a03f8eeb2c98b928fbbd846f22f816360919f)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-32M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "99f6c33204c9231a7391871b7a3c91409b532c8f587a9ea44fc282303d8dec28",
+            "bytes": 129210456
+          },
+          "tokenizer.json": {
+            "sha256": "7d75cbc54318138807c401b0f0c9721117c628b39de8e8e0edb6cb17e0ee7d18",
+            "bytes": 1493150
+          },
+          "config.json": {
+            "sha256": "63c00d90824c832c04ec1d02b6a983fb90489bf049f29fbff15ba481b8a432ee",
+            "bytes": 202
+          }
+        }
+      },
+      "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion32m.npz",
+      "params_sha256": "2836671ca13902c2121ee32fcdb88533325095a761daf720fbba36623edca296",
+      "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion32m.npy",
+      "val_prob_sha256": "41e5e9dd090b67cce3a1babc46e772327800d70f8e56326554d34edaffb29840",
+      "chosen_C": 10.0,
+      "thresholds_all7": [
+        0.25,
+        0.05,
+        0.15,
+        0.15,
+        0.25,
+        0.1,
+        0.15
+      ],
+      "thresholds_hash_all7": "38595aa6a2e36a93590ca2c83a769a9d1ea6de174eef700a5f9df831d431d914",
+      "thresholds_primary": [
+        0.25,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "thresholds_hash_primary": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+      "val_metrics": {
+        "primary_toxicity_pr_auc": 0.562799,
+        "primary_macro_pr_auc": 0.426238,
+        "primary_macro_f1_tuned": 0.443889,
+        "primary_macro_roc_auc": 0.924576
+      }
+    },
+    "sensitivity_config": {
+      "role": "sensitivity",
+      "encoder": {
+        "id": "minishlab/potion-base-8M",
+        "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 256,
+        "vocab_size": 29528,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 256,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-8M @ bf8b056651a2c21b8d2565580b8569da283cab23)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-8M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+            "bytes": 30236760
+          },
+          "tokenizer.json": {
+            "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+            "bytes": 683666
+          },
+          "config.json": {
+            "sha256": "2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553",
+            "bytes": 202
+          }
+        }
+      },
+      "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion8m.npz",
+      "params_sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+      "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion8m.npy",
+      "val_prob_sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881",
+      "chosen_C": 1.0,
+      "thresholds_all7": [
+        0.25,
+        0.05,
+        0.1,
+        0.1,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "thresholds_hash_all7": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+      "thresholds_primary": [
+        0.25,
+        0.2,
+        0.1,
+        0.15
+      ],
+      "thresholds_hash_primary": "46d03d5ab574593aad75fbae376b6dd07f59bbf4481bc1dd8895383f264e1920",
+      "val_metrics": {
+        "primary_toxicity_pr_auc": 0.491069,
+        "primary_macro_pr_auc": 0.353769,
+        "primary_macro_f1_tuned": 0.377773,
+        "primary_macro_roc_auc": 0.904793
+      }
+    },
+    "supersession": {
+      "freeze_v1_1_bemb_entry": {
+        "model_key": "potion-base-8M",
+        "params_sha256": "813586d4e7139260b550e652af5f0ac65b3c439164b276523d6a9be0045c97b3",
+        "val_prob_sha256": "3259afb2298a06560e9f1c2a49d5ca2298c57b5e021266d17a735500db9f29a2",
+        "thresholds_primary": [
+          0.2,
+          0.2,
+          0.1,
+          0.15
+        ],
+        "status": "preliminary 8M-only snapshot in freeze v1.1; overwritten by C2 final B_emb (commit 9006975); not used for test; superseded pre-read by final B_emb spec in this freeze"
+      },
+      "note": "final B_emb (32M primary + 8M sensitivity) sealed pre-read; candidate freeze hash unchanged from v1_1 apart from this B_emb block + re-sign"
+    },
+    "source": {
+      "civil_bemb_json": "results/campaign2/civil_bemb.json",
+      "civil_bemb_json_sha256": "11dd4e56a8ab23a49b02b44eef8b6bc02be9e15d8eca24e0c0a8a7daac1928e3",
+      "civil_bemb_md": "docs/campaign2/CIVIL_BEMB.md",
+      "civil_bemb_md_sha256": "1c1a2ca29f25d49566e085750b552444c90b049f28f74883f446ef583e418022",
+      "civil_bemb_py_sha256": "792aee996eaa563daabed2cc6e543be5ce5d2dcc5a6b3e41370dec0b16c377db",
+      "c2_commit": "9006975"
+    }
+  },
+  "models_frozen_thresholds": {
+    "base": [
+      0.25,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "candidate_seed42": [
+      0.3,
+      0.25,
+      0.3,
+      0.15
+    ],
+    "candidate_seed43": [
+      0.3,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "candidate_seed44": [
+      0.3,
+      0.25,
+      0.25,
+      0.15
+    ],
+    "lexical_control": [
+      0.25,
+      0.25,
+      0.15,
+      0.15
+    ],
+    "B_emb_primary_32M": [
+      0.25,
+      0.25,
+      0.15,
+      0.1
+    ],
+    "B_emb_sensitivity_8M": [
+      0.25,
+      0.2,
+      0.1,
+      0.15
+    ],
+    "placebo": {
+      "42": [
+        0.25,
+        0.25,
+        0.05,
+        0.15
+      ],
+      "43": [
+        0.25,
+        0.25,
+        0.1,
+        0.1
+      ],
+      "44": [
+        0.25,
+        0.25,
+        0.05,
+        0.1
+      ]
+    },
+    "note": "all thresholds frozen from discovery val; none re-selected on test"
+  },
+  "evaluation": {
+    "bootstrap": {
+      "B": 5000,
+      "seed": 20261220,
+      "shared_resamples": true,
+      "unit": "row (comment; no user IDs)",
+      "ci": "percentile 95%",
+      "mde80": "2.8 * SE_delta",
+      "engine": "agentxgb.evaluation.paired_delta_multilabel"
+    },
+    "primary_analysis_rows": 96552,
+    "comparisons": {
+      "candidate_seed42_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.699152172342959,
+            "macro_f1": 0.6368269733403031,
+            "macro_auc": 0.9423969161951683
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": 0.0167012850433087,
+            "macro_f1": 0.01298468702117106,
+            "macro_auc": 0.006795087305742631
+          },
+          "ci_low": {
+            "mAP": 0.014149942608013947,
+            "macro_f1": 0.008198545970485731,
+            "macro_auc": 0.005867631728611139
+          },
+          "ci_high": {
+            "mAP": 0.019164489719344636,
+            "macro_f1": 0.01778196775795073,
+            "macro_auc": 0.007763927030435658
+          },
+          "se": {
+            "mAP": 0.001270962067525702,
+            "macro_f1": 0.002439874495651837,
+            "macro_auc": 0.0004803362439958339
+          },
+          "mde80": {
+            "mAP": 0.0035586937890719657,
+            "macro_f1": 0.006831648587825144,
+            "macro_auc": 0.0013449414831883347
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012986017129172911
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.008198545970485731
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.01778196775795073
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "macro_f1",
+            "micro_f1",
+            "mAP",
+            "macro_auc",
+            "exact_match",
+            "hamming_accuracy"
+          ],
+          "value_a": {
+            "macro_f1": 0.5465433704219713,
+            "micro_f1": 0.6229093089891384,
+            "mAP": 0.5578733562019728,
+            "macro_auc": 0.9625723954363621,
+            "exact_match": 0.9241652166708095,
+            "hamming_accuracy": 0.9706945480155771
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402,
+            "mAP": 0.5307578992789284,
+            "macro_auc": 0.955266760154003,
+            "exact_match": 0.9230259342116165,
+            "hamming_accuracy": 0.9705391913165963
+          },
+          "delta": {
+            "macro_f1": 0.013362627274848604,
+            "micro_f1": 0.014094071417798282,
+            "mAP": 0.0271154569230444,
+            "macro_auc": 0.007305635282359058,
+            "exact_match": 0.0011392824591930362,
+            "hamming_accuracy": 0.00015535669898081306
+          },
+          "ci_low": {
+            "macro_f1": 0.005635833582286487,
+            "micro_f1": 0.010015881778995104,
+            "mAP": 0.021580422637119765,
+            "macro_auc": 0.005759360856460785,
+            "exact_match": 0.00023821360510400957,
+            "hamming_accuracy": -0.000165713812246171
+          },
+          "ci_high": {
+            "macro_f1": 0.020895553448410657,
+            "micro_f1": 0.018316613951849768,
+            "mAP": 0.032169733936067556,
+            "macro_auc": 0.008988299883389799,
+            "exact_match": 0.0020507084265474207,
+            "hamming_accuracy": 0.0004946168903803301
+          },
+          "se": {
+            "macro_f1": 0.003869165198014693,
+            "micro_f1": 0.0021077866387718756,
+            "mAP": 0.00271037077397085,
+            "macro_auc": 0.0008157789439397716,
+            "exact_match": 0.0004552854942790451,
+            "hamming_accuracy": 0.00016995374860954065
+          },
+          "mde80": {
+            "macro_f1": 0.01083366255444114,
+            "micro_f1": 0.005901802588561251,
+            "mAP": 0.007589038167118379,
+            "macro_auc": 0.0022841810430313603,
+            "exact_match": 0.0012747993839813262,
+            "hamming_accuracy": 0.0004758704961067138
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0004,
+            "micro_f1": 0.0,
+            "mAP": 0.0,
+            "macro_auc": 0.0,
+            "exact_match": 0.0108,
+            "hamming_accuracy": 0.368
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000,
+            "mAP": 5000,
+            "macro_auc": 5000,
+            "exact_match": 5000,
+            "hamming_accuracy": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012986017129172907,
+            "insult": 0.012237171463613063,
+            "obscene": 0.021882700340014927,
+            "identity_attack": 0.0064642556638614766
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.008198545970485731,
+            "insult": 0.005990637329610047,
+            "obscene": -0.002939215241156448,
+            "identity_attack": -0.00917508252523799
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.01778196775795073,
+            "insult": 0.018447160749763495,
+            "obscene": 0.045834587200540296,
+            "identity_attack": 0.022472327068507745
+          },
+          "thresholds_a": [
+            0.3,
+            0.25,
+            0.3,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "candidate_seed43_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6990046953668753,
+            "macro_f1": 0.6363874003398249,
+            "macro_auc": 0.9423344016932302
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": 0.01655380806722495,
+            "macro_f1": 0.012545114020692805,
+            "macro_auc": 0.006732572803804571
+          },
+          "ci_low": {
+            "mAP": 0.013997367846762332,
+            "macro_f1": 0.007689236213870854,
+            "macro_auc": 0.005800492382987141
+          },
+          "ci_high": {
+            "mAP": 0.01901084944442359,
+            "macro_f1": 0.017383679271338007,
+            "macro_auc": 0.0077030933095182256
+          },
+          "se": {
+            "mAP": 0.0012695315970077598,
+            "macro_f1": 0.002468926626082849,
+            "macro_auc": 0.00048009123782688127
+          },
+          "mde80": {
+            "mAP": 0.003554688471621727,
+            "macro_f1": 0.0069129945530319765,
+            "macro_auc": 0.0013442554659152675
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012536420669891538
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.007689236213870854
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.017383679271338007
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5478604985895947,
+            "micro_f1": 0.621691748832382
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": 0.01467975544247202,
+            "micro_f1": 0.012876511261041834
+          },
+          "ci_low": {
+            "macro_f1": 0.006998874181093932,
+            "micro_f1": 0.008977421092844834
+          },
+          "ci_high": {
+            "macro_f1": 0.02231190566113066,
+            "micro_f1": 0.016758027920182893
+          },
+          "se": {
+            "macro_f1": 0.0038556326783595204,
+            "micro_f1": 0.0019887022159592004
+          },
+          "mde80": {
+            "macro_f1": 0.010795771499406656,
+            "micro_f1": 0.0055683662046857605
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0,
+            "micro_f1": 0.0
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012536420669891564,
+            "insult": 0.011259055758966185,
+            "obscene": 0.023074016071541397,
+            "identity_attack": 0.01182525964825236
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.007689236213870854,
+            "insult": 0.005829132853399164,
+            "obscene": -0.001691939265307679,
+            "identity_attack": -0.00425701754276039
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.017383679271338007,
+            "insult": 0.016637088270534447,
+            "obscene": 0.046985605403582244,
+            "identity_attack": 0.02752796955697329
+          },
+          "thresholds_a": [
+            0.3,
+            0.35,
+            0.3,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "ffb058c9ee0e0e470966f23abf2458b9db3c0a160216ae8fc8b710fe4a029da1",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "candidate_seed44_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6989460841950431,
+            "macro_f1": 0.6361496207167147,
+            "macro_auc": 0.9423835174755398
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": 0.016495196895392805,
+            "macro_f1": 0.012307334397582581,
+            "macro_auc": 0.006781688586114165
+          },
+          "ci_low": {
+            "mAP": 0.013947474857516854,
+            "macro_f1": 0.007415301647436332,
+            "macro_auc": 0.005861182294453868
+          },
+          "ci_high": {
+            "mAP": 0.018964897008393142,
+            "macro_f1": 0.01716781023122529,
+            "macro_auc": 0.007753277900644847
+          },
+          "se": {
+            "mAP": 0.0012716472844881558,
+            "macro_f1": 0.0024560232991026553,
+            "macro_auc": 0.0004790921432903964
+          },
+          "mde80": {
+            "mAP": 0.003560612396566836,
+            "macro_f1": 0.0068768652374874345,
+            "macro_auc": 0.00134145800121311
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012291348572139487
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.007415301647436332
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.01716781023122529
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5462361229858074,
+            "micro_f1": 0.6220642460884297
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": 0.013055379838684655,
+            "micro_f1": 0.013249008517089544
+          },
+          "ci_low": {
+            "macro_f1": 0.005775017084052894,
+            "micro_f1": 0.009184048272084067
+          },
+          "ci_high": {
+            "macro_f1": 0.02018492393817619,
+            "micro_f1": 0.01742465782757097
+          },
+          "se": {
+            "macro_f1": 0.0036507927303491196,
+            "micro_f1": 0.0021080527220395822
+          },
+          "mde80": {
+            "macro_f1": 0.010222219644977534,
+            "micro_f1": 0.00590254762171083
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0004,
+            "micro_f1": 0.0
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012291348572139479,
+            "insult": 0.011872301801157609,
+            "obscene": 0.024666030517316875,
+            "identity_attack": 0.003413210503066617
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.007415301647436332,
+            "insult": 0.005741151808387407,
+            "obscene": 0.002477722321748194,
+            "identity_attack": -0.012105028443613972
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.01716781023122529,
+            "insult": 0.018138194218175228,
+            "obscene": 0.0463444534471672,
+            "identity_attack": 0.019616640843980206
+          },
+          "thresholds_a": [
+            0.3,
+            0.25,
+            0.25,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "f309d68f715e695102e04da1564192b12c4fe3794bfbe916a8963b2eea9d0953",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "lexical_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6859392779651159,
+            "macro_f1": 0.6270504882874832,
+            "macro_auc": 0.9370207541713419
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": 0.0034883906654655794,
+            "macro_f1": 0.003208201968351143,
+            "macro_auc": 0.001418925281916228
+          },
+          "ci_low": {
+            "mAP": 0.0021627092200768834,
+            "macro_f1": 5.0965042788966934e-05,
+            "macro_auc": 0.001040559054865811
+          },
+          "ci_high": {
+            "mAP": 0.0048519952340016865,
+            "macro_f1": 0.006498849024078629,
+            "macro_auc": 0.001810228242631348
+          },
+          "se": {
+            "mAP": 0.0006952306943470036,
+            "macro_f1": 0.0016615817070541874,
+            "macro_auc": 0.00019554241586819382
+          },
+          "mde80": {
+            "mAP": 0.0019466459441716101,
+            "macro_f1": 0.004652428779751724,
+            "macro_auc": 0.0005475187644309427
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0488,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.00323512848433041
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 5.0965042788966934e-05
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.006498849024078629
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5284627439943594,
+            "micro_f1": 0.6131132138782632
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": -0.004717999152763275,
+            "micro_f1": 0.004297976306923079
+          },
+          "ci_low": {
+            "macro_f1": -0.012255990178879874,
+            "micro_f1": 0.001484358721709786
+          },
+          "ci_high": {
+            "macro_f1": 0.0030484471815274304,
+            "micro_f1": 0.007138162710503226
+          },
+          "se": {
+            "macro_f1": 0.003892462364210461,
+            "micro_f1": 0.0014487453737036392
+          },
+          "mde80": {
+            "macro_f1": 0.01089889461978929,
+            "micro_f1": 0.00405648704637019
+          },
+          "p_two_sided": {
+            "macro_f1": 0.2256,
+            "micro_f1": 0.0016
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.003235128484330413,
+            "insult": 0.004806589047693951,
+            "obscene": -0.021856535283570098,
+            "identity_attack": -0.004874781900318396
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 5.0965042788966934e-05,
+            "insult": 0.0008400474605769732,
+            "obscene": -0.04727691855710726,
+            "identity_attack": -0.02128551544697067
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.006498849024078629,
+            "insult": 0.00871011905240915,
+            "obscene": 0.0032587304036863444,
+            "identity_attack": 0.011048617824505167
+          },
+          "thresholds_a": [
+            0.25,
+            0.25,
+            0.15,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "384fbbb72712ffd43eaee8b193f178672daf9d6238f27f4f600cbfd17ad3499f",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "P3b_semantic_vs_lexical": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.699152172342959,
+            "macro_f1": 0.6368269733403031,
+            "macro_auc": 0.9423969161951683
+          },
+          "value_b": {
+            "mAP": 0.6859392779651159,
+            "macro_f1": 0.6270504882874832,
+            "macro_auc": 0.9370207541713419
+          },
+          "delta": {
+            "mAP": 0.01321289437784312,
+            "macro_f1": 0.009776485052819917,
+            "macro_auc": 0.005376162023826403
+          },
+          "ci_low": {
+            "mAP": 0.01068214739703365,
+            "macro_f1": 0.004957795915292551,
+            "macro_auc": 0.004449977037571548
+          },
+          "ci_high": {
+            "mAP": 0.015709393087667105,
+            "macro_f1": 0.014626648353326426,
+            "macro_auc": 0.0063357293444458755
+          },
+          "se": {
+            "mAP": 0.0012886831613081917,
+            "macro_f1": 0.0024442774478029166,
+            "macro_auc": 0.0004777866390633364
+          },
+          "mde80": {
+            "mAP": 0.0036083128516629366,
+            "macro_f1": 0.006843976853848166,
+            "macro_auc": 0.0013378025893773418
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.009750888644842502
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.004957795915292551
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.014626648353326426
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5465433704219713,
+            "micro_f1": 0.6229093089891384
+          },
+          "value_b": {
+            "macro_f1": 0.5284627439943594,
+            "micro_f1": 0.6131132138782632
+          },
+          "delta": {
+            "macro_f1": 0.01808062642761188,
+            "micro_f1": 0.009796095110875203
+          },
+          "ci_low": {
+            "macro_f1": 0.009337321069336647,
+            "micro_f1": 0.005698879732097517
+          },
+          "ci_high": {
+            "macro_f1": 0.026870445738788003,
+            "micro_f1": 0.013858678067949255
+          },
+          "se": {
+            "macro_f1": 0.0044994143939387134,
+            "micro_f1": 0.002057269737852658
+          },
+          "mde80": {
+            "macro_f1": 0.012598360303028397,
+            "micro_f1": 0.005760355265987442
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0004,
+            "micro_f1": 0.0
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.009750888644842469,
+            "insult": 0.007430582415919082,
+            "obscene": 0.04373923562358514,
+            "identity_attack": 0.011339037564179841
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.004957795915292551,
+            "insult": 0.001735075021587712,
+            "obscene": 0.015242431113869137,
+            "identity_attack": -0.006555942470941082
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.014626648353326426,
+            "insult": 0.01312355688439058,
+            "obscene": 0.0720434214931723,
+            "identity_attack": 0.029288609335063994
+          },
+          "thresholds_a": [
+            0.3,
+            0.25,
+            0.3,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.15,
+            0.15
+          ],
+          "thresholds_a_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+          "thresholds_b_hash": "384fbbb72712ffd43eaee8b193f178672daf9d6238f27f4f600cbfd17ad3499f",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "placebo_42_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6816102672195192,
+            "macro_f1": 0.6212694948976317,
+            "macro_auc": 0.9354600209219129
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": -0.0008406200801310826,
+            "macro_f1": -0.0025727914215003533,
+            "macro_auc": -0.0001418079675127304
+          },
+          "ci_low": {
+            "mAP": -0.0014015680122379081,
+            "macro_f1": -0.005206892073753214,
+            "macro_auc": -0.0003801648030311466
+          },
+          "ci_high": {
+            "mAP": -0.0002900459172115345,
+            "macro_f1": 0.0001042887925298597,
+            "macro_auc": 9.520970128724921e-05
+          },
+          "se": {
+            "mAP": 0.0002824474746686222,
+            "macro_f1": 0.0013565615942397042,
+            "macro_auc": 0.00012243247354677691
+          },
+          "mde80": {
+            "mAP": 0.0007908529290721421,
+            "macro_f1": 0.0037983724638711715,
+            "macro_auc": 0.0003428109259309753
+          },
+          "p_two_sided": {
+            "mAP": 0.004,
+            "macro_f1": 0.0608,
+            "macro_auc": 0.25
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.0025629432723490277
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.005206892073753214
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.0001042887925298597
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5276919461930923,
+            "micro_f1": 0.6084759466379194
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": -0.005488796954030373,
+            "micro_f1": -0.0003392909334207772
+          },
+          "ci_low": {
+            "macro_f1": -0.011343025806312279,
+            "micro_f1": -0.0024817795978166217
+          },
+          "ci_high": {
+            "macro_f1": 0.0002986033051303516,
+            "micro_f1": 0.0018592856218138877
+          },
+          "se": {
+            "macro_f1": 0.0029679443963872665,
+            "micro_f1": 0.0011096197566775334
+          },
+          "mde80": {
+            "macro_f1": 0.008310244309884345,
+            "micro_f1": 0.0031069353186970934
+          },
+          "p_two_sided": {
+            "macro_f1": 0.062,
+            "micro_f1": 0.7628
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.00256294327234902,
+            "insult": -7.015219697416361e-05,
+            "obscene": -0.009554791983824794,
+            "identity_attack": -0.009735337788721939
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.005206892073753214,
+            "insult": -0.0030339413175070715,
+            "obscene": -0.025071770115005797,
+            "identity_attack": -0.026766650858661634
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.0001042887925298597,
+            "insult": 0.0029022691500131042,
+            "obscene": 0.006331110723667995,
+            "identity_attack": 0.006147368565106746
+          },
+          "thresholds_a": [
+            0.25,
+            0.25,
+            0.05,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "40a2bd8576f6be83b81bb623793b585ce85a0f68f17b34749ee50897029ceefd",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "placebo_43_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6813650587482338,
+            "macro_f1": 0.6237966884867154,
+            "macro_auc": 0.9350411646624689
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": -0.001085828551416479,
+            "macro_f1": -4.5597832416643946e-05,
+            "macro_auc": -0.0005606642269567752
+          },
+          "ci_low": {
+            "mAP": -0.0016239446335304941,
+            "macro_f1": -0.002804056071635552,
+            "macro_auc": -0.000842365085342639
+          },
+          "ci_high": {
+            "mAP": -0.0005466528111506248,
+            "macro_f1": 0.002781047894430174,
+            "macro_auc": -0.0003051094754656647
+          },
+          "se": {
+            "mAP": 0.00027293483668440114,
+            "macro_f1": 0.0014228573126524946,
+            "macro_auc": 0.0001357728114103347
+          },
+          "mde80": {
+            "mAP": 0.0007642175427163231,
+            "macro_f1": 0.003984000475426985,
+            "macro_auc": 0.0003801638719489371
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.9848,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -1.4937948051361594e-05
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.002804056071635552
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.002781047894430174
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5280386840863069,
+            "micro_f1": 0.6088950332130695
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": -0.0051420590608157735,
+            "micro_f1": 7.979564172932996e-05
+          },
+          "ci_low": {
+            "macro_f1": -0.012018240308463473,
+            "micro_f1": -0.002163670104111995
+          },
+          "ci_high": {
+            "macro_f1": 0.001480184216593797,
+            "micro_f1": 0.002301500483555756
+          },
+          "se": {
+            "macro_f1": 0.0033918507532413153,
+            "micro_f1": 0.001141270882267738
+          },
+          "mde80": {
+            "macro_f1": 0.009497182109075682,
+            "micro_f1": 0.003195558470349666
+          },
+          "p_two_sided": {
+            "macro_f1": 0.1328,
+            "micro_f1": 0.932
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -1.4937948051361594e-05,
+            "insult": -0.0003252204908354071,
+            "obscene": -0.02402187495183408,
+            "identity_attack": 0.003937959192325908
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.002804056071635552,
+            "insult": -0.0033091906197088043,
+            "obscene": -0.04811476684035089,
+            "identity_attack": -0.0071369448561262976
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.002781047894430174,
+            "insult": 0.0026726141530342973,
+            "obscene": -0.0003277139475887293,
+            "identity_attack": 0.015404596674166502
+          },
+          "thresholds_a": [
+            0.25,
+            0.25,
+            0.1,
+            0.1
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "cebf5614309808cf2f3ac64fdb30ca8ab8f820da5253f8b4ba270b9b8151ef2f",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "placebo_44_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6816320616913932,
+            "macro_f1": 0.622711560619639,
+            "macro_auc": 0.9353170587957358
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": -0.0008188256082570788,
+            "macro_f1": -0.0011307256994931292,
+            "macro_auc": -0.00028477009368987893
+          },
+          "ci_low": {
+            "mAP": -0.0013158942821289183,
+            "macro_f1": -0.0038680945549782767,
+            "macro_auc": -0.0005062911867664916
+          },
+          "ci_high": {
+            "mAP": -0.00032774439303555965,
+            "macro_f1": 0.0016853555896460504,
+            "macro_auc": -5.8207624564921015e-05
+          },
+          "se": {
+            "mAP": 0.0002495262182804096,
+            "macro_f1": 0.001412271334181725,
+            "macro_auc": 0.00011590287473147276
+          },
+          "mde80": {
+            "mAP": 0.0006986734111851468,
+            "macro_f1": 0.00395435973570883,
+            "macro_auc": 0.00032452804924812373
+          },
+          "p_two_sided": {
+            "mAP": 0.0008,
+            "macro_f1": 0.4188,
+            "macro_auc": 0.0132
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.0011214898681420284
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.0038680945549782767
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.0016853555896460504
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5308284226774648,
+            "micro_f1": 0.607907797874821
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": -0.0023523204696579425,
+            "micro_f1": -0.0009074396965191855
+          },
+          "ci_low": {
+            "macro_f1": -0.006859583089379106,
+            "micro_f1": -0.0029555289131865613
+          },
+          "ci_high": {
+            "macro_f1": 0.002213469895673405,
+            "micro_f1": 0.0012175105306637798
+          },
+          "se": {
+            "macro_f1": 0.0023075889379504597,
+            "micro_f1": 0.0010592471241268689
+          },
+          "mde80": {
+            "macro_f1": 0.006461249026261287,
+            "micro_f1": 0.0029658919475552326
+          },
+          "p_two_sided": {
+            "macro_f1": 0.3168,
+            "micro_f1": 0.3928
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.0011214898681420288,
+            "insult": 0.0008133319800517366,
+            "obscene": -0.009156100731441233,
+            "identity_attack": 0.0002045965705638456
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.0038680945549782767,
+            "insult": -0.0022006574913810057,
+            "obscene": -0.02352332755361733,
+            "identity_attack": -0.01013439464127409
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.0016853555896460504,
+            "insult": 0.0038649504622811606,
+            "obscene": 0.005690952288434481,
+            "identity_attack": 0.0102474204028087
+          },
+          "thresholds_a": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "B_emb_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.5505612410068856,
+            "macro_f1": 0.5219484385887122,
+            "macro_auc": 0.8947451033748915
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": -0.13188964629276467,
+            "macro_f1": -0.10189384773041987,
+            "macro_auc": -0.04085672551453412
+          },
+          "ci_low": {
+            "mAP": -0.13973293247803664,
+            "macro_f1": -0.11036901491310648,
+            "macro_auc": -0.04383261123559522
+          },
+          "ci_high": {
+            "mAP": -0.12400026859284229,
+            "macro_f1": -0.09299050128840589,
+            "macro_auc": -0.037957568879895126
+          },
+          "se": {
+            "mAP": 0.00396172093654483,
+            "macro_f1": 0.00442248146387939,
+            "macro_auc": 0.0015087236106411128
+          },
+          "mde80": {
+            "mAP": 0.011092818622325522,
+            "macro_f1": 0.01238294809886229,
+            "macro_auc": 0.004224426109795116
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.10187847948060313
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.11036901491310648
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": -0.09299050128840589
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.4407895618474202,
+            "micro_f1": 0.5122137151569388
+          },
+          "value_b": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402
+          },
+          "delta": {
+            "macro_f1": -0.09239118129970253,
+            "micro_f1": -0.09660152241440134
+          },
+          "ci_low": {
+            "macro_f1": -0.10422030757462811,
+            "micro_f1": -0.10406602956553634
+          },
+          "ci_high": {
+            "macro_f1": -0.08012406232818303,
+            "micro_f1": -0.08899302748195909
+          },
+          "se": {
+            "macro_f1": 0.006102223424485538,
+            "micro_f1": 0.003876843385170138
+          },
+          "mde80": {
+            "macro_f1": 0.017086225588559507,
+            "micro_f1": 0.010855161478476386
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0,
+            "micro_f1": 0.0
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.10187847948060307,
+            "insult": -0.09417420569524305,
+            "obscene": -0.13003165649326223,
+            "identity_attack": -0.04282481983500008
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.11036901491310648,
+            "insult": -0.10395927234180799,
+            "obscene": -0.16693810702632525,
+            "identity_attack": -0.06611741287917203
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": -0.09299050128840589,
+            "insult": -0.08413473788506193,
+            "obscene": -0.09230323147468454,
+            "identity_attack": -0.018770726404092816
+          },
+          "thresholds_a": [
+            0.25,
+            0.25,
+            0.15,
+            0.1
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_a_hash": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+          "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "candidate_vs_B_emb": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.699152172342959,
+            "macro_f1": 0.6368269733403031,
+            "macro_auc": 0.9423969161951683
+          },
+          "value_b": {
+            "mAP": 0.5505612410068856,
+            "macro_f1": 0.5219484385887122,
+            "macro_auc": 0.8947451033748915
+          },
+          "delta": {
+            "mAP": 0.14859093133607337,
+            "macro_f1": 0.11487853475159093,
+            "macro_auc": 0.04765181282027675
+          },
+          "ci_low": {
+            "mAP": 0.1406779426401517,
+            "macro_f1": 0.10616721003705984,
+            "macro_auc": 0.04470619229077964
+          },
+          "ci_high": {
+            "mAP": 0.15656122925196836,
+            "macro_f1": 0.12356798830417232,
+            "macro_auc": 0.05077008038599025
+          },
+          "se": {
+            "mAP": 0.004013012867853393,
+            "macro_f1": 0.0044038512033370645,
+            "macro_auc": 0.0015239825680034324
+          },
+          "mde80": {
+            "mAP": 0.0112364360299895,
+            "macro_f1": 0.01233078336934378,
+            "macro_auc": 0.00426715119040961
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.11486449660977605
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.10616721003705984
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.12356798830417232
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        },
+        "four_task_fast": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "macro_f1",
+          "metrics": [
+            "macro_f1",
+            "micro_f1"
+          ],
+          "value_a": {
+            "macro_f1": 0.5465433704219713,
+            "micro_f1": 0.6229093089891384
+          },
+          "value_b": {
+            "macro_f1": 0.4407895618474202,
+            "micro_f1": 0.5122137151569388
+          },
+          "delta": {
+            "macro_f1": 0.10575380857455113,
+            "micro_f1": 0.11069559383219962
+          },
+          "ci_low": {
+            "macro_f1": 0.093576438858443,
+            "micro_f1": 0.10315621669758597
+          },
+          "ci_high": {
+            "macro_f1": 0.1175855606487022,
+            "micro_f1": 0.11816353053739331
+          },
+          "se": {
+            "macro_f1": 0.006203570260210459,
+            "micro_f1": 0.0038973945351484167
+          },
+          "mde80": {
+            "macro_f1": 0.017369996728589285,
+            "micro_f1": 0.010912704698415565
+          },
+          "p_two_sided": {
+            "macro_f1": 0.0,
+            "micro_f1": 0.0
+          },
+          "n_valid": {
+            "macro_f1": 5000,
+            "micro_f1": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.11486449660977621,
+            "insult": 0.10641137715885621,
+            "obscene": 0.15191435683327673,
+            "identity_attack": 0.049289075498861606
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.10616721003705984,
+            "insult": 0.09636846313026229,
+            "obscene": 0.11389912020920255,
+            "identity_attack": 0.02452510254448341
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.12356798830417232,
+            "insult": 0.11635915975156744,
+            "obscene": 0.18927794923825986,
+            "identity_attack": 0.0734523928434686
+          },
+          "thresholds_a": [
+            0.3,
+            0.25,
+            0.3,
+            0.15
+          ],
+          "thresholds_b": [
+            0.25,
+            0.25,
+            0.15,
+            0.1
+          ],
+          "thresholds_a_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+          "thresholds_b_hash": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 4
+        }
+      },
+      "B_emb_8M_vs_base": {
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.48102422090959757,
+            "macro_f1": 0.4682534535313574,
+            "macro_auc": 0.8690819539337407
+          },
+          "value_b": {
+            "mAP": 0.6824508872996503,
+            "macro_f1": 0.6238422863191321,
+            "macro_auc": 0.9356018288894257
+          },
+          "delta": {
+            "mAP": -0.20142666639005274,
+            "macro_f1": -0.1555888327877747,
+            "macro_auc": -0.06651987495568501
+          },
+          "ci_low": {
+            "mAP": -0.21046560644600837,
+            "macro_f1": -0.16514277676628647,
+            "macro_auc": -0.07013052483844637
+          },
+          "ci_high": {
+            "mAP": -0.19236126388323252,
+            "macro_f1": -0.14587484604502401,
+            "macro_auc": -0.06306380046059645
+          },
+          "se": {
+            "mAP": 0.004578948663291023,
+            "macro_f1": 0.004879285449740635,
+            "macro_auc": 0.0018149636149196494
+          },
+          "mde80": {
+            "mAP": 0.012821056257214863,
+            "macro_f1": 0.013661999259273777,
+            "macro_auc": 0.0050818981217750185
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": -0.15555767283429492
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": -0.16514277676628647
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": -0.14587484604502401
+          },
+          "thresholds_a": [
+            0.25
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 96552,
+          "n_labels": 1
+        }
+      }
+    },
+    "per_task_candidate_vs_base": {
+      "toxicity": {
+        "base_ap": 0.6824508872996503,
+        "candidate_ap": 0.699152172342959,
+        "delta_ap": 0.0167012850433087,
+        "ap_ci_low": 0.014149942608013947,
+        "ap_ci_high": 0.019164489719344636,
+        "ap_mde80": 0.0035586937890719657,
+        "ap_se": 0.001270962067525702,
+        "ap_p_two_sided": 0.0,
+        "base_f1": 0.6238422863191321,
+        "candidate_f1": 0.6368269733403031,
+        "delta_f1": 0.01298468702117106,
+        "f1_ci_low": 0.008198545970485731,
+        "f1_ci_high": 0.01778196775795073,
+        "delta_auc": 0.006795087305742631,
+        "auc_ci_low": 0.005867631728611139,
+        "auc_ci_high": 0.007763927030435658,
+        "base_threshold": 0.25,
+        "candidate_threshold": 0.3
+      },
+      "insult": {
+        "base_ap": 0.6944944856471924,
+        "candidate_ap": 0.7105805347170555,
+        "delta_ap": 0.016086049069863106,
+        "ap_ci_low": 0.013221650078295172,
+        "ap_ci_high": 0.0188984643756931,
+        "ap_mde80": 0.004062793155058352,
+        "ap_se": 0.0014509975553779828,
+        "ap_p_two_sided": 0.0,
+        "base_f1": 0.6362729991842654,
+        "candidate_f1": 0.6484767325075327,
+        "delta_f1": 0.012203733323267296,
+        "f1_ci_low": 0.005990637329610047,
+        "f1_ci_high": 0.018447160749763495,
+        "delta_auc": 0.005951769422598896,
+        "auc_ci_low": 0.004930596995655861,
+        "auc_ci_high": 0.006955608099902654,
+        "base_threshold": 0.25,
+        "candidate_threshold": 0.25
+      },
+      "obscene": {
+        "base_ap": 0.4499220183391135,
+        "candidate_ap": 0.5109662318482827,
+        "delta_ap": 0.06104421350916922,
+        "ap_ci_low": 0.043543318145352006,
+        "ap_ci_high": 0.07775771200105695,
+        "ap_mde80": 0.024499343317788566,
+        "ap_se": 0.008749765470638774,
+        "ap_p_two_sided": 0.0,
+        "base_f1": 0.4984375,
+        "candidate_f1": 0.5203703703703704,
+        "delta_f1": 0.021932870370370394,
+        "f1_ci_low": -0.002939215241156448,
+        "f1_ci_high": 0.045834587200540296,
+        "delta_auc": 0.010459479925596371,
+        "auc_ci_low": 0.006217532487597171,
+        "auc_ci_high": 0.015396535399064182,
+        "base_threshold": 0.05,
+        "candidate_threshold": 0.3
+      },
+      "identity_attack": {
+        "base_ap": 0.29616420582975694,
+        "candidate_ap": 0.31079448589959396,
+        "delta_ap": 0.01463028006983702,
+        "ap_ci_low": 0.0038201719547764886,
+        "ap_ci_high": 0.024857099327058374,
+        "ap_mde80": 0.014993516649250882,
+        "ap_se": 0.005354827374732458,
+        "ap_p_two_sided": 0.0076,
+        "base_f1": 0.37417018708509353,
+        "candidate_f1": 0.380499405469679,
+        "delta_f1": 0.006329218384585444,
+        "f1_ci_low": -0.00917508252523799,
+        "f1_ci_high": 0.022472327068507745,
+        "delta_auc": 0.006016204475497777,
+        "auc_ci_low": 0.002487504924838957,
+        "auc_ci_high": 0.009722808435851911,
+        "base_threshold": 0.1,
+        "candidate_threshold": 0.15
+      }
+    },
+    "models_point": {
+      "base": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "metrics": {
+            "macro_f1": 0.5331807431471227,
+            "micro_f1": 0.6088152375713402,
+            "mAP": 0.5307578992789284,
+            "macro_auc": 0.955266760154003,
+            "exact_match": 0.9230259342116165,
+            "hamming_accuracy": 0.9705391913165963
+          },
+          "per_class_f1": {
+            "toxicity": 0.6238422863191321,
+            "insult": 0.6362729991842654,
+            "obscene": 0.4984375,
+            "identity_attack": 0.37417018708509353
+          },
+          "per_class_precision": {
+            "toxicity": 0.6388888888888888,
+            "insult": 0.6635160680529301,
+            "obscene": 0.4299191374663073,
+            "identity_attack": 0.31893004115226337
+          },
+          "per_class_recall": {
+            "toxicity": 0.609488107549121,
+            "insult": 0.6111788263973533,
+            "obscene": 0.5929368029739777,
+            "identity_attack": 0.45255474452554745
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6824508872996503,
+            "insult": 0.6944944856471924,
+            "obscene": 0.4499220183391135,
+            "identity_attack": 0.29616420582975694
+          },
+          "per_class_auc": {
+            "toxicity": 0.9356018288894257,
+            "insult": 0.9483950127889343,
+            "obscene": 0.9717497150160025,
+            "identity_attack": 0.9653204839216497
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.6238422863191321,
+            "micro_f1": 0.6238422863191321,
+            "mAP": 0.6824508872996503,
+            "macro_auc": 0.9356018288894257,
+            "exact_match": 0.9411094539729886,
+            "hamming_accuracy": 0.9411094539729886
+          },
+          "per_class_f1": {
+            "toxicity": 0.6238422863191321
+          },
+          "per_class_precision": {
+            "toxicity": 0.6388888888888888
+          },
+          "per_class_recall": {
+            "toxicity": 0.609488107549121
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6824508872996503
+          },
+          "per_class_auc": {
+            "toxicity": 0.9356018288894257
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12112202688728024,
+          "precision_at_1pct_toxicity": 0.9699792960662525
+        }
+      },
+      "candidate_seed42": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.3,
+            0.25,
+            0.3,
+            0.15
+          ],
+          "thresholds_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+          "metrics": {
+            "macro_f1": 0.5465433704219713,
+            "micro_f1": 0.6229093089891384,
+            "mAP": 0.5578733562019728,
+            "macro_auc": 0.9625723954363621,
+            "exact_match": 0.9241652166708095,
+            "hamming_accuracy": 0.9706945480155771
+          },
+          "per_class_f1": {
+            "toxicity": 0.6368269733403031,
+            "insult": 0.6484767325075327,
+            "obscene": 0.5203703703703704,
+            "identity_attack": 0.380499405469679
+          },
+          "per_class_precision": {
+            "toxicity": 0.6438953488372093,
+            "insult": 0.6243352135374698,
+            "obscene": 0.518450184501845,
+            "identity_attack": 0.320962888665998
+          },
+          "per_class_recall": {
+            "toxicity": 0.6299120992761117,
+            "insult": 0.6745603343200418,
+            "obscene": 0.5223048327137546,
+            "identity_attack": 0.46715328467153283
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.699152172342959,
+            "insult": 0.7105805347170555,
+            "obscene": 0.5109662318482827,
+            "identity_attack": 0.31079448589959396
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423969161951683,
+            "insult": 0.9543467822115332,
+            "obscene": 0.9822091949415989,
+            "identity_attack": 0.9713366883971475
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.3
+          ],
+          "thresholds_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "metrics": {
+            "macro_f1": 0.6368269733403031,
+            "micro_f1": 0.6368269733403031,
+            "mAP": 0.699152172342959,
+            "macro_auc": 0.9423969161951683,
+            "exact_match": 0.9424351644709587,
+            "hamming_accuracy": 0.9424351644709587
+          },
+          "per_class_f1": {
+            "toxicity": 0.6368269733403031
+          },
+          "per_class_precision": {
+            "toxicity": 0.6438953488372093
+          },
+          "per_class_recall": {
+            "toxicity": 0.6299120992761117
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.699152172342959
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423969161951683
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12215615305067218,
+          "precision_at_1pct_toxicity": 0.9782608695652174
+        }
+      },
+      "candidate_seed43": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.3,
+            0.35,
+            0.3,
+            0.15
+          ],
+          "thresholds_hash": "ffb058c9ee0e0e470966f23abf2458b9db3c0a160216ae8fc8b710fe4a029da1",
+          "metrics": {
+            "macro_f1": 0.5478604985895947,
+            "micro_f1": 0.621691748832382,
+            "mAP": 0.5573627954595832,
+            "macro_auc": 0.9624258113727722,
+            "exact_match": 0.9249627143922446,
+            "hamming_accuracy": 0.9716862416107382
+          },
+          "per_class_f1": {
+            "toxicity": 0.6363874003398249,
+            "insult": 0.6475311490539917,
+            "obscene": 0.5215794306703397,
+            "identity_attack": 0.38594401429422276
+          },
+          "per_class_precision": {
+            "toxicity": 0.6435368754956384,
+            "insult": 0.6889238020424194,
+            "obscene": 0.515426497277677,
+            "identity_attack": 0.32595573440643866
+          },
+          "per_class_recall": {
+            "toxicity": 0.6293950361944157,
+            "insult": 0.6108305763538221,
+            "obscene": 0.5278810408921933,
+            "identity_attack": 0.472992700729927
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6990046953668753,
+            "insult": 0.710329441340964,
+            "obscene": 0.5079070690649853,
+            "identity_attack": 0.31220997606550854
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423344016932302,
+            "insult": 0.9542263487262282,
+            "obscene": 0.9819269599236728,
+            "identity_attack": 0.971215535147957
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.3
+          ],
+          "thresholds_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "metrics": {
+            "macro_f1": 0.6363874003398249,
+            "micro_f1": 0.6363874003398249,
+            "mAP": 0.6990046953668753,
+            "macro_auc": 0.9423344016932302,
+            "exact_match": 0.9423730217913663,
+            "hamming_accuracy": 0.9423730217913663
+          },
+          "per_class_f1": {
+            "toxicity": 0.6363874003398249
+          },
+          "per_class_precision": {
+            "toxicity": 0.6435368754956384
+          },
+          "per_class_recall": {
+            "toxicity": 0.6293950361944157
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6990046953668753
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423344016932302
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12228541882109617,
+          "precision_at_1pct_toxicity": 0.979296066252588
+        }
+      },
+      "candidate_seed44": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.3,
+            0.25,
+            0.25,
+            0.15
+          ],
+          "thresholds_hash": "f309d68f715e695102e04da1564192b12c4fe3794bfbe916a8963b2eea9d0953",
+          "metrics": {
+            "macro_f1": 0.5462361229858074,
+            "micro_f1": 0.6220642460884297,
+            "mAP": 0.5578839427248606,
+            "macro_auc": 0.9625053632005118,
+            "exact_match": 0.9238234319330516,
+            "hamming_accuracy": 0.9705417805949126
+          },
+          "per_class_f1": {
+            "toxicity": 0.6361496207167147,
+            "insult": 0.6481109996656637,
+            "obscene": 0.5232358003442341,
+            "identity_attack": 0.3774480712166172
+          },
+          "per_class_precision": {
+            "toxicity": 0.6437268395976707,
+            "insult": 0.6232117022986658,
+            "obscene": 0.48717948717948717,
+            "identity_attack": 0.318
+          },
+          "per_class_recall": {
+            "toxicity": 0.6287487073422957,
+            "insult": 0.6750827093853387,
+            "obscene": 0.5650557620817844,
+            "identity_attack": 0.4642335766423358
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6989460841950431,
+            "insult": 0.7101212649199344,
+            "obscene": 0.5102189909879703,
+            "identity_attack": 0.3122494307964946
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423835174755398,
+            "insult": 0.9541998452293189,
+            "obscene": 0.9820387388518232,
+            "identity_attack": 0.9713993512453651
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.3
+          ],
+          "thresholds_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "metrics": {
+            "macro_f1": 0.6361496207167147,
+            "micro_f1": 0.6361496207167147,
+            "mAP": 0.6989460841950431,
+            "macro_auc": 0.9423835174755398,
+            "exact_match": 0.9423730217913663,
+            "hamming_accuracy": 0.9423730217913663
+          },
+          "per_class_f1": {
+            "toxicity": 0.6361496207167147
+          },
+          "per_class_precision": {
+            "toxicity": 0.6437268395976707
+          },
+          "per_class_recall": {
+            "toxicity": 0.6287487073422957
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6989460841950431
+          },
+          "per_class_auc": {
+            "toxicity": 0.9423835174755398
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12228541882109617,
+          "precision_at_1pct_toxicity": 0.979296066252588
+        }
+      },
+      "lexical_control": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.15,
+            0.15
+          ],
+          "thresholds_hash": "384fbbb72712ffd43eaee8b193f178672daf9d6238f27f4f600cbfd17ad3499f",
+          "metrics": {
+            "macro_f1": 0.5284627439943594,
+            "micro_f1": 0.6131132138782632,
+            "mAP": 0.5265956933096816,
+            "macro_auc": 0.9551289238689615,
+            "exact_match": 0.9222387936034468,
+            "hamming_accuracy": 0.9701456210125113
+          },
+          "per_class_f1": {
+            "toxicity": 0.6270504882874832,
+            "insult": 0.6410480349344978,
+            "obscene": 0.4765409383624655,
+            "identity_attack": 0.3692115143929912
+          },
+          "per_class_precision": {
+            "toxicity": 0.6193418232253184,
+            "insult": 0.6430699141405292,
+            "obscene": 0.47176684881602915,
+            "identity_attack": 0.3231106243154436
+          },
+          "per_class_recall": {
+            "toxicity": 0.6349534643226473,
+            "insult": 0.6390388298798537,
+            "obscene": 0.48141263940520446,
+            "identity_attack": 0.4306569343065693
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6859392779651159,
+            "insult": 0.6962976786251629,
+            "obscene": 0.42413722507429924,
+            "identity_attack": 0.30000859157414816
+          },
+          "per_class_auc": {
+            "toxicity": 0.9370207541713419,
+            "insult": 0.9489591487903613,
+            "obscene": 0.9681069299605704,
+            "identity_attack": 0.9664288625535727
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.6270504882874832,
+            "micro_f1": 0.6270504882874832,
+            "mAP": 0.6859392779651159,
+            "macro_auc": 0.9370207541713419,
+            "exact_match": 0.9394833871903223,
+            "hamming_accuracy": 0.9394833871903223
+          },
+          "per_class_f1": {
+            "toxicity": 0.6270504882874832
+          },
+          "per_class_precision": {
+            "toxicity": 0.6193418232253184
+          },
+          "per_class_recall": {
+            "toxicity": 0.6349534643226473
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6859392779651159
+          },
+          "per_class_auc": {
+            "toxicity": 0.9370207541713419
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.1218976215098242,
+          "precision_at_1pct_toxicity": 0.9761904761904762
+        }
+      },
+      "B_emb": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.15,
+            0.1
+          ],
+          "thresholds_hash": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+          "metrics": {
+            "macro_f1": 0.4407895618474202,
+            "micro_f1": 0.5122137151569388,
+            "mAP": 0.4119050121654348,
+            "macro_auc": 0.9244962620576178,
+            "exact_match": 0.9027674206645124,
+            "hamming_accuracy": 0.9618935910183114
+          },
+          "per_class_f1": {
+            "toxicity": 0.5219484385887122,
+            "insult": 0.5420348176012597,
+            "obscene": 0.36798528058877644,
+            "identity_attack": 0.3311897106109325
+          },
+          "per_class_precision": {
+            "toxicity": 0.5117376723388399,
+            "insult": 0.5446554149085795,
+            "obscene": 0.36429872495446264,
+            "identity_attack": 0.26164267569856053
+          },
+          "per_class_recall": {
+            "toxicity": 0.532574974146846,
+            "insult": 0.5394393174299147,
+            "obscene": 0.37174721189591076,
+            "identity_attack": 0.4510948905109489
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.5505612410068856,
+            "insult": 0.5704597865514707,
+            "obscene": 0.2825206696325584,
+            "identity_attack": 0.24407835147082454
+          },
+          "per_class_auc": {
+            "toxicity": 0.8947451033748915,
+            "insult": 0.9152546659600934,
+            "obscene": 0.9370415253878326,
+            "identity_attack": 0.9509437535076538
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.5219484385887122,
+            "micro_f1": 0.5219484385887122,
+            "mAP": 0.5505612410068856,
+            "macro_auc": 0.8947451033748915,
+            "exact_match": 0.9218348661860966,
+            "hamming_accuracy": 0.9218348661860966
+          },
+          "per_class_f1": {
+            "toxicity": 0.5219484385887122
+          },
+          "per_class_precision": {
+            "toxicity": 0.5117376723388399
+          },
+          "per_class_recall": {
+            "toxicity": 0.532574974146846
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.5505612410068856
+          },
+          "per_class_auc": {
+            "toxicity": 0.8947451033748915
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.11388314374353671,
+          "precision_at_1pct_toxicity": 0.912008281573499
+        }
+      },
+      "B_emb_8M": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.2,
+            0.1,
+            0.15
+          ],
+          "thresholds_hash": "46d03d5ab574593aad75fbae376b6dd07f59bbf4481bc1dd8895383f264e1920",
+          "metrics": {
+            "macro_f1": 0.3759644274218127,
+            "micro_f1": 0.4573455046956065,
+            "mAP": 0.34439253337151204,
+            "macro_auc": 0.903638338595284,
+            "exact_match": 0.8946060154113845,
+            "hamming_accuracy": 0.9572095865440384
+          },
+          "per_class_f1": {
+            "toxicity": 0.4682534535313574,
+            "insult": 0.47847498014297063,
+            "obscene": 0.2695570216776626,
+            "identity_attack": 0.2875722543352601
+          },
+          "per_class_precision": {
+            "toxicity": 0.4698685409345308,
+            "insult": 0.439900686432014,
+            "obscene": 0.2734225621414914,
+            "identity_attack": 0.28469241773962806
+          },
+          "per_class_recall": {
+            "toxicity": 0.46664943123061015,
+            "insult": 0.5244645655580707,
+            "obscene": 0.26579925650557623,
+            "identity_attack": 0.2905109489051095
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.48102422090959757,
+            "insult": 0.4970831553907647,
+            "obscene": 0.18637610336624916,
+            "identity_attack": 0.21308665381943678
+          },
+          "per_class_auc": {
+            "toxicity": 0.8690819539337407,
+            "insult": 0.8917017760182727,
+            "obscene": 0.908744198007679,
+            "identity_attack": 0.9450254264214435
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.4682534535313574,
+            "micro_f1": 0.4682534535313574,
+            "mAP": 0.48102422090959757,
+            "macro_auc": 0.8690819539337407,
+            "exact_match": 0.9150820283370619,
+            "hamming_accuracy": 0.9150820283370619
+          },
+          "per_class_f1": {
+            "toxicity": 0.4682534535313574
+          },
+          "per_class_precision": {
+            "toxicity": 0.4698685409345308
+          },
+          "per_class_recall": {
+            "toxicity": 0.46664943123061015
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.48102422090959757
+          },
+          "per_class_auc": {
+            "toxicity": 0.8690819539337407
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.10767838676318511,
+          "precision_at_1pct_toxicity": 0.8623188405797102
+        }
+      },
+      "placebo_42": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.05,
+            0.15
+          ],
+          "thresholds_hash": "40a2bd8576f6be83b81bb623793b585ce85a0f68f17b34749ee50897029ceefd",
+          "metrics": {
+            "macro_f1": 0.5276919461930923,
+            "micro_f1": 0.6084759466379194,
+            "mAP": 0.5247530005770678,
+            "macro_auc": 0.9537459655006422,
+            "exact_match": 0.9209337973320076,
+            "hamming_accuracy": 0.9699074074074074
+          },
+          "per_class_f1": {
+            "toxicity": 0.6212694948976317,
+            "insult": 0.6362026213248317,
+            "obscene": 0.4888888888888889,
+            "identity_attack": 0.3644067796610169
+          },
+          "per_class_precision": {
+            "toxicity": 0.6169534735500318,
+            "insult": 0.6473238421337177,
+            "obscene": 0.39789964994165694,
+            "identity_attack": 0.35294117647058826
+          },
+          "per_class_recall": {
+            "toxicity": 0.6256463288521199,
+            "insult": 0.6254570781821348,
+            "obscene": 0.6338289962825279,
+            "identity_attack": 0.37664233576642336
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6816102672195192,
+            "insult": 0.6932074063045899,
+            "obscene": 0.43837598166369296,
+            "identity_attack": 0.2858183471204688
+          },
+          "per_class_auc": {
+            "toxicity": 0.9354600209219129,
+            "insult": 0.9479527109966217,
+            "obscene": 0.9700617351109655,
+            "identity_attack": 0.9615093949730691
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.6212694948976317,
+            "micro_f1": 0.6212694948976317,
+            "mAP": 0.6816102672195192,
+            "macro_auc": 0.9354600209219129,
+            "exact_match": 0.9388826746209297,
+            "hamming_accuracy": 0.9388826746209297
+          },
+          "per_class_f1": {
+            "toxicity": 0.6212694948976317
+          },
+          "per_class_precision": {
+            "toxicity": 0.6169534735500318
+          },
+          "per_class_recall": {
+            "toxicity": 0.6256463288521199
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6816102672195192
+          },
+          "per_class_auc": {
+            "toxicity": 0.9354600209219129
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12099276111685625,
+          "precision_at_1pct_toxicity": 0.968944099378882
+        }
+      },
+      "placebo_43": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.1,
+            0.1
+          ],
+          "thresholds_hash": "cebf5614309808cf2f3ac64fdb30ca8ab8f820da5253f8b4ba270b9b8151ef2f",
+          "metrics": {
+            "macro_f1": 0.5280386840863069,
+            "micro_f1": 0.6088950332130695,
+            "mAP": 0.5289422810949366,
+            "macro_auc": 0.9534748750948896,
+            "exact_match": 0.9212652249565001,
+            "hamming_accuracy": 0.9699669608086834
+          },
+          "per_class_f1": {
+            "toxicity": 0.6237966884867154,
+            "insult": 0.6359455156554042,
+            "obscene": 0.4742857142857143,
+            "identity_attack": 0.37812681791739383
+          },
+          "per_class_precision": {
+            "toxicity": 0.6194239102727505,
+            "insult": 0.6462340463778536,
+            "obscene": 0.486328125,
+            "identity_attack": 0.31431334622823986
+          },
+          "per_class_recall": {
+            "toxicity": 0.6282316442605997,
+            "insult": 0.6259794532474316,
+            "obscene": 0.4628252788104089,
+            "identity_attack": 0.4744525547445255
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6813650587482338,
+            "insult": 0.6930853295236504,
+            "obscene": 0.4442852740298895,
+            "identity_attack": 0.29703346207797254
+          },
+          "per_class_auc": {
+            "toxicity": 0.9350411646624689,
+            "insult": 0.9475426344806119,
+            "obscene": 0.9684793005326129,
+            "identity_attack": 0.9628364007038644
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.6237966884867154,
+            "micro_f1": 0.6237966884867154,
+            "mAP": 0.6813650587482338,
+            "macro_auc": 0.9350411646624689,
+            "exact_match": 0.9392866020382798,
+            "hamming_accuracy": 0.9392866020382798
+          },
+          "per_class_f1": {
+            "toxicity": 0.6237966884867154
+          },
+          "per_class_precision": {
+            "toxicity": 0.6194239102727505
+          },
+          "per_class_recall": {
+            "toxicity": 0.6282316442605997
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6813650587482338
+          },
+          "per_class_auc": {
+            "toxicity": 0.9350411646624689
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12125129265770423,
+          "precision_at_1pct_toxicity": 0.9710144927536232
+        }
+      },
+      "placebo_44": {
+        "four_task": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 4,
+          "label_names": [
+            "toxicity",
+            "insult",
+            "obscene",
+            "identity_attack"
+          ],
+          "thresholds": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+          "metrics": {
+            "macro_f1": 0.5308284226774648,
+            "micro_f1": 0.607907797874821,
+            "mAP": 0.5256196234143865,
+            "macro_auc": 0.9541350187870645,
+            "exact_match": 0.9197841577595492,
+            "hamming_accuracy": 0.9695216049382716
+          },
+          "per_class_f1": {
+            "toxicity": 0.622711560619639,
+            "insult": 0.6370867951210889,
+            "obscene": 0.48917748917748916,
+            "identity_attack": 0.37433784579164214
+          },
+          "per_class_precision": {
+            "toxicity": 0.6167892467664216,
+            "insult": 0.6469215580685693,
+            "obscene": 0.39976415094339623,
+            "identity_attack": 0.3136094674556213
+          },
+          "per_class_recall": {
+            "toxicity": 0.6287487073422957,
+            "insult": 0.6275465784433223,
+            "obscene": 0.6301115241635687,
+            "identity_attack": 0.4642335766423358
+          },
+          "per_class_support": {
+            "toxicity": 7736,
+            "insult": 5743,
+            "obscene": 538,
+            "identity_attack": 685
+          },
+          "per_class_ap": {
+            "toxicity": 0.6816320616913932,
+            "insult": 0.6934657463274746,
+            "obscene": 0.43679135569143723,
+            "identity_attack": 0.2905893299472408
+          },
+          "per_class_auc": {
+            "toxicity": 0.9353170587957358,
+            "insult": 0.9480327353737029,
+            "obscene": 0.9689235607911268,
+            "identity_attack": 0.9642667201876931
+          },
+          "n_pos_total": 14702,
+          "n_multi_label_rows": 6272
+        },
+        "toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 96552,
+          "n_labels": 1,
+          "label_names": [
+            "toxicity"
+          ],
+          "thresholds": [
+            0.25
+          ],
+          "thresholds_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "metrics": {
+            "macro_f1": 0.622711560619639,
+            "micro_f1": 0.622711560619639,
+            "mAP": 0.6816320616913932,
+            "macro_auc": 0.9353170587957358,
+            "exact_match": 0.9389551744137874,
+            "hamming_accuracy": 0.9389551744137874
+          },
+          "per_class_f1": {
+            "toxicity": 0.622711560619639
+          },
+          "per_class_precision": {
+            "toxicity": 0.6167892467664216
+          },
+          "per_class_recall": {
+            "toxicity": 0.6287487073422957
+          },
+          "per_class_support": {
+            "toxicity": 7736
+          },
+          "per_class_ap": {
+            "toxicity": 0.6816320616913932
+          },
+          "per_class_auc": {
+            "toxicity": 0.9353170587957358
+          },
+          "n_pos_total": 7736,
+          "n_multi_label_rows": 0,
+          "recall_at_1pct_toxicity": 0.12112202688728024,
+          "precision_at_1pct_toxicity": 0.9699792960662525
+        }
+      }
+    },
+    "sensitivity": {
+      "primary_analysis": {
+        "rows": 96552,
+        "dedup_mask_rows_removed": 768
+      },
+      "raw_full_test": {
+        "rows": 97320,
+        "candidate_vs_base_toxicity": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "primary_metric": "mAP",
+          "metrics": [
+            "mAP",
+            "macro_f1",
+            "macro_auc"
+          ],
+          "value_a": {
+            "mAP": 0.6996244442305465,
+            "macro_f1": 0.6373968954991232,
+            "macro_auc": 0.9427434452137446
+          },
+          "value_b": {
+            "mAP": 0.683005548236091,
+            "macro_f1": 0.6246795082506081,
+            "macro_auc": 0.9360221034411973
+          },
+          "delta": {
+            "mAP": 0.01661889599445543,
+            "macro_f1": 0.01271738724851501,
+            "macro_auc": 0.006721341772547351
+          },
+          "ci_low": {
+            "mAP": 0.014133500612119185,
+            "macro_f1": 0.00784793819990803,
+            "macro_auc": 0.0058091931355818
+          },
+          "ci_high": {
+            "mAP": 0.01908559981203676,
+            "macro_f1": 0.017393093630975374,
+            "macro_auc": 0.007667552966538552
+          },
+          "se": {
+            "mAP": 0.0012699274427691771,
+            "macro_f1": 0.0024011903426375673,
+            "macro_auc": 0.00047436512117071233
+          },
+          "mde80": {
+            "mAP": 0.003555796839753696,
+            "macro_f1": 0.006723332959385188,
+            "macro_auc": 0.0013282223392779944
+          },
+          "p_two_sided": {
+            "mAP": 0.0,
+            "macro_f1": 0.0,
+            "macro_auc": 0.0
+          },
+          "n_valid": {
+            "mAP": 5000,
+            "macro_f1": 5000,
+            "macro_auc": 5000
+          },
+          "per_class_f1_delta": {
+            "toxicity": 0.012725524195399528
+          },
+          "per_class_f1_ci_low": {
+            "toxicity": 0.00784793819990803
+          },
+          "per_class_f1_ci_high": {
+            "toxicity": 0.017393093630975374
+          },
+          "thresholds_a": [
+            0.3
+          ],
+          "thresholds_b": [
+            0.25
+          ],
+          "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+          "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+          "B": 5000,
+          "n_skipped": 0,
+          "seed": 20261220,
+          "n": 97320,
+          "n_labels": 1
+        },
+        "candidate_vs_base_4task_point": {
+          "candidate": {
+            "macro_f1": 0.5477830285747176,
+            "micro_f1": 0.6237249966883031,
+            "mAP": 0.5587498516219296,
+            "macro_auc": 0.9628454874470769,
+            "exact_match": 0.9244759556103576,
+            "hamming_accuracy": 0.9708127825729552
+          },
+          "base": {
+            "macro_f1": 0.5342327840180117,
+            "micro_f1": 0.6096877775500444,
+            "mAP": 0.531951540051857,
+            "macro_auc": 0.9556098604437364,
+            "exact_match": 0.9233456637895602,
+            "hamming_accuracy": 0.9706483764899301
+          }
+        }
+      },
+      "exclude_top1pct_length": {
+        "rows": 95956,
+        "rows_excluded": 596,
+        "candidate_vs_base_4task_point": {
+          "candidate": {
+            "macro_f1": 0.5474621437677865,
+            "micro_f1": 0.6238299010430597,
+            "mAP": 0.5588218803590822,
+            "macro_auc": 0.9626321993325353,
+            "exact_match": 0.9241318937846513,
+            "hamming_accuracy": 0.970684480386844
+          },
+          "base": {
+            "macro_f1": 0.5340974841185037,
+            "micro_f1": 0.6096467016284847,
+            "mAP": 0.5317260819784789,
+            "macro_auc": 0.9553029387977696,
+            "exact_match": 0.9229751135937304,
+            "hamming_accuracy": 0.9705229480178416
+          }
+        },
+        "candidate_vs_base_toxicity": {
+          "candidate": {
+            "macro_f1": 0.6374721384554871,
+            "micro_f1": 0.6374721384554871,
+            "mAP": 0.7000837789341555,
+            "macro_auc": 0.9425060325237398,
+            "exact_match": 0.9423694193171871,
+            "hamming_accuracy": 0.9423694193171871
+          },
+          "base": {
+            "macro_f1": 0.6244440018588595,
+            "micro_f1": 0.6244440018588595,
+            "mAP": 0.6834005073598294,
+            "macro_auc": 0.9356953219498801,
+            "exact_match": 0.941045896035683,
+            "hamming_accuracy": 0.941045896035683
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "P1": {
+      "gate": "P1_civil",
+      "passed": true,
+      "primary_metric": "toxicity PR-AUC (average precision)",
+      "min_meaningful_effect": 0.01,
+      "checks": {
+        "tox_ap_ci_lower_gt_zero": true,
+        "tox_ap_delta_ge_min_effect": true,
+        "tox_ap_delta_ge_mde80": true,
+        "tox_ap_delta_ge_max_min_effect_mde80": true,
+        "guardrail_4task_macro_pr_auc_ci_lower_ge_floor": true,
+        "guardrail_4task_macro_f1_ci_lower_ge_floor": true
+      },
+      "values": {
+        "delta_toxicity_pr_auc": 0.0167012850433087,
+        "ci_low": 0.014149942608013947,
+        "ci_high": 0.019164489719344636,
+        "se_delta": 0.001270962067525702,
+        "mde80": 0.0035586937890719657,
+        "p_two_sided": 0.0,
+        "delta_4task_macro_pr_auc": 0.0271154569230444,
+        "delta_4task_macro_pr_auc_ci": [
+          0.021580422637119765,
+          0.032169733936067556
+        ],
+        "delta_4task_macro_f1": 0.013362627274848604,
+        "delta_4task_macro_f1_ci": [
+          0.005635833582286487,
+          0.020895553448410657
+        ]
+      }
+    },
+    "P2": {
+      "criteria": "annex B §5 P2: same method hash reproduces on a second task family (>=2 families)",
+      "passed": false,
+      "reason": "Curlie was not confirmed (T1=PIVOT; test SKIP; DS-tier Δmacro-F1 +0.00326 below min effect 0.01) and uses a different dataset-specific method hash; IAB News not run. Single task-family confirmation only."
+    },
+    "P3": {
+      "a_ablation": {
+        "definition": "ablation: candidate minus semantic residual = frozen base B_charword_sgd",
+        "criteria": "Δ(candidate − base) toxicity PR-AUC 95% CI lower > 0",
+        "delta_toxicity_pr_auc": 0.0167012850433087,
+        "ci_low": 0.014149942608013947,
+        "ci_high": 0.019164489719344636,
+        "passed": true
+      },
+      "b_lexical_control": {
+        "definition": "C4 same-budget lexical control (57 cols word tokens + char 2-grams, MI-selected on train OOF)",
+        "criteria": "Δ(semantic − lexical) toxicity PR-AUC 95% CI lower > 0",
+        "delta_toxicity_pr_auc": 0.01321289437784312,
+        "ci_low": 0.01068214739703365,
+        "ci_high": 0.015709393087667105,
+        "mde80": 0.0036083128516629366,
+        "delta_4task_macro_f1": 0.01808062642761188,
+        "delta_4task_micro_f1": 0.009796095110875203,
+        "passed": true
+      },
+      "c_placebo": {
+        "definition": "row-shuffled semantic block (train seed ps; dedup test seed ps+2000; frozen val thresholds)",
+        "criteria": "placebo Δtoxicity PR-AUC not significantly positive (CI lower <= 0) for all seeds",
+        "per_seed": {
+          "42": {
+            "delta_toxicity_pr_auc": -0.0008406200801310826,
+            "ci_low": -0.0014015680122379081,
+            "ci_high": -0.0002900459172115345,
+            "mde80": 0.0007908529290721421,
+            "significantly_positive": false,
+            "le_zero": true
+          },
+          "43": {
+            "delta_toxicity_pr_auc": -0.001085828551416479,
+            "ci_low": -0.0016239446335304941,
+            "ci_high": -0.0005466528111506248,
+            "mde80": 0.0007642175427163231,
+            "significantly_positive": false,
+            "le_zero": true
+          },
+          "44": {
+            "delta_toxicity_pr_auc": -0.0008188256082570788,
+            "ci_low": -0.0013158942821289183,
+            "ci_high": -0.00032774439303555965,
+            "mde80": 0.0006986734111851468,
+            "significantly_positive": false,
+            "le_zero": true
+          }
+        },
+        "no_significant_positive": true,
+        "all_le_zero": true,
+        "mean_delta_toxicity_pr_auc": -0.0009150914132682134,
+        "passed": true
+      },
+      "passed": true
+    },
+    "P4": {
+      "criteria": "annex B §5 P4: seeds {42,43,44} >=2/3 Δ>0 and mean Δ>0",
+      "deltas_toxicity_pr_auc": {
+        "42": 0.0167012850433087,
+        "43": 0.01655380806722495,
+        "44": 0.016495196895392805
+      },
+      "ci_low": {
+        "42": 0.014149942608013947,
+        "43": 0.013997367846762332,
+        "44": 0.013947474857516854
+      },
+      "n_positive": 3,
+      "n_total": 3,
+      "mean_delta_toxicity_pr_auc": 0.016583430001975485,
+      "passed": true,
+      "ledger_1_of_1": true,
+      "audit_zero_unresolved": true
+    },
+    "tier": "Civil single-dataset confirmation significant (P1+P3+P4) — campaign-level: single-point significant, not replicated (idea-level suggestive, V3 §4.5; P2 not met); NOT run-through",
+    "B_emb_reference": {
+      "bemb_vs_base_toxicity": -0.13188964629276467,
+      "bemb_vs_base_toxicity_ci": [
+        -0.13973293247803664,
+        -0.12400026859284229
+      ],
+      "candidate_vs_bemb_toxicity": 0.14859093133607337,
+      "candidate_vs_bemb_toxicity_ci": [
+        0.1406779426401517,
+        0.15656122925196836
+      ],
+      "candidate_ge_bemb_point_toxicity": true,
+      "bemb_8M_vs_base_toxicity": -0.20142666639005274,
+      "bemb_8M_vs_base_toxicity_ci": [
+        -0.21046560644600837,
+        -0.19236126388323252
+      ]
+    },
+    "strong_run_through_available": false,
+    "strong_run_through_reason": "strong run-through tier requires P1 + P2 + candidate >= B_emb with same criteria; P2 is not met (single task family). B_emb reference lines (32M primary + 8M sensitivity, Model2Vec static pretrained encoders) are reported same-batch.",
+    "nested_replication_pending": true,
+    "nested_replication_note": "lexical control feature selection is non-nested (full train OOF MI); per DECISIONS_R4 this lowers/pends any L-tier claim"
+  },
+  "disclosures": [
+    "Scope: fit domain = train200k (native train shard 0 stratified sample); annex-civil-v1.1 scope exemption approved in DECISIONS_T2 §2.1 (commit 248a15b, committed before this freeze); full 1.8M train refit not performed; shard 1 not downloaded; Δ may differ at full train.",
+    "Pre-read label-free test dedup per DECISIONS_T2 §2.2: 768/97,320 rows removed (0.7891%; 463 unique normalized texts) matching train200k; primary analysis n=96,552; raw full-test sensitivity reported.",
+    "B_emb reference lines evaluated same-batch (real pretrained frozen Model2Vec static encoders; non-transformer token-lookup inference): potion-base-32M primary (val tox AP 0.5628, C=10) and potion-base-8M sensitivity (val tox AP 0.4911, C=1); C2 finalized both at ~20:35-20:38 CST, superseding the preliminary 8M-only snapshot captured in freeze v1.1; the finalized spec is sealed pre-read in results/campaign2/civil_bemb_test_freeze.json (companion registry, verified hashes) and does not alter the frozen candidate.",
+    "B_tfidf_xgb baseline missing (not run by C2); strongest-classic identity limited to the 7 evaluated baselines (已运行家族); risk disclosed.",
+    "C3 stronger lexical control (resid_C) evaluated on val only (c4_semantic - resid_C +0.00902 [+0.00653,+0.01162]); test batch uses pre-registered C4 lexical control; C3 same-support random not evaluated on test (val-only -0.00093).",
+    "lexical control feature selection non-nested (full train OOF MI); nested replication pending (lowers/pends any L-tier claim).",
+    "base_margin mismatch: train OOF from 133,333-row folds vs full 200k base for val/test.",
+    "placebo seeds: 3 (42,43,44); thresholds frozen from val; train shuffle seed ps, dedup-test shuffle seed ps+2000.",
+    "identity_attack bias (annex B §6.2): C3 predicates are composition/context-based, not identity-term-only; C3 val subgroup analysis showed FPR increase in sexual-orientation subgroup (descriptive); no subgroup claim on test.",
+    "severe_toxicity has 0 val positives (excluded from macro); threat/sexual_explicit ~200 val positives are descriptive only; crowd-annotator fraction binarised at 0.5.",
+    "no user/author ID: entity-level overlap unobservable; row-level bootstrap assumed; near-duplicate MinHash not run on test (exact dedup run pre-read and verified post-read).",
+    "freeze v1_1 B_emb entry superseded before test read by companion B_emb registry (C2 finalized two encoders and overwrote preliminary 8M artifacts after freeze); candidate freeze hash unchanged.",
+    "harness bugfixes after freeze v1.1 (same freeze hash, zero test labels read): (i) confirmation executor stopped calling civil_bemb.score_parquet (C2 helper had a .npy.tmp filename bug) and scores B_emb self-contained from the frozen encoder/params; (ii) freeze validator no longer enforces stale B_emb fingerprints (companion registry enforces frozen B_emb artifacts); recorded in report with old/new script SHA values.",
+    "freeze v1_1 supersedes never-used v1 freeze (signed 2026-12-20T12:24:32Z, hash f597d162...; superseded pre-read to incorporate DECISIONS_T2 §2.2 dedup registry, scope commit 248a15b, and ready B_emb line; zero test labels read before supersession).",
+    "test labels parsed 1/1 after ledger append; ledger records raw sha + dedup artifact sha + dedup rows N; checkpointed execution; no threshold/feature/criterion changes after freeze."
+  ],
+  "checkpoint": {
+    "state_dir": ".cache/campaign2/civil_test_confirm/",
+    "manifest_present": true,
+    "resumed": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "runtime_s": 935.1
+}
