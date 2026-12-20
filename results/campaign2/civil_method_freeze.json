@@ -1,0 +1,1140 @@
+{
+  "schema": "campaign2.civil.method_freeze.v1_2",
+  "dataset": "civil_comments",
+  "created_utc": "2026-12-20T12:40:31+00:00",
+  "status": "frozen",
+  "supersedes": [
+    {
+      "version": "v1",
+      "freeze_hash": "f597d162c84d9807d3c449dccb4ef419d829272b0e2b8dca26d2c4b57d500cab",
+      "signed_ts": "2026-12-20T12:24:32+00:00",
+      "reason": "v1 signed 48s after DECISIONS_T2 commit 248a15b, before §2.2 pre-read test dedup registry, v1.1 scope citation and B_emb line were incorporated; never used for any test read."
+    },
+    {
+      "version": "v1_1",
+      "freeze_hash": "1312a807c615adbf4f447f9b93ed71dcb6abddbc80957626d3f88a280c92960e",
+      "signed_ts": "2026-12-20T12:31:05+00:00",
+      "reason": "v1_1 carried a preliminary B_emb 8M-only snapshot (params 813586..., val_prob 3259af..., thresholds [0.2,0.2,0.1,0.15]); C2 then finalized the two-encoder B_emb line (commit 9006975: 32M primary + 8M sensitivity, new artifacts/thresholds) and overwrote those files; v1_2 re-signs with final B_emb hashes (coordinator renewed A5 at 12:40Z); no test labels read before supersession."
+    }
+  ],
+  "branch": "Hizkai/agent-xgb",
+  "protocol_refs": {
+    "annex": "docs/campaign2/annex_civil_comments.md",
+    "decisions": "docs/campaign2/DECISIONS_R4.md",
+    "decisions_t2": "docs/campaign2/DECISIONS_T2.md (commit 248a15b; annex-civil-v1.1 scope exemption + §2.2 test dedup)",
+    "protocol": "docs/campaign2/PROTOCOL_V3_draft.md",
+    "residual_report": "docs/campaign2/CIVIL_RESIDUAL_V1.md",
+    "semantic_report": "docs/campaign2/CIVIL_SEMANTIC_V1.md",
+    "baseline_freeze": "results/campaign2/civil_baseline_freeze.json"
+  },
+  "scope": {
+    "fit_domain": "train200k (native train shard 0 stratified sample, seed 42)",
+    "validation_domain": "native validation after pre-registered train-priority exact dedup (96,538 rows)",
+    "full_train_refit": false,
+    "train_shard1_downloaded": false,
+    "annex_civil_v1_1_scope_exemption_commit": "248a15b (docs/campaign2/DECISIONS_T2.md, 2026-12-20 20:23:44 +0800; committed before this freeze)",
+    "annex_civil_v1_1_note": "DECISIONS_T2 §2.1 approves fit-domain = train200k (candidate and all baselines/controls symmetric same domain; criteria unchanged); test-side dedup is NOT exempted (§2.2, executed pre-read)",
+    "note": "Annex B §1 terminal fit = full train; full-train refit and full-train dedup were NOT performed (shard 1 not downloaded; time-box). DECISIONS_T2 §2.1 (commit 248a15b) approves the train200k scope exemption; criteria unchanged. This confirmation evaluates the frozen train200k-scoped candidate. GO was authorized by coordinator message 2026-12-20T12:22Z."
+  },
+  "labels_order": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_attack",
+    "sexual_explicit"
+  ],
+  "primary_tasks": [
+    "toxicity",
+    "insult",
+    "obscene",
+    "identity_attack"
+  ],
+  "primary_metric": "toxicity PR-AUC (average precision, threshold-free)",
+  "secondary_metrics": [
+    "4-task macro PR-AUC",
+    "4-task macro-F1 @ frozen val thresholds"
+  ],
+  "guardrails": {
+    "four_task_macro_pr_auc_ci_lower_min": -0.01,
+    "four_task_macro_f1_ci_lower_min": -0.01
+  },
+  "min_meaningful_effect_primary": 0.01,
+  "bootstrap": {
+    "B": 5000,
+    "seed": 20261220,
+    "unit": "row (comment; no user IDs)",
+    "ci": "percentile 95%",
+    "mde80": "2.8 * SE_delta"
+  },
+  "threshold_policy": "per-target val F1 max over grid 0.05..0.95 step 0.05; ties -> smallest threshold (thresholds frozen from discovery val)",
+  "base": {
+    "id": "B_charword_sgd",
+    "config": {
+      "features": "CSR concatenation [char_wb TF-IDF(3,5), word TF-IDF(1,2)], each float32, max_features=50000, min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True and L2-normalized; word token_pattern=(?u)\\b\\w+\\b",
+      "model": "7 per-target SGDClassifier(loss='log_loss', penalty='l2', alpha=3e-6, max_iter=50, tol=1e-4, random_state=42)",
+      "fit_domain": "train200k (shard-0 stratified seed42); thresholds on dedup val 96,538",
+      "normalization": "NFKC + lowercase + collapse whitespace (dedup rule)"
+    },
+    "selection_metric": "validation toxicity PR-AUC (annex B §2/§3 primary)",
+    "thresholds_all7": [
+      0.25,
+      0.05,
+      0.1,
+      0.1,
+      0.2,
+      0.15,
+      0.1
+    ],
+    "thresholds_all7_hash": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+    "thresholds_primary": [
+      0.25,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "thresholds_hash_primary": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+    "val_prob_sha256": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "test_prediction_recipe": "refit exact frozen B_charword_sgd on train200k via civil_oof.fit_predict(text_tr, y7_tr, text_test, alpha=3e-6): char_wb(3,5)+word(1,2) TF-IDF each <=50k, min_df=3, sublinear_tf, strip_accents=unicode, L2; 7 per-target SGDClassifier(log_loss, l2, alpha=3e-6, max_iter=50, tol=1e-4, seed=42); primary columns [0,4,2,5]. C2' val replay of this recipe matched the cached val probs with max|diff|=0.0.",
+    "baseline_freeze_path": "results/campaign2/civil_baseline_freeze.json",
+    "baseline_freeze_sha256": "aaa116ab870975da4ded348f7bd834bab9b5764273a0ea909648b3551992f312"
+  },
+  "base_margin": {
+    "train_oof_path": ".cache/campaign2/civil_comments/train200k_oof_prob_charword_sgd.npy",
+    "train_oof_sha256": "1f4104ac3acc29db5e9706141357b7d6c23fc9150fd0f36b87d756cc31a85732",
+    "recipe": "C2' 3-fold StratifiedKFold(n_splits=3, shuffle=True, random_state=42) by toxicity on train200k; exact B_charword_sgd recipe refit per fold (133,333 fit rows / 66,667 held); rows scored exactly once; val replay max|diff|=0.0",
+    "rowkey": "identity 0..199999",
+    "val_base_side": "logit(C2 full-train200k base val prob)",
+    "test_base_side": "logit(base test prob from the frozen train200k refit above)",
+    "disclosure": "fold-size mismatch: train base_margin from 133k/fold OOF vs full 200k base for val/test; residual may partly compensate base calibration differences"
+  },
+  "semantic": {
+    "module": "experiments/campaign2/civil_semantic.py",
+    "version": "civil-semantic-v1",
+    "module_sha256": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+    "n_raw_columns": 59,
+    "raw_columns": [
+      "ins_intellect",
+      "ins_sanity",
+      "ins_appearance",
+      "ins_character",
+      "ins_worth",
+      "ins_namecall",
+      "ins_you_are",
+      "ins_you_noun",
+      "ins_count",
+      "obs_strong",
+      "obs_mild",
+      "obs_sexual",
+      "obs_obfuscated",
+      "obs_sexual_slurs",
+      "obs_count",
+      "thr_will_harm_you",
+      "thr_should_die",
+      "thr_harm_you",
+      "thr_conditional",
+      "thr_weapon",
+      "thr_violence",
+      "thr_death",
+      "id_religion",
+      "id_race_ethnicity",
+      "id_sexual_orientation",
+      "id_gender",
+      "id_disability",
+      "id_immigrant",
+      "id_any",
+      "id_x_insult",
+      "id_x_profanity",
+      "id_x_you",
+      "id_x_dehumanize",
+      "id_x_violence",
+      "id_x_generalization",
+      "id_group_predication",
+      "id_dehumanize",
+      "id_supremacy",
+      "id_slurs",
+      "ctx_negated_attack",
+      "ctx_quoted_attack",
+      "ctx_blockquote_attack",
+      "ctx_reported_attack",
+      "ctx_counterspeech",
+      "ctx_hedge",
+      "ctx_meta",
+      "ctx_not_all_identity",
+      "int_second_person",
+      "int_you_are_neg",
+      "int_you_should_neg",
+      "int_command_hostile",
+      "int_question_attack",
+      "int_mock",
+      "int_anger",
+      "int_you_people",
+      "agg_attack_any",
+      "agg_attack_count",
+      "agg_attack_density",
+      "agg_id_attack_sentences"
+    ],
+    "raw_columns_sha256": "22092f667272a8084976371cf962cf73681590a9f235fb9393c089df29ad2438",
+    "tree_columns": [
+      "ins_intellect",
+      "ins_sanity",
+      "ins_appearance",
+      "ins_character",
+      "ins_worth",
+      "ins_namecall",
+      "ins_you_are",
+      "ins_you_noun",
+      "ins_count",
+      "obs_strong",
+      "obs_mild",
+      "obs_sexual",
+      "obs_obfuscated",
+      "obs_sexual_slurs",
+      "obs_count",
+      "thr_should_die",
+      "thr_harm_you",
+      "thr_conditional",
+      "thr_weapon",
+      "thr_violence",
+      "thr_death",
+      "id_religion",
+      "id_race_ethnicity",
+      "id_sexual_orientation",
+      "id_gender",
+      "id_disability",
+      "id_immigrant",
+      "id_any",
+      "id_x_insult",
+      "id_x_profanity",
+      "id_x_you",
+      "id_x_dehumanize",
+      "id_x_violence",
+      "id_x_generalization",
+      "id_group_predication",
+      "id_dehumanize",
+      "id_supremacy",
+      "id_slurs",
+      "ctx_negated_attack",
+      "ctx_quoted_attack",
+      "ctx_reported_attack",
+      "ctx_counterspeech",
+      "ctx_hedge",
+      "ctx_meta",
+      "ctx_not_all_identity",
+      "int_second_person",
+      "int_you_are_neg",
+      "int_you_should_neg",
+      "int_command_hostile",
+      "int_question_attack",
+      "int_mock",
+      "int_anger",
+      "int_you_people",
+      "agg_attack_any",
+      "agg_attack_count",
+      "agg_attack_density",
+      "agg_id_attack_sentences"
+    ],
+    "n_tree_columns": 57,
+    "tree_columns_sha256": "4e2b98a18e6c07303c3bd097d3e6746ae44f40ed281c041c1d2629b5ef1ee161",
+    "rare_routed_to_rule_layer": [
+      {
+        "column": "thr_will_harm_you",
+        "target_label": "toxicity",
+        "direction": 1,
+        "train_support": 25,
+        "provenance": "a_priori",
+        "kind": "frame",
+        "family": "frame",
+        "targets": {
+          "threat": 1,
+          "toxicity": 1
+        }
+      },
+      {
+        "column": "ctx_blockquote_attack",
+        "target_label": "identity_attack",
+        "direction": -1,
+        "train_support": 6,
+        "provenance": "a_priori",
+        "kind": "composition",
+        "family": "frame",
+        "targets": {
+          "toxicity": -1,
+          "insult": -1,
+          "identity_attack": -1
+        }
+      }
+    ],
+    "provenance": "all a_priori (C3 civil-semantic-v1); no label-based selection; rare support<30 routed to rule layer per annex §5; all 57 tree cols used in identity order",
+    "feature_extraction": "civil_semantic.semantic_features(texts, n_jobs=8) -> DataFrame (n,59) float32; tree block = tree_columns in that exact order",
+    "train_feature_cache": {
+      "path": ".cache/campaign2/civil_comments/c3_semantic_train_17d12952f12e.npy",
+      "sha256": "3f0269bca01aea439627c2f2c900fef9d499e1369e62654d82eecf4531362006",
+      "shape": [
+        200000,
+        59
+      ]
+    },
+    "val_feature_cache": {
+      "path": ".cache/campaign2/civil_comments/c3_semantic_val_17d12952f12e.npy",
+      "sha256": "33abb48d745395c8d24480226f8b10193995a4039d7bfd486ed2fbfd16f48194",
+      "shape": [
+        96538,
+        59
+      ]
+    },
+    "rule_layer": {
+      "n_rules": 1,
+      "n_accepted": 0,
+      "audit": {
+        "n_rules": 1,
+        "n_accepted": 0,
+        "rare_support_lt": 30,
+        "rules": [
+          {
+            "rule_id": "rare::thr_will_harm_you",
+            "class_index": 0,
+            "hit_col": "thr_will_harm_you",
+            "delta": null,
+            "mode": "bias",
+            "floor_prob": 0.5,
+            "direction": 1,
+            "min_support": 1,
+            "max_support_exclusive": 30,
+            "min_precision": 0.5,
+            "min_lift": 2.0,
+            "note": "C3 rare predicate routed to rule layer (support<30)",
+            "support": 25,
+            "positives": 11,
+            "precision": 0.44,
+            "base_rate": 0.077735,
+            "lift": 5.660255997941725,
+            "rare": true,
+            "accepted": false,
+            "reason_codes": [
+              "low_precision"
+            ],
+            "effective_delta": 2.2323649376962704
+          }
+        ],
+        "note": "rare precise tags enter the rule layer (logit bias / score floor) and are excluded from tree features; audit lists support/precision/lift.",
+        "rule_layer_hash": "66d5bbe26c78d86563e70c8473be80813af87a8ee9a2a7c553335ed55f8aea1b",
+        "negative_direction_rare_excluded": [
+          "ctx_blockquote_attack"
+        ]
+      },
+      "note": "no accepted rules -> candidate equals semantic residual"
+    }
+  },
+  "candidate": {
+    "name": "civil_semantic_residual_v1",
+    "primary_seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "base_id": "B_charword_sgd",
+    "base_thresholds_primary": [
+      0.25,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "base_thresholds_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+    "base_margin_oof_sha256": "1f4104ac3acc29db5e9706141357b7d6c23fc9150fd0f36b87d756cc31a85732",
+    "semantic_module_sha256": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+    "semantic_tree_columns_sha256": "4e2b98a18e6c07303c3bd097d3e6746ae44f40ed281c041c1d2629b5ef1ee161",
+    "residual_stage_config": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5.0,
+      "reg_lambda": 1.0,
+      "tree_method": "hist",
+      "n_jobs": 8,
+      "max_semantic_cols": 60,
+      "max_interaction_cols": 12,
+      "interaction_pairs": [],
+      "note": "ResidualStage config template; per-seed random_state = seed in candidate.models[s].residual_config"
+    },
+    "threshold_policy": "per-target val F1 max over grid 0.05..0.95 step 0.05; ties -> smallest threshold (thresholds frozen from discovery val)",
+    "models": {
+      "42": {
+        "seed": 42,
+        "thresholds_primary": [
+          0.3,
+          0.25,
+          0.3,
+          0.15
+        ],
+        "thresholds_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+        "residual_config": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5.0,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "n_jobs": 8,
+          "max_semantic_cols": 60,
+          "max_interaction_cols": 12,
+          "interaction_pairs": [],
+          "seed": 42
+        },
+        "val_point4_metrics": {
+          "macro_f1": 0.547084776470923,
+          "micro_f1": 0.6241120425546242,
+          "mAP": 0.567723500424564,
+          "macro_auc": 0.9621587436219068,
+          "exact_match": 0.9249932669000808,
+          "hamming_accuracy": 0.9710865151546542
+        },
+        "val_point_toxicity_metrics": {
+          "macro_f1": 0.6395549079348258,
+          "micro_f1": 0.6395549079348258,
+          "mAP": 0.7089602521575986,
+          "macro_auc": 0.943835327733078,
+          "exact_match": 0.9436284157533821,
+          "hamming_accuracy": 0.9436284157533821
+        },
+        "fit_s": 12.65
+      },
+      "43": {
+        "seed": 43,
+        "thresholds_primary": [
+          0.3,
+          0.35,
+          0.3,
+          0.15
+        ],
+        "thresholds_hash": "ffb058c9ee0e0e470966f23abf2458b9db3c0a160216ae8fc8b710fe4a029da1",
+        "residual_config": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5.0,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "n_jobs": 8,
+          "max_semantic_cols": 60,
+          "max_interaction_cols": 12,
+          "interaction_pairs": [],
+          "seed": 43
+        },
+        "val_point4_metrics": {
+          "macro_f1": 0.5455236600137267,
+          "micro_f1": 0.622366628236034,
+          "mAP": 0.567534255325821,
+          "macro_auc": 0.9621670761940521,
+          "exact_match": 0.9258426733514263,
+          "hamming_accuracy": 0.9720084319128219
+        },
+        "val_point_toxicity_metrics": {
+          "macro_f1": 0.639460281764667,
+          "micro_f1": 0.639460281764667,
+          "mAP": 0.7089812344975721,
+          "macro_auc": 0.9438537160221886,
+          "exact_match": 0.9435351882160393,
+          "hamming_accuracy": 0.9435351882160393
+        },
+        "fit_s": 13.09
+      },
+      "44": {
+        "seed": 44,
+        "thresholds_primary": [
+          0.3,
+          0.25,
+          0.25,
+          0.15
+        ],
+        "thresholds_hash": "f309d68f715e695102e04da1564192b12c4fe3794bfbe916a8963b2eea9d0953",
+        "residual_config": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5.0,
+          "reg_lambda": 1.0,
+          "tree_method": "hist",
+          "n_jobs": 8,
+          "max_semantic_cols": 60,
+          "max_interaction_cols": 12,
+          "interaction_pairs": [],
+          "seed": 44
+        },
+        "val_point4_metrics": {
+          "macro_f1": 0.5454824298056826,
+          "micro_f1": 0.6236848297421762,
+          "mAP": 0.5677666839009696,
+          "macro_auc": 0.9621103493521586,
+          "exact_match": 0.9248896807474777,
+          "hamming_accuracy": 0.9710088255402017
+        },
+        "val_point_toxicity_metrics": {
+          "macro_f1": 0.6397721250662427,
+          "micro_f1": 0.6397721250662427,
+          "mAP": 0.7089815852987564,
+          "macro_auc": 0.943854115271185,
+          "exact_match": 0.9436698502144233,
+          "hamming_accuracy": 0.9436698502144233
+        },
+        "fit_s": 14.1
+      }
+    },
+    "thresholds": [
+      0.3,
+      0.25,
+      0.3,
+      0.15
+    ],
+    "thresholds_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+    "component_hash": "6af844aa3023979d634b99781cf8e3cb0e7870b769741d23b7ca6565f903bab1",
+    "val_discovery": {
+      "base_toxicity_pr_auc": 0.6911103623260894,
+      "candidate_toxicity_pr_auc": 0.7089602521575986,
+      "delta_toxicity_pr_auc": 0.017849890849156225,
+      "delta_toxicity_pr_auc_ci": [
+        0.015442820132425905,
+        0.020323339611401304
+      ],
+      "delta_toxicity_pr_auc_mde80": 0.0035179252366539884,
+      "delta_4task_macro_pr_auc": 0.02574891358218756,
+      "delta_4task_macro_pr_auc_ci": [
+        0.020208400960524082,
+        0.03125554617797913
+      ],
+      "delta_4task_macro_f1": 0.013621085656119969,
+      "delta_4task_macro_f1_ci": [
+        0.0059027718302185755,
+        0.021223680718650866
+      ],
+      "P3b_semantic_minus_lexical_tox_ap": 0.013539192566414338,
+      "P3b_semantic_minus_lexical_tox_ap_ci": [
+        0.010984531748477902,
+        0.01602312464215273
+      ],
+      "placebo_tox_ap_deltas": {
+        "42": -0.0005907722947294802,
+        "43": -0.0009421563233131813,
+        "44": -0.0006837619302275666
+      },
+      "multi_seed_tox_ap_deltas": {
+        "42": 0.017849890849156225,
+        "43": 0.01787087742253546,
+        "44": 0.017871222972667078
+      },
+      "bootstrap": {
+        "B": 2000,
+        "seed": 20261220,
+        "shared_resamples": true,
+        "unit": "row (comment; no user IDs)",
+        "ci": "percentile 95%",
+        "mde80": "2.8 * SE_delta",
+        "engine": "agentxgb.evaluation.paired_delta_multilabel (weighted exact rank metrics)"
+      }
+    }
+  },
+  "controls": {
+    "p3a_ablation": {
+      "definition": "remove semantic residual (candidate without semantic block) = frozen base B_charword_sgd",
+      "primary_metric": "Δtoxicity PR-AUC (candidate - base)"
+    },
+    "p3b_lexical_control": {
+      "name": "C4 lexical_control",
+      "n_features": 57,
+      "selected_features": [
+        "w:stupid",
+        "w:idiot",
+        "w:crap",
+        "w:white",
+        "w:ignorant",
+        "w:pathetic",
+        "c:mn",
+        "w:muslims",
+        "c:pi",
+        "w:dumb",
+        "c:te",
+        "w:black",
+        "w:racist",
+        "w:liar",
+        "c:de",
+        "w:muslim",
+        "c:up",
+        "c:id",
+        "c:io",
+        "c:sl",
+        "w:ridiculous",
+        "w:fool",
+        "c:or",
+        "w:gay",
+        "w:trump",
+        "c:um",
+        "c:da",
+        "w:islam",
+        "w:garbage",
+        "w:ignorance",
+        "c:to",
+        "c:mu",
+        "w:silly",
+        "c:tu",
+        "c:en",
+        "w:christians",
+        "c:yp",
+        "c:ru",
+        "c:ti",
+        "w:jews",
+        "c:cr",
+        "w:corrupt",
+        "c:! ",
+        "c:ms",
+        "c:sg",
+        "c:gn",
+        "c:re",
+        "c:im",
+        "w:kill",
+        "c:ce",
+        "c:es",
+        "w:hate",
+        "c:ck",
+        "w:bunch",
+        "c:si",
+        "w:religion",
+        "c:xu"
+      ],
+      "selected_features_sha256": "0cf6c6938242631b4ffa8469e35fbc1b8dd6693bb6499152bd0557ad9feb9d6e",
+      "feature_recipe": "CountVectorizer(word, token_pattern=[a-z0-9]+, lowercase, binary, min_df=20, max_features=2000) + CountVectorizer(char, ngram_range=(2,2), lowercase, binary, min_df=20, max_features=1000), fit on train200k; round-robin per primary task MI with train OOF residual bins (digitize r=y-p_base at [-0.5,0.0,0.5]) -> 57 cols; non-nested selection (disclosed)",
+      "residual_config": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "n_jobs": 8,
+        "max_semantic_cols": 60,
+        "max_interaction_cols": 12,
+        "interaction_pairs": [],
+        "seed": 42
+      },
+      "thresholds_primary": [
+        0.25,
+        0.25,
+        0.15,
+        0.15
+      ],
+      "thresholds_hash": "384fbbb72712ffd43eaee8b193f178672daf9d6238f27f4f600cbfd17ad3499f",
+      "val_lexical_minus_base_tox_ap": 0.004310698282741887,
+      "val_semantic_minus_lexical_tox_ap": 0.013539192566414338,
+      "val_semantic_minus_lexical_tox_ap_ci": [
+        0.010984531748477902,
+        0.01602312464215273
+      ]
+    },
+    "p3c_placebo": {
+      "definition": "row-shuffled 57-col semantic block independently on train (seed ps) and test (seed ps+2000; val used ps+1000 during discovery); same ResidualStage config (model seed 42); thresholds frozen from val",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "thresholds_by_seed": {
+        "42": {
+          "thresholds_primary": [
+            0.25,
+            0.25,
+            0.05,
+            0.15
+          ],
+          "thresholds_hash": "40a2bd8576f6be83b81bb623793b585ce85a0f68f17b34749ee50897029ceefd"
+        },
+        "43": {
+          "thresholds_primary": [
+            0.25,
+            0.25,
+            0.1,
+            0.1
+          ],
+          "thresholds_hash": "cebf5614309808cf2f3ac64fdb30ca8ab8f820da5253f8b4ba270b9b8151ef2f"
+        },
+        "44": {
+          "thresholds_primary": [
+            0.25,
+            0.25,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922"
+        }
+      },
+      "val_tox_ap_deltas": {
+        "42": -0.0005907722947294802,
+        "43": -0.0009421563233131813,
+        "44": -0.0006837619302275666
+      }
+    },
+    "strong_lexical_control_c3_resid_C": {
+      "status": "val_only_supplementary_not_evaluated_on_test",
+      "val_result": "c4_semantic - c3_resid_C tox AP +0.00902 [+0.00653,+0.01162] (see results/campaign2/civil_residual_v1_stronglex.json)"
+    },
+    "same_support_random": {
+      "status": "missing_on_test",
+      "val_result_c3": "placebo_samesupport - base tox AP -0.00093 [-0.00145,-0.00043] (C3 val only); not pre-registered for test batch"
+    },
+    "B_emb": {
+      "status": "ready_reference_line_final",
+      "is_proxy": false,
+      "pretrained_frozen_encoder": true,
+      "encoder_note": "Model2Vec static sentence embeddings (distilled from sentence-transformers; token-lookup mean pooling, non-transformer inference): real pretrained encoders, not TF-IDF/SVD proxies. A transformer sentence encoder was not run within the timebox (no torch/sentence-transformers in env; CPU inference for 296k comments too slow).",
+      "primary_model": "potion-base-32M",
+      "sensitivity_model": "potion-base-8M",
+      "models": {
+        "potion-base-32M": {
+          "role": "primary",
+          "encoder": {
+            "id": "minishlab/potion-base-32M",
+            "revision": "1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+            "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+            "tokenizer_name": "baai/bge-base-en-v1.5",
+            "hidden_dim": 512,
+            "vocab_size": 63091,
+            "normalize": true,
+            "max_length": 512,
+            "apply_pca": 512,
+            "apply_zipf": true,
+            "source": "hf-mirror.com (minishlab/potion-base-32M @ 1e5a03f8eeb2c98b928fbbd846f22f816360919f)",
+            "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-32M",
+            "files": {
+              "model.safetensors": {
+                "sha256": "99f6c33204c9231a7391871b7a3c91409b532c8f587a9ea44fc282303d8dec28",
+                "bytes": 129210456
+              },
+              "tokenizer.json": {
+                "sha256": "7d75cbc54318138807c401b0f0c9721117c628b39de8e8e0edb6cb17e0ee7d18",
+                "bytes": 1493150
+              },
+              "config.json": {
+                "sha256": "63c00d90824c832c04ec1d02b6a983fb90489bf049f29fbff15ba481b8a432ee",
+                "bytes": 202
+              }
+            }
+          },
+          "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion32m.npz",
+          "params_sha256": "2836671ca13902c2121ee32fcdb88533325095a761daf720fbba36623edca296",
+          "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion32m.npy",
+          "val_prob_sha256": "41e5e9dd090b67cce3a1babc46e772327800d70f8e56326554d34edaffb29840",
+          "chosen_C": 10.0,
+          "thresholds_all7": [
+            0.25,
+            0.05,
+            0.15,
+            0.15,
+            0.25,
+            0.1,
+            0.15
+          ],
+          "thresholds_hash_all7": "38595aa6a2e36a93590ca2c83a769a9d1ea6de174eef700a5f9df831d431d914",
+          "thresholds_primary": [
+            0.25,
+            0.25,
+            0.15,
+            0.1
+          ],
+          "thresholds_hash_primary": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+          "val_metrics": {
+            "primary_toxicity_pr_auc": 0.562799,
+            "primary_macro_pr_auc": 0.426238,
+            "primary_macro_f1_tuned": 0.443889,
+            "primary_macro_roc_auc": 0.924576
+          }
+        },
+        "potion-base-8M": {
+          "role": "sensitivity",
+          "encoder": {
+            "id": "minishlab/potion-base-8M",
+            "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+            "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+            "tokenizer_name": "baai/bge-base-en-v1.5",
+            "hidden_dim": 256,
+            "vocab_size": 29528,
+            "normalize": true,
+            "max_length": 512,
+            "apply_pca": 256,
+            "apply_zipf": true,
+            "source": "hf-mirror.com (minishlab/potion-base-8M @ bf8b056651a2c21b8d2565580b8569da283cab23)",
+            "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-8M",
+            "files": {
+              "model.safetensors": {
+                "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+                "bytes": 30236760
+              },
+              "tokenizer.json": {
+                "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+                "bytes": 683666
+              },
+              "config.json": {
+                "sha256": "2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553",
+                "bytes": 202
+              }
+            }
+          },
+          "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion8m.npz",
+          "params_sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+          "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion8m.npy",
+          "val_prob_sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881",
+          "chosen_C": 1.0,
+          "thresholds_all7": [
+            0.25,
+            0.05,
+            0.1,
+            0.1,
+            0.2,
+            0.15,
+            0.1
+          ],
+          "thresholds_hash_all7": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+          "thresholds_primary": [
+            0.25,
+            0.2,
+            0.1,
+            0.15
+          ],
+          "thresholds_hash_primary": "46d03d5ab574593aad75fbae376b6dd07f59bbf4481bc1dd8895383f264e1920",
+          "val_metrics": {
+            "primary_toxicity_pr_auc": 0.491069,
+            "primary_macro_pr_auc": 0.353769,
+            "primary_macro_f1_tuned": 0.377773,
+            "primary_macro_roc_auc": 0.904793
+          }
+        }
+      },
+      "source": {
+        "civil_bemb_json": "results/campaign2/civil_bemb.json",
+        "civil_bemb_json_sha256": "11dd4e56a8ab23a49b02b44eef8b6bc02be9e15d8eca24e0c0a8a7daac1928e3",
+        "civil_bemb_md": "docs/campaign2/CIVIL_BEMB.md",
+        "civil_bemb_md_sha256": "1c1a2ca29f25d49566e085750b552444c90b049f28f74883f446ef583e418022",
+        "civil_bemb_py_sha256": "792aee996eaa563daabed2cc6e543be5ce5d2dcc5a6b3e41370dec0b16c377db",
+        "c2_commit": "9006975"
+      },
+      "supersession": {
+        "freeze_v1_1_bemb_entry": {
+          "model_key": "potion-base-8M",
+          "params_sha256": "813586d4e7139260b550e652af5f0ac65b3c439164b276523d6a9be0045c97b3",
+          "val_prob_sha256": "3259afb2298a06560e9f1c2a49d5ca2298c57b5e021266d17a735500db9f29a2",
+          "thresholds_primary": [
+            0.2,
+            0.2,
+            0.1,
+            0.15
+          ],
+          "status": "preliminary 8M-only snapshot in freeze v1.1; overwritten by C2 final B_emb (commit 9006975); not used for test; superseded pre-read by final B_emb spec in this freeze"
+        },
+        "note": "final B_emb (32M primary + 8M sensitivity) sealed pre-read; candidate freeze hash unchanged from v1_1 apart from this B_emb block + re-sign"
+      },
+      "selection_count": {
+        "configs_compared": 6,
+        "note": "2 encoders x C in {0.1,1,10}; C selected on dedup val toxicity PR-AUC; separate from classic family"
+      },
+      "test_scoring_recipe": "score deduplicated test text parquet (.cache/campaign2/civil_comments/test_dedup_text.parquet) with each frozen encoder (model2vec StaticModel from local_dir, normalize=True) + frozen LR params (coef @ X.T + intercept, expit); primary columns [0,4,2,5]; thresholds frozen from val",
+      "note": "C2 finalized B_emb reference line (commit 9006975): potion-base-32M primary (val tox AP 0.5628, C=10) and potion-base-8M sensitivity (val tox AP 0.4911, C=1); both well below frozen base B_charword_sgd (0.6911); evaluated same-batch on dedup test for mandatory disclosure.",
+      "registry_hash": "6255ee41a128bd45847ee4f67cb0560141d50622a9cd4584df7c9a757046d0f7"
+    },
+    "B_tfidf_xgb": {
+      "status": "missing",
+      "note": "not run by C2; strongest-classic identity is limited to the 7 evaluated baselines (已运行家族); risk disclosed that a stronger unrun XGB family could exist"
+    }
+  },
+  "selection_count": {
+    "c4_round4b": {
+      "counts": {
+        "feature_sets_compared": 5,
+        "configs_compared": 6,
+        "architecture_versions": 1,
+        "candidate_rounds": 0,
+        "baseline_models_fit": 0,
+        "baseline_configs_fit": 0,
+        "residual_configs_fit": 7,
+        "rule_specs_evaluated": 2,
+        "semantic_predicate_versions_evaluated": 1
+      },
+      "events": [
+        {
+          "kind": "baseline_models_fit",
+          "n": 0,
+          "detail": {
+            "note": "reused C2 frozen B_charword_sgd; train OOF source=c2_prime_3fold"
+          }
+        },
+        {
+          "kind": "feature_sets_compared",
+          "n": 5,
+          "detail": {
+            "semantic": "C3 civil_semantic block",
+            "controls": [
+              "lexical_same_budget",
+              "placebo_shuffled_seed42",
+              "placebo_shuffled_seed43",
+              "placebo_shuffled_seed44"
+            ]
+          }
+        },
+        {
+          "kind": "configs_compared",
+          "n": 6,
+          "detail": {
+            "note": "semantic residual + lexical + placebo seeds + optional rule layer"
+          }
+        },
+        {
+          "kind": "residual_configs_fit",
+          "n": 7,
+          "detail": {
+            "note": "candidate seeds + lexical + placebo seeds"
+          }
+        },
+        {
+          "kind": "rule_specs_evaluated",
+          "n": 2,
+          "detail": {
+            "rare_predicates": [
+              "thr_will_harm_you",
+              "ctx_blockquote_attack"
+            ]
+          }
+        },
+        {
+          "kind": "semantic_predicate_versions_evaluated",
+          "n": 1,
+          "detail": {
+            "version": "civil-semantic-v1",
+            "module_sha256": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69"
+          }
+        },
+        {
+          "kind": "architecture_versions",
+          "n": 1,
+          "detail": {
+            "note": "residual stage (XGB base_margin) on C3 semantic block"
+          }
+        },
+        {
+          "kind": "candidate_rounds",
+          "n": 0,
+          "detail": {
+            "note": "first Civil residual candidate (v1 label)"
+          }
+        }
+      ]
+    },
+    "c3_semantic": {
+      "n_block_comparisons": 14,
+      "models_evaluated_val": [
+        "base",
+        "resid_A",
+        "resid_A_frames",
+        "resid_A_lexicons",
+        "resid_C_lexical",
+        "resid_struct",
+        "placebo_shuffled",
+        "placebo_samesupport",
+        "A_alone"
+      ],
+      "note": "C3 discovery compared 9 blocks / 14 paired contrasts on the same val; C4 compared 5 feature sets / 6 configs; both contribute to winner's-curse disclosure"
+    },
+    "winner_s_curse_note": "All discovery comparisons share the same val; confirmation uses frozen thresholds and one pristine test read (B=5000)."
+  },
+  "data_fingerprints": {
+    "train200k_sha256": "58b7cc0c1a8c071b51aa34f4a4760083bc49dbda8775346baa506705bdde20a0",
+    "validation_dedup_sha256": "3983983b0ee6e3a6418a8857695eb0e82ecc6311b38332c83b5b2cd4e396e84f",
+    "val_prob_charword_sgd_sha256": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "val_y_primary_sha256": "4c8d663eba977acd32d7ba5368ea9f4906597c4bfb2aa6e033e6346965530fd2",
+    "train200k_oof_prob_charword_sgd_sha256": "1f4104ac3acc29db5e9706141357b7d6c23fc9150fd0f36b87d756cc31a85732",
+    "train200k_rowkey_sha256": "2f9c5487d165ba041155e217b24ecb23d19ac76f55378beea6717c21a0971f62",
+    "train200k_y_primary_sha256": "6c95cad7f8ea2e18a10acbed36a8d67ec05280c6bd6b4e878e10fab6fcb11a6a",
+    "c3_semantic_train_npy_sha256": "3f0269bca01aea439627c2f2c900fef9d499e1369e62654d82eecf4531362006",
+    "c3_semantic_val_npy_sha256": "33abb48d745395c8d24480226f8b10193995a4039d7bfd486ed2fbfd16f48194",
+    "semantic_module_sha256": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+    "residual_exp_script_sha256": "cbbab988c478490313b21f8d98fc32db288554787db4899f6fc0afa334107b55",
+    "confirm_script_sha256": "0919e5c824fceda69aed05887ece21ffb234dbf52fad687898e218d7f639734f",
+    "freeze_script_sha256": "52544c73b98131a4e9d7e44206a0bd1c1afeac000489370f7a505870fa021d7b",
+    "baseline_freeze_sha256": "aaa116ab870975da4ded348f7bd834bab9b5764273a0ea909648b3551992f312",
+    "residual_v1_json_sha256": "cc0542cd19278ed9e3d7f34f22bf1353bfb1550070ae5583dba58239769cc1f0",
+    "semantic_v1_json_sha256": "7d7779fa6a202ac9a1d1ccd6c0f32debf8804317c4aaeed9a85b3729e8931695",
+    "oof_json_sha256": "6f8d907b3a47597ce859314849c897f7a30f6861949ffc8f4b66f6ebc40d9390",
+    "decisions_t2_md_sha256": "7f531559557480ecbd74b86c2889427f78194dbed9ea824a5fd58186623eeab3",
+    "test_dedup_json_sha256": "2753dc93d332384dca465525bd494844ccd2c80347e0d0ff35ce33d699f74455",
+    "bemb_json_sha256": "11dd4e56a8ab23a49b02b44eef8b6bc02be9e15d8eca24e0c0a8a7daac1928e3",
+    "bemb_md_sha256": "1c1a2ca29f25d49566e085750b552444c90b049f28f74883f446ef583e418022",
+    "bemb_script_sha256": "792aee996eaa563daabed2cc6e543be5ce5d2dcc5a6b3e41370dec0b16c377db",
+    "bemb_models_sha256": {
+      "potion-base-32M": {
+        "params_sha256": "2836671ca13902c2121ee32fcdb88533325095a761daf720fbba36623edca296",
+        "val_prob_sha256": "41e5e9dd090b67cce3a1babc46e772327800d70f8e56326554d34edaffb29840"
+      },
+      "potion-base-8M": {
+        "params_sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+        "val_prob_sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881"
+      }
+    },
+    "test": {
+      "file": "test-00000-of-00001.parquet",
+      "path": ".cache/campaign2/civil_comments/test-00000-of-00001.parquet",
+      "bytes": 20800265,
+      "sha256": "410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08",
+      "locked_sha256": "410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08",
+      "expected_rows": 97320,
+      "downloaded": true,
+      "downloaded_utc": "2026-12-20T12:20:35Z",
+      "labels_read": false,
+      "labels_read_note": "raw parquet downloaded + sha256 hashed, then only the text column was read for label-free pre-read dedup (DECISIONS_T2 §2.2); label columns are read only after the ledger append during confirmation",
+      "source": "https://hf-mirror.com/datasets/google/civil_comments/resolve/main/data/test-00000-of-00001.parquet",
+      "pre_read_dedup": {
+        "rule": "DECISIONS_T2 §2.2 / annex B §1: NFKC + lowercase + collapse whitespace exact match vs train200k; train priority; test rows matching train200k removed unconditionally before hash lock/read; label-free",
+        "dedup_meta_path": "results/campaign2/civil_test_dedup.json",
+        "dedup_meta_sha256": "2753dc93d332384dca465525bd494844ccd2c80347e0d0ff35ce33d699f74455",
+        "test_rows_raw": 97320,
+        "test_rows_removed": 768,
+        "test_removed_rate": 0.007891,
+        "test_rows_after_dedup": 96552,
+        "removed_unique_normalized_texts": 463,
+        "within_test_duplicate_rows": 573,
+        "keep_mask_sha256": "8901e758a5b3939561dd74146b032c24bbb1107d20ca73a829b0c07f765b71ad",
+        "row_index_sha256": "d22c64db5b70a0d803ea4692f7f9dbca363baa41f202234845500fafdcfa29b3",
+        "dedup_text_parquet_sha256": "ce6bb75fa619f8d60fe71a85966146a6fc610a629d31f0535f5b4482928e3a49",
+        "dedup_text_parquet_rows": 96552,
+        "labels_read_for_dedup": false
+      }
+    }
+  },
+  "no_test_declaration": {
+    "test_labels_read_before_freeze": false,
+    "test_label_columns_parsed_before_freeze": false,
+    "test_text_column_read_for_dedup_before_freeze": true,
+    "test_downloaded_before_freeze": true,
+    "test_download_note": "downloaded 2026-12-20T12:20:35Z and sha256 hashed; only the text column was read for label-free pre-registered exact dedup (768 rows removed) per DECISIONS_T2 §2.2; no label column touched",
+    "ledger_path": "results/campaign2/civil_test_ledger.jsonl",
+    "ledger_entries_at_freeze": 0,
+    "ledger_note": "single test read: ledger entry appended BEFORE parsing test labels; ledger records raw sha + dedup artifact sha + dedup rows N; budget 1"
+  },
+  "method": {
+    "schema": "campaign2.civil.method.v1",
+    "architecture": "agent semantic residual stage (XGB base_margin=logit(base_oof)) on C3 a-priori predicates",
+    "dataset_family": "civil_comments (comment text risk semantics)",
+    "base": {
+      "id": "B_charword_sgd",
+      "thresholds_hash_primary": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922"
+    },
+    "semantic": {
+      "module": "experiments/campaign2/civil_semantic.py",
+      "version": "civil-semantic-v1",
+      "module_sha256": "17d12952f12e0024a20c11c49d04376a0af4cbba5bcf55fa385aa7f9e38c3a69",
+      "n_raw_columns": 59,
+      "tree_columns": [
+        "ins_intellect",
+        "ins_sanity",
+        "ins_appearance",
+        "ins_character",
+        "ins_worth",
+        "ins_namecall",
+        "ins_you_are",
+        "ins_you_noun",
+        "ins_count",
+        "obs_strong",
+        "obs_mild",
+        "obs_sexual",
+        "obs_obfuscated",
+        "obs_sexual_slurs",
+        "obs_count",
+        "thr_should_die",
+        "thr_harm_you",
+        "thr_conditional",
+        "thr_weapon",
+        "thr_violence",
+        "thr_death",
+        "id_religion",
+        "id_race_ethnicity",
+        "id_sexual_orientation",
+        "id_gender",
+        "id_disability",
+        "id_immigrant",
+        "id_any",
+        "id_x_insult",
+        "id_x_profanity",
+        "id_x_you",
+        "id_x_dehumanize",
+        "id_x_violence",
+        "id_x_generalization",
+        "id_group_predication",
+        "id_dehumanize",
+        "id_supremacy",
+        "id_slurs",
+        "ctx_negated_attack",
+        "ctx_quoted_attack",
+        "ctx_reported_attack",
+        "ctx_counterspeech",
+        "ctx_hedge",
+        "ctx_meta",
+        "ctx_not_all_identity",
+        "int_second_person",
+        "int_you_are_neg",
+        "int_you_should_neg",
+        "int_command_hostile",
+        "int_question_attack",
+        "int_mock",
+        "int_anger",
+        "int_you_people",
+        "agg_attack_any",
+        "agg_attack_count",
+        "agg_attack_density",
+        "agg_id_attack_sentences"
+      ],
+      "tree_columns_sha256": "4e2b98a18e6c07303c3bd097d3e6746ae44f40ed281c041c1d2629b5ef1ee161",
+      "rare_support_lt": 30
+    },
+    "feature_interface": {
+      "base_margin": "logit(base_oof) on train (C2' 3-fold OOF); logit(base full-train200k prob) on test",
+      "semantic_max_cols": 60,
+      "interaction_pairs": [],
+      "monotone_constraints": {}
+    },
+    "residual_stage": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5.0,
+      "reg_lambda": 1.0,
+      "tree_method": "hist",
+      "n_jobs": 8,
+      "max_semantic_cols": 60,
+      "max_interaction_cols": 12,
+      "interaction_pairs": [],
+      "note": "ResidualStage config template; per-seed random_state = seed in candidate.models[s].residual_config"
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "threshold_policy": "per-target val F1 max over grid 0.05..0.95 step 0.05; ties -> smallest threshold (thresholds frozen from discovery val)",
+    "primary_metric": "toxicity PR-AUC (average precision)"
+  },
+  "coordinator_signature": {
+    "signed_by": "orca助手（协调者）",
+    "ts": "2026-12-20T12:40:31+00:00",
+    "note": "A5 sign-off authorized in coordinator message 2026-12-20T12:22Z"
+  },
+  "method_hash": "baad2300a456b9c9ac68183ac0f10a140d20fd9d41989dbdc0de85094aa9dae0",
+  "freeze_hash": "8b7eb17fa2d54673fbfa5de56e98af8903af4c4a2b01296e6af1769e985fb3f3"
+}

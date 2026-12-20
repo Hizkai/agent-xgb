@@ -1,0 +1,158 @@
+{
+  "status": "ready_reference_line_final",
+  "is_proxy": false,
+  "pretrained_frozen_encoder": true,
+  "encoder_note": "Model2Vec static sentence embeddings (distilled from sentence-transformers; token-lookup mean pooling, non-transformer inference): real pretrained encoders, not TF-IDF/SVD proxies. A transformer sentence encoder was not run within the timebox (no torch/sentence-transformers in env; CPU inference for 296k comments too slow).",
+  "primary_model": "potion-base-32M",
+  "sensitivity_model": "potion-base-8M",
+  "models": {
+    "potion-base-32M": {
+      "role": "primary",
+      "encoder": {
+        "id": "minishlab/potion-base-32M",
+        "revision": "1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 512,
+        "vocab_size": 63091,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 512,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-32M @ 1e5a03f8eeb2c98b928fbbd846f22f816360919f)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-32M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "99f6c33204c9231a7391871b7a3c91409b532c8f587a9ea44fc282303d8dec28",
+            "bytes": 129210456
+          },
+          "tokenizer.json": {
+            "sha256": "7d75cbc54318138807c401b0f0c9721117c628b39de8e8e0edb6cb17e0ee7d18",
+            "bytes": 1493150
+          },
+          "config.json": {
+            "sha256": "63c00d90824c832c04ec1d02b6a983fb90489bf049f29fbff15ba481b8a432ee",
+            "bytes": 202
+          }
+        }
+      },
+      "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion32m.npz",
+      "params_sha256": "2836671ca13902c2121ee32fcdb88533325095a761daf720fbba36623edca296",
+      "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion32m.npy",
+      "val_prob_sha256": "41e5e9dd090b67cce3a1babc46e772327800d70f8e56326554d34edaffb29840",
+      "chosen_C": 10.0,
+      "thresholds_all7": [
+        0.25,
+        0.05,
+        0.15,
+        0.15,
+        0.25,
+        0.1,
+        0.15
+      ],
+      "thresholds_hash_all7": "38595aa6a2e36a93590ca2c83a769a9d1ea6de174eef700a5f9df831d431d914",
+      "thresholds_primary": [
+        0.25,
+        0.25,
+        0.15,
+        0.1
+      ],
+      "thresholds_hash_primary": "0d989645876c1ec9d08348aeb3178ac1c1d7f206bb38bc9fd2befcbdeaa4d7cb",
+      "val_metrics": {
+        "primary_toxicity_pr_auc": 0.562799,
+        "primary_macro_pr_auc": 0.426238,
+        "primary_macro_f1_tuned": 0.443889,
+        "primary_macro_roc_auc": 0.924576
+      }
+    },
+    "potion-base-8M": {
+      "role": "sensitivity",
+      "encoder": {
+        "id": "minishlab/potion-base-8M",
+        "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 256,
+        "vocab_size": 29528,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 256,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-8M @ bf8b056651a2c21b8d2565580b8569da283cab23)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-8M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+            "bytes": 30236760
+          },
+          "tokenizer.json": {
+            "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+            "bytes": 683666
+          },
+          "config.json": {
+            "sha256": "2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553",
+            "bytes": 202
+          }
+        }
+      },
+      "params_file": ".cache/campaign2/civil_comments/bemb_lr_potion8m.npz",
+      "params_sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+      "val_prob_file": ".cache/campaign2/civil_comments/val_prob_bemb_potion8m.npy",
+      "val_prob_sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881",
+      "chosen_C": 1.0,
+      "thresholds_all7": [
+        0.25,
+        0.05,
+        0.1,
+        0.1,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "thresholds_hash_all7": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+      "thresholds_primary": [
+        0.25,
+        0.2,
+        0.1,
+        0.15
+      ],
+      "thresholds_hash_primary": "46d03d5ab574593aad75fbae376b6dd07f59bbf4481bc1dd8895383f264e1920",
+      "val_metrics": {
+        "primary_toxicity_pr_auc": 0.491069,
+        "primary_macro_pr_auc": 0.353769,
+        "primary_macro_f1_tuned": 0.377773,
+        "primary_macro_roc_auc": 0.904793
+      }
+    }
+  },
+  "source": {
+    "civil_bemb_json": "results/campaign2/civil_bemb.json",
+    "civil_bemb_json_sha256": "11dd4e56a8ab23a49b02b44eef8b6bc02be9e15d8eca24e0c0a8a7daac1928e3",
+    "civil_bemb_md": "docs/campaign2/CIVIL_BEMB.md",
+    "civil_bemb_md_sha256": "1c1a2ca29f25d49566e085750b552444c90b049f28f74883f446ef583e418022",
+    "civil_bemb_py_sha256": "792aee996eaa563daabed2cc6e543be5ce5d2dcc5a6b3e41370dec0b16c377db",
+    "c2_commit": "9006975"
+  },
+  "supersession": {
+    "freeze_v1_1_bemb_entry": {
+      "model_key": "potion-base-8M",
+      "params_sha256": "813586d4e7139260b550e652af5f0ac65b3c439164b276523d6a9be0045c97b3",
+      "val_prob_sha256": "3259afb2298a06560e9f1c2a49d5ca2298c57b5e021266d17a735500db9f29a2",
+      "thresholds_primary": [
+        0.2,
+        0.2,
+        0.1,
+        0.15
+      ],
+      "status": "preliminary 8M-only snapshot in freeze v1.1; overwritten by C2 final B_emb (commit 9006975); not used for test; superseded pre-read by final B_emb spec in this freeze"
+    },
+    "note": "final B_emb (32M primary + 8M sensitivity) sealed pre-read; candidate freeze hash unchanged from v1_1 apart from this B_emb block + re-sign"
+  },
+  "selection_count": {
+    "configs_compared": 6,
+    "note": "2 encoders x C in {0.1,1,10}; C selected on dedup val toxicity PR-AUC; separate from classic family"
+  },
+  "test_scoring_recipe": "score deduplicated test text parquet (.cache/campaign2/civil_comments/test_dedup_text.parquet) with each frozen encoder (model2vec StaticModel from local_dir, normalize=True) + frozen LR params (coef @ X.T + intercept, expit); primary columns [0,4,2,5]; thresholds frozen from val",
+  "note": "C2 finalized B_emb reference line (commit 9006975): potion-base-32M primary (val tox AP 0.5628, C=10) and potion-base-8M sensitivity (val tox AP 0.4911, C=1); both well below frozen base B_charword_sgd (0.6911); evaluated same-batch on dedup test for mandatory disclosure.",
+  "registry_hash": "6255ee41a128bd45847ee4f67cb0560141d50622a9cd4584df7c9a757046d0f7"
+}

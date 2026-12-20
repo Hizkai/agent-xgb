@@ -1,0 +1,52 @@
+{
+  "schema": "campaign2.civil.test_dedup.v1",
+  "created_utc": "2026-12-20T12:28:31+00:00",
+  "basis": "DECISIONS_T2 §2.2 (annex-civil-v1.1) + annex B §1: label-free pre-read test exact dedup; train priority; removal unconditional (>0.1% or not)",
+  "normalization": "NFKC + lowercase + collapse whitespace; blake2b-96 digests",
+  "inputs": {
+    "raw_test_file": "test-00000-of-00001.parquet",
+    "raw_test_sha256": "410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08",
+    "raw_test_bytes": 20800265,
+    "train200k_sha256": "58b7cc0c1a8c071b51aa34f4a4760083bc49dbda8775346baa506705bdde20a0",
+    "train_rows": 200000,
+    "train_unique_normalized_texts": 198674
+  },
+  "result": {
+    "test_rows_raw": 97320,
+    "test_rows_removed_matching_train200k": 768,
+    "test_removed_rate": 0.007891,
+    "test_rows_after_dedup": 96552,
+    "test_removed_unique_normalized_texts": 463,
+    "test_kept_unique_normalized_texts": 96284,
+    "within_test_duplicate_rows": 573,
+    "labels_read": false,
+    "note": "only the text column was read; no label column touched before the ledger-gated read"
+  },
+  "artifacts": {
+    "keep_mask": {
+      "path": ".cache/campaign2/civil_comments/test_dedup_keep_mask.npy",
+      "sha256": "8901e758a5b3939561dd74146b032c24bbb1107d20ca73a829b0c07f765b71ad",
+      "dtype": "bool",
+      "shape": [
+        97320
+      ]
+    },
+    "row_index": {
+      "path": ".cache/campaign2/civil_comments/test_dedup_row_index.npy",
+      "sha256": "d22c64db5b70a0d803ea4692f7f9dbca363baa41f202234845500fafdcfa29b3",
+      "dtype": "int64",
+      "shape": [
+        96552
+      ]
+    },
+    "dedup_text_parquet": {
+      "path": ".cache/campaign2/civil_comments/test_dedup_text.parquet",
+      "sha256": "ce6bb75fa619f8d60fe71a85966146a6fc610a629d31f0535f5b4482928e3a49",
+      "rows": 96552,
+      "columns": [
+        "text"
+      ]
+    }
+  },
+  "runtime_s": 5.46
+}
