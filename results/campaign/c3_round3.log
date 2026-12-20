@@ -1,0 +1,22 @@
+[11:58:02] pool 3910 rows / 185 pos; flags: leak=12, keyl=3, scen=1355, job=1344, night=16, remote=864, job_late=169, gate_scen=15, gate_scen_night=20
+[11:58:33] struct / sem OOF done; struct seed42 AUC=0.6541
+[11:58:33] error analysis: caught(top5%)=39 missed(below neg median)=54 missed_users=36 missed_with_any_cue=31
+[12:00:24] U seed 42: struct=0.6541 gate_scen=0.6557 gate_scen_night=0.6557 boost_scen_night=0.6552 blend_sem_w025=0.6565 blend_sem_w050=0.6536
+[12:00:56] U seed 20261220: struct=0.6051 gate_scen=0.6084 gate_scen_night=0.6084 boost_scen_night=0.6068 blend_sem_w025=0.6079 blend_sem_w050=0.6059
+[12:01:24] U seed 7: struct=0.6583 gate_scen=0.6628 gate_scen_night=0.6628 boost_scen_night=0.6608 blend_sem_w025=0.6628 blend_sem_w050=0.6601
+[12:01:24] U Δ gate_scen          seed42 +0.0016 [+0.0000, +0.0052]  3-seed mean +0.0032 (3/3 >0)
+[12:01:24] U Δ gate_scen_night    seed42 +0.0016 [+0.0000, +0.0052]  3-seed mean +0.0032 (3/3 >0)
+[12:01:24] U Δ boost_scen_night   seed42 +0.0011 [+0.0000, +0.0035]  3-seed mean +0.0018 (3/3 >0)
+[12:01:24] U Δ blend_sem_w025     seed42 +0.0023 [-0.0092, +0.0142]  3-seed mean +0.0032 (3/3 >0)
+[12:01:24] U Δ blend_sem_w050     seed42 -0.0005 [-0.0219, +0.0216]  3-seed mean +0.0007 (2/3 >0)
+[12:01:36] D1 2010-06-30 gate_scen          AUC=0.7340 Δ=+0.0286 [+0.0076, +0.0538]
+[12:01:48] D1 2010-06-30 gate_scen_night    AUC=0.7411 Δ=+0.0357 [+0.0129, +0.0633]
+[12:02:00] D1 2010-06-30 boost_scen_night   AUC=0.7288 Δ=+0.0233 [+0.0091, +0.0402]
+[12:02:12] D1 2010-06-30 blend_sem_w025     AUC=0.6984 Δ=-0.0071 [-0.0218, +0.0072]
+[12:02:26] D1 2010-06-30 blend_sem_w050     AUC=0.6818 Δ=-0.0237 [-0.0506, +0.0018]
+[12:02:47] D1 2010-04-30 gate_scen          AUC=0.7583 Δ=+0.0417 [+0.0159, +0.0728]
+[12:03:02] D1 2010-04-30 gate_scen_night    AUC=0.7667 Δ=+0.0500 [+0.0227, +0.0831]
+[12:03:15] D1 2010-04-30 boost_scen_night   AUC=0.7412 Δ=+0.0246 [+0.0130, +0.0386]
+[12:03:28] D1 2010-04-30 blend_sem_w025     AUC=0.7302 Δ=+0.0135 [-0.0010, +0.0293]
+[12:03:41] D1 2010-04-30 blend_sem_w050     AUC=0.7324 Δ=+0.0158 [-0.0109, +0.0436]
+[12:03:41] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign/c3_round3.json in 345.3s

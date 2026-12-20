@@ -1,0 +1,162 @@
+{
+ "protocol": "v2 U pool (train+test); struct OOF seed 42; missed = positive rows below the median negative",
+ "fold_hash": "7cf0b5d71dde5b38",
+ "missed_rows": 54,
+ "missed_users": 36,
+ "n_hosts": 467,
+ "n_significant_hosts": 0,
+ "top_enriched_hosts": [
+  {
+   "host": "rotoworld.com",
+   "a": 8,
+   "n_users": 172,
+   "enrichment": 2.5839793281653747,
+   "p_value": 0.009458559569349498,
+   "q_value": 1.0
+  },
+  {
+   "host": "sidereel.com",
+   "a": 33,
+   "n_users": 1512,
+   "enrichment": 1.2125220458553791,
+   "p_value": 0.01286827225091819,
+   "q_value": 1.0
+  },
+  {
+   "host": "pch.com",
+   "a": 13,
+   "n_users": 390,
+   "enrichment": 1.8518518518518519,
+   "p_value": 0.01406424141498263,
+   "q_value": 1.0
+  },
+  {
+   "host": "google.com",
+   "a": 13,
+   "n_users": 412,
+   "enrichment": 1.7529665587918015,
+   "p_value": 0.021960345479705837,
+   "q_value": 1.0
+  },
+  {
+   "host": "cvs.com",
+   "a": 11,
+   "n_users": 324,
+   "enrichment": 1.8861454046639232,
+   "p_value": 0.022432651977286666,
+   "q_value": 1.0
+  },
+  {
+   "host": "constantcontact.com",
+   "a": 14,
+   "n_users": 467,
+   "enrichment": 1.6654770402093741,
+   "p_value": 0.02576372725934943,
+   "q_value": 1.0
+  },
+  {
+   "host": "cracked.com",
+   "a": 28,
+   "n_users": 1223,
+   "enrichment": 1.2719178704460796,
+   "p_value": 0.026140521506927694,
+   "q_value": 1.0
+  },
+  {
+   "host": "marriott.com",
+   "a": 8,
+   "n_users": 209,
+   "enrichment": 2.126528442317916,
+   "p_value": 0.02847121168402464,
+   "q_value": 1.0
+  },
+  {
+   "host": "indiatimes.com",
+   "a": 5,
+   "n_users": 102,
+   "enrichment": 2.723311546840959,
+   "p_value": 0.033421578049535466,
+   "q_value": 1.0
+  },
+  {
+   "host": "citi.com",
+   "a": 5,
+   "n_users": 103,
+   "enrichment": 2.696871628910464,
+   "p_value": 0.03467314653246461,
+   "q_value": 1.0
+  }
+ ],
+ "candidate": {
+  "hosts": [
+   "citi.com",
+   "custhelp.com",
+   "indiatimes.com",
+   "mgid.com",
+   "rotoworld.com"
+  ],
+  "n_users": 380,
+  "direction": "risk_up",
+  "evidence": [
+   {
+    "host": "citi.com",
+    "g": -3.638414,
+    "h": 3.929498,
+    "n": 103,
+    "enrichment": 2.6969
+   },
+   {
+    "host": "custhelp.com",
+    "g": -0.464827,
+    "h": 0.456177,
+    "n": 10,
+    "enrichment": 5.5556
+   },
+   {
+    "host": "indiatimes.com",
+    "g": -5.643909,
+    "h": 2.234555,
+    "n": 102,
+    "enrichment": 2.7233
+   },
+   {
+    "host": "mgid.com",
+    "g": -2.91029,
+    "h": 1.812703,
+    "n": 52,
+    "enrichment": 3.2051
+   },
+   {
+    "host": "rotoworld.com",
+    "g": -10.447325,
+    "h": 7.349092,
+    "n": 172,
+    "enrichment": 2.584
+   }
+  ]
+ },
+ "namer": {
+  "status": "abstain",
+  "source": "dsh",
+  "task_id": "c3-r3-missed",
+  "error": null,
+  "duration_s": 3.093,
+  "response": {
+   "schema_version": "agentxgb.namer.v1",
+   "status": "abstain",
+   "name": null,
+   "definition": null,
+   "axis": null,
+   "matcher": null,
+   "positive_examples": [],
+   "counter_examples": [],
+   "boundary_examples": [],
+   "mechanism": null,
+   "confidence": 0.0,
+   "reason": "The five risk_up hosts span unrelated categories (retail banking citi.com, Oracle RightNow support portal custhelp.com, news portals indiatimes.com and rotoworld.com, ad/content-recommendation network mgid.com) with no shared path, platform, or traffic mechanism; a shared label would be a post-hoc grouping with no business-auditable definition, and no existing labels or playbook rules constrain it."
+  }
+ },
+ "namer_calls": 1,
+ "namer_cache_hits": 0,
+ "runtime_s": 9.5
+}
