@@ -1,0 +1,443 @@
+{
+  "schema": "campaign2.civil.residual_v1.stronglex_supplement",
+  "note": "C4 semantic residual vs C3' stronger same-budget lexical control (resid_C, 59 cols mined word 1-2g + char_wb 3-5g). Re-evaluated with the same paired bootstrap engine as the C4 result JSON (B=2000, seed 20261220). Val discovery only; test never read.",
+  "inputs": {
+    "c4_candidate": "results/campaign2/civil_residual_v1.json models.semantic_residual",
+    "c4_candidate_prob": ".cache/campaign2/civil_residual_v1/fit_arrays.npz semantic_s42",
+    "c3_resid_C_prob": ".cache/campaign2/civil_comments/c3_semantic_v1_val_prob_resid_C.npy [:4]",
+    "c3_resid_C_thresholds": [
+      0.3,
+      0.25,
+      0.2,
+      0.1
+    ],
+    "c3_resid_C_source": "results/campaign2/civil_semantic_v1.json models.resid_C_lexical",
+    "thresholds_c4_candidate": [
+      0.3,
+      0.25,
+      0.3,
+      0.15
+    ],
+    "thresholds_base": [
+      0.25,
+      0.25,
+      0.05,
+      0.1
+    ],
+    "c3_lex_columns": 59,
+    "c4_semantic_columns": 57
+  },
+  "comparisons": {
+    "c4_semantic_minus_c3_resid_C": {
+      "toxicity": {
+        "metrics_version": "v2",
+        "task": "multilabel",
+        "primary_metric": "mAP",
+        "metrics": [
+          "mAP",
+          "macro_f1",
+          "macro_auc"
+        ],
+        "value_a": {
+          "mAP": 0.7089602531752456,
+          "macro_f1": 0.6395549079348258,
+          "macro_auc": 0.943835327733078
+        },
+        "value_b": {
+          "mAP": 0.6999376521776242,
+          "macro_f1": 0.6357414448669202,
+          "macro_auc": 0.9384232144109794
+        },
+        "delta": {
+          "mAP": 0.009022600997621422,
+          "macro_f1": 0.0038134630679056425,
+          "macro_auc": 0.005412113322098566
+        },
+        "ci_low": {
+          "mAP": 0.006527325878984513,
+          "macro_f1": -0.0010120191678642226,
+          "macro_auc": 0.004461660501667547
+        },
+        "ci_high": {
+          "mAP": 0.011623314025622068,
+          "macro_f1": 0.008788916639276875,
+          "macro_auc": 0.006356291010911177
+        },
+        "se": {
+          "mAP": 0.001283868348721086,
+          "macro_f1": 0.002584967179564558,
+          "macro_auc": 0.0004691693995834487
+        },
+        "mde80": {
+          "mAP": 0.00359483137641904,
+          "macro_f1": 0.0072379081027807626,
+          "macro_auc": 0.0013136743188336562
+        },
+        "p_two_sided": {
+          "mAP": 0.0,
+          "macro_f1": 0.138,
+          "macro_auc": 0.0
+        },
+        "n_valid": {
+          "mAP": 2000,
+          "macro_f1": 2000,
+          "macro_auc": 2000
+        },
+        "per_class_f1_delta": {
+          "toxicity": 0.00376810655436235
+        },
+        "per_class_f1_ci_low": {
+          "toxicity": -0.0010120191678642226
+        },
+        "per_class_f1_ci_high": {
+          "toxicity": 0.008788916639276875
+        },
+        "thresholds_a": [
+          0.3
+        ],
+        "thresholds_b": [
+          0.3
+        ],
+        "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+        "thresholds_b_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220,
+        "n": 96538,
+        "n_labels": 1
+      },
+      "four_task": {
+        "metrics_version": "v2",
+        "task": "multilabel",
+        "primary_metric": "mAP",
+        "metrics": [
+          "macro_f1",
+          "micro_f1",
+          "mAP",
+          "macro_auc",
+          "exact_match",
+          "hamming_accuracy"
+        ],
+        "value_a": {
+          "macro_f1": 0.547084776470923,
+          "micro_f1": 0.6241120425546242,
+          "mAP": 0.5677235006789757,
+          "macro_auc": 0.9621587436219068,
+          "exact_match": 0.9249932669000808,
+          "hamming_accuracy": 0.9710865151546542
+        },
+        "value_b": {
+          "macro_f1": 0.5382168191414656,
+          "micro_f1": 0.6190426311930449,
+          "mAP": 0.5504268989347848,
+          "macro_auc": 0.9551575504178013,
+          "exact_match": 0.9265574178043879,
+          "hamming_accuracy": 0.9717442872236839
+        },
+        "delta": {
+          "macro_f1": 0.008867957329457443,
+          "micro_f1": 0.005069411361579235,
+          "mAP": 0.017296601744190898,
+          "macro_auc": 0.007001193204105527,
+          "exact_match": -0.001564150904307171,
+          "hamming_accuracy": -0.0006577720690297273
+        },
+        "ci_low": {
+          "macro_f1": 0.0008255942556458951,
+          "micro_f1": 0.0008945293622153489,
+          "mAP": 0.010527327623736617,
+          "macro_auc": 0.005333272705798778,
+          "exact_match": -0.0024031987403924093,
+          "hamming_accuracy": -0.0009867228448900782
+        },
+        "ci_high": {
+          "macro_f1": 0.017239555074358304,
+          "micro_f1": 0.009297179410239085,
+          "mAP": 0.024064893907369014,
+          "macro_auc": 0.008774347293964778,
+          "exact_match": -0.0006523337960181105,
+          "hamming_accuracy": -0.00031593776543947794
+        },
+        "se": {
+          "macro_f1": 0.004175194584594029,
+          "micro_f1": 0.002138865256261389,
+          "mAP": 0.0034703096771377226,
+          "macro_auc": 0.0008769753409136014,
+          "exact_match": 0.0004512575031534033,
+          "hamming_accuracy": 0.0001717023235908114
+        },
+        "mde80": {
+          "macro_f1": 0.011690544836863279,
+          "micro_f1": 0.005988822717531889,
+          "mAP": 0.009716867095985623,
+          "macro_auc": 0.0024555309545580837,
+          "exact_match": 0.0012635210088295292,
+          "hamming_accuracy": 0.0004807665060542719
+        },
+        "p_two_sided": {
+          "macro_f1": 0.029,
+          "micro_f1": 0.01,
+          "mAP": 0.0,
+          "macro_auc": 0.0,
+          "exact_match": 0.0,
+          "hamming_accuracy": 0.0
+        },
+        "n_valid": {
+          "macro_f1": 2000,
+          "micro_f1": 2000,
+          "mAP": 2000,
+          "macro_auc": 2000,
+          "exact_match": 2000,
+          "hamming_accuracy": 2000
+        },
+        "per_class_f1_delta": {
+          "toxicity": 0.0037681065543623492,
+          "insult": -0.0006721006784443075,
+          "obscene": 0.01358686112039014,
+          "identity_attack": 0.01880489482421727
+        },
+        "per_class_f1_ci_low": {
+          "toxicity": -0.0010120191678642226,
+          "insult": -0.006365068775630925,
+          "obscene": -0.012828481190887274,
+          "identity_attack": 0.0029340439390542635
+        },
+        "per_class_f1_ci_high": {
+          "toxicity": 0.008788916639276875,
+          "insult": 0.005284347903167396,
+          "obscene": 0.041335821395924795,
+          "identity_attack": 0.03476408992956531
+        },
+        "thresholds_a": [
+          0.3,
+          0.25,
+          0.3,
+          0.15
+        ],
+        "thresholds_b": [
+          0.3,
+          0.25,
+          0.2,
+          0.1
+        ],
+        "thresholds_a_hash": "8d65e8ed2fcc2204d81bf4fac7071178d692f817aec3300d051714845a721886",
+        "thresholds_b_hash": "41b232eb84b5b2949487c8dc56c42b943b9d16cd3a69a813f2993cbe94691824",
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220,
+        "n": 96538,
+        "n_labels": 4
+      }
+    },
+    "c3_resid_C_minus_base": {
+      "toxicity": {
+        "metrics_version": "v2",
+        "task": "multilabel",
+        "primary_metric": "mAP",
+        "metrics": [
+          "mAP",
+          "macro_f1",
+          "macro_auc"
+        ],
+        "value_a": {
+          "mAP": 0.6999376521776242,
+          "macro_f1": 0.6357414448669202,
+          "macro_auc": 0.9384232144109794
+        },
+        "value_b": {
+          "mAP": 0.6911103623260894,
+          "macro_f1": 0.6265076387027606,
+          "macro_auc": 0.9367518122608056
+        },
+        "delta": {
+          "mAP": 0.008827289851534803,
+          "macro_f1": 0.009233806164159586,
+          "macro_auc": 0.0016714021501738063
+        },
+        "ci_low": {
+          "mAP": 0.007024149428985038,
+          "macro_f1": 0.005043217539631153,
+          "macro_auc": 0.0012336422480021647
+        },
+        "ci_high": {
+          "mAP": 0.010643721731837134,
+          "macro_f1": 0.013370266921292,
+          "macro_auc": 0.002130568078474964
+        },
+        "se": {
+          "mAP": 0.0009366946495197411,
+          "macro_f1": 0.002098119152930955,
+          "macro_auc": 0.00022564956467107942
+        },
+        "mde80": {
+          "mAP": 0.002622745018655275,
+          "macro_f1": 0.005874733628206674,
+          "macro_auc": 0.0006318187810790223
+        },
+        "p_two_sided": {
+          "mAP": 0.0,
+          "macro_f1": 0.0,
+          "macro_auc": 0.0
+        },
+        "n_valid": {
+          "mAP": 2000,
+          "macro_f1": 2000,
+          "macro_auc": 2000
+        },
+        "per_class_f1_delta": {
+          "toxicity": 0.009213037314099396
+        },
+        "per_class_f1_ci_low": {
+          "toxicity": 0.005043217539631153
+        },
+        "per_class_f1_ci_high": {
+          "toxicity": 0.013370266921292
+        },
+        "thresholds_a": [
+          0.3
+        ],
+        "thresholds_b": [
+          0.25
+        ],
+        "thresholds_a_hash": "95f8ecec9c6384e012e2e45c9be961c4ca7159a3debd8eba9611915bc502e51e",
+        "thresholds_b_hash": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220,
+        "n": 96538,
+        "n_labels": 1
+      },
+      "four_task": {
+        "metrics_version": "v2",
+        "task": "multilabel",
+        "primary_metric": "mAP",
+        "metrics": [
+          "macro_f1",
+          "micro_f1",
+          "mAP",
+          "macro_auc",
+          "exact_match",
+          "hamming_accuracy"
+        ],
+        "value_a": {
+          "macro_f1": 0.5382168191414656,
+          "micro_f1": 0.6190426311930449,
+          "mAP": 0.5504268989347848,
+          "macro_auc": 0.9551575504178013,
+          "exact_match": 0.9265574178043879,
+          "hamming_accuracy": 0.9717442872236839
+        },
+        "value_b": {
+          "macro_f1": 0.533463690814803,
+          "micro_f1": 0.612253432773402,
+          "mAP": 0.5419745870967881,
+          "macro_auc": 0.9547039963787457,
+          "exact_match": 0.9244442602912842,
+          "hamming_accuracy": 0.9711875116534422
+        },
+        "delta": {
+          "macro_f1": 0.004753128326662526,
+          "micro_f1": 0.006789198419642872,
+          "mAP": 0.008452311837996662,
+          "macro_auc": 0.00045355403905555924,
+          "exact_match": 0.002113157513103703,
+          "hamming_accuracy": 0.0005567755702416965
+        },
+        "ci_low": {
+          "macro_f1": -0.0018380206390550351,
+          "micro_f1": 0.0037511071318598157,
+          "mAP": 0.0038620709074338815,
+          "macro_auc": -0.0005043834150316922,
+          "exact_match": 0.0014188713252811457,
+          "hamming_accuracy": 0.0003185274192546439
+        },
+        "ci_high": {
+          "macro_f1": 0.011204467835628654,
+          "micro_f1": 0.010115674727327838,
+          "mAP": 0.012606152540120097,
+          "macro_auc": 0.0015057529328068196,
+          "exact_match": 0.0028382605813255246,
+          "hamming_accuracy": 0.0008183953469100638
+        },
+        "se": {
+          "macro_f1": 0.0032997572277617005,
+          "micro_f1": 0.0016202482988956555,
+          "mAP": 0.0022231772285649593,
+          "macro_auc": 0.0005076523138399991,
+          "exact_match": 0.0003512134385806437,
+          "hamming_accuracy": 0.00012507687601276011
+        },
+        "mde80": {
+          "macro_f1": 0.009239320237732761,
+          "micro_f1": 0.004536695236907835,
+          "mAP": 0.006224896239981886,
+          "macro_auc": 0.0014214264787519972,
+          "exact_match": 0.0009833976280258024,
+          "hamming_accuracy": 0.0003502152528357283
+        },
+        "p_two_sided": {
+          "macro_f1": 0.157,
+          "micro_f1": 0.0,
+          "mAP": 0.0,
+          "macro_auc": 0.358,
+          "exact_match": 0.0,
+          "hamming_accuracy": 0.0
+        },
+        "n_valid": {
+          "macro_f1": 2000,
+          "micro_f1": 2000,
+          "mAP": 2000,
+          "macro_auc": 2000,
+          "exact_match": 2000,
+          "hamming_accuracy": 2000
+        },
+        "per_class_f1_delta": {
+          "toxicity": 0.009213037314099386,
+          "insult": 0.00649147798096558,
+          "obscene": 0.00460426303320568,
+          "identity_attack": -0.0014146912004545048
+        },
+        "per_class_f1_ci_low": {
+          "toxicity": 0.005043217539631153,
+          "insult": 0.0023425607888249876,
+          "obscene": -0.01738659067259974,
+          "identity_attack": -0.01381904723105477
+        },
+        "per_class_f1_ci_high": {
+          "toxicity": 0.013370266921292,
+          "insult": 0.010596971671187368,
+          "obscene": 0.025680109812250898,
+          "identity_attack": 0.011033108636396328
+        },
+        "thresholds_a": [
+          0.3,
+          0.25,
+          0.2,
+          0.1
+        ],
+        "thresholds_b": [
+          0.25,
+          0.25,
+          0.05,
+          0.1
+        ],
+        "thresholds_a_hash": "41b232eb84b5b2949487c8dc56c42b943b9d16cd3a69a813f2993cbe94691824",
+        "thresholds_b_hash": "27ebcbe12f2ce53e6460f57a0e205cd099d6d392c7536f74d3835ff12facc922",
+        "B": 2000,
+        "n_skipped": 0,
+        "seed": 20261220,
+        "n": 96538,
+        "n_labels": 4
+      }
+    }
+  },
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20261220,
+    "engine": "agentxgb.evaluation.paired_delta_multilabel"
+  },
+  "discipline": {
+    "test_labels_read": false,
+    "val_rows": 96538
+  }
+}
