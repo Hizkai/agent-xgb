@@ -4,7 +4,7 @@
 > 版本：v3-draft · 2026-12-20 · 作者：C1（Phase 2 Protocol & 架构）
 > owner 指令（原话）：「那就组织team成员去找合适的数据，不断实验，修改架构和方案，互相交流讨论，把这个idea跑通」。
 > 上游：`reports/campaign_v2_final.md`（Phase 1 终局：无 L 级宣称）；`docs/campaign/PROTOCOL_V2{,.1,.2}.md`；`docs/metrics.md`（v1 指标机器继续复用）。
-> **继承**：预注册/变更控制、配对 bootstrap（B≥2000/最终 5000、seed 20261220、percentile 95%、MDE80=2.8·SE_Δ）、model seed 42、整簇/分组 CV、发现/确认分离、账本、冻结哈希、HITL 签署、聚合-only 报告、敏感类目筛、uv 纪律、不 push。
+> **继承**：预注册/变更控制、配对 bootstrap（B≥2000/最终 5000、seed 20261220、percentile 95%、MDE80=2.8·SE_Δ）、model seed 42、整簇/分组 CV、发现/确认分离、账本、冻结哈希、HITL 签署、聚合-only 报告、敏感类目筛、uv 纪律、不 push（campaign 期间约束；已随项目收尾推送至公开仓库）。
 > **变更控制**：主协议修订升 v3.1…，须在受影响读取前 commit；数据集附件一经预注册不得事后改判据；确认阶段开始后零修订。
 
 ---

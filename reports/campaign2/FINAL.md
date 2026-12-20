@@ -3,7 +3,7 @@
 > 状态：**定稿（final v1）· 2026-12-20 ~22:00 · C1'（Protocol & 架构）主笔**
 > **test 确认已完成**：Civil method freeze v1_2 签 12:40:31Z（20:40:31 +0800）→ 账本读取 **13:41:12Z（21:41:12）**，间隔 **60.68min ≥60**；一次读取（read_index=1，budget 1/1）；C4 结果 commit `ba65d25`（`results/campaign2/civil_test_confirm.json` + `reports/campaign2/CIVIL_TEST_CONFIRM.md` + `results/campaign2/civil_test_ledger.jsonl`）。checkpoint manifest 在案、resumed=false、无重读。
 > **占位符已全部填入**（原 `⟨TEST_CONFIRM⟩` 字段清单见 §4.4 结果表）；数字以 `civil_test_confirm.json` 为准。档位按 DECISIONS_T2 §3 verdict tree 判定：**P1 PASS → 单数据集确认显著（P1+P3+P4）；P2 FAIL → campaign 级「单点显著、未复现」（idea 级 suggestive）；非「跑通」**。
-> 分支 `Hizkai/agent-xgb`，不 push。聚合-only：本报告不转载任何评论原文/域名样本清单以外的个体数据。
+> 分支 `Hizkai/agent-xgb`，已随项目收尾推送至公开仓库。聚合-only：本报告不转载任何评论原文/域名样本清单以外的个体数据。
 
 ---
 

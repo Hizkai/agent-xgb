@@ -1,6 +1,6 @@
 # ROUND2_REVIEW — Phase 2 Round 2 合规审查 + 基线冻结校验 + Round 3/4 计划
 
-> 作者：C1（Protocol & 架构）· 2026-12-20 ~15:40 · 分支 `Hizkai/agent-xgb`，不 push
+> 作者：C1（Protocol & 架构）· 2026-12-20 ~15:40 · 分支 `Hizkai/agent-xgb`，已随项目收尾推送至公开仓库
 > 输入：`annex_curlie.md`（C1，`1f4fbf9`）、`CURLIE_BASELINES.md`（C2，`12222f0`）、`CURLIE_SEMANTIC_V1.md`（C3，`f87646c`）、`CURLIE_HARNESS.md`（C4，`ad3a468`）、`DATA_CANDIDATES.md`（C2，`a8a8dbd`）、`results/campaign2/curlie_baselines.json` / `curlie_audit*.json` / `curlie_harness_dryrun.json`。
 > 性质：合规审查 + 裁决 + 预注册 Round 3 决策点。**不改 annex/V3 原文**；本文件的决策点是 annex 框架内的执行规则（annex §8.6 平台期转向授权 + V3 §4.5 失败分支的具体化），commit 即生效，先于 Round 3 实验。
 > 产物：本文件 + `results/campaign2/curlie_baseline_freeze.json`（C1 校验生成，provisional，§2）。
@@ -195,7 +195,7 @@
 
 ## 6. 红线与不变条款
 
-- test 标签零读取（账本 0 条保持到确认）；发现只用 train/val；冻结后零判据修改；一切指标经 `agentxgb.evaluation`（multilabel v2，v1 未改）；聚合-only；不 push。
+- test 标签零读取（账本 0 条保持到确认）；发现只用 train/val；冻结后零判据修改；一切指标经 `agentxgb.evaluation`（multilabel v2，v1 未改）；聚合-only；不 push（campaign 期间约束；已随项目收尾推送至公开仓库）。
 - annex/V3/ARCHITECTURE_V2 原文不改；本文件决策点是框架内执行规则；修订升版 + 受影响读取前 commit。
 - **反 strawman 对称适用**：最强基线 = 预注册家族实测最强（B_charword_lr 补测正是为此）；不得用弱基线/临时基线宣称显著。
 - 负结果是合格交付；描述性知识与 L 级宣称严格分离。

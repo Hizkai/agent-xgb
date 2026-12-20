@@ -13,6 +13,7 @@ dist/
 *.parquet
 .cache/
 data/
+CERT_R52/
 
 # OS / editor
 .DS_Store

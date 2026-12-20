@@ -1,6 +1,6 @@
 # DECISIONS_T2 — T2′ GO 确认 + annex-civil-v1.1 范围豁免（预注册）+ 最终宣称口径 + FINAL.md 结构/时间表
 
-> 作者：C1'（Protocol & 架构）· 2026-12-20 ~20:25 · 分支 `Hizkai/agent-xgb`，不 push
+> 作者：C1'（Protocol & 架构）· 2026-12-20 ~20:25 · 分支 `Hizkai/agent-xgb`，已随项目收尾推送至公开仓库
 > 协调者决定记录：**T2′ = GO**（协调者已判，~20:20）；C4 正在冻结候选 + 确认脚本 dry-run + 准备一次性 test 读取（budget 1，B=5000，seeds{42,43,44}）。
 > 输入：`CIVIL_SEMANTIC_V1.md` + `civil_semantic_v1.json`（C3'，`2d06db4`）、`CIVIL_RESIDUAL_V1.md` + `civil_residual_v1.json` / `civil_residual_v1_stronglex.json`（C4，`cd17fcc`）、`CIVIL_OOF.md` + `civil_oof.json`（C2'，`e2178b4`）、`civil_baseline_freeze.json`、`DECISIONS_R4.md`（`c2e7ef5`）、annex B / V3 / ROUND2_REVIEW。
 > 性质：**预注册修订 + 执行裁决**。§2 是 annex-civil-v1.1 范围修订（仅 fit-domain 与参考线补齐条款，**判据零修改**），按 V3 变更控制 **commit 即生效、先于 freeze 与 test 读取**；其余为框架内执行口径。当前账本 0 条、Civil test 未下载、method freeze 未创建——本文件先于一切确认资产。
@@ -155,6 +155,6 @@
 
 ## 5. 红线（不变）
 
-test 只读 1 次（账本先行、budget=1、checkpoint）；冻结后零判据/阈值/特征修改；发现只用 train/val；一切指标经 `agentxgb.evaluation`；聚合-only（不转载评论原文）；不 push；反 strawman 对称（候选与基线同 train200k 域）；豁免全部预注册于 freeze 前（本文件）；负结果/未确认是合格交付；描述性知识与确认级宣称严格分离。
+test 只读 1 次（账本先行、budget=1、checkpoint）；冻结后零判据/阈值/特征修改；发现只用 train/val；一切指标经 `agentxgb.evaluation`；聚合-only（不转载评论原文）；不 push（campaign 期间约束；已随项目收尾推送至公开仓库）；反 strawman 对称（候选与基线同 train200k 域）；豁免全部预注册于 freeze 前（本文件）；负结果/未确认是合格交付；描述性知识与确认级宣称严格分离。
 
 **裁决结论：T2′ GO 确认；annex-civil-v1.1 train200k 范围豁免批准（test 去重不可豁免）；冻结候选 = C4 v1（57 列）；test 过 → 「单数据集确认显著（P1+P3+P4），单点显著、未复现（idea 级 suggestive），非跑通」；test 未过 → §3.4 机械表述；A5 硬截止 21:00，逾期默认发现级交付。**

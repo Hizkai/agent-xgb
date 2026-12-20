@@ -1,6 +1,6 @@
 # DECISIONS_R4 — Phase 2 Round 4：T1 裁决（PIVOT）+ 宣称口径澄清 + Civil 判据/时间表
 
-> 作者：C1'（Protocol & 架构，新会话）· 2026-12-20 ~19:40 · 分支 `Hizkai/agent-xgb`，不 push
+> 作者：C1'（Protocol & 架构，新会话）· 2026-12-20 ~19:40 · 分支 `Hizkai/agent-xgb`，已随项目收尾推送至公开仓库
 > 会话披露：原 C1 会话因 Qoder 配额耗尽（HTTP 429）中断，换模型重开。16:20 后 Curlie 无新证据；本裁决输入与 16:20 状态一致。T1 原定 ~17:30，延迟至 ~19:40 执行，延迟如实披露。
 > 输入：`ROUND2_REVIEW.md`（T1/T2 预注册，`2ff2ee2`）、`annex_curlie.md` / `annex_civil_comments.md`、`CURLIE_RESIDUAL_V1.md` + `curlie_residual_v1.json`（C4 R3）、`CURLIE_SEMANTIC_V2.md` + `curlie_semantic_v2.json`（C3 R3）、`CIVIL_BASELINES.md` + `civil_baselines.json` / `civil_audit.json`（C2 R3）、`CIVIL_OOF.md` + `civil_baseline_freeze.json`（C2' R4，进行中）。
 > 性质：annex 框架内的执行裁决（annex A §8.6 平台期转向授权 + V3 §4.5 失败分支的具体化）。**零判据修改**：P1/P3/P4、接受门、T2 筛选、护栏、MDE 机器全部原样。commit 即生效，先于 Round 4 后续一切读取。
@@ -172,6 +172,6 @@ B_charword_lr 豁免（Curlie 冻结 provisional→最终化若未完成，按�
 
 ## 5. 红线（不变条款）
 
-test 标签零读取直至预注册确认（当前双数据集 0 读）；发现只用 train/val；冻结后零判据修改；一切指标经 `agentxgb.evaluation`；聚合-only（Civil 不转载原文）；不 push；annex/V3/ROUND2_REVIEW 原文不改（本文件是框架内执行裁决）；反 strawman 对称适用；负结果是合格交付；描述性知识与 L 级宣称严格分离。
+test 标签零读取直至预注册确认（当前双数据集 0 读）；发现只用 train/val；冻结后零判据修改；一切指标经 `agentxgb.evaluation`；聚合-only（Civil 不转载原文）；不 push（campaign 期间约束；已随项目收尾推送至公开仓库）；annex/V3/ROUND2_REVIEW 原文不改（本文件是框架内执行裁决）；反 strawman 对称适用；负结果是合格交付；描述性知识与 L 级宣称严格分离。
 
 **裁决结论：T1 = PIVOT（带机制信号），Curlie 以 DS 档完整结果收尾、test SKIP；主战场 Civil Comments，判据 annex B 原文不变，T2' ~20:30，freeze+A5 硬截止 21:00；最可能结局为双发现级收尾 + 诚实负结果 + 描述性知识，这是预注册认可的合格交付。**
