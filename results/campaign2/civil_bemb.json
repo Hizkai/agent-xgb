@@ -1,0 +1,746 @@
+{
+  "schema": "campaign2.civil.bemb.v1",
+  "started_utc": "2026-12-20T12:38:02+00:00",
+  "reference_line": "B_emb",
+  "is_proxy": false,
+  "pretrained_frozen_encoder": true,
+  "encoder_note": "Model2Vec static sentence embeddings (distilled from sentence-transformers; token-lookup mean pooling, non-transformer inference): real pretrained encoders, not TF-IDF/SVD proxies. A transformer sentence encoder was not run within the timebox (no torch/sentence-transformers in env; CPU inference for 296k comments too slow).",
+  "primary_model": "potion-base-32M",
+  "primary_reason": "a priori larger encoder (potion-base-32M); potion-base-8M reported as a smaller sensitivity line",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2",
+    "model2vec": "0.13.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "data": {
+    "train_rows": 200000,
+    "val_rows": 96538,
+    "labels": [
+      "toxicity",
+      "severe_toxicity",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_attack",
+      "sexual_explicit"
+    ],
+    "primary_tasks": [
+      "toxicity",
+      "insult",
+      "obscene",
+      "identity_attack"
+    ],
+    "rare_tasks": [
+      "severe_toxicity",
+      "threat",
+      "sexual_explicit"
+    ],
+    "train_positive_counts": {
+      "toxicity": 15547,
+      "severe_toxicity": 2,
+      "obscene": 1109,
+      "threat": 485,
+      "insult": 11504,
+      "identity_attack": 1357,
+      "sexual_explicit": 553
+    },
+    "val_positive_counts": {
+      "toxicity": 7635,
+      "severe_toxicity": 0,
+      "obscene": 524,
+      "threat": 224,
+      "insult": 5734,
+      "identity_attack": 664,
+      "sexual_explicit": 201
+    }
+  },
+  "inputs_sha256": {
+    "train200k.parquet": "58b7cc0c1a8c071b51aa34f4a4760083bc49dbda8775346baa506705bdde20a0",
+    "validation_dedup.parquet": "3983983b0ee6e3a6418a8857695eb0e82ecc6311b38332c83b5b2cd4e396e84f",
+    "civil_baselines.json": "a7824e96c2eeda1edac2270f0c01c88ad9f3835174f6413df3567356073d3c75",
+    "civil_baseline_freeze.json": "aaa116ab870975da4ded348f7bd834bab9b5764273a0ea909648b3551992f312"
+  },
+  "models": {
+    "potion-base-32M": {
+      "encoder": {
+        "id": "minishlab/potion-base-32M",
+        "revision": "1e5a03f8eeb2c98b928fbbd846f22f816360919f",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 512,
+        "vocab_size": 63091,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 512,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-32M @ 1e5a03f8eeb2c98b928fbbd846f22f816360919f)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-32M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "99f6c33204c9231a7391871b7a3c91409b532c8f587a9ea44fc282303d8dec28",
+            "bytes": 129210456
+          },
+          "tokenizer.json": {
+            "sha256": "7d75cbc54318138807c401b0f0c9721117c628b39de8e8e0edb6cb17e0ee7d18",
+            "bytes": 1493150
+          },
+          "config.json": {
+            "sha256": "63c00d90824c832c04ec1d02b6a983fb90489bf049f29fbff15ba481b8a432ee",
+            "bytes": 202
+          }
+        }
+      },
+      "config": {
+        "embedding": "frozen sentence encoder; normalized output; max_length=512 (model default)",
+        "head": "per-target LogisticRegression(solver='lbfgs', max_iter=500, tol=1e-5, random_state=42)",
+        "selection_metric": "dedup-val toxicity PR-AUC (same policy as classic baseline family)",
+        "selection_rule": "C in {0.1, 1, 10}; highest val toxicity AP, tie tolerance 0.002 -> smallest C; refit all 7 targets",
+        "selection_count": {
+          "configs_compared": 3,
+          "fixed": [],
+          "scope": "B_emb reference line only; separate from frozen classic baseline selection"
+        },
+        "fit_domain": "train200k (200,000 rows); thresholds and C selected on dedup val 96,538"
+      },
+      "grid": {
+        "grid": {
+          "0.1": {
+            "value": 0.1,
+            "toxicity_pr_auc": 0.537161,
+            "toxicity_roc_auc": 0.893274,
+            "fit_predict_s": 1.6
+          },
+          "1": {
+            "value": 1.0,
+            "toxicity_pr_auc": 0.560315,
+            "toxicity_roc_auc": 0.898,
+            "fit_predict_s": 3.1
+          },
+          "10": {
+            "value": 10.0,
+            "toxicity_pr_auc": 0.562799,
+            "toxicity_roc_auc": 0.897595,
+            "fit_predict_s": 4.2
+          }
+        },
+        "chosen": "10"
+      },
+      "thresholds": {
+        "toxicity": 0.25,
+        "severe_toxicity": 0.05,
+        "obscene": 0.15,
+        "threat": 0.15,
+        "insult": 0.25,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.15
+      },
+      "thresholds_hash": "38595aa6a2e36a93590ca2c83a769a9d1ea6de174eef700a5f9df831d431d914",
+      "metrics": {
+        "name": "B_emb_potion-base-32M",
+        "n": 96538,
+        "per_task": {
+          "toxicity": {
+            "positives": 7635,
+            "positive_rate": 0.079088,
+            "pr_auc": 0.562799,
+            "roc_auc": 0.897595,
+            "f1_tuned": 0.525866,
+            "threshold": 0.25,
+            "f1_at_0.5": 0.453708,
+            "recall_at_1pct": 0.119712,
+            "precision_at_1pct": 0.94617
+          },
+          "severe_toxicity": {
+            "positives": 0,
+            "positive_rate": 0.0,
+            "pr_auc": null,
+            "roc_auc": null,
+            "f1_tuned": 0.0,
+            "threshold": 0.05,
+            "f1_at_0.5": 0.0,
+            "recall_at_1pct": 0.0,
+            "precision_at_1pct": 0.0
+          },
+          "obscene": {
+            "positives": 524,
+            "positive_rate": 0.005428,
+            "pr_auc": 0.318463,
+            "roc_auc": 0.932798,
+            "f1_tuned": 0.389058,
+            "threshold": 0.15,
+            "f1_at_0.5": 0.241431,
+            "recall_at_1pct": 0.490458,
+            "precision_at_1pct": 0.266046
+          },
+          "threat": {
+            "positives": 224,
+            "positive_rate": 0.00232,
+            "pr_auc": 0.159638,
+            "roc_auc": 0.951229,
+            "f1_tuned": 0.263499,
+            "threshold": 0.15,
+            "f1_at_0.5": 0.153285,
+            "recall_at_1pct": 0.464286,
+            "precision_at_1pct": 0.10766
+          },
+          "insult": {
+            "positives": 5734,
+            "positive_rate": 0.059396,
+            "pr_auc": 0.577071,
+            "roc_auc": 0.916476,
+            "f1_tuned": 0.540673,
+            "threshold": 0.25,
+            "f1_at_0.5": 0.480028,
+            "recall_at_1pct": 0.156087,
+            "precision_at_1pct": 0.926501
+          },
+          "identity_attack": {
+            "positives": 664,
+            "positive_rate": 0.006878,
+            "pr_auc": 0.24662,
+            "roc_auc": 0.951435,
+            "f1_tuned": 0.319957,
+            "threshold": 0.1,
+            "f1_at_0.5": 0.202622,
+            "recall_at_1pct": 0.391566,
+            "precision_at_1pct": 0.269151
+          },
+          "sexual_explicit": {
+            "positives": 201,
+            "positive_rate": 0.002082,
+            "pr_auc": 0.179631,
+            "roc_auc": 0.945135,
+            "f1_tuned": 0.290993,
+            "threshold": 0.15,
+            "f1_at_0.5": 0.20155,
+            "recall_at_1pct": 0.537313,
+            "precision_at_1pct": 0.111801
+          }
+        },
+        "thresholds": {
+          "toxicity": 0.25,
+          "severe_toxicity": 0.05,
+          "obscene": 0.15,
+          "threat": 0.15,
+          "insult": 0.25,
+          "identity_attack": 0.1,
+          "sexual_explicit": 0.15
+        },
+        "primary_toxicity_pr_auc": 0.562799,
+        "primary_macro_pr_auc": 0.426238,
+        "primary_macro_roc_auc": 0.924576,
+        "primary_macro_f1_tuned": 0.443889,
+        "primary_macro_f1_at_0.5": 0.344447,
+        "primary_macro_recall_at_1pct": 0.289456,
+        "rare_macro_pr_auc": 0.169635,
+        "rare_macro_roc_auc": 0.948182,
+        "rare_defined_targets": [
+          "threat",
+          "sexual_explicit"
+        ],
+        "all7_macro_pr_auc": 0.340704,
+        "all7_macro_roc_auc": 0.932445,
+        "C": 10.0,
+        "thresholds_hash": "38595aa6a2e36a93590ca2c83a769a9d1ea6de174eef700a5f9df831d431d914"
+      },
+      "comparison_to_frozen_classic_baseline": {
+        "reference_baseline": "B_charword_sgd",
+        "bemb_toxicity_pr_auc": 0.562799,
+        "baseline_toxicity_pr_auc": 0.69111,
+        "delta_toxicity_pr_auc": -0.128311,
+        "bemb_primary_macro_pr_auc": 0.426238,
+        "baseline_primary_macro_pr_auc": 0.541975,
+        "delta_primary_macro_pr_auc": -0.115737,
+        "bemb_primary_macro_roc_auc": 0.924576,
+        "baseline_primary_macro_roc_auc": 0.954704,
+        "delta_primary_macro_roc_auc": -0.030128,
+        "bemb_primary_macro_f1_tuned": 0.443889,
+        "baseline_primary_macro_f1_tuned": 0.533464,
+        "delta_primary_macro_f1_tuned": -0.089575,
+        "bemb_primary_macro_f1_at_0.5": 0.344447,
+        "baseline_primary_macro_f1_at_0.5": 0.403717
+      },
+      "artifacts": {
+        "val_prob_bemb_potion32m.npy": {
+          "sha256": "41e5e9dd090b67cce3a1babc46e772327800d70f8e56326554d34edaffb29840",
+          "shape": [
+            96538,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "bemb_lr_potion32m.npz": {
+          "sha256": "2836671ca13902c2121ee32fcdb88533325095a761daf720fbba36623edca296",
+          "shape": {
+            "coef": [
+              7,
+              512
+            ],
+            "intercept": [
+              7
+            ]
+          },
+          "C": 10.0
+        }
+      },
+      "runtime_s": {
+        "embedding": 0.64,
+        "grid": 8.97,
+        "final_fit": 12.59
+      },
+      "val_embedding_norm_min": 0.9999997615814209,
+      "val_embedding_norm_max": 1.000000238418579
+    },
+    "potion-base-8M": {
+      "encoder": {
+        "id": "minishlab/potion-base-8M",
+        "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+        "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+        "tokenizer_name": "baai/bge-base-en-v1.5",
+        "hidden_dim": 256,
+        "vocab_size": 29528,
+        "normalize": true,
+        "max_length": 512,
+        "apply_pca": 256,
+        "apply_zipf": true,
+        "source": "hf-mirror.com (minishlab/potion-base-8M @ bf8b056651a2c21b8d2565580b8569da283cab23)",
+        "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-8M",
+        "files": {
+          "model.safetensors": {
+            "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+            "bytes": 30236760
+          },
+          "tokenizer.json": {
+            "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+            "bytes": 683666
+          },
+          "config.json": {
+            "sha256": "2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553",
+            "bytes": 202
+          }
+        }
+      },
+      "config": {
+        "embedding": "frozen sentence encoder; normalized output; max_length=512 (model default)",
+        "head": "per-target LogisticRegression(solver='lbfgs', max_iter=500, tol=1e-5, random_state=42)",
+        "selection_metric": "dedup-val toxicity PR-AUC (same policy as classic baseline family)",
+        "selection_rule": "C in {0.1, 1, 10}; highest val toxicity AP, tie tolerance 0.002 -> smallest C; refit all 7 targets",
+        "selection_count": {
+          "configs_compared": 3,
+          "fixed": [],
+          "scope": "B_emb reference line only; separate from frozen classic baseline selection"
+        },
+        "fit_domain": "train200k (200,000 rows); thresholds and C selected on dedup val 96,538"
+      },
+      "grid": {
+        "grid": {
+          "0.1": {
+            "value": 0.1,
+            "toxicity_pr_auc": 0.478744,
+            "toxicity_roc_auc": 0.87259,
+            "fit_predict_s": 0.5
+          },
+          "1": {
+            "value": 1.0,
+            "toxicity_pr_auc": 0.491069,
+            "toxicity_roc_auc": 0.874501,
+            "fit_predict_s": 0.6
+          },
+          "10": {
+            "value": 10.0,
+            "toxicity_pr_auc": 0.492208,
+            "toxicity_roc_auc": 0.874426,
+            "fit_predict_s": 0.6
+          }
+        },
+        "chosen": "1"
+      },
+      "thresholds": {
+        "toxicity": 0.25,
+        "severe_toxicity": 0.05,
+        "obscene": 0.1,
+        "threat": 0.1,
+        "insult": 0.2,
+        "identity_attack": 0.15,
+        "sexual_explicit": 0.1
+      },
+      "thresholds_hash": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+      "metrics": {
+        "name": "B_emb_potion-base-8M",
+        "n": 96538,
+        "per_task": {
+          "toxicity": {
+            "positives": 7635,
+            "positive_rate": 0.079088,
+            "pr_auc": 0.491069,
+            "roc_auc": 0.874501,
+            "f1_tuned": 0.471934,
+            "threshold": 0.25,
+            "f1_at_0.5": 0.363284,
+            "recall_at_1pct": 0.111329,
+            "precision_at_1pct": 0.879917
+          },
+          "severe_toxicity": {
+            "positives": 0,
+            "positive_rate": 0.0,
+            "pr_auc": null,
+            "roc_auc": null,
+            "f1_tuned": 0.0,
+            "threshold": 0.05,
+            "f1_at_0.5": 0.0,
+            "recall_at_1pct": 0.0,
+            "precision_at_1pct": 0.0
+          },
+          "obscene": {
+            "positives": 524,
+            "positive_rate": 0.005428,
+            "pr_auc": 0.205406,
+            "roc_auc": 0.902841,
+            "f1_tuned": 0.275598,
+            "threshold": 0.1,
+            "f1_at_0.5": 0.108202,
+            "recall_at_1pct": 0.349237,
+            "precision_at_1pct": 0.189441
+          },
+          "threat": {
+            "positives": 224,
+            "positive_rate": 0.00232,
+            "pr_auc": 0.125726,
+            "roc_auc": 0.949693,
+            "f1_tuned": 0.220807,
+            "threshold": 0.1,
+            "f1_at_0.5": 0.049793,
+            "recall_at_1pct": 0.4375,
+            "precision_at_1pct": 0.101449
+          },
+          "insult": {
+            "positives": 5734,
+            "positive_rate": 0.059396,
+            "pr_auc": 0.498206,
+            "roc_auc": 0.894455,
+            "f1_tuned": 0.481434,
+            "threshold": 0.2,
+            "f1_at_0.5": 0.378747,
+            "recall_at_1pct": 0.144053,
+            "precision_at_1pct": 0.855072
+          },
+          "identity_attack": {
+            "positives": 664,
+            "positive_rate": 0.006878,
+            "pr_auc": 0.220395,
+            "roc_auc": 0.947375,
+            "f1_tuned": 0.282127,
+            "threshold": 0.15,
+            "f1_at_0.5": 0.123522,
+            "recall_at_1pct": 0.350904,
+            "precision_at_1pct": 0.241201
+          },
+          "sexual_explicit": {
+            "positives": 201,
+            "positive_rate": 0.002082,
+            "pr_auc": 0.130529,
+            "roc_auc": 0.935365,
+            "f1_tuned": 0.212264,
+            "threshold": 0.1,
+            "f1_at_0.5": 0.064516,
+            "recall_at_1pct": 0.482587,
+            "precision_at_1pct": 0.100414
+          }
+        },
+        "thresholds": {
+          "toxicity": 0.25,
+          "severe_toxicity": 0.05,
+          "obscene": 0.1,
+          "threat": 0.1,
+          "insult": 0.2,
+          "identity_attack": 0.15,
+          "sexual_explicit": 0.1
+        },
+        "primary_toxicity_pr_auc": 0.491069,
+        "primary_macro_pr_auc": 0.353769,
+        "primary_macro_roc_auc": 0.904793,
+        "primary_macro_f1_tuned": 0.377773,
+        "primary_macro_f1_at_0.5": 0.243439,
+        "primary_macro_recall_at_1pct": 0.238881,
+        "rare_macro_pr_auc": 0.128128,
+        "rare_macro_roc_auc": 0.942529,
+        "rare_defined_targets": [
+          "threat",
+          "sexual_explicit"
+        ],
+        "all7_macro_pr_auc": 0.278555,
+        "all7_macro_roc_auc": 0.917372,
+        "C": 1.0,
+        "thresholds_hash": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945"
+      },
+      "comparison_to_frozen_classic_baseline": {
+        "reference_baseline": "B_charword_sgd",
+        "bemb_toxicity_pr_auc": 0.491069,
+        "baseline_toxicity_pr_auc": 0.69111,
+        "delta_toxicity_pr_auc": -0.200041,
+        "bemb_primary_macro_pr_auc": 0.353769,
+        "baseline_primary_macro_pr_auc": 0.541975,
+        "delta_primary_macro_pr_auc": -0.188206,
+        "bemb_primary_macro_roc_auc": 0.904793,
+        "baseline_primary_macro_roc_auc": 0.954704,
+        "delta_primary_macro_roc_auc": -0.049911,
+        "bemb_primary_macro_f1_tuned": 0.377773,
+        "baseline_primary_macro_f1_tuned": 0.533464,
+        "delta_primary_macro_f1_tuned": -0.155691,
+        "bemb_primary_macro_f1_at_0.5": 0.243439,
+        "baseline_primary_macro_f1_at_0.5": 0.403717
+      },
+      "artifacts": {
+        "val_prob_bemb_potion8m.npy": {
+          "sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881",
+          "shape": [
+            96538,
+            7
+          ],
+          "dtype": "float32"
+        },
+        "bemb_lr_potion8m.npz": {
+          "sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+          "shape": {
+            "coef": [
+              7,
+              256
+            ],
+            "intercept": [
+              7
+            ]
+          },
+          "C": 1.0
+        }
+      },
+      "runtime_s": {
+        "embedding": 0.39,
+        "grid": 1.76,
+        "final_fit": 2.64
+      },
+      "val_embedding_norm_min": 0.9999998211860657,
+      "val_embedding_norm_max": 1.0000001192092896
+    }
+  },
+  "test_scoring_command": ".venv/bin/python -m experiments.campaign2.civil_bemb --score-parquet <test.parquet> --out <prob.npy> --model potion-base-32M",
+  "validation_used_for_fit": false,
+  "validation_used_for": [
+    "C grid selection",
+    "per-target F1 thresholds",
+    "reporting"
+  ],
+  "test_read": false,
+  "test_downloaded": false,
+  "test_labels_read": false,
+  "runtime_s": 28.17,
+  "flat_view_note": "Top-level encoder/config/grid/thresholds/thresholds_hash/metrics/artifacts mirror models['potion-base-8M'] for compatibility with the 20:31 signed civil_method_freeze.py reader; the primary reference line is primary_model (potion-base-32M).",
+  "encoder": {
+    "id": "minishlab/potion-base-8M",
+    "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+    "family": "Model2Vec static sentence encoder (distilled from sentence-transformers; non-transformer inference; not a TF-IDF/SVD proxy)",
+    "tokenizer_name": "baai/bge-base-en-v1.5",
+    "hidden_dim": 256,
+    "vocab_size": 29528,
+    "normalize": true,
+    "max_length": 512,
+    "apply_pca": 256,
+    "apply_zipf": true,
+    "source": "hf-mirror.com (minishlab/potion-base-8M @ bf8b056651a2c21b8d2565580b8569da283cab23)",
+    "local_dir": ".cache/campaign2/civil_comments/bemb_models/potion-base-8M",
+    "files": {
+      "model.safetensors": {
+        "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2",
+        "bytes": 30236760
+      },
+      "tokenizer.json": {
+        "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+        "bytes": 683666
+      },
+      "config.json": {
+        "sha256": "2a6ac0e9aaa356a68a5688070db78fc3a464fefe85d2f06a1905ce3718687553",
+        "bytes": 202
+      }
+    }
+  },
+  "config": {
+    "embedding": "frozen sentence encoder; normalized output; max_length=512 (model default)",
+    "head": "per-target LogisticRegression(solver='lbfgs', max_iter=500, tol=1e-5, random_state=42)",
+    "selection_metric": "dedup-val toxicity PR-AUC (same policy as classic baseline family)",
+    "selection_rule": "C in {0.1, 1, 10}; highest val toxicity AP, tie tolerance 0.002 -> smallest C; refit all 7 targets",
+    "selection_count": {
+      "configs_compared": 3,
+      "fixed": [],
+      "scope": "B_emb reference line only; separate from frozen classic baseline selection"
+    },
+    "fit_domain": "train200k (200,000 rows); thresholds and C selected on dedup val 96,538"
+  },
+  "grid": {
+    "grid": {
+      "0.1": {
+        "value": 0.1,
+        "toxicity_pr_auc": 0.478744,
+        "toxicity_roc_auc": 0.87259,
+        "fit_predict_s": 0.5
+      },
+      "1": {
+        "value": 1.0,
+        "toxicity_pr_auc": 0.491069,
+        "toxicity_roc_auc": 0.874501,
+        "fit_predict_s": 0.6
+      },
+      "10": {
+        "value": 10.0,
+        "toxicity_pr_auc": 0.492208,
+        "toxicity_roc_auc": 0.874426,
+        "fit_predict_s": 0.6
+      }
+    },
+    "chosen": "1"
+  },
+  "thresholds": {
+    "toxicity": 0.25,
+    "severe_toxicity": 0.05,
+    "obscene": 0.1,
+    "threat": 0.1,
+    "insult": 0.2,
+    "identity_attack": 0.15,
+    "sexual_explicit": 0.1
+  },
+  "thresholds_hash": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945",
+  "metrics": {
+    "name": "B_emb_potion-base-8M",
+    "n": 96538,
+    "per_task": {
+      "toxicity": {
+        "positives": 7635,
+        "positive_rate": 0.079088,
+        "pr_auc": 0.491069,
+        "roc_auc": 0.874501,
+        "f1_tuned": 0.471934,
+        "threshold": 0.25,
+        "f1_at_0.5": 0.363284,
+        "recall_at_1pct": 0.111329,
+        "precision_at_1pct": 0.879917
+      },
+      "severe_toxicity": {
+        "positives": 0,
+        "positive_rate": 0.0,
+        "pr_auc": null,
+        "roc_auc": null,
+        "f1_tuned": 0.0,
+        "threshold": 0.05,
+        "f1_at_0.5": 0.0,
+        "recall_at_1pct": 0.0,
+        "precision_at_1pct": 0.0
+      },
+      "obscene": {
+        "positives": 524,
+        "positive_rate": 0.005428,
+        "pr_auc": 0.205406,
+        "roc_auc": 0.902841,
+        "f1_tuned": 0.275598,
+        "threshold": 0.1,
+        "f1_at_0.5": 0.108202,
+        "recall_at_1pct": 0.349237,
+        "precision_at_1pct": 0.189441
+      },
+      "threat": {
+        "positives": 224,
+        "positive_rate": 0.00232,
+        "pr_auc": 0.125726,
+        "roc_auc": 0.949693,
+        "f1_tuned": 0.220807,
+        "threshold": 0.1,
+        "f1_at_0.5": 0.049793,
+        "recall_at_1pct": 0.4375,
+        "precision_at_1pct": 0.101449
+      },
+      "insult": {
+        "positives": 5734,
+        "positive_rate": 0.059396,
+        "pr_auc": 0.498206,
+        "roc_auc": 0.894455,
+        "f1_tuned": 0.481434,
+        "threshold": 0.2,
+        "f1_at_0.5": 0.378747,
+        "recall_at_1pct": 0.144053,
+        "precision_at_1pct": 0.855072
+      },
+      "identity_attack": {
+        "positives": 664,
+        "positive_rate": 0.006878,
+        "pr_auc": 0.220395,
+        "roc_auc": 0.947375,
+        "f1_tuned": 0.282127,
+        "threshold": 0.15,
+        "f1_at_0.5": 0.123522,
+        "recall_at_1pct": 0.350904,
+        "precision_at_1pct": 0.241201
+      },
+      "sexual_explicit": {
+        "positives": 201,
+        "positive_rate": 0.002082,
+        "pr_auc": 0.130529,
+        "roc_auc": 0.935365,
+        "f1_tuned": 0.212264,
+        "threshold": 0.1,
+        "f1_at_0.5": 0.064516,
+        "recall_at_1pct": 0.482587,
+        "precision_at_1pct": 0.100414
+      }
+    },
+    "thresholds": {
+      "toxicity": 0.25,
+      "severe_toxicity": 0.05,
+      "obscene": 0.1,
+      "threat": 0.1,
+      "insult": 0.2,
+      "identity_attack": 0.15,
+      "sexual_explicit": 0.1
+    },
+    "primary_toxicity_pr_auc": 0.491069,
+    "primary_macro_pr_auc": 0.353769,
+    "primary_macro_roc_auc": 0.904793,
+    "primary_macro_f1_tuned": 0.377773,
+    "primary_macro_f1_at_0.5": 0.243439,
+    "primary_macro_recall_at_1pct": 0.238881,
+    "rare_macro_pr_auc": 0.128128,
+    "rare_macro_roc_auc": 0.942529,
+    "rare_defined_targets": [
+      "threat",
+      "sexual_explicit"
+    ],
+    "all7_macro_pr_auc": 0.278555,
+    "all7_macro_roc_auc": 0.917372,
+    "C": 1.0,
+    "thresholds_hash": "219adc1e356a5c52b3aee497d7b1db37fda2f87ee41b03077716fe1ab6e68945"
+  },
+  "artifacts": {
+    "val_prob_bemb_potion8m.npy": {
+      "sha256": "7407736eec45290905fb325e3acedfd34a7bd528e63ad6ca95cd2c82f5ea5881",
+      "shape": [
+        96538,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "bemb_lr_potion8m.npz": {
+      "sha256": "22d6105044ff13afc2e6f193eac916fcf47939b07f692e8540785c58ef328a40",
+      "shape": {
+        "coef": [
+          7,
+          256
+        ],
+        "intercept": [
+          7
+        ]
+      },
+      "C": 1.0
+    }
+  }
+}
