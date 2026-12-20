@@ -1,0 +1,299 @@
+{
+  "schema": "campaign2.curlie.baseline_freeze.v1",
+  "dataset": "curlie",
+  "generated_utc": "2026-12-20T07:39:59Z",
+  "generated_by": "C1 (protocol verification; hash machinery = agentxgb.evaluation.threshold_vector_hash, C4 harness)",
+  "status": "provisional",
+  "status_reason": "C1 ruling ROUND2_REVIEW §2: annex-defined B_charword (char+word TF-IDF + LR) was substituted by SGD (compute); LR-uplift transfer estimate (~+0.012 from char family) could put B_charword_lr above B_char_lr. Final freeze requires B_charword_lr full run (C4, timeboxed) or a pre-registered waiver annex amendment.",
+  "strongest_classic_baseline": {
+    "id": "B_char",
+    "source_name": "B_char_lr",
+    "selection_metric": "val macro-F1 @ per-class val-tuned thresholds (annex §4)",
+    "selection_rule": "max over classical family as run; tie -> simpler (annex §4)",
+    "config": {
+      "vectorizer": "TfidfVectorizer(analyzer='char_wb', ngram_range=(2,5), max_features=50000, min_df=3, sublinear_tf=True)",
+      "model": "OneVsRestClassifier(LogisticRegression(C=10, solver='liblinear', max_iter=300, random_state=42))",
+      "fit_domain": "train 566826 (full); thresholds selected on val 161950 (full)",
+      "normalization": "lowercase; strip leading www."
+    },
+    "thresholds": [
+      0.25,
+      0.3,
+      0.25,
+      0.25,
+      0.35,
+      0.2,
+      0.15,
+      0.15,
+      0.3,
+      0.3,
+      0.2,
+      0.25,
+      0.35,
+      0.3
+    ],
+    "thresholds_hash": "7d571a494e2491b4883a155edc9231afacd5f409adaf3fd432ade096a0ea345d",
+    "val_metrics": {
+      "macro_f1": 0.4472746820160029,
+      "micro_f1": 0.5363012110940186,
+      "mAP": 0.4365723622311536,
+      "macro_auc": 0.8446714789266441,
+      "exact_match": 0.4176227230626737,
+      "accuracy_argmax_all_rows": 0.5404507564062982,
+      "accuracy_argmax_single_label_rows": 0.5451850826295452,
+      "macro_f1_at_0.5": 0.38262133613856414
+    },
+    "per_class_f1": {
+      "Arts": 0.4374,
+      "Business": 0.6415,
+      "Computers": 0.4171,
+      "Games": 0.4216,
+      "Health": 0.5485,
+      "Home": 0.3148,
+      "Kids and Teens": 0.2415,
+      "News": 0.3365,
+      "Recreation": 0.4886,
+      "Reference": 0.5143,
+      "Science": 0.3037,
+      "Shopping": 0.3937,
+      "Society": 0.5974,
+      "Sports": 0.6053
+    }
+  },
+  "family_as_run": {
+    "B_maj": {
+      "source_name": "B_maj",
+      "val_macro_f1": 0.11055877018870842,
+      "val_micro_f1": 0.19832807447879833,
+      "val_mAP": 0.07282274070480307,
+      "val_macro_auc": 0.5,
+      "thresholds": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "thresholds_hash": "a482e9d05e50b3c088bd6ea6cf72aa1a83350ebe5c94e739fd5b0fa6be660e14",
+      "n_val": 161950
+    },
+    "B_char": {
+      "source_name": "B_char_lr",
+      "val_macro_f1": 0.4472746820160029,
+      "val_micro_f1": 0.5363012110940186,
+      "val_mAP": 0.4365723622311536,
+      "val_macro_auc": 0.8446714789266441,
+      "thresholds": [
+        0.25,
+        0.3,
+        0.25,
+        0.25,
+        0.35,
+        0.2,
+        0.15,
+        0.15,
+        0.3,
+        0.3,
+        0.2,
+        0.25,
+        0.35,
+        0.3
+      ],
+      "thresholds_hash": "7d571a494e2491b4883a155edc9231afacd5f409adaf3fd432ade096a0ea345d",
+      "n_val": 161950
+    },
+    "B_char_sgd": {
+      "source_name": "B_char_sgd",
+      "val_macro_f1": 0.43525695279904936,
+      "val_micro_f1": 0.5295000807979904,
+      "val_mAP": 0.41956161275738013,
+      "val_macro_auc": 0.8415646508767249,
+      "thresholds": [
+        0.2,
+        0.3,
+        0.15,
+        0.1,
+        0.2,
+        0.1,
+        0.05,
+        0.1,
+        0.2,
+        0.15,
+        0.15,
+        0.2,
+        0.25,
+        0.25
+      ],
+      "thresholds_hash": "6ea290b8c14ac4c8648eba96d0ea3ce2be494e046a8ec9e55e5605e0b1a9bd7f",
+      "n_val": 161950
+    },
+    "B_word": {
+      "source_name": "B_word_lr",
+      "val_macro_f1": 0.24030365792147781,
+      "val_micro_f1": 0.340300390752198,
+      "val_mAP": 0.20693089325774433,
+      "val_macro_auc": 0.6872563837211997,
+      "thresholds": [
+        0.1,
+        0.25,
+        0.1,
+        0.1,
+        0.2,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.25,
+        0.05,
+        0.1,
+        0.25,
+        0.15
+      ],
+      "thresholds_hash": "33508244d271124c404e8c52d5c30680c3328784ebaa83d90bc2850948a116e5",
+      "n_val": 161950
+    },
+    "B_charword": {
+      "source_name": "B_charword_sgd",
+      "val_macro_f1": 0.44043124419893415,
+      "val_micro_f1": 0.5323104849942637,
+      "val_mAP": 0.4268223212405412,
+      "val_macro_auc": 0.8432085787019551,
+      "thresholds": [
+        0.2,
+        0.35,
+        0.2,
+        0.1,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.2,
+        0.15,
+        0.15,
+        0.2,
+        0.25,
+        0.25
+      ],
+      "thresholds_hash": "85e8cfce2464dc8838319138f1c71a15b8323a8c66dffd352fdf1a9818665509",
+      "n_val": 161950
+    },
+    "B_tfidf_xgb": {
+      "source_name": "B_tfidf_svd128_xgb",
+      "val_macro_f1": 0.2795791348798785,
+      "val_micro_f1": 0.3712573947017104,
+      "val_mAP": 0.24891321612678555,
+      "val_macro_auc": 0.7448104013286397,
+      "thresholds": [
+        0.1,
+        0.3,
+        0.1,
+        0.1,
+        0.15,
+        0.05,
+        0.05,
+        0.05,
+        0.15,
+        0.15,
+        0.1,
+        0.15,
+        0.2,
+        0.15
+      ],
+      "thresholds_hash": "b395fbe1765e7db6659419730b87d5915bc870d5f1eee9f8a7d87ea6a90f1bf9",
+      "n_val": 161950
+    },
+    "B_struct": {
+      "source_name": "B_struct_xgb",
+      "val_macro_f1": 0.19747065333702593,
+      "val_micro_f1": 0.2981479036810013,
+      "val_mAP": 0.14711603374545584,
+      "val_macro_auc": 0.6638423375653603,
+      "thresholds": [
+        0.1,
+        0.25,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.2,
+        0.1
+      ],
+      "thresholds_hash": "9718138715fd2aef1e08595f225019fa22177bd5f370ea917fd0315c29d29ec9",
+      "n_val": 161950
+    }
+  },
+  "deviations_and_rulings": [
+    {
+      "item": "B_charword: SGD(alpha=3e-6) substituted for annex LR(C grid)",
+      "ruling": "conditional: run B_charword_lr before final freeze (only deviation that could change argmax); if infeasible, pre-registered waiver + annex amendment disclosure"
+    },
+    {
+      "item": "B_tfidf_xgb: SVD128+fixed params substituted for annex top-20k TF-IDF + XGB grid",
+      "ruling": "accepted with disclosure: 0.2796 far below 0.4473, cannot change argmax; annex-version run optional/descriptive"
+    },
+    {
+      "item": "B_emb reference line not run (C4 approx SVD128->LR exists, not pretrained encoder)",
+      "ruling": "not required for baseline freeze (not classical family); true frozen encoder REQUIRED before confirmation battery; fallback approximation must be labeled and strong-tier unavailable"
+    },
+    {
+      "item": "hyperparameter grid selected on 100k/30k subsample; tie tolerance 0.003",
+      "ruling": "accepted with disclosure: selection train/val-only, final refit full train, thresholds reselected full val; tolerance does not affect argmax (gap 0.0069 > 0.003)"
+    }
+  ],
+  "selection_count": {
+    "baseline_models_fit": 7,
+    "baseline_configs_compared": 15,
+    "grid_configs": {
+      "B_char_lr": 3,
+      "B_char_sgd": 3,
+      "B_word_lr": 3,
+      "B_charword_sgd": 3
+    },
+    "fixed_configs": [
+      "B_tfidf_svd128_xgb",
+      "B_struct_xgb",
+      "B_maj"
+    ],
+    "source": "C2 CURLIE_BASELINES §3.4; C1 verification"
+  },
+  "data_fingerprints": {
+    "train": {
+      "sha256_prefix16": "9973792d9b592814"
+    },
+    "validation": {
+      "sha256_prefix16": "0096b4fb4ec36f7a"
+    },
+    "test": {
+      "sha256": "554062ff0661841d8a5170d1fb4cf512d289e2b634a9eace76e760899ff747a7",
+      "sha256_prefix16": "554062ff0661841d",
+      "labels_read": false
+    }
+  },
+  "no_test_declaration": {
+    "test_labels_read": false,
+    "ledger_path": "results/campaign2_test_ledger.jsonl",
+    "ledger_entries_at_generation": 0,
+    "verified_by": "C1 at generation (file absent; C2 JSON data.test_labels_read=false; test parquet only domain column read by C2 audit)"
+  },
+  "conditions_for_final_freeze": [
+    "B_charword_lr full-train run + val thresholds (C4, timebox 45min, solver liblinear or lbfgs tol<=1e-4 max_iter>=200, C grid {0.1,1,10}); if val macro-F1 > 0.4473 -> strongest = B_charword, regenerate freeze; else confirm B_char",
+    "C4 harness load_c2_baseline_report adoption cross-check (source_name mapping recorded)",
+    "coordinator A5 final sign-off (this artifact is C1 pre-confirmation opinion, not A5)"
+  ],
+  "c1_a5_pre_confirmation_opinion": "CONDITIONAL APPROVE: B_char_lr (val macro-F1 0.4473, thresholds hash verified) is the strongest of the family AS RUN; numbers verified against curlie_baselines.json; headroom/floor H1'/H2' pass; no test access. Final A5 should wait for B_charword_lr result (or waiver). B_emb true encoder must precede confirmation, not baseline freeze."
+}
