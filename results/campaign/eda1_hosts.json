@@ -1,0 +1,1371 @@
+{
+  "n_hosts_train": 467,
+  "hosts_with_zero_pos": [
+    {
+      "host": "posterous.com",
+      "n_users": 21
+    },
+    {
+      "host": "cars.com",
+      "n_users": 6
+    }
+  ],
+  "hosts_with_all_pos_n_users_ge_2": [
+    {
+      "host": "wikileaks.org",
+      "n_users": 9,
+      "n_pos": 9,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 1.2491836819650565e-12
+    },
+    {
+      "host": "www.relytec.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 0.0024267133566783393
+    },
+    {
+      "host": "www.softactivity.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 0.0024267133566783393
+    }
+  ],
+  "rare_pure_hosts_n_users_le_10": [
+    {
+      "host": "www.spectorsoft.com",
+      "n_users": 1,
+      "n_pos": 1,
+      "pos_rate": 1.0,
+      "p": 0.0495
+    },
+    {
+      "host": "wikileaks.org",
+      "n_users": 9,
+      "n_pos": 9,
+      "pos_rate": 1.0,
+      "p": 1.2491836819650565e-12
+    },
+    {
+      "host": "www.relytec.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "p": 0.0024267133566783393
+    },
+    {
+      "host": "www.softactivity.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "p": 0.0024267133566783393
+    },
+    {
+      "host": "www.refog.com",
+      "n_users": 1,
+      "n_pos": 1,
+      "pos_rate": 1.0,
+      "p": 0.0495
+    }
+  ],
+  "top_by_pos_rate_n_users_ge_20": [
+    {
+      "host": "rotoworld.com",
+      "n_users": 165,
+      "n_pos": 19,
+      "pos_rate": 0.11515151515151516,
+      "lift": 2.3262932353841443,
+      "p": 0.00029164311382387715,
+      "auc_presence": 0.5575587542973129
+    },
+    {
+      "host": "php.net",
+      "n_users": 62,
+      "n_pos": 7,
+      "pos_rate": 0.11290322580645161,
+      "lift": 2.2808732486151837,
+      "p": 0.030828342137028137,
+      "auc_presence": 0.5208874648643191
+    },
+    {
+      "host": "tudou.com",
+      "n_users": 91,
+      "n_pos": 9,
+      "pos_rate": 0.0989010989010989,
+      "lift": 1.9980019980019978,
+      "p": 0.032873976641243884,
+      "auc_presence": 0.5238869494524413
+    },
+    {
+      "host": "mgid.com",
+      "n_users": 52,
+      "n_pos": 5,
+      "pos_rate": 0.09615384615384616,
+      "lift": 1.9425019425019425,
+      "p": 0.11110954130995666,
+      "auc_presence": 0.5128906104708314
+    },
+    {
+      "host": "paper.li",
+      "n_users": 74,
+      "n_pos": 7,
+      "pos_rate": 0.0945945945945946,
+      "lift": 1.911001911001911,
+      "p": 0.0697188945826223,
+      "auc_presence": 0.5177312313030357
+    },
+    {
+      "host": "buycostumes.com",
+      "n_users": 67,
+      "n_pos": 6,
+      "pos_rate": 0.08955223880597014,
+      "lift": 1.8091361374943462,
+      "p": 0.1103086729934346,
+      "auc_presence": 0.5142588430331724
+    },
+    {
+      "host": "backpage.com",
+      "n_users": 250,
+      "n_pos": 22,
+      "pos_rate": 0.088,
+      "lift": 1.7777777777777775,
+      "p": 0.003931788416710521,
+      "auc_presence": 0.551142673446724
+    },
+    {
+      "host": "harris.com",
+      "n_users": 57,
+      "n_pos": 5,
+      "pos_rate": 0.08771929824561403,
+      "lift": 1.7721070352649297,
+      "p": 0.14808103910100415,
+      "auc_presence": 0.5115755131536299
+    },
+    {
+      "host": "hollywoodreporter.com",
+      "n_users": 47,
+      "n_pos": 4,
+      "pos_rate": 0.0851063829787234,
+      "lift": 1.7193208682570382,
+      "p": 0.200657574420015,
+      "auc_presence": 0.5088921832740876
+    },
+    {
+      "host": "answers.com",
+      "n_users": 200,
+      "n_pos": 17,
+      "pos_rate": 0.085,
+      "lift": 1.7171717171717171,
+      "p": 0.016259841155655885,
+      "auc_presence": 0.5377260240490119
+    },
+    {
+      "host": "bing.com",
+      "n_users": 260,
+      "n_pos": 22,
+      "pos_rate": 0.08461538461538462,
+      "lift": 1.7094017094017093,
+      "p": 0.00639551428259034,
+      "auc_presence": 0.548512478812321
+    },
+    {
+      "host": "bitly.com",
+      "n_users": 156,
+      "n_pos": 13,
+      "pos_rate": 0.08333333333333333,
+      "lift": 1.6835016835016834,
+      "p": 0.04011530468922385,
+      "auc_presence": 0.5280447823846035
+    },
+    {
+      "host": "btjunkie.org",
+      "n_users": 238,
+      "n_pos": 19,
+      "pos_rate": 0.07983193277310924,
+      "lift": 1.6127663186486714,
+      "p": 0.02080467103836117,
+      "auc_presence": 0.5383583334661715
+    },
+    {
+      "host": "deviantart.com",
+      "n_users": 277,
+      "n_pos": 22,
+      "pos_rate": 0.07942238267148015,
+      "lift": 1.604492579221821,
+      "p": 0.013466099863373744,
+      "auc_presence": 0.544041147933836
+    },
+    {
+      "host": "citi.com",
+      "n_users": 101,
+      "n_pos": 8,
+      "pos_rate": 0.07920792079207921,
+      "lift": 1.6001600160016,
+      "p": 0.12240750237314198,
+      "auc_presence": 0.5159432303040931
+    },
+    {
+      "host": "realclearpolitics.com",
+      "n_users": 427,
+      "n_pos": 33,
+      "pos_rate": 0.07728337236533958,
+      "lift": 1.56128024980484,
+      "p": 0.0030977866784039484,
+      "auc_presence": 0.5630369980711906
+    },
+    {
+      "host": "surveymonkey.com",
+      "n_users": 143,
+      "n_pos": 11,
+      "pos_rate": 0.07692307692307693,
+      "lift": 1.554001554001554,
+      "p": 0.09077485293714645,
+      "auc_presence": 0.5208369863814367
+    },
+    {
+      "host": "metacafe.com",
+      "n_users": 26,
+      "n_pos": 2,
+      "pos_rate": 0.07692307692307693,
+      "lift": 1.554001554001554,
+      "p": 0.37168898374725695,
+      "auc_presence": 0.503788542978443
+    },
+    {
+      "host": "livestrong.com",
+      "n_users": 524,
+      "n_pos": 40,
+      "pos_rate": 0.07633587786259542,
+      "lift": 1.5421389467190993,
+      "p": 0.001096894912087964,
+      "auc_presence": 0.5747187817150995
+    },
+    {
+      "host": "google.com",
+      "n_users": 393,
+      "n_pos": 30,
+      "pos_rate": 0.07633587786259542,
+      "lift": 1.5421389467190993,
+      "p": 0.006246826360503382,
+      "auc_presence": 0.5560390862863246
+    },
+    {
+      "host": "battle.net",
+      "n_users": 493,
+      "n_pos": 37,
+      "pos_rate": 0.07505070993914807,
+      "lift": 1.5161759583666277,
+      "p": 0.002648330776434612,
+      "auc_presence": 0.5669318115399126
+    },
+    {
+      "host": "hp.com",
+      "n_users": 561,
+      "n_pos": 42,
+      "pos_rate": 0.0748663101604278,
+      "lift": 1.5124507103116727,
+      "p": 0.0011527259424292072,
+      "auc_presence": 0.5756141105956992
+    },
+    {
+      "host": "soundcloud.com",
+      "n_users": 283,
+      "n_pos": 21,
+      "pos_rate": 0.07420494699646643,
+      "lift": 1.4990898383124531,
+      "p": 0.03207399919731226,
+      "auc_presence": 0.5371495066392489
+    },
+    {
+      "host": "pinterest.com",
+      "n_users": 274,
+      "n_pos": 20,
+      "pos_rate": 0.072992700729927,
+      "lift": 1.4746000147459999,
+      "p": 0.042468963545761386,
+      "auc_presence": 0.5342031572962662
+    },
+    {
+      "host": "drudgereport.com",
+      "n_users": 332,
+      "n_pos": 24,
+      "pos_rate": 0.07228915662650602,
+      "lift": 1.460387002555677,
+      "p": 0.0291426520074945,
+      "auc_presence": 0.5402021264725105
+    }
+  ],
+  "top_by_hypergeom_p": [
+    {
+      "host": "wikileaks.org",
+      "n_users": 9,
+      "n_pos": 9,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 1.2491836819650565e-12
+    },
+    {
+      "host": "rotoworld.com",
+      "n_users": 165,
+      "n_pos": 19,
+      "pos_rate": 0.11515151515151516,
+      "lift": 2.3262932353841443,
+      "p": 0.00029164311382387715
+    },
+    {
+      "host": "livestrong.com",
+      "n_users": 524,
+      "n_pos": 40,
+      "pos_rate": 0.07633587786259542,
+      "lift": 1.5421389467190993,
+      "p": 0.001096894912087964
+    },
+    {
+      "host": "hp.com",
+      "n_users": 561,
+      "n_pos": 42,
+      "pos_rate": 0.0748663101604278,
+      "lift": 1.5124507103116727,
+      "p": 0.0011527259424292072
+    },
+    {
+      "host": "facebook.com",
+      "n_users": 747,
+      "n_pos": 51,
+      "pos_rate": 0.06827309236947791,
+      "lift": 1.379254391302584,
+      "p": 0.002251499128199207
+    },
+    {
+      "host": "avg.com",
+      "n_users": 1113,
+      "n_pos": 69,
+      "pos_rate": 0.06199460916442048,
+      "lift": 1.2524163467559692,
+      "p": 0.002385876654462812
+    },
+    {
+      "host": "www.relytec.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 0.0024267133566783393
+    },
+    {
+      "host": "www.softactivity.com",
+      "n_users": 2,
+      "n_pos": 2,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 0.0024267133566783393
+    },
+    {
+      "host": "battle.net",
+      "n_users": 493,
+      "n_pos": 37,
+      "pos_rate": 0.07505070993914807,
+      "lift": 1.5161759583666277,
+      "p": 0.002648330776434612
+    },
+    {
+      "host": "realclearpolitics.com",
+      "n_users": 427,
+      "n_pos": 33,
+      "pos_rate": 0.07728337236533958,
+      "lift": 1.56128024980484,
+      "p": 0.0030977866784039484
+    },
+    {
+      "host": "noaa.gov",
+      "n_users": 777,
+      "n_pos": 52,
+      "pos_rate": 0.06692406692406692,
+      "lift": 1.3520013520013519,
+      "p": 0.003207125168336385
+    },
+    {
+      "host": "backpage.com",
+      "n_users": 250,
+      "n_pos": 22,
+      "pos_rate": 0.088,
+      "lift": 1.7777777777777775,
+      "p": 0.003931788416710521
+    },
+    {
+      "host": "google.com",
+      "n_users": 393,
+      "n_pos": 30,
+      "pos_rate": 0.07633587786259542,
+      "lift": 1.5421389467190993,
+      "p": 0.006246826360503382
+    },
+    {
+      "host": "bing.com",
+      "n_users": 260,
+      "n_pos": 22,
+      "pos_rate": 0.08461538461538462,
+      "lift": 1.7094017094017093,
+      "p": 0.00639551428259034
+    },
+    {
+      "host": "torrentz.eu",
+      "n_users": 489,
+      "n_pos": 35,
+      "pos_rate": 0.07157464212678936,
+      "lift": 1.445952366197765,
+      "p": 0.008341718938815423
+    },
+    {
+      "host": "paypal.com",
+      "n_users": 750,
+      "n_pos": 49,
+      "pos_rate": 0.06533333333333333,
+      "lift": 1.3198653198653196,
+      "p": 0.008347337612076747
+    },
+    {
+      "host": "nasa.gov",
+      "n_users": 491,
+      "n_pos": 35,
+      "pos_rate": 0.07128309572301425,
+      "lift": 1.4400625398588736,
+      "p": 0.00892479346558054
+    },
+    {
+      "host": "deviantart.com",
+      "n_users": 277,
+      "n_pos": 22,
+      "pos_rate": 0.07942238267148015,
+      "lift": 1.604492579221821,
+      "p": 0.013466099863373744
+    },
+    {
+      "host": "buy.com",
+      "n_users": 1282,
+      "n_pos": 74,
+      "pos_rate": 0.057722308892355696,
+      "lift": 1.16610725035062,
+      "p": 0.01389424986687809
+    },
+    {
+      "host": "yahoo.com",
+      "n_users": 970,
+      "n_pos": 59,
+      "pos_rate": 0.060824742268041236,
+      "lift": 1.228782672081641,
+      "p": 0.015179734482733341
+    },
+    {
+      "host": "answers.com",
+      "n_users": 200,
+      "n_pos": 17,
+      "pos_rate": 0.085,
+      "lift": 1.7171717171717171,
+      "p": 0.016259841155655885
+    },
+    {
+      "host": "icio.us",
+      "n_users": 1106,
+      "n_pos": 65,
+      "pos_rate": 0.05877034358047016,
+      "lift": 1.1872796682923263,
+      "p": 0.0207911314781195
+    },
+    {
+      "host": "btjunkie.org",
+      "n_users": 238,
+      "n_pos": 19,
+      "pos_rate": 0.07983193277310924,
+      "lift": 1.6127663186486714,
+      "p": 0.02080467103836117
+    },
+    {
+      "host": "zap2it.com",
+      "n_users": 519,
+      "n_pos": 35,
+      "pos_rate": 0.0674373795761079,
+      "lift": 1.3623713045678363,
+      "p": 0.021411634382004753
+    },
+    {
+      "host": "last.fm",
+      "n_users": 1392,
+      "n_pos": 78,
+      "pos_rate": 0.05603448275862069,
+      "lift": 1.1320097526994077,
+      "p": 0.024401302453505868
+    }
+  ],
+  "top_by_presence_auc": [
+    {
+      "host": "hp.com",
+      "n_users": 561,
+      "n_pos": 42,
+      "pos_rate": 0.0748663101604278,
+      "auc_presence": 0.5756141105956992
+    },
+    {
+      "host": "livestrong.com",
+      "n_users": 524,
+      "n_pos": 40,
+      "pos_rate": 0.07633587786259542,
+      "auc_presence": 0.5747187817150995
+    },
+    {
+      "host": "facebook.com",
+      "n_users": 747,
+      "n_pos": 51,
+      "pos_rate": 0.06827309236947791,
+      "auc_presence": 0.5745142110213125
+    },
+    {
+      "host": "avg.com",
+      "n_users": 1113,
+      "n_pos": 69,
+      "pos_rate": 0.06199460916442048,
+      "auc_presence": 0.573892528653181
+    },
+    {
+      "host": "noaa.gov",
+      "n_users": 777,
+      "n_pos": 52,
+      "pos_rate": 0.06692406692406692,
+      "auc_presence": 0.5719371516320491
+    },
+    {
+      "host": "battle.net",
+      "n_users": 493,
+      "n_pos": 37,
+      "pos_rate": 0.07505070993914807,
+      "auc_presence": 0.5669318115399126
+    },
+    {
+      "host": "paypal.com",
+      "n_users": 750,
+      "n_pos": 49,
+      "pos_rate": 0.06533333333333333,
+      "auc_presence": 0.563098103603101
+    },
+    {
+      "host": "realclearpolitics.com",
+      "n_users": 427,
+      "n_pos": 33,
+      "pos_rate": 0.07728337236533958,
+      "auc_presence": 0.5630369980711906
+    },
+    {
+      "host": "yahoo.com",
+      "n_users": 970,
+      "n_pos": 59,
+      "pos_rate": 0.060824742268041236,
+      "auc_presence": 0.5583690667856896
+    },
+    {
+      "host": "rotoworld.com",
+      "n_users": 165,
+      "n_pos": 19,
+      "pos_rate": 0.11515151515151516,
+      "auc_presence": 0.5575587542973129
+    },
+    {
+      "host": "torrentz.eu",
+      "n_users": 489,
+      "n_pos": 35,
+      "pos_rate": 0.07157464212678936,
+      "auc_presence": 0.557356840365783
+    },
+    {
+      "host": "nasa.gov",
+      "n_users": 491,
+      "n_pos": 35,
+      "pos_rate": 0.07128309572301425,
+      "auc_presence": 0.5568308014389024
+    },
+    {
+      "host": "google.com",
+      "n_users": 393,
+      "n_pos": 30,
+      "pos_rate": 0.07633587786259542,
+      "auc_presence": 0.5560390862863246
+    },
+    {
+      "host": "buy.com",
+      "n_users": 1282,
+      "n_pos": 74,
+      "pos_rate": 0.057722308892355696,
+      "auc_presence": 0.5560098619014979
+    },
+    {
+      "host": "icio.us",
+      "n_users": 1106,
+      "n_pos": 65,
+      "pos_rate": 0.05877034358047016,
+      "auc_presence": 0.5544795668414816
+    },
+    {
+      "host": "backpage.com",
+      "n_users": 250,
+      "n_pos": 22,
+      "pos_rate": 0.088,
+      "auc_presence": 0.551142673446724
+    },
+    {
+      "host": "zap2it.com",
+      "n_users": 519,
+      "n_pos": 35,
+      "pos_rate": 0.0674373795761079,
+      "auc_presence": 0.5494662564625742
+    },
+    {
+      "host": "rr.com",
+      "n_users": 641,
+      "n_pos": 41,
+      "pos_rate": 0.06396255850234009,
+      "auc_presence": 0.5492590290065303
+    },
+    {
+      "host": "bing.com",
+      "n_users": 260,
+      "n_pos": 22,
+      "pos_rate": 0.08461538461538462,
+      "auc_presence": 0.548512478812321
+    },
+    {
+      "host": "last.fm",
+      "n_users": 1392,
+      "n_pos": 78,
+      "pos_rate": 0.05603448275862069,
+      "auc_presence": 0.5483318189788469
+    }
+  ],
+  "bottom_by_presence_auc": [
+    {
+      "host": "wunderground.com",
+      "n_users": 360,
+      "n_pos": 8,
+      "pos_rate": 0.022222222222222223,
+      "auc_presence": 0.4478211892730567
+    },
+    {
+      "host": "feedburner.com",
+      "n_users": 538,
+      "n_pos": 17,
+      "pos_rate": 0.031598513011152414,
+      "auc_presence": 0.4488254454061924
+    },
+    {
+      "host": "lowes.com",
+      "n_users": 518,
+      "n_pos": 17,
+      "pos_rate": 0.032818532818532815,
+      "auc_presence": 0.45408583467499825
+    },
+    {
+      "host": "linksynergy.com",
+      "n_users": 576,
+      "n_pos": 20,
+      "pos_rate": 0.034722222222222224,
+      "auc_presence": 0.4547712793372972
+    },
+    {
+      "host": "hilton.com",
+      "n_users": 712,
+      "n_pos": 28,
+      "pos_rate": 0.03932584269662921,
+      "auc_presence": 0.4615088284209799
+    },
+    {
+      "host": "ajc.com",
+      "n_users": 671,
+      "n_pos": 26,
+      "pos_rate": 0.038748137108792845,
+      "auc_presence": 0.4616655773941413
+    },
+    {
+      "host": "tribalfusion.com",
+      "n_users": 327,
+      "n_pos": 9,
+      "pos_rate": 0.027522935779816515,
+      "auc_presence": 0.4618143560805318
+    },
+    {
+      "host": "retailmenot.com",
+      "n_users": 485,
+      "n_pos": 17,
+      "pos_rate": 0.03505154639175258,
+      "auc_presence": 0.462765476968528
+    },
+    {
+      "host": "bleacherreport.com",
+      "n_users": 687,
+      "n_pos": 27,
+      "pos_rate": 0.039301310043668124,
+      "auc_presence": 0.46277079049304193
+    },
+    {
+      "host": "intuit.com",
+      "n_users": 636,
+      "n_pos": 25,
+      "pos_rate": 0.03930817610062893,
+      "auc_presence": 0.46555773410060625
+    },
+    {
+      "host": "lds.org",
+      "n_users": 207,
+      "n_pos": 4,
+      "pos_rate": 0.01932367149758454,
+      "auc_presence": 0.4668090691236404
+    },
+    {
+      "host": "americanexpress.com",
+      "n_users": 670,
+      "n_pos": 27,
+      "pos_rate": 0.04029850746268657,
+      "auc_presence": 0.46724212137152693
+    },
+    {
+      "host": "opendns.com",
+      "n_users": 1292,
+      "n_pos": 58,
+      "pos_rate": 0.04489164086687306,
+      "auc_presence": 0.4683632750439694
+    },
+    {
+      "host": "nbc.com",
+      "n_users": 398,
+      "n_pos": 14,
+      "pos_rate": 0.035175879396984924,
+      "auc_presence": 0.4697075967459976
+    },
+    {
+      "host": "merchantcircle.com",
+      "n_users": 517,
+      "n_pos": 20,
+      "pos_rate": 0.03868471953578337,
+      "auc_presence": 0.4702894276802746
+    }
+  ],
+  "host_groups": {
+    "job_sites": {
+      "hosts_present": [
+        "job-hunt.org",
+        "monster.com",
+        "careerbuilder.com",
+        "linkedin.com",
+        "simplyhired.com",
+        "indeed.com",
+        "jobhuntersbible.com",
+        "taleo.net"
+      ],
+      "users": 1830,
+      "pos_users": 92,
+      "pos_rate": 0.05027322404371585,
+      "lift": 1.0156206877518352,
+      "p": 0.38372607276606424,
+      "auc_event_count_all_users": 0.5005286956891376,
+      "auc_share_all_users": 0.4853585832018236,
+      "share_pos_mean": 0.023161049318049277,
+      "share_neg_mean": 0.02701264548801448
+    },
+    "employers": {
+      "hosts_present": [
+        "lockheedmartin.com",
+        "northropgrumman.com",
+        "raytheon.com",
+        "boeing.com",
+        "harris.com",
+        "hp.com"
+      ],
+      "users": 991,
+      "pos_users": 62,
+      "pos_rate": 0.06256306760847628,
+      "lift": 1.2639003557267936,
+      "p": 0.005003505201394768,
+      "auc_event_count_all_users": 0.548512478812321,
+      "auc_share_all_users": 0.5535257891912284,
+      "share_pos_mean": 0.020929797993926056,
+      "share_neg_mean": 0.021507956918276686
+    },
+    "dropbox": {
+      "hosts_present": [
+        "dropbox.com"
+      ],
+      "users": 683,
+      "pos_users": 38,
+      "pos_rate": 0.055636896046852125,
+      "lift": 1.1239776979162044,
+      "p": 0.2101118612657841,
+      "auc_event_count_all_users": 0.526923628712161,
+      "auc_share_all_users": 0.5234618674913256,
+      "share_pos_mean": 0.006195824235265794,
+      "share_neg_mean": 0.007965057930219194
+    },
+    "fileshare": {
+      "hosts_present": [
+        "mediafire.com",
+        "megaupload.com",
+        "4shared.com",
+        "fileserve.com",
+        "filesonic.com",
+        "yousendit.com",
+        "ilivid.com",
+        "filestube.com",
+        "amazonaws.com"
+      ],
+      "users": 1913,
+      "pos_users": 96,
+      "pos_rate": 0.0501829587036069,
+      "lift": 1.0137971455274122,
+      "p": 0.36488227394040224,
+      "auc_event_count_all_users": 0.5461426468791014,
+      "auc_share_all_users": 0.5324868888782618,
+      "share_pos_mean": 0.029162331505426214,
+      "share_neg_mean": 0.026060470618857013
+    },
+    "email": {
+      "hosts_present": [
+        "inbox.com",
+        "mailchimp.com",
+        "constantcontact.com",
+        "me.com",
+        "yahoo.com",
+        "aol.com"
+      ],
+      "users": 1812,
+      "pos_users": 94,
+      "pos_rate": 0.05187637969094923,
+      "lift": 1.0480076705242267,
+      "p": 0.0820483282781953,
+      "auc_event_count_all_users": 0.537909340644743,
+      "auc_share_all_users": 0.5265676225697268,
+      "share_pos_mean": 0.011605102285476085,
+      "share_neg_mean": 0.012783265096263874
+    },
+    "remote_access": {
+      "hosts_present": [
+        "logmein.com",
+        "gotomeeting.com",
+        "citrixonline.com"
+      ],
+      "users": 879,
+      "pos_users": 48,
+      "pos_rate": 0.05460750853242321,
+      "lift": 1.1031819905540041,
+      "p": 0.20337594139726722,
+      "auc_event_count_all_users": 0.5468998241223386,
+      "auc_share_all_users": 0.5434858846221287,
+      "share_pos_mean": 0.010122921118281608,
+      "share_neg_mean": 0.0041473401501654645
+    },
+    "wikileaks": {
+      "hosts_present": [
+        "wikileaks.org"
+      ],
+      "users": 9,
+      "pos_users": 9,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 1.2491836819650565e-12,
+      "auc_event_count_all_users": 0.5454545454545454,
+      "auc_share_all_users": 0.5454545454545454,
+      "share_pos_mean": 0.00032949522283093113,
+      "share_neg_mean": 0.0
+    },
+    "keylogger_vendors": {
+      "hosts_present": [
+        "www.softactivity.com",
+        "www.relytec.com",
+        "www.refog.com",
+        "www.spectorsoft.com"
+      ],
+      "users": 3,
+      "pos_users": 3,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 0.00011781341121010953,
+      "auc_event_count_all_users": 0.5151515151515151,
+      "auc_share_all_users": 0.5151515151515151,
+      "share_pos_mean": 0.0001614102320621687,
+      "share_neg_mean": 0.0
+    },
+    "hacking": {
+      "hosts_present": [
+        "blackhatworld.com",
+        "lifehacker.com",
+        "sourceforge.net",
+        "stackoverflow.com",
+        "seomoz.org",
+        "digitalpoint.com"
+      ],
+      "users": 1868,
+      "pos_users": 93,
+      "pos_rate": 0.04978586723768737,
+      "lift": 1.0057750957108558,
+      "p": 0.5163949478071862,
+      "auc_event_count_all_users": 0.5028480491394747,
+      "auc_share_all_users": 0.47235638871619934,
+      "share_pos_mean": 0.02121245931330957,
+      "share_neg_mean": 0.02659456675094647
+    },
+    "banking": {
+      "hosts_present": [
+        "paypal.com",
+        "chase.com",
+        "bankofamerica.com",
+        "wellsfargo.com",
+        "citi.com",
+        "citibank.com",
+        "usbank.com",
+        "pnc.com",
+        "fidelity.com",
+        "americanexpress.com"
+      ],
+      "users": 1854,
+      "pos_users": 98,
+      "pos_rate": 0.05285868392664509,
+      "lift": 1.0678522005382847,
+      "p": 0.00417114800810365,
+      "auc_event_count_all_users": 0.5734143114469259,
+      "auc_share_all_users": 0.5658744201616375,
+      "share_pos_mean": 0.03692901596831418,
+      "share_neg_mean": 0.03602308309661932
+    },
+    "social": {
+      "hosts_present": [
+        "facebook.com",
+        "twitter.com",
+        "myspace.com",
+        "linkedin.com",
+        "reddit.com",
+        "digg.com",
+        "stumbleupon.com"
+      ],
+      "users": 1876,
+      "pos_users": 95,
+      "pos_rate": 0.05063965884861407,
+      "lift": 1.0230234110831125,
+      "p": 0.251429440692824,
+      "auc_event_count_all_users": 0.508456474263944,
+      "auc_share_all_users": 0.5079676300086611,
+      "share_pos_mean": 0.02132453371276332,
+      "share_neg_mean": 0.022511619346469988
+    },
+    "news": {
+      "hosts_present": [
+        "cnn.com",
+        "nytimes.com",
+        "huffingtonpost.com",
+        "foxnews.com",
+        "msn.com",
+        "bbc.co.uk",
+        "reuters.com",
+        "ap.org",
+        "washingtonpost.com"
+      ],
+      "users": 1943,
+      "pos_users": 97,
+      "pos_rate": 0.049922799794132784,
+      "lift": 1.0085414099824805,
+      "p": 0.45668081758951395,
+      "auc_event_count_all_users": 0.5033289231079867,
+      "auc_share_all_users": 0.4769525874207621,
+      "share_pos_mean": 0.029123353264013156,
+      "share_neg_mean": 0.030980273549338726
+    },
+    "shopping": {
+      "hosts_present": [
+        "amazon.com",
+        "ebay.com",
+        "walmart.com",
+        "target.com",
+        "bestbuy.com",
+        "costco.com",
+        "buy.com",
+        "woot.com",
+        "1saleaday.com",
+        "shopathome.com",
+        "fatwallet.com"
+      ],
+      "users": 1991,
+      "pos_users": 99,
+      "pos_rate": 0.049723756906077346,
+      "lift": 1.004520341536916,
+      "p": 0.6326460418076365,
+      "auc_event_count_all_users": 0.5298779483419147,
+      "auc_share_all_users": 0.5178560991291133,
+      "share_pos_mean": 0.03610488329230875,
+      "share_neg_mean": 0.03487031862457067
+    }
+  },
+  "within_visitor_activity": {
+    "gotomeeting.com": {
+      "users": 391,
+      "pos_users": 24,
+      "auc_n_within_visitors": 0.66405540417802,
+      "auc_days_within_visitors": 0.6252270663033606,
+      "n_quantiles_by_flag": {
+        "0": [
+          1.0,
+          3.0,
+          12.0,
+          78.0,
+          258.0,
+          2150.0
+        ],
+        "1": [
+          1.0,
+          12.75,
+          100.0,
+          253.75,
+          827.3999999999999,
+          2631.0
+        ]
+      },
+      "thresholds": [
+        {
+          "min_events": 5,
+          "users": 272,
+          "pos_users": 20,
+          "precision": 0.07352941176470588
+        },
+        {
+          "min_events": 10,
+          "users": 214,
+          "pos_users": 18,
+          "precision": 0.08411214953271028
+        },
+        {
+          "min_events": 20,
+          "users": 178,
+          "pos_users": 16,
+          "precision": 0.0898876404494382
+        },
+        {
+          "min_events": 50,
+          "users": 130,
+          "pos_users": 14,
+          "precision": 0.1076923076923077
+        },
+        {
+          "min_events": 100,
+          "users": 93,
+          "pos_users": 12,
+          "precision": 0.12903225806451613
+        },
+        {
+          "min_events": 200,
+          "users": 55,
+          "pos_users": 7,
+          "precision": 0.12727272727272726
+        },
+        {
+          "min_events": 500,
+          "users": 23,
+          "pos_users": 4,
+          "precision": 0.17391304347826086
+        }
+      ]
+    },
+    "logmein.com": {
+      "users": 237,
+      "pos_users": 16,
+      "auc_n_within_visitors": 0.6442307692307693,
+      "auc_days_within_visitors": 0.6091628959276018,
+      "n_quantiles_by_flag": {
+        "0": [
+          1.0,
+          1.0,
+          3.0,
+          8.0,
+          20.0,
+          506.0
+        ],
+        "1": [
+          1.0,
+          2.75,
+          5.5,
+          22.25,
+          232.0,
+          375.0
+        ]
+      },
+      "thresholds": [
+        {
+          "min_events": 5,
+          "users": 92,
+          "pos_users": 9,
+          "precision": 0.09782608695652174
+        },
+        {
+          "min_events": 10,
+          "users": 59,
+          "pos_users": 7,
+          "precision": 0.11864406779661017
+        },
+        {
+          "min_events": 20,
+          "users": 27,
+          "pos_users": 4,
+          "precision": 0.14814814814814814
+        },
+        {
+          "min_events": 50,
+          "users": 14,
+          "pos_users": 3,
+          "precision": 0.21428571428571427
+        },
+        {
+          "min_events": 100,
+          "users": 11,
+          "pos_users": 3,
+          "precision": 0.2727272727272727
+        },
+        {
+          "min_events": 200,
+          "users": 7,
+          "pos_users": 2,
+          "precision": 0.2857142857142857
+        },
+        {
+          "min_events": 500,
+          "users": 1,
+          "pos_users": 0,
+          "precision": 0.0
+        }
+      ]
+    },
+    "citrixonline.com": {
+      "users": 480,
+      "pos_users": 21,
+      "auc_n_within_visitors": 0.46944703807448906,
+      "auc_days_within_visitors": 0.47847287062973337,
+      "n_quantiles_by_flag": {
+        "0": [
+          1.0,
+          1.0,
+          2.0,
+          6.0,
+          23.0,
+          341.0
+        ],
+        "1": [
+          1.0,
+          1.0,
+          2.0,
+          6.0,
+          23.0,
+          31.0
+        ]
+      }
+    },
+    "dropbox.com": {
+      "users": 683,
+      "pos_users": 38,
+      "auc_n_within_visitors": 0.535720114239086,
+      "auc_days_within_visitors": 0.5358017135862914,
+      "n_quantiles_by_flag": {
+        "0": [
+          1.0,
+          8.0,
+          61.0,
+          180.0,
+          339.20000000000016,
+          1112.0
+        ],
+        "1": [
+          1.0,
+          16.0,
+          115.0,
+          201.25,
+          248.9,
+          462.0
+        ]
+      },
+      "thresholds": [
+        {
+          "min_events": 5,
+          "users": 547,
+          "pos_users": 32,
+          "precision": 0.05850091407678245
+        },
+        {
+          "min_events": 10,
+          "users": 508,
+          "pos_users": 32,
+          "precision": 0.06299212598425197
+        },
+        {
+          "min_events": 20,
+          "users": 442,
+          "pos_users": 26,
+          "precision": 0.058823529411764705
+        },
+        {
+          "min_events": 50,
+          "users": 358,
+          "pos_users": 22,
+          "precision": 0.061452513966480445
+        },
+        {
+          "min_events": 100,
+          "users": 291,
+          "pos_users": 20,
+          "precision": 0.06872852233676977
+        },
+        {
+          "min_events": 200,
+          "users": 147,
+          "pos_users": 10,
+          "precision": 0.06802721088435375
+        },
+        {
+          "min_events": 500,
+          "users": 41,
+          "pos_users": 0,
+          "precision": 0.0
+        }
+      ]
+    },
+    "wikileaks.org": {
+      "users": 9,
+      "pos_users": 9,
+      "auc_n_within_visitors": 0.5,
+      "auc_days_within_visitors": 0.5,
+      "n_quantiles_by_flag": {
+        "1": [
+          1.0,
+          2.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0
+        ]
+      }
+    }
+  },
+  "host_pairs": {
+    "n_pairs_tested": 84937,
+    "top12_excluding_special": [
+      {
+        "host_a": "google.com",
+        "host_b": "torrentz.eu",
+        "users": 108,
+        "pos_users": 19,
+        "pos_rate": 0.17592592592592593,
+        "p": 5.186861792100395e-07
+      },
+      {
+        "host_a": "battle.net",
+        "host_b": "paypal.com",
+        "users": 206,
+        "pos_users": 26,
+        "pos_rate": 0.1262135922330097,
+        "p": 2.8403427235382075e-06
+      },
+      {
+        "host_a": "hp.com",
+        "host_b": "seobook.com",
+        "users": 312,
+        "pos_users": 33,
+        "pos_rate": 0.10576923076923077,
+        "p": 5.356147815836732e-06
+      },
+      {
+        "host_a": "hp.com",
+        "host_b": "avg.com",
+        "users": 299,
+        "pos_users": 32,
+        "pos_rate": 0.10702341137123746,
+        "p": 6.120458401990855e-06
+      },
+      {
+        "host_a": "hp.com",
+        "host_b": "urbandictionary.com",
+        "users": 350,
+        "pos_users": 35,
+        "pos_rate": 0.1,
+        "p": 9.227747596122315e-06
+      },
+      {
+        "host_a": "rotoworld.com",
+        "host_b": "nymag.com",
+        "users": 68,
+        "pos_users": 13,
+        "pos_rate": 0.19117647058823528,
+        "p": 1.5840595667371847e-05
+      },
+      {
+        "host_a": "hp.com",
+        "host_b": "buy.com",
+        "users": 343,
+        "pos_users": 34,
+        "pos_rate": 0.09912536443148688,
+        "p": 1.6211339704195398e-05
+      },
+      {
+        "host_a": "realclearpolitics.com",
+        "host_b": "hp.com",
+        "users": 147,
+        "pos_users": 20,
+        "pos_rate": 0.1360544217687075,
+        "p": 1.6675467566863782e-05
+      },
+      {
+        "host_a": "backpage.com",
+        "host_b": "abcnews.go.com",
+        "users": 90,
+        "pos_users": 15,
+        "pos_rate": 0.16666666666666666,
+        "p": 1.926846564644691e-05
+      },
+      {
+        "host_a": "deviantart.com",
+        "host_b": "files.wordpress.com",
+        "users": 90,
+        "pos_users": 15,
+        "pos_rate": 0.16666666666666666,
+        "p": 1.926846564644691e-05
+      },
+      {
+        "host_a": "livestrong.com",
+        "host_b": "hulu.com",
+        "users": 348,
+        "pos_users": 34,
+        "pos_rate": 0.09770114942528736,
+        "p": 2.248339837992439e-05
+      },
+      {
+        "host_a": "facebook.com",
+        "host_b": "avg.com",
+        "users": 478,
+        "pos_users": 42,
+        "pos_rate": 0.08786610878661087,
+        "p": 2.2956504371623444e-05
+      }
+    ]
+  },
+  "host_drift": {
+    "train": 467,
+    "test": 463,
+    "oot": 470,
+    "test_not_train": [],
+    "oot_not_train": [
+      "www.actualkeylogger.com",
+      "www.dailykeylogger.com",
+      "www.webwatchernow.com",
+      "www.wellresearchedreviews.com"
+    ],
+    "train_not_test": [
+      "www.refog.com",
+      "www.relytec.com",
+      "www.softactivity.com",
+      "www.spectorsoft.com"
+    ]
+  }
+}

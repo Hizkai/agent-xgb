@@ -1,0 +1,140 @@
+{
+  "splits": {
+    "train": {
+      "rows": 2000,
+      "positives": 99,
+      "pos_rate": 0.0495
+    },
+    "test": {
+      "rows": 1910,
+      "positives": 86,
+      "pos_rate": 0.045
+    },
+    "oot": {
+      "rows": 1888,
+      "positives": 76,
+      "pos_rate": 0.0403
+    }
+  },
+  "user_overlap": {
+    "train": 2000,
+    "test": 1910,
+    "oot": 1888,
+    "test_not_in_train": 0,
+    "oot_not_in_train": 0,
+    "test_pos_not_in_train_pos": 0,
+    "oot_pos_not_in_train_pos": 0,
+    "pos_train_test": 86,
+    "pos_train_oot": 76,
+    "pos_test_oot": 76,
+    "pos_all_three": 76
+  },
+  "windows_per_user": {
+    "1": 90,
+    "2": 22,
+    "3": 1888
+  },
+  "presence_pattern_label_rate": [
+    {
+      "pattern": "train+test+oot",
+      "users": 1888,
+      "positives": 76,
+      "pos_rate": 0.0403,
+      "lift": 0.81,
+      "p": 0.9999999998415895
+    },
+    {
+      "pattern": "train",
+      "users": 90,
+      "positives": 13,
+      "pos_rate": 0.1444,
+      "lift": 2.92,
+      "p": 0.00033244167898463387
+    },
+    {
+      "pattern": "train+test",
+      "users": 22,
+      "positives": 10,
+      "pos_rate": 0.4545,
+      "lift": 9.18,
+      "p": 2.218343110933902e-08
+    }
+  ],
+  "positive_persistence": {
+    "n_unique_pos_users": 99,
+    "windows_per_pos_user": {
+      "1": 13,
+      "2": 10,
+      "3": 76
+    },
+    "pct_train_pos_in_test": 86.9,
+    "pct_train_pos_in_oot": 76.8,
+    "pct_test_pos_in_train": 100.0,
+    "pct_oot_pos_in_train": 100.0
+  },
+  "unlabeled_split_drift": {
+    "train": {
+      "n_events": 28797917,
+      "n_hosts": 467,
+      "n_paths": 6300,
+      "n_tokens_decoded": 5777,
+      "events_per_user_median": 16038.5,
+      "events_per_user_mean": 14399.0,
+      "active_days_per_user_median": 169.0,
+      "events_per_active_day_median": 95.0,
+      "window_days": 241,
+      "ts_min": "2010-01-02 06:46:20",
+      "ts_max": "2010-08-31 20:51:16"
+    },
+    "test": {
+      "n_events": 3472973,
+      "n_hosts": 463,
+      "n_paths": 5513,
+      "n_tokens_decoded": 5162,
+      "events_per_user_median": 1995.0,
+      "events_per_user_mean": 1818.3,
+      "active_days_per_user_median": 21.0,
+      "events_per_active_day_median": 95.0,
+      "window_days": 29,
+      "ts_min": "2010-09-01 04:58:33",
+      "ts_max": "2010-09-30 23:49:45"
+    },
+    "oot": {
+      "n_events": 26496443,
+      "n_hosts": 470,
+      "n_paths": 6296,
+      "n_tokens_decoded": 5774,
+      "events_per_user_median": 15838.0,
+      "events_per_user_mean": 14034.1,
+      "active_days_per_user_median": 167.0,
+      "events_per_active_day_median": 94.9,
+      "window_days": 243,
+      "ts_min": "2010-10-01 06:35:16",
+      "ts_max": "2011-06-01 23:46:49"
+    }
+  },
+  "set_overlaps": {
+    "hosts_test_not_train": [],
+    "hosts_oot_not_train": [
+      "www.actualkeylogger.com",
+      "www.dailykeylogger.com",
+      "www.webwatchernow.com",
+      "www.wellresearchedreviews.com"
+    ],
+    "hosts_oot_not_test": [
+      "www.actualkeylogger.com",
+      "www.dailykeylogger.com",
+      "www.refog.com",
+      "www.relytec.com",
+      "www.softactivity.com",
+      "www.webwatchernow.com",
+      "www.wellresearchedreviews.com"
+    ],
+    "paths_test_not_train": 51,
+    "paths_oot_not_train": 213,
+    "tokens_test_not_train": 37,
+    "tokens_oot_not_train": 150,
+    "token_jaccard_train_test": 0.8815,
+    "token_jaccard_train_oot": 0.9489
+  }
+}

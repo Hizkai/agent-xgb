@@ -1,0 +1,623 @@
+{
+  "hour_presence": {
+    "00-05": {
+      "users": 11,
+      "pos_users": 11,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 2.5254250389415942e-15
+    },
+    "06": {
+      "users": 135,
+      "pos_users": 18,
+      "pos_rate": 0.13333333333333333,
+      "lift": 2.6936026936026933,
+      "p": 6.283864182978269e-05
+    },
+    "07": {
+      "users": 1176,
+      "pos_users": 61,
+      "pos_rate": 0.05187074829931973,
+      "lift": 1.0478939050367622,
+      "p": 0.3175288300772214
+    },
+    "21-23": {
+      "users": 236,
+      "pos_users": 20,
+      "pos_rate": 0.0847457627118644,
+      "lift": 1.7120356103406948,
+      "p": 0.00934355131995292
+    },
+    "18-23": {
+      "users": 1068,
+      "pos_users": 52,
+      "pos_rate": 0.04868913857677903,
+      "lift": 0.983618961147051,
+      "p": 0.6118096962676265
+    }
+  },
+  "hour_rows": [
+    {
+      "hour": 0,
+      "users": 6,
+      "pos_users": 6,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 1.2700941654394325e-08
+    },
+    {
+      "hour": 1,
+      "users": 6,
+      "pos_users": 6,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 1.2700941654394325e-08
+    },
+    {
+      "hour": 2,
+      "users": 5,
+      "pos_users": 5,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 2.695572191544328e-07
+    },
+    {
+      "hour": 3,
+      "users": 7,
+      "pos_users": 7,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 5.92370899628221e-10
+    },
+    {
+      "hour": 4,
+      "users": 8,
+      "pos_users": 8,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 2.734476807114718e-11
+    },
+    {
+      "hour": 5,
+      "users": 7,
+      "pos_users": 7,
+      "pos_rate": 1.0,
+      "lift": 20.2020202020202,
+      "p": 5.92370899628221e-10
+    },
+    {
+      "hour": 6,
+      "users": 135,
+      "pos_users": 18,
+      "pos_rate": 0.13333333333333333,
+      "lift": 2.6936026936026933,
+      "p": 6.283864182978269e-05
+    },
+    {
+      "hour": 7,
+      "users": 1176,
+      "pos_users": 61,
+      "pos_rate": 0.05187074829931973,
+      "lift": 1.0478939050367622,
+      "p": 0.3175288300772214
+    },
+    {
+      "hour": 8,
+      "users": 1941,
+      "pos_users": 97,
+      "pos_rate": 0.04997424008243174,
+      "lift": 1.0095806077258938,
+      "p": 0.43277600321468357
+    },
+    {
+      "hour": 9,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 10,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 11,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 12,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 13,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 14,
+      "users": 2000,
+      "pos_users": 99,
+      "pos_rate": 0.0495,
+      "lift": 1.0,
+      "p": 1.0
+    },
+    {
+      "hour": 15,
+      "users": 1968,
+      "pos_users": 95,
+      "pos_rate": 0.048272357723577235,
+      "lift": 0.9751991459308532,
+      "p": 0.9813697479837323
+    },
+    {
+      "hour": 16,
+      "users": 1803,
+      "pos_users": 82,
+      "pos_rate": 0.04547975596228508,
+      "lift": 0.9187829487330319,
+      "p": 0.9936209914871008
+    },
+    {
+      "hour": 17,
+      "users": 1387,
+      "pos_users": 59,
+      "pos_rate": 0.04253785147801009,
+      "lift": 0.8593505349092947,
+      "p": 0.9870374201807178
+    },
+    {
+      "hour": 18,
+      "users": 1034,
+      "pos_users": 50,
+      "pos_rate": 0.048355899419729204,
+      "lift": 0.9768868569642263,
+      "p": 0.636037979910822
+    },
+    {
+      "hour": 19,
+      "users": 585,
+      "pos_users": 27,
+      "pos_rate": 0.046153846153846156,
+      "lift": 0.9324009324009324,
+      "p": 0.7077151144026803
+    },
+    {
+      "hour": 20,
+      "users": 350,
+      "pos_users": 20,
+      "pos_rate": 0.05714285714285714,
+      "lift": 1.1544011544011543,
+      "p": 0.27187551585810243
+    },
+    {
+      "hour": 21,
+      "users": 216,
+      "pos_users": 17,
+      "pos_rate": 0.0787037037037037,
+      "lift": 1.5899738121960343,
+      "p": 0.032461495628548255
+    },
+    {
+      "hour": 22,
+      "users": 229,
+      "pos_users": 19,
+      "pos_rate": 0.08296943231441048,
+      "lift": 1.6761501477658682,
+      "p": 0.014145079149694624
+    },
+    {
+      "hour": 23,
+      "users": 231,
+      "pos_users": 18,
+      "pos_rate": 0.07792207792207792,
+      "lift": 1.5741833923652104,
+      "p": 0.03050489711677555
+    }
+  ],
+  "behavior_aucs": {
+    "n_events": {
+      "auc": 0.5463844122444859,
+      "pos_median": 16055.0,
+      "neg_median": 16037.0
+    },
+    "n_days": {
+      "auc": 0.4496012199852284,
+      "pos_median": 169.0,
+      "neg_median": 169.0
+    },
+    "events_per_day": {
+      "auc": 0.556485422345496,
+      "pos_median": 95.0,
+      "neg_median": 95.0
+    },
+    "n_night": {
+      "auc": 0.5555555555555556,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "f_night": {
+      "auc": 0.5555555555555556,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "n_evening": {
+      "auc": 0.4915222716380002,
+      "pos_median": 23.0,
+      "neg_median": 23.0
+    },
+    "n_weekend": {
+      "auc": 0.5101647723951774,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "f_weekend": {
+      "auc": 0.5106854977975441,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "mean_hour": {
+      "auc": 0.4492638111785929,
+      "pos_median": 12.41719628899116,
+      "neg_median": 12.465773902211149
+    },
+    "days_before_end": {
+      "auc": 0.5432653733548,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "n_sessions": {
+      "auc": 0.430097928256792,
+      "pos_median": 488.0,
+      "neg_median": 572.0
+    },
+    "sess_n_mean": {
+      "auc": 0.5589801221047933,
+      "pos_median": 34.599137931034484,
+      "neg_median": 29.08529945553539
+    },
+    "sess_n_max": {
+      "auc": 0.560377579051961,
+      "pos_median": 95.0,
+      "neg_median": 95.0
+    },
+    "sess_dur_mean": {
+      "auc": 0.5559540698941015,
+      "pos_median": 8830.744147157191,
+      "neg_median": 7965.831365935919
+    },
+    "day_n_mean": {
+      "auc": 0.556485422345496,
+      "pos_median": 95.0,
+      "neg_median": 95.0
+    },
+    "day_n_max": {
+      "auc": 0.5725880583850074,
+      "pos_median": 104.0,
+      "neg_median": 95.0
+    },
+    "day_n_std": {
+      "auc": 0.5910791236935372,
+      "pos_median": 0.0,
+      "neg_median": 0.0
+    },
+    "gap_mean": {
+      "auc": 0.44278928155835046,
+      "pos_median": 1279.7797911161445,
+      "neg_median": 1288.8691914787591
+    },
+    "gap_median": {
+      "auc": 0.4434694126961355,
+      "pos_median": 143.0,
+      "neg_median": 166.0
+    },
+    "gap_max": {
+      "auc": 0.5967858490215144,
+      "pos_median": 314928.0,
+      "neg_median": 313319.0
+    }
+  },
+  "basic_rules": [
+    {
+      "rule": "any event 00-05",
+      "users": 11,
+      "pos_users": 11,
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "lift": 20.2020202020202,
+      "p": 2.5254250389415942e-15
+    },
+    {
+      "rule": "any weekend event",
+      "users": 195,
+      "pos_users": 12,
+      "precision": 0.06153846153846154,
+      "recall": 0.12121212121212122,
+      "lift": 1.2432012432012431,
+      "p": 0.2524465489547981
+    },
+    {
+      "rule": "last event before Aug-15",
+      "users": 84,
+      "pos_users": 10,
+      "precision": 0.11904761904761904,
+      "recall": 0.10101010101010101,
+      "lift": 2.4050024050024046,
+      "p": 0.007200206357771364
+    },
+    {
+      "rule": "last event before Aug-15 AND n_events>8000",
+      "users": 35,
+      "pos_users": 8,
+      "precision": 0.22857142857142856,
+      "recall": 0.08080808080808081,
+      "lift": 4.617604617604617,
+      "p": 0.00021051346018414652
+    },
+    {
+      "rule": "n_events > 8000",
+      "users": 1283,
+      "pos_users": 68,
+      "precision": 0.05300077942322681,
+      "recall": 0.6868686868686869,
+      "lift": 1.0707228166308447,
+      "p": 0.19615205958804507
+    },
+    {
+      "rule": "n_events >= 25000",
+      "users": 358,
+      "pos_users": 22,
+      "precision": 0.061452513966480445,
+      "recall": 0.2222222222222222,
+      "lift": 1.2414649286157664,
+      "p": 0.15470223180100545
+    },
+    {
+      "rule": "any event 18-23",
+      "users": 1068,
+      "pos_users": 52,
+      "precision": 0.04868913857677903,
+      "recall": 0.5252525252525253,
+      "lift": 0.983618961147051,
+      "p": 0.6118096962676265
+    },
+    {
+      "rule": "weekend",
+      "users": 195,
+      "pos_users": 12,
+      "precision": 0.06153846153846154,
+      "recall": 0.12121212121212122,
+      "lift": 1.2432012432012431,
+      "p": 0.2524465489547981
+    }
+  ],
+  "focus_temporal": {
+    "jobhunt": {
+      "users": 655,
+      "pos_users": 41,
+      "pos_rate": 0.06259541984732825,
+      "aucs": {
+        "n": 0.3985461190116787,
+        "days": 0.3815444506236593,
+        "span_days": 0.35137443393977913,
+        "f_last2m": 0.6179391435608167,
+        "f_last1m": 0.5444506236593311
+      },
+      "start_month_pos_rate": [
+        {
+          "month": "2010-01",
+          "users": 14,
+          "pos_users": 0,
+          "pos_rate": 0.0
+        },
+        {
+          "month": "2010-02",
+          "users": 74,
+          "pos_users": 2,
+          "pos_rate": 0.02702702702702703
+        },
+        {
+          "month": "2010-03",
+          "users": 131,
+          "pos_users": 6,
+          "pos_rate": 0.04580152671755725
+        },
+        {
+          "month": "2010-04",
+          "users": 104,
+          "pos_users": 6,
+          "pos_rate": 0.057692307692307696
+        },
+        {
+          "month": "2010-05",
+          "users": 86,
+          "pos_users": 4,
+          "pos_rate": 0.046511627906976744
+        },
+        {
+          "month": "2010-06",
+          "users": 94,
+          "pos_users": 6,
+          "pos_rate": 0.06382978723404255
+        },
+        {
+          "month": "2010-07",
+          "users": 81,
+          "pos_users": 11,
+          "pos_rate": 0.13580246913580246
+        },
+        {
+          "month": "2010-08",
+          "users": 71,
+          "pos_users": 6,
+          "pos_rate": 0.08450704225352113
+        }
+      ],
+      "rules": [
+        {
+          "rule": "jobhunt starts Jul-Aug",
+          "users": 152,
+          "pos_users": 17,
+          "precision": 0.1118421052631579,
+          "recall": 0.1717171717171717,
+          "lift": 2.2594364699627856,
+          "p": 0.0009004189785986892
+        },
+        {
+          "rule": "jobhunt last-2m share >= 0.7",
+          "users": 230,
+          "pos_users": 21,
+          "precision": 0.09130434782608696,
+          "recall": 0.21212121212121213,
+          "lift": 1.844532279314888,
+          "p": 0.0031272827070626757
+        },
+        {
+          "rule": "jobhunt span < 60d",
+          "users": 159,
+          "pos_users": 19,
+          "precision": 0.11949685534591195,
+          "recall": 0.1919191919191919,
+          "lift": 2.414077885775999,
+          "p": 0.00017699290595248992
+        },
+        {
+          "rule": "jobhunt starts Jul-Aug & span<120d",
+          "users": 152,
+          "pos_users": 17,
+          "precision": 0.1118421052631579,
+          "recall": 0.1717171717171717,
+          "lift": 2.2594364699627856,
+          "p": 0.0009004189785986892
+        }
+      ]
+    },
+    "dropbox": {
+      "users": 683,
+      "pos_users": 38,
+      "pos_rate": 0.055636896046852125,
+      "aucs": {
+        "n": 0.535720114239086,
+        "days": 0.5358017135862914,
+        "span_days": 0.47329661362709097,
+        "f_last2m": 0.5042431660546716,
+        "f_last1m": 0.37968176254589964
+      },
+      "start_month_pos_rate": []
+    },
+    "gotomeeting": {
+      "users": 391,
+      "pos_users": 24,
+      "pos_rate": 0.061381074168797956,
+      "aucs": {
+        "n": 0.66405540417802,
+        "days": 0.6252270663033606,
+        "span_days": 0.6260217983651226,
+        "f_last2m": 0.5481380563124433,
+        "f_last1m": 0.6118301544050863
+      },
+      "start_month_pos_rate": []
+    },
+    "logmein": {
+      "users": 237,
+      "pos_users": 16,
+      "pos_rate": 0.06751054852320675,
+      "aucs": {
+        "n": 0.6442307692307693,
+        "days": 0.6091628959276018,
+        "span_days": 0.6107183257918553,
+        "f_last2m": 0.46677036199095023,
+        "f_last1m": 0.502262443438914
+      },
+      "start_month_pos_rate": []
+    }
+  },
+  "train_monthly": [
+    {
+      "month": "2010-01",
+      "events": 3447797,
+      "pos_event_rate": 0.05429379977997544
+    },
+    {
+      "month": "2010-02",
+      "events": 3430358,
+      "pos_event_rate": 0.05430832583654534
+    },
+    {
+      "month": "2010-03",
+      "events": 3936902,
+      "pos_event_rate": 0.054414613317781343
+    },
+    {
+      "month": "2010-04",
+      "events": 3602103,
+      "pos_event_rate": 0.054379622126296774
+    },
+    {
+      "month": "2010-05",
+      "events": 3437994,
+      "pos_event_rate": 0.05446606364059972
+    },
+    {
+      "month": "2010-06",
+      "events": 3721251,
+      "pos_event_rate": 0.0546587693224671
+    },
+    {
+      "month": "2010-07",
+      "events": 3547652,
+      "pos_event_rate": 0.05439146793428442
+    },
+    {
+      "month": "2010-08",
+      "events": 3673860,
+      "pos_event_rate": 0.050168759832982204
+    }
+  ],
+  "split_activity": {
+    "train": {
+      "events_per_user_median": 16038.5,
+      "active_days_median": 169.0,
+      "events_per_active_day_median": 95.0
+    },
+    "test": {
+      "events_per_user_median": 1995.0,
+      "active_days_median": 21.0,
+      "events_per_active_day_median": 95.0
+    },
+    "oot": {
+      "events_per_user_median": 15838.0,
+      "active_days_median": 167.0,
+      "events_per_active_day_median": 94.93413173652695
+    }
+  },
+  "split_night_unlabeled": {
+    "train": {
+      "users_with_event_00_05": 11,
+      "users_with_event_06": 135
+    },
+    "test": {
+      "users_with_event_00_05": 5,
+      "users_with_event_06": 123
+    },
+    "oot": {
+      "users_with_event_00_05": 18,
+      "users_with_event_06": 126
+    }
+  }
+}

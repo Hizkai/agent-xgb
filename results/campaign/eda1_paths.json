@@ -1,0 +1,2616 @@
+{
+  "path_structure": {
+    "train": {
+      "unique_paths": 6300,
+      "patterns": {
+        "standard": 6270,
+        "len1": 14,
+        "placeholder_p": 8,
+        "len4": 3,
+        "no_ext": 3,
+        "len2": 2
+      },
+      "ext": {
+        "php": 1101,
+        "html": 1067,
+        "aspx": 1059,
+        "jsp": 1038,
+        "asp": 1026,
+        "htm": 998
+      },
+      "tokens_with_upper_or_underscore": 21
+    },
+    "test": {
+      "unique_paths": 5513,
+      "patterns": {
+        "standard": 5485,
+        "len1": 14,
+        "placeholder_p": 8,
+        "no_ext": 3,
+        "len2": 2,
+        "len4": 1
+      },
+      "ext": {
+        "html": 952,
+        "php": 942,
+        "aspx": 930,
+        "asp": 900,
+        "jsp": 890,
+        "htm": 888
+      },
+      "tokens_with_upper_or_underscore": 17
+    },
+    "oot": {
+      "unique_paths": 6296,
+      "patterns": {
+        "standard": 6265,
+        "len1": 14,
+        "placeholder_p": 8,
+        "len2": 3,
+        "len4": 3,
+        "no_ext": 3
+      },
+      "ext": {
+        "php": 1082,
+        "html": 1072,
+        "aspx": 1050,
+        "jsp": 1043,
+        "asp": 1036,
+        "htm": 1002
+      },
+      "tokens_with_upper_or_underscore": 24
+    }
+  },
+  "special_tokens": {
+    "train": [
+      {
+        "host": "hp.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "linkedin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.softactivity.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "yahoo.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "lockheedmartin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "wikileaks.org",
+        "tok_raw": "Gur_Erny_Fgbel_Nobhg_QGNN",
+        "tok_dec": "The_Real_Story_About_DTAA"
+      },
+      {
+        "host": "job-hunt.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "aol.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "monster.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "boeing.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "craigslist.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "jobhuntersbible.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "careerbuilder.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.spectorsoft.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "www.refog.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "raytheon.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.relytec.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "harris.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "simplyhired.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "northropgrumman.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "indeed.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      }
+    ],
+    "test": [
+      {
+        "host": "monster.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "simplyhired.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "boeing.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "yahoo.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "jobhuntersbible.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "hp.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "harris.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "northropgrumman.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "craigslist.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "linkedin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "indeed.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "raytheon.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "aol.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "lockheedmartin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "job-hunt.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "wikileaks.org",
+        "tok_raw": "Gur_Erny_Fgbel_Nobhg_QGNN",
+        "tok_dec": "The_Real_Story_About_DTAA"
+      },
+      {
+        "host": "careerbuilder.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      }
+    ],
+    "oot": [
+      {
+        "host": "www.relytec.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "jobhuntersbible.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "raytheon.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "aol.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "lockheedmartin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "linkedin.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.dailykeylogger.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "northropgrumman.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "wikileaks.org",
+        "tok_raw": "Gur_Erny_Fgbel_Nobhg_QGNN",
+        "tok_dec": "The_Real_Story_About_DTAA"
+      },
+      {
+        "host": "www.webwatchernow.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "job-hunt.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.softactivity.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "indeed.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "careerbuilder.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.actualkeylogger.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "craigslist.org",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "harris.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "monster.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "hp.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.refog.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "boeing.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "www.wellresearchedreviews.com",
+        "tok_raw": "NNXrlybttre",
+        "tok_dec": "AAKeylogger"
+      },
+      {
+        "host": "simplyhired.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      },
+      {
+        "host": "yahoo.com",
+        "tok_raw": "WboUhagvat",
+        "tok_dec": "JobHunting"
+      }
+    ]
+  },
+  "special_dirs": {
+    "train": {
+      "hotjobs": {
+        "users": 610,
+        "events": 11597
+      },
+      "/jobs/": {
+        "users": 391,
+        "events": 1079
+      },
+      "free-keylogger": {
+        "users": 1,
+        "events": 1
+      },
+      "SpectorPro_Windows": {
+        "users": 1,
+        "events": 1
+      },
+      "computer-monitoring": {
+        "users": 0,
+        "events": 0
+      },
+      "/keylogger/": {
+        "users": 0,
+        "events": 0
+      },
+      "/wetest/": {
+        "users": 0,
+        "events": 0
+      },
+      "/products/": {
+        "users": 1,
+        "events": 1
+      },
+      "Julian_Assange": {
+        "users": 9,
+        "events": 19
+      }
+    },
+    "test": {
+      "hotjobs": {
+        "users": 605,
+        "events": 3383
+      },
+      "/jobs/": {
+        "users": 233,
+        "events": 321
+      },
+      "free-keylogger": {
+        "users": 0,
+        "events": 0
+      },
+      "SpectorPro_Windows": {
+        "users": 0,
+        "events": 0
+      },
+      "computer-monitoring": {
+        "users": 0,
+        "events": 0
+      },
+      "/keylogger/": {
+        "users": 0,
+        "events": 0
+      },
+      "/wetest/": {
+        "users": 0,
+        "events": 0
+      },
+      "/products/": {
+        "users": 0,
+        "events": 0
+      },
+      "Julian_Assange": {
+        "users": 3,
+        "events": 6
+      }
+    },
+    "oot": {
+      "hotjobs": {
+        "users": 902,
+        "events": 34215
+      },
+      "/jobs/": {
+        "users": 717,
+        "events": 3029
+      },
+      "free-keylogger": {
+        "users": 2,
+        "events": 2
+      },
+      "SpectorPro_Windows": {
+        "users": 0,
+        "events": 0
+      },
+      "computer-monitoring": {
+        "users": 1,
+        "events": 3
+      },
+      "/keylogger/": {
+        "users": 2,
+        "events": 2
+      },
+      "/wetest/": {
+        "users": 1,
+        "events": 1
+      },
+      "/products/": {
+        "users": 0,
+        "events": 0
+      },
+      "Julian_Assange": {
+        "users": 18,
+        "events": 40
+      }
+    }
+  },
+  "token_stats": {
+    "n_unique_tokens": 5777,
+    "top_enriched_n_users_ge_2": [
+      {
+        "tok_l": "the_real_story_about_dtaa",
+        "n_users": 9,
+        "n_pos": 9,
+        "pos_rate": 1.0,
+        "lift": 20.2020202020202,
+        "p": 1.2491836819650565e-12
+      },
+      {
+        "tok_l": "huntingstandsecuritytide",
+        "n_users": 40,
+        "n_pos": 10,
+        "pos_rate": 0.25,
+        "lift": 5.05050505050505,
+        "p": 1.3758921647081922e-05
+      },
+      {
+        "tok_l": "aakeylogger",
+        "n_users": 3,
+        "n_pos": 3,
+        "pos_rate": 1.0,
+        "lift": 20.2020202020202,
+        "p": 0.00011781341121010953
+      },
+      {
+        "tok_l": "blackfridayshoppingfootballseaportsecuritypatch",
+        "n_users": 47,
+        "n_pos": 9,
+        "pos_rate": 0.19148936170212766,
+        "lift": 3.8684719535783363,
+        "p": 0.000351400315784936
+      },
+      {
+        "tok_l": "cookingrosegardeningsecurity",
+        "n_users": 22,
+        "n_pos": 6,
+        "pos_rate": 0.2727272727272727,
+        "lift": 5.509641873278236,
+        "p": 0.000494515058925587
+      },
+      {
+        "tok_l": "countrymusicfieldhockeyinternettax",
+        "n_users": 164,
+        "n_pos": 18,
+        "pos_rate": 0.10975609756097561,
+        "lift": 2.2172949002217295,
+        "p": 0.000784386930871356
+      },
+      {
+        "tok_l": "bowlingleaguesecurity",
+        "n_users": 43,
+        "n_pos": 8,
+        "pos_rate": 0.18604651162790697,
+        "lift": 3.758515386422363,
+        "p": 0.0009323978843310403
+      },
+      {
+        "tok_l": "deerhuntinginvestmentshoppingwideareanetwork",
+        "n_users": 17,
+        "n_pos": 5,
+        "pos_rate": 0.29411764705882354,
+        "lift": 5.941770647653001,
+        "p": 0.0010336196519743072
+      },
+      {
+        "tok_l": "boatracingsecurity",
+        "n_users": 35,
+        "n_pos": 7,
+        "pos_rate": 0.2,
+        "lift": 4.040404040404041,
+        "p": 0.0012613268845467812
+      },
+      {
+        "tok_l": "standardsvirtualprivatenetwork",
+        "n_users": 11,
+        "n_pos": 4,
+        "pos_rate": 0.36363636363636365,
+        "lift": 7.3461891643709825,
+        "p": 0.0014257489673272612
+      },
+      {
+        "tok_l": "linuxmagazinerecipesecurity",
+        "n_users": 46,
+        "n_pos": 8,
+        "pos_rate": 0.17391304347826086,
+        "lift": 3.5133948177426433,
+        "p": 0.0014827177207107362
+      },
+      {
+        "tok_l": "assetscountrymusic",
+        "n_users": 47,
+        "n_pos": 8,
+        "pos_rate": 0.1702127659574468,
+        "lift": 3.4386417365140765,
+        "p": 0.0017147828294134637
+      },
+      {
+        "tok_l": "economysecurity",
+        "n_users": 58,
+        "n_pos": 9,
+        "pos_rate": 0.15517241379310345,
+        "lift": 3.134796238244514,
+        "p": 0.0017409657386768592
+      },
+      {
+        "tok_l": "autowaxingpokercardgamesecurity",
+        "n_users": 59,
+        "n_pos": 9,
+        "pos_rate": 0.15254237288135594,
+        "lift": 3.0816640986132513,
+        "p": 0.0019710441968780294
+      },
+      {
+        "tok_l": "bakewarenetworkvirtualmachineworship",
+        "n_users": 83,
+        "n_pos": 11,
+        "pos_rate": 0.13253012048192772,
+        "lift": 2.677376171352075,
+        "p": 0.0020438483503001257
+      },
+      {
+        "tok_l": "autorestorationpooltablessecurity",
+        "n_users": 72,
+        "n_pos": 10,
+        "pos_rate": 0.1388888888888889,
+        "lift": 2.8058361391694726,
+        "p": 0.0023009000909466407
+      },
+      {
+        "tok_l": "campingchecklistmovies",
+        "n_users": 2,
+        "n_pos": 2,
+        "pos_rate": 1.0,
+        "lift": 20.2020202020202,
+        "p": 0.0024267133566783393
+      },
+      {
+        "tok_l": "dirtridingipodtennishistory",
+        "n_users": 2,
+        "n_pos": 2,
+        "pos_rate": 1.0,
+        "lift": 20.2020202020202,
+        "p": 0.0024267133566783393
+      },
+      {
+        "tok_l": "deerhuntingholidays",
+        "n_users": 13,
+        "n_pos": 4,
+        "pos_rate": 0.3076923076923077,
+        "lift": 6.216006216006216,
+        "p": 0.002860550904601464
+      },
+      {
+        "tok_l": "backpackinghuntingdecoysandbarsuperbowl",
+        "n_users": 31,
+        "n_pos": 6,
+        "pos_rate": 0.1935483870967742,
+        "lift": 3.910068426197458,
+        "p": 0.003393326330432679
+      },
+      {
+        "tok_l": "electionprocesscontrolwaterskiing",
+        "n_users": 859,
+        "n_pos": 56,
+        "pos_rate": 0.06519208381839348,
+        "lift": 1.3170117943109791,
+        "p": 0.0035896035645306187
+      },
+      {
+        "tok_l": "fishinglicensenetworkphysicalfitness",
+        "n_users": 89,
+        "n_pos": 11,
+        "pos_rate": 0.12359550561797752,
+        "lift": 2.4968789013732833,
+        "p": 0.003601965966767666
+      },
+      {
+        "tok_l": "commercialfishingcomputeraidedmanufacturingindoorgardentools",
+        "n_users": 235,
+        "n_pos": 21,
+        "pos_rate": 0.08936170212765958,
+        "lift": 1.8052869116698904,
+        "p": 0.0040772002803523815
+      },
+      {
+        "tok_l": "cutleryinventoryvirtualmachine",
+        "n_users": 220,
+        "n_pos": 20,
+        "pos_rate": 0.09090909090909091,
+        "lift": 1.8365472910927456,
+        "p": 0.004195582237584398
+      },
+      {
+        "tok_l": "fieldhockeyhuntinglodge",
+        "n_users": 23,
+        "n_pos": 5,
+        "pos_rate": 0.21739130434782608,
+        "lift": 4.391743522178304,
+        "p": 0.004432803262544816
+      },
+      {
+        "tok_l": "bearhuntingmallshopping",
+        "n_users": 33,
+        "n_pos": 6,
+        "pos_rate": 0.18181818181818182,
+        "lift": 3.6730945821854912,
+        "p": 0.004709935697733351
+      },
+      {
+        "tok_l": "fieldhockeyskicompetition",
+        "n_users": 33,
+        "n_pos": 6,
+        "pos_rate": 0.18181818181818182,
+        "lift": 3.6730945821854912,
+        "p": 0.004709935697733351
+      },
+      {
+        "tok_l": "wideareanetwork",
+        "n_users": 33,
+        "n_pos": 6,
+        "pos_rate": 0.18181818181818182,
+        "lift": 3.6730945821854912,
+        "p": 0.004709935697733351
+      },
+      {
+        "tok_l": "billiardshistorypatrolwideareanetwork",
+        "n_users": 68,
+        "n_pos": 9,
+        "pos_rate": 0.1323529411764706,
+        "lift": 2.6737967914438503,
+        "p": 0.00532800343817082
+      },
+      {
+        "tok_l": "fishinglicensemicrowaveoboe",
+        "n_users": 56,
+        "n_pos": 8,
+        "pos_rate": 0.14285714285714285,
+        "lift": 2.8860028860028857,
+        "p": 0.005350481753381966
+      }
+    ],
+    "pure_pos_n_users_ge_2": [
+      {
+        "tok_l": "the_real_story_about_dtaa",
+        "n_users": 9,
+        "n_pos": 9,
+        "pos_rate": 1.0,
+        "p": 1.2491836819650565e-12
+      },
+      {
+        "tok_l": "aakeylogger",
+        "n_users": 3,
+        "n_pos": 3,
+        "pos_rate": 1.0,
+        "p": 0.00011781341121010953
+      },
+      {
+        "tok_l": "campingchecklistmovies",
+        "n_users": 2,
+        "n_pos": 2,
+        "pos_rate": 1.0,
+        "p": 0.0024267133566783393
+      },
+      {
+        "tok_l": "dirtridingipodtennishistory",
+        "n_users": 2,
+        "n_pos": 2,
+        "pos_rate": 1.0,
+        "p": 0.0024267133566783393
+      }
+    ]
+  },
+  "keyword_token_stats": {
+    "job": {
+      "n_tokens": 1,
+      "users": 655,
+      "best_by_p": [
+        {
+          "tok_l": "jobhunting",
+          "n_users": 655,
+          "n_pos": 41,
+          "pos_rate": 0.06259541984732825,
+          "p": 0.03971805743571992
+        }
+      ]
+    },
+    "keylog": {
+      "n_tokens": 1,
+      "users": 3,
+      "best_by_p": [
+        {
+          "tok_l": "aakeylogger",
+          "n_users": 3,
+          "n_pos": 3,
+          "pos_rate": 1.0,
+          "p": 0.00011781341121010953
+        }
+      ]
+    },
+    "wikileak": {
+      "n_tokens": 0,
+      "users": 0,
+      "best_by_p": []
+    },
+    "resume": {
+      "n_tokens": 0,
+      "users": 0,
+      "best_by_p": []
+    },
+    "dropbox": {
+      "n_tokens": 0,
+      "users": 0,
+      "best_by_p": []
+    },
+    "career": {
+      "n_tokens": 22,
+      "users": 507,
+      "best_by_p": [
+        {
+          "tok_l": "careerdevelopmentfootballhalloffamegolfnews",
+          "n_users": 28,
+          "n_pos": 2,
+          "pos_rate": 0.07142857142857142,
+          "p": 0.40754722048762065
+        },
+        {
+          "tok_l": "careerdevelopmenthackinghikingguidetooling",
+          "n_users": 33,
+          "n_pos": 2,
+          "pos_rate": 0.06060606060606061,
+          "p": 0.4925449462516334
+        },
+        {
+          "tok_l": "accountingcareerdevelopmentfootballhalloffamespadescardgame",
+          "n_users": 60,
+          "n_pos": 3,
+          "pos_rate": 0.05,
+          "p": 0.5788921297311704
+        }
+      ]
+    },
+    "recruit": {
+      "n_tokens": 21,
+      "users": 1268,
+      "best_by_p": [
+        {
+          "tok_l": "billiardsperiodicalsrecruitingsunbathingtennismasters",
+          "n_users": 18,
+          "n_pos": 2,
+          "pos_rate": 0.1111111111111111,
+          "p": 0.2228423830863904
+        },
+        {
+          "tok_l": "recruitingsteamingxml",
+          "n_users": 8,
+          "n_pos": 1,
+          "pos_rate": 0.125,
+          "p": 0.3342678735970355
+        },
+        {
+          "tok_l": "recruitingtravelguidewebsurfing",
+          "n_users": 24,
+          "n_pos": 2,
+          "pos_rate": 0.08333333333333333,
+          "p": 0.33502345286265944
+        }
+      ]
+    },
+    "unemploy": {
+      "n_tokens": 23,
+      "users": 432,
+      "best_by_p": [
+        {
+          "tok_l": "scooterunemployment",
+          "n_users": 7,
+          "n_pos": 2,
+          "pos_rate": 0.2857142857142857,
+          "p": 0.04328651147775978
+        },
+        {
+          "tok_l": "petfoodunemployment",
+          "n_users": 7,
+          "n_pos": 2,
+          "pos_rate": 0.2857142857142857,
+          "p": 0.04328651147775978
+        },
+        {
+          "tok_l": "golfhalloffamenetworkpetfishunemployment",
+          "n_users": 13,
+          "n_pos": 2,
+          "pos_rate": 0.15384615384615385,
+          "p": 0.13275809567528632
+        }
+      ]
+    },
+    "hack": {
+      "n_tokens": 20,
+      "users": 397,
+      "best_by_p": [
+        {
+          "tok_l": "hackingjazzmovies",
+          "n_users": 33,
+          "n_pos": 5,
+          "pos_rate": 0.15151515151515152,
+          "p": 0.02111602278743453
+        },
+        {
+          "tok_l": "crickethacking",
+          "n_users": 46,
+          "n_pos": 4,
+          "pos_rate": 0.08695652173913043,
+          "p": 0.19033652899135853
+        },
+        {
+          "tok_l": "databasegolfsandtraphackingreporting",
+          "n_users": 5,
+          "n_pos": 1,
+          "pos_rate": 0.2,
+          "p": 0.22438295240730355
+        }
+      ]
+    },
+    "security": {
+      "n_tokens": 44,
+      "users": 860,
+      "best_by_p": [
+        {
+          "tok_l": "huntingstandsecuritytide",
+          "n_users": 40,
+          "n_pos": 10,
+          "pos_rate": 0.25,
+          "p": 1.3758921647081922e-05
+        },
+        {
+          "tok_l": "blackfridayshoppingfootballseaportsecuritypatch",
+          "n_users": 47,
+          "n_pos": 9,
+          "pos_rate": 0.19148936170212766,
+          "p": 0.000351400315784936
+        },
+        {
+          "tok_l": "cookingrosegardeningsecurity",
+          "n_users": 22,
+          "n_pos": 6,
+          "pos_rate": 0.2727272727272727,
+          "p": 0.000494515058925587
+        }
+      ]
+    },
+    "email": {
+      "n_tokens": 15,
+      "users": 613,
+      "best_by_p": [
+        {
+          "tok_l": "cartoonemailsupportjapanesegarden",
+          "n_users": 15,
+          "n_pos": 2,
+          "pos_rate": 0.13333333333333333,
+          "p": 0.1678451221740504
+        },
+        {
+          "tok_l": "emailsupportpokercardgame",
+          "n_users": 20,
+          "n_pos": 2,
+          "pos_rate": 0.1,
+          "p": 0.2602720823324257
+        },
+        {
+          "tok_l": "bicyclehandsignalsemailsupportwarcardgame",
+          "n_users": 38,
+          "n_pos": 3,
+          "pos_rate": 0.07894736842105263,
+          "p": 0.2898097346472479
+        }
+      ]
+    },
+    "cloud": {
+      "n_tokens": 17,
+      "users": 697,
+      "best_by_p": [
+        {
+          "tok_l": "aerobiccloudcountrymusicdownhillskiing",
+          "n_users": 17,
+          "n_pos": 2,
+          "pos_rate": 0.11764705882352941,
+          "p": 0.2042935973576088
+        },
+        {
+          "tok_l": "campgroundactivitiesclouddramalacrosse",
+          "n_users": 135,
+          "n_pos": 7,
+          "pos_rate": 0.05185185185185185,
+          "p": 0.508200216633383
+        },
+        {
+          "tok_l": "cloudnettingseeds",
+          "n_users": 18,
+          "n_pos": 1,
+          "pos_rate": 0.05555555555555555,
+          "p": 0.6006096698676375
+        }
+      ]
+    },
+    "backup": {
+      "n_tokens": 13,
+      "users": 591,
+      "best_by_p": [
+        {
+          "tok_l": "backuptravel",
+          "n_users": 287,
+          "n_pos": 17,
+          "pos_rate": 0.059233449477351915,
+          "p": 0.24461038066231633
+        },
+        {
+          "tok_l": "backupconcertfertilizerhorsebackenduranceriding",
+          "n_users": 41,
+          "n_pos": 3,
+          "pos_rate": 0.07317073170731707,
+          "p": 0.3313891489261692
+        },
+        {
+          "tok_l": "assemblylinebackupbowlingshoesxml",
+          "n_users": 69,
+          "n_pos": 4,
+          "pos_rate": 0.057971014492753624,
+          "p": 0.4487494479075209
+        }
+      ]
+    },
+    "network": {
+      "n_tokens": 82,
+      "users": 1842,
+      "best_by_p": [
+        {
+          "tok_l": "deerhuntinginvestmentshoppingwideareanetwork",
+          "n_users": 17,
+          "n_pos": 5,
+          "pos_rate": 0.29411764705882354,
+          "p": 0.0010336196519743072
+        },
+        {
+          "tok_l": "standardsvirtualprivatenetwork",
+          "n_users": 11,
+          "n_pos": 4,
+          "pos_rate": 0.36363636363636365,
+          "p": 0.0014257489673272612
+        },
+        {
+          "tok_l": "bakewarenetworkvirtualmachineworship",
+          "n_users": 83,
+          "n_pos": 11,
+          "pos_rate": 0.13253012048192772,
+          "p": 0.0020438483503001257
+        }
+      ]
+    },
+    "virtualmachine": {
+      "n_tokens": 23,
+      "users": 1484,
+      "best_by_p": [
+        {
+          "tok_l": "bakewarenetworkvirtualmachineworship",
+          "n_users": 83,
+          "n_pos": 11,
+          "pos_rate": 0.13253012048192772,
+          "p": 0.0020438483503001257
+        },
+        {
+          "tok_l": "cutleryinventoryvirtualmachine",
+          "n_users": 220,
+          "n_pos": 20,
+          "pos_rate": 0.09090909090909091,
+          "p": 0.004195582237584398
+        },
+        {
+          "tok_l": "professionalsoccertoolsvirtualmachine",
+          "n_users": 187,
+          "n_pos": 17,
+          "pos_rate": 0.09090909090909091,
+          "p": 0.00849616782271662
+        }
+      ]
+    },
+    "internettax": {
+      "n_tokens": 1,
+      "users": 164,
+      "best_by_p": [
+        {
+          "tok_l": "countrymusicfieldhockeyinternettax",
+          "n_users": 164,
+          "n_pos": 18,
+          "pos_rate": 0.10975609756097561,
+          "p": 0.000784386930871356
+        }
+      ]
+    },
+    "linux": {
+      "n_tokens": 29,
+      "users": 746,
+      "best_by_p": [
+        {
+          "tok_l": "linuxmagazinerecipesecurity",
+          "n_users": 46,
+          "n_pos": 8,
+          "pos_rate": 0.17391304347826086,
+          "p": 0.0014827177207107362
+        },
+        {
+          "tok_l": "accountingcompensationlinux",
+          "n_users": 19,
+          "n_pos": 4,
+          "pos_rate": 0.21052631578947367,
+          "p": 0.012329574719482218
+        },
+        {
+          "tok_l": "linuxobserveprofessionalfootballshoeshopping",
+          "n_users": 45,
+          "n_pos": 6,
+          "pos_rate": 0.13333333333333333,
+          "p": 0.02142859046264021
+        }
+      ]
+    },
+    "automotive": {
+      "n_tokens": 25,
+      "users": 418,
+      "best_by_p": [
+        {
+          "tok_l": "automotivetravelboatmaintenancefishingtackleprofessionalsoccer",
+          "n_users": 85,
+          "n_pos": 9,
+          "pos_rate": 0.10588235294117647,
+          "p": 0.02209309194303804
+        },
+        {
+          "tok_l": "automotivetravelbondsdramapolo",
+          "n_users": 39,
+          "n_pos": 5,
+          "pos_rate": 0.1282051282051282,
+          "p": 0.04056295802359915
+        },
+        {
+          "tok_l": "automotivetravelbilliardshalldeterfantasysports",
+          "n_users": 22,
+          "n_pos": 3,
+          "pos_rate": 0.13636363636363635,
+          "p": 0.0916087690797106
+        }
+      ]
+    }
+  },
+  "token_host_multiplicity": {
+    "train": {
+      "host_multiplicity": {
+        "1": 5449,
+        "2": 212,
+        "3": 69,
+        "4": 38,
+        "5": 8,
+        "16": 1
+      },
+      "tokens_on_ge4_hosts": [
+        {
+          "tok": "jobhunting",
+          "n_hosts": 16,
+          "hosts": [
+            "northropgrumman.com",
+            "craigslist.org",
+            "harris.com",
+            "monster.com",
+            "lockheedmartin.com",
+            "simplyhired.com",
+            "careerbuilder.com",
+            "hp.com"
+          ]
+        },
+        {
+          "tok": "windowshopping",
+          "n_hosts": 5,
+          "hosts": [
+            "bleacherreport.com",
+            "clickbank.com",
+            "rottentomatoes.com",
+            "nymag.com",
+            "mlb.com"
+          ]
+        },
+        {
+          "tok": "cartoon",
+          "n_hosts": 5,
+          "hosts": [
+            "freelancer.com",
+            "tribalfusion.com",
+            "careerbuilder.com",
+            "stumbleupon.com",
+            "ebay.com"
+          ]
+        },
+        {
+          "tok": "hire",
+          "n_hosts": 5,
+          "hosts": [
+            "squidoo.com",
+            "ask.com",
+            "nytimes.com",
+            "timeanddate.com",
+            "ups.com"
+          ]
+        },
+        {
+          "tok": "musket",
+          "n_hosts": 5,
+          "hosts": [
+            "opendns.com",
+            "okcupid.com",
+            "newegg.com",
+            "mozilla.org",
+            "networksolutions.com"
+          ]
+        },
+        {
+          "tok": "humor",
+          "n_hosts": 5,
+          "hosts": [
+            "usps.com",
+            "ebay.com",
+            "scout.com",
+            "basecamphq.com",
+            "seekingalpha.com"
+          ]
+        },
+        {
+          "tok": "boatingperiodicals",
+          "n_hosts": 5,
+          "hosts": [
+            "wired.com",
+            "linkwithin.com",
+            "swagbucks.com",
+            "mapquest.com",
+            "livestrong.com"
+          ]
+        },
+        {
+          "tok": "firstaid",
+          "n_hosts": 5,
+          "hosts": [
+            "legacy.com",
+            "bing.com",
+            "citysearch.com",
+            "pbskids.org",
+            "rottentomatoes.com"
+          ]
+        },
+        {
+          "tok": "rainwear",
+          "n_hosts": 5,
+          "hosts": [
+            "ilivid.com",
+            "ups.com",
+            "earthlink.net",
+            "ign.com",
+            "addthis.com"
+          ]
+        },
+        {
+          "tok": "naturehiking",
+          "n_hosts": 4,
+          "hosts": [
+            "networksolutions.com",
+            "reuters.com",
+            "scout.com",
+            "taleo.net"
+          ]
+        },
+        {
+          "tok": "tennisdoubles",
+          "n_hosts": 4,
+          "hosts": [
+            "download.com",
+            "nextag.com",
+            "ning.com",
+            "mcssl.com"
+          ]
+        },
+        {
+          "tok": "book",
+          "n_hosts": 4,
+          "hosts": [
+            "ew.com",
+            "istockphoto.com",
+            "netflix.com",
+            "media.tumblr.com"
+          ]
+        },
+        {
+          "tok": "pinochlecardgame",
+          "n_hosts": 4,
+          "hosts": [
+            "bestbuy.com",
+            "homedepot.com",
+            "demonoid.me",
+            "ew.com"
+          ]
+        },
+        {
+          "tok": "quality",
+          "n_hosts": 4,
+          "hosts": [
+            "yousendit.com",
+            "php.net",
+            "simplyhired.com",
+            "biblegateway.com"
+          ]
+        },
+        {
+          "tok": "hikingequipment",
+          "n_hosts": 4,
+          "hosts": [
+            "nytimes.com",
+            "pandora.com",
+            "wordpress.com",
+            "tmz.com"
+          ]
+        },
+        {
+          "tok": "lures",
+          "n_hosts": 4,
+          "hosts": [
+            "topix.com",
+            "nfl.com",
+            "live.com",
+            "engadget.com"
+          ]
+        },
+        {
+          "tok": "operations",
+          "n_hosts": 4,
+          "hosts": [
+            "soundcloud.com",
+            "coupons.com",
+            "nhl.com",
+            "comcast.com"
+          ]
+        },
+        {
+          "tok": "stock",
+          "n_hosts": 4,
+          "hosts": [
+            "simplyhired.com",
+            "joomla.org",
+            "fandango.com",
+            "facebook.com"
+          ]
+        },
+        {
+          "tok": "equations",
+          "n_hosts": 4,
+          "hosts": [
+            "foodnetwork.com",
+            "babycenter.com",
+            "constantcontact.com",
+            "gap.com"
+          ]
+        },
+        {
+          "tok": "texasholdemcardgame",
+          "n_hosts": 4,
+          "hosts": [
+            "abcnews.go.com",
+            "youtube.com",
+            "infusionsoft.com",
+            "googleusercontent.com"
+          ]
+        }
+      ],
+      "jobhunting_hosts": [
+        "aol.com",
+        "boeing.com",
+        "careerbuilder.com",
+        "craigslist.org",
+        "harris.com",
+        "hp.com",
+        "indeed.com",
+        "job-hunt.org",
+        "jobhuntersbible.com",
+        "linkedin.com",
+        "lockheedmartin.com",
+        "monster.com",
+        "northropgrumman.com",
+        "raytheon.com",
+        "simplyhired.com",
+        "yahoo.com"
+      ]
+    },
+    "test": {
+      "host_multiplicity": {
+        "1": 4925,
+        "2": 168,
+        "3": 47,
+        "4": 20,
+        "5": 1,
+        "16": 1
+      },
+      "tokens_on_ge4_hosts": [
+        {
+          "tok": "jobhunting",
+          "n_hosts": 16,
+          "hosts": [
+            "northropgrumman.com",
+            "craigslist.org",
+            "raytheon.com",
+            "boeing.com",
+            "indeed.com",
+            "job-hunt.org",
+            "hp.com",
+            "yahoo.com"
+          ]
+        },
+        {
+          "tok": "hire",
+          "n_hosts": 5,
+          "hosts": [
+            "ups.com",
+            "nytimes.com",
+            "timeanddate.com",
+            "ask.com",
+            "squidoo.com"
+          ]
+        },
+        {
+          "tok": "facilitator",
+          "n_hosts": 4,
+          "hosts": [
+            "ksl.com",
+            "discovery.com",
+            "alibaba.com",
+            "dell.com"
+          ]
+        },
+        {
+          "tok": "system",
+          "n_hosts": 4,
+          "hosts": [
+            "linkedin.com",
+            "blogspot.com",
+            "howstuffworks.com",
+            "secureserver.net"
+          ]
+        },
+        {
+          "tok": "rowing",
+          "n_hosts": 4,
+          "hosts": [
+            "nypost.com",
+            "live.com",
+            "gamespot.com",
+            "cbsnews.com"
+          ]
+        },
+        {
+          "tok": "humor",
+          "n_hosts": 4,
+          "hosts": [
+            "basecamphq.com",
+            "scout.com",
+            "seekingalpha.com",
+            "ebay.com"
+          ]
+        },
+        {
+          "tok": "firstaid",
+          "n_hosts": 4,
+          "hosts": [
+            "citysearch.com",
+            "pbskids.org",
+            "rottentomatoes.com",
+            "legacy.com"
+          ]
+        },
+        {
+          "tok": "diagnostic",
+          "n_hosts": 4,
+          "hosts": [
+            "mtv.com",
+            "merchantcircle.com",
+            "time.com",
+            "inbox.com"
+          ]
+        },
+        {
+          "tok": "backup",
+          "n_hosts": 4,
+          "hosts": [
+            "southwest.com",
+            "livejournal.com",
+            "livingsocial.com",
+            "aweber.com"
+          ]
+        },
+        {
+          "tok": "boatingperiodicals",
+          "n_hosts": 4,
+          "hosts": [
+            "wired.com",
+            "linkwithin.com",
+            "livestrong.com",
+            "swagbucks.com"
+          ]
+        },
+        {
+          "tok": "microcode",
+          "n_hosts": 4,
+          "hosts": [
+            "authorize.net",
+            "icontact.com",
+            "taleo.net",
+            "bestbuy.com"
+          ]
+        },
+        {
+          "tok": "texasholdemcardgame",
+          "n_hosts": 4,
+          "hosts": [
+            "youtube.com",
+            "infusionsoft.com",
+            "googleusercontent.com",
+            "abcnews.go.com"
+          ]
+        },
+        {
+          "tok": "equations",
+          "n_hosts": 4,
+          "hosts": [
+            "babycenter.com",
+            "gap.com",
+            "constantcontact.com",
+            "foodnetwork.com"
+          ]
+        },
+        {
+          "tok": "careerdevelopment",
+          "n_hosts": 4,
+          "hosts": [
+            "simplyhired.com",
+            "nydailynews.com",
+            "instagr.am",
+            "hostgator.com"
+          ]
+        },
+        {
+          "tok": "stock",
+          "n_hosts": 4,
+          "hosts": [
+            "facebook.com",
+            "joomla.org",
+            "fandango.com",
+            "simplyhired.com"
+          ]
+        },
+        {
+          "tok": "meditation",
+          "n_hosts": 4,
+          "hosts": [
+            "retailmenot.com",
+            "ajc.com",
+            "espn.go.com",
+            "sfgate.com"
+          ]
+        },
+        {
+          "tok": "cartoon",
+          "n_hosts": 4,
+          "hosts": [
+            "tribalfusion.com",
+            "stumbleupon.com",
+            "ebay.com",
+            "freelancer.com"
+          ]
+        },
+        {
+          "tok": "news",
+          "n_hosts": 4,
+          "hosts": [
+            "forbes.com",
+            "wunderground.com",
+            "swagbucks.com",
+            "msn.com"
+          ]
+        },
+        {
+          "tok": "superbowl",
+          "n_hosts": 4,
+          "hosts": [
+            "m-w.com",
+            "walmart.com",
+            "megaupload.com",
+            "zap2it.com"
+          ]
+        },
+        {
+          "tok": "hikingequipment",
+          "n_hosts": 4,
+          "hosts": [
+            "pandora.com",
+            "tmz.com",
+            "nytimes.com",
+            "wordpress.com"
+          ]
+        }
+      ],
+      "jobhunting_hosts": [
+        "aol.com",
+        "boeing.com",
+        "careerbuilder.com",
+        "craigslist.org",
+        "harris.com",
+        "hp.com",
+        "indeed.com",
+        "job-hunt.org",
+        "jobhuntersbible.com",
+        "linkedin.com",
+        "lockheedmartin.com",
+        "monster.com",
+        "northropgrumman.com",
+        "raytheon.com",
+        "simplyhired.com",
+        "yahoo.com"
+      ]
+    },
+    "oot": {
+      "host_multiplicity": {
+        "1": 5447,
+        "2": 209,
+        "3": 78,
+        "4": 28,
+        "5": 9,
+        "6": 1,
+        "7": 1,
+        "16": 1
+      },
+      "tokens_on_ge4_hosts": [
+        {
+          "tok": "jobhunting",
+          "n_hosts": 16,
+          "hosts": [
+            "yahoo.com",
+            "northropgrumman.com",
+            "boeing.com",
+            "lockheedmartin.com",
+            "linkedin.com",
+            "aol.com",
+            "hp.com",
+            "craigslist.org"
+          ]
+        },
+        {
+          "tok": "aakeylogger",
+          "n_hosts": 7,
+          "hosts": [
+            "www.wellresearchedreviews.com",
+            "www.relytec.com",
+            "www.refog.com",
+            "www.dailykeylogger.com",
+            "www.softactivity.com",
+            "www.webwatchernow.com",
+            "www.actualkeylogger.com"
+          ]
+        },
+        {
+          "tok": "boatingperiodicals",
+          "n_hosts": 6,
+          "hosts": [
+            "qq.com",
+            "mapquest.com",
+            "wired.com",
+            "linkwithin.com",
+            "livestrong.com",
+            "swagbucks.com"
+          ]
+        },
+        {
+          "tok": "humor",
+          "n_hosts": 5,
+          "hosts": [
+            "scout.com",
+            "seekingalpha.com",
+            "usps.com",
+            "ebay.com",
+            "basecamphq.com"
+          ]
+        },
+        {
+          "tok": "firstaid",
+          "n_hosts": 5,
+          "hosts": [
+            "legacy.com",
+            "rottentomatoes.com",
+            "citysearch.com",
+            "bing.com",
+            "pbskids.org"
+          ]
+        },
+        {
+          "tok": "careerdevelopment",
+          "n_hosts": 5,
+          "hosts": [
+            "politico.com",
+            "nydailynews.com",
+            "instagr.am",
+            "hostgator.com",
+            "simplyhired.com"
+          ]
+        },
+        {
+          "tok": "rainwear",
+          "n_hosts": 5,
+          "hosts": [
+            "ups.com",
+            "ilivid.com",
+            "ign.com",
+            "earthlink.net",
+            "addthis.com"
+          ]
+        },
+        {
+          "tok": "windowshopping",
+          "n_hosts": 5,
+          "hosts": [
+            "nymag.com",
+            "bleacherreport.com",
+            "mlb.com",
+            "clickbank.com",
+            "rottentomatoes.com"
+          ]
+        },
+        {
+          "tok": "cartoon",
+          "n_hosts": 5,
+          "hosts": [
+            "freelancer.com",
+            "careerbuilder.com",
+            "tribalfusion.com",
+            "stumbleupon.com",
+            "ebay.com"
+          ]
+        },
+        {
+          "tok": "backup",
+          "n_hosts": 5,
+          "hosts": [
+            "aweber.com",
+            "southwest.com",
+            "pof.com",
+            "elance.com",
+            "livingsocial.com"
+          ]
+        },
+        {
+          "tok": "blackfridayshopping",
+          "n_hosts": 5,
+          "hosts": [
+            "blogspot.com",
+            "livingsocial.com",
+            "nih.gov",
+            "yousendit.com",
+            "groupon.com"
+          ]
+        },
+        {
+          "tok": "hire",
+          "n_hosts": 5,
+          "hosts": [
+            "ask.com",
+            "ups.com",
+            "nytimes.com",
+            "timeanddate.com",
+            "squidoo.com"
+          ]
+        },
+        {
+          "tok": "walkthedog",
+          "n_hosts": 4,
+          "hosts": [
+            "usps.com",
+            "rottentomatoes.com",
+            "warriorforum.com",
+            "tmz.com"
+          ]
+        },
+        {
+          "tok": "facilitator",
+          "n_hosts": 4,
+          "hosts": [
+            "ksl.com",
+            "dell.com",
+            "alibaba.com",
+            "discovery.com"
+          ]
+        },
+        {
+          "tok": "system",
+          "n_hosts": 4,
+          "hosts": [
+            "secureserver.net",
+            "blogspot.com",
+            "howstuffworks.com",
+            "linkedin.com"
+          ]
+        },
+        {
+          "tok": "texasholdemcardgame",
+          "n_hosts": 4,
+          "hosts": [
+            "abcnews.go.com",
+            "youtube.com",
+            "googleusercontent.com",
+            "infusionsoft.com"
+          ]
+        },
+        {
+          "tok": "lures",
+          "n_hosts": 4,
+          "hosts": [
+            "live.com",
+            "nfl.com",
+            "topix.com",
+            "engadget.com"
+          ]
+        },
+        {
+          "tok": "superbowl",
+          "n_hosts": 4,
+          "hosts": [
+            "megaupload.com",
+            "m-w.com",
+            "zap2it.com",
+            "walmart.com"
+          ]
+        },
+        {
+          "tok": "tennisdoubles",
+          "n_hosts": 4,
+          "hosts": [
+            "nextag.com",
+            "ning.com",
+            "mcssl.com",
+            "download.com"
+          ]
+        },
+        {
+          "tok": "crime",
+          "n_hosts": 4,
+          "hosts": [
+            "ikea.com",
+            "nypost.com",
+            "googleusercontent.com",
+            "foxnews.com"
+          ]
+        }
+      ],
+      "jobhunting_hosts": [
+        "aol.com",
+        "boeing.com",
+        "careerbuilder.com",
+        "craigslist.org",
+        "harris.com",
+        "hp.com",
+        "indeed.com",
+        "job-hunt.org",
+        "jobhuntersbible.com",
+        "linkedin.com",
+        "lockheedmartin.com",
+        "monster.com",
+        "northropgrumman.com",
+        "raytheon.com",
+        "simplyhired.com",
+        "yahoo.com"
+      ]
+    }
+  },
+  "train_ext_stats": [
+    {
+      "ext": "html",
+      "rows": 58298,
+      "users": 2000,
+      "pos_rate": 0.054444406326117536
+    },
+    {
+      "ext": "jsp",
+      "rows": 58200,
+      "users": 2000,
+      "pos_rate": 0.05134020618556701
+    },
+    {
+      "ext": "asp",
+      "rows": 56457,
+      "users": 2000,
+      "pos_rate": 0.05327948704323644
+    },
+    {
+      "ext": "htm",
+      "rows": 55798,
+      "users": 2000,
+      "pos_rate": 0.05245707731459909
+    },
+    {
+      "ext": "php",
+      "rows": 51661,
+      "users": 2000,
+      "pos_rate": 0.0539672093068272
+    },
+    {
+      "ext": "aspx",
+      "rows": 50916,
+      "users": 2000,
+      "pos_rate": 0.05328384005027889
+    },
+    {
+      "ext": null,
+      "rows": 122,
+      "users": 79,
+      "pos_rate": 0.09016393442622951
+    }
+  ],
+  "train_pattern_stats": [
+    {
+      "pattern": "standard",
+      "rows": 324197,
+      "users": 2000,
+      "pos_rate": 0.05294311791904305
+    },
+    {
+      "pattern": "len1",
+      "rows": 6121,
+      "users": 655,
+      "pos_rate": 0.05930403528835158
+    },
+    {
+      "pattern": "len2",
+      "rows": 1001,
+      "users": 614,
+      "pos_rate": 0.059940059940059943
+    },
+    {
+      "pattern": "no_ext",
+      "rows": 122,
+      "users": 79,
+      "pos_rate": 0.09016393442622951
+    },
+    {
+      "pattern": "len4",
+      "rows": 11,
+      "users": 11,
+      "pos_rate": 1.0
+    }
+  ],
+  "component_stats": {
+    "n_components": 1277,
+    "top_enriched": [
+      {
+        "component": "linux",
+        "n_tokens": 28,
+        "n_users": 740,
+        "n_pos": 53,
+        "pos_rate": 0.07162162162162163,
+        "lift": 1.446901446901447,
+        "p": 0.00043292943746036435
+      },
+      {
+        "component": "automotive",
+        "n_tokens": 24,
+        "n_users": 402,
+        "n_pos": 34,
+        "pos_rate": 0.0845771144278607,
+        "lift": 1.708628574300216,
+        "p": 0.0004755943870619096
+      },
+      {
+        "component": "internettax",
+        "n_tokens": 1,
+        "n_users": 164,
+        "n_pos": 18,
+        "pos_rate": 0.10975609756097561,
+        "lift": 2.2172949002217295,
+        "p": 0.000784386930871356
+      },
+      {
+        "component": "tools",
+        "n_tokens": 48,
+        "n_users": 980,
+        "n_pos": 64,
+        "pos_rate": 0.0653061224489796,
+        "lift": 1.3193156050298909,
+        "p": 0.0009467882544584796
+      },
+      {
+        "component": "window",
+        "n_tokens": 17,
+        "n_users": 775,
+        "n_pos": 53,
+        "pos_rate": 0.06838709677419355,
+        "lift": 1.3815575105897686,
+        "p": 0.0015680419753486073
+      },
+      {
+        "component": "bake",
+        "n_tokens": 17,
+        "n_users": 352,
+        "n_pos": 29,
+        "pos_rate": 0.08238636363636363,
+        "lift": 1.6643709825528006,
+        "p": 0.00227692952035478
+      },
+      {
+        "component": "and",
+        "n_tokens": 2,
+        "n_users": 31,
+        "n_pos": 6,
+        "pos_rate": 0.1935483870967742,
+        "lift": 3.910068426197458,
+        "p": 0.003393326330432679
+      },
+      {
+        "component": "huntingdecoys",
+        "n_tokens": 2,
+        "n_users": 31,
+        "n_pos": 6,
+        "pos_rate": 0.1935483870967742,
+        "lift": 3.910068426197458,
+        "p": 0.003393326330432679
+      },
+      {
+        "component": "shows",
+        "n_tokens": 18,
+        "n_users": 465,
+        "n_pos": 35,
+        "pos_rate": 0.07526881720430108,
+        "lift": 1.520582165743456,
+        "p": 0.0035046485112661626
+      },
+      {
+        "component": "braising",
+        "n_tokens": 21,
+        "n_users": 434,
+        "n_pos": 33,
+        "pos_rate": 0.07603686635944701,
+        "lift": 1.5360983102918586,
+        "p": 0.004087055673567075
+      },
+      {
+        "component": "jewelry",
+        "n_tokens": 19,
+        "n_users": 1030,
+        "n_pos": 64,
+        "pos_rate": 0.062135922330097085,
+        "lift": 1.2552711581837794,
+        "p": 0.004684199492322032
+      },
+      {
+        "component": "utensils",
+        "n_tokens": 18,
+        "n_users": 571,
+        "n_pos": 40,
+        "pos_rate": 0.07005253940455342,
+        "lift": 1.4152028162536043,
+        "p": 0.00622372720801374
+      },
+      {
+        "component": "navigation",
+        "n_tokens": 14,
+        "n_users": 153,
+        "n_pos": 15,
+        "pos_rate": 0.09803921568627451,
+        "lift": 1.9805902158843334,
+        "p": 0.006793356320275988
+      },
+      {
+        "component": "yakpolo",
+        "n_tokens": 25,
+        "n_users": 593,
+        "n_pos": 41,
+        "pos_rate": 0.06913996627318718,
+        "lift": 1.3967669954179227,
+        "p": 0.006996635206165069
+      },
+      {
+        "component": "boatnomenclaturecampgroundactivitieselectionpatent",
+        "n_tokens": 1,
+        "n_users": 986,
+        "n_pos": 61,
+        "pos_rate": 0.061866125760649086,
+        "lift": 1.2498207224373552,
+        "p": 0.00780544607085925
+      },
+      {
+        "component": "boatfender",
+        "n_tokens": 23,
+        "n_users": 579,
+        "n_pos": 40,
+        "pos_rate": 0.0690846286701209,
+        "lift": 1.3956490640428463,
+        "p": 0.008075949751523029
+      },
+      {
+        "component": "stele",
+        "n_tokens": 6,
+        "n_users": 301,
+        "n_pos": 24,
+        "pos_rate": 0.07973421926910298,
+        "lift": 1.6107923084667268,
+        "p": 0.009195123644841477
+      },
+      {
+        "component": "regulations",
+        "n_tokens": 22,
+        "n_users": 1312,
+        "n_pos": 76,
+        "pos_rate": 0.057926829268292686,
+        "lift": 1.170238975117024,
+        "p": 0.009482848644198011
+      },
+      {
+        "component": "freshwaterfishing",
+        "n_tokens": 24,
+        "n_users": 933,
+        "n_pos": 58,
+        "pos_rate": 0.06216505894962487,
+        "lift": 1.2558597767600983,
+        "p": 0.009717202855247952
+      },
+      {
+        "component": "physical",
+        "n_tokens": 14,
+        "n_users": 513,
+        "n_pos": 36,
+        "pos_rate": 0.07017543859649122,
+        "lift": 1.4176856282119439,
+        "p": 0.010167197140659934
+      },
+      {
+        "component": "sinter",
+        "n_tokens": 3,
+        "n_users": 102,
+        "n_pos": 11,
+        "pos_rate": 0.10784313725490197,
+        "lift": 2.178649237472767,
+        "p": 0.010230995148031885
+      },
+      {
+        "component": "lures",
+        "n_tokens": 14,
+        "n_users": 339,
+        "n_pos": 26,
+        "pos_rate": 0.07669616519174041,
+        "lift": 1.5494174786210184,
+        "p": 0.010923897939875622
+      },
+      {
+        "component": "boatracing",
+        "n_tokens": 24,
+        "n_users": 498,
+        "n_pos": 35,
+        "pos_rate": 0.07028112449799197,
+        "lift": 1.4198206969291305,
+        "p": 0.011244218819949501
+      },
+      {
+        "component": "computer",
+        "n_tokens": 5,
+        "n_users": 51,
+        "n_pos": 7,
+        "pos_rate": 0.13725490196078433,
+        "lift": 2.7728263022380673,
+        "p": 0.011320203002197783
+      },
+      {
+        "component": "crosscountryskiingluggagepatrolvisitshut-ins",
+        "n_tokens": 1,
+        "n_users": 51,
+        "n_pos": 7,
+        "pos_rate": 0.13725490196078433,
+        "lift": 2.7728263022380673,
+        "p": 0.011320203002197783
+      },
+      {
+        "component": "camping",
+        "n_tokens": 71,
+        "n_users": 1190,
+        "n_pos": 70,
+        "pos_rate": 0.058823529411764705,
+        "lift": 1.1883541295306002,
+        "p": 0.012000260237840647
+      },
+      {
+        "component": "drainage",
+        "n_tokens": 24,
+        "n_users": 1321,
+        "n_pos": 76,
+        "pos_rate": 0.05753217259651779,
+        "lift": 1.1622661130609655,
+        "p": 0.012153621122225431
+      },
+      {
+        "component": "renavigation",
+        "n_tokens": 2,
+        "n_users": 65,
+        "n_pos": 8,
+        "pos_rate": 0.12307692307692308,
+        "lift": 2.4864024864024863,
+        "p": 0.013147394101921077
+      },
+      {
+        "component": "headphones",
+        "n_tokens": 15,
+        "n_users": 1216,
+        "n_pos": 71,
+        "pos_rate": 0.05838815789473684,
+        "lift": 1.179558745348219,
+        "p": 0.013535887019042228
+      },
+      {
+        "component": "productivity",
+        "n_tokens": 18,
+        "n_users": 313,
+        "n_pos": 24,
+        "pos_rate": 0.07667731629392971,
+        "lift": 1.5490366928066608,
+        "p": 0.014823908294194638
+      }
+    ],
+    "top_depleted": [
+      {
+        "component": "optic",
+        "n_tokens": 1,
+        "n_users": 34,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "campgroundactivitiesdrainagematerialsrosegardening",
+        "n_tokens": 1,
+        "n_users": 22,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "campgroundactivitieshydroponicssewingblogtraintravel",
+        "n_tokens": 1,
+        "n_users": 27,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "clasroomparticlephysics",
+        "n_tokens": 1,
+        "n_users": 32,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "costanalysisgardeningbookssewingblog",
+        "n_tokens": 1,
+        "n_users": 37,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "downhillskiingflowersewingblog",
+        "n_tokens": 1,
+        "n_users": 34,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "facilitieslifecyclestocksupport",
+        "n_tokens": 1,
+        "n_users": 36,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "material",
+        "n_tokens": 1,
+        "n_users": 26,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "penal",
+        "n_tokens": 2,
+        "n_users": 31,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "tie",
+        "n_tokens": 2,
+        "n_users": 31,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "hydroponic",
+        "n_tokens": 1,
+        "n_users": 30,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "elean",
+        "n_tokens": 1,
+        "n_users": 20,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "tim",
+        "n_tokens": 1,
+        "n_users": 20,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "selfhelpsewingblogskicompetition",
+        "n_tokens": 1,
+        "n_users": 27,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      },
+      {
+        "component": "technologyvisitshut-ins",
+        "n_tokens": 1,
+        "n_users": 26,
+        "n_pos": 0,
+        "pos_rate": 0.0,
+        "lift": 0.0,
+        "p": 1.0
+      }
+    ]
+  },
+  "substring_scan": {
+    "n_candidate_substrings": 28757,
+    "bonferroni_alpha": 1.7387070974023718e-06,
+    "n_significant_after_bonferroni": 0,
+    "top20": [
+      {
+        "substring": "travelb",
+        "n_tokens": 11,
+        "n_users": 469,
+        "n_pos": 40,
+        "pos_rate": 0.08528784648187633,
+        "lift": 1.7229867976136632,
+        "p": 8.6721687835188e-05
+      },
+      {
+        "substring": "ravelb",
+        "n_tokens": 11,
+        "n_users": 469,
+        "n_pos": 40,
+        "pos_rate": 0.08528784648187633,
+        "lift": 1.7229867976136632,
+        "p": 8.6721687835188e-05
+      },
+      {
+        "substring": "avelb",
+        "n_tokens": 11,
+        "n_users": 469,
+        "n_pos": 40,
+        "pos_rate": 0.08528784648187633,
+        "lift": 1.7229867976136632,
+        "p": 8.6721687835188e-05
+      },
+      {
+        "substring": "velb",
+        "n_tokens": 11,
+        "n_users": 469,
+        "n_pos": 40,
+        "pos_rate": 0.08528784648187633,
+        "lift": 1.7229867976136632,
+        "p": 8.6721687835188e-05
+      },
+      {
+        "substring": "etrav",
+        "n_tokens": 41,
+        "n_users": 788,
+        "n_pos": 57,
+        "pos_rate": 0.07233502538071065,
+        "lift": 1.4613136440547607,
+        "p": 0.00013479440853788146
+      },
+      {
+        "substring": "etrave",
+        "n_tokens": 41,
+        "n_users": 788,
+        "n_pos": 57,
+        "pos_rate": 0.07233502538071065,
+        "lift": 1.4613136440547607,
+        "p": 0.00013479440853788146
+      },
+      {
+        "substring": "etravel",
+        "n_tokens": 41,
+        "n_users": 788,
+        "n_pos": 57,
+        "pos_rate": 0.07233502538071065,
+        "lift": 1.4613136440547607,
+        "p": 0.00013479440853788146
+      },
+      {
+        "substring": "huntingl",
+        "n_tokens": 60,
+        "n_users": 1261,
+        "n_pos": 78,
+        "pos_rate": 0.061855670103092786,
+        "lift": 1.2496094970321774,
+        "p": 0.00042614215713812626
+      },
+      {
+        "substring": "untingl",
+        "n_tokens": 60,
+        "n_users": 1261,
+        "n_pos": 78,
+        "pos_rate": 0.061855670103092786,
+        "lift": 1.2496094970321774,
+        "p": 0.00042614215713812626
+      },
+      {
+        "substring": "ntingl",
+        "n_tokens": 60,
+        "n_users": 1261,
+        "n_pos": 78,
+        "pos_rate": 0.061855670103092786,
+        "lift": 1.2496094970321774,
+        "p": 0.00042614215713812626
+      },
+      {
+        "substring": "autom",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automo",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automot",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automoti",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotiv",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotive",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotivet",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotivetr",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotivetra",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      },
+      {
+        "substring": "automotivetrav",
+        "n_tokens": 25,
+        "n_users": 418,
+        "n_pos": 35,
+        "pos_rate": 0.08373205741626795,
+        "lift": 1.6915567154801605,
+        "p": 0.00045929436606555386
+      }
+    ]
+  },
+  "special_token_usage": {
+    "train": {
+      "jobhunting": {
+        "events": 358766,
+        "users": 655,
+        "hosts": 16
+      },
+      "keylogger": {
+        "events": 9,
+        "users": 3,
+        "hosts": 4
+      },
+      "wikileaks_story": {
+        "events": 19,
+        "users": 9,
+        "hosts": 1
+      }
+    },
+    "test": {
+      "jobhunting": {
+        "events": 101600,
+        "users": 689,
+        "hosts": 16
+      },
+      "keylogger": {
+        "events": 0,
+        "users": 0,
+        "hosts": 0
+      },
+      "wikileaks_story": {
+        "events": 6,
+        "users": 3,
+        "hosts": 1
+      }
+    },
+    "oot": {
+      "jobhunting": {
+        "events": 1051132,
+        "users": 915,
+        "hosts": 16
+      },
+      "keylogger": {
+        "events": 29,
+        "users": 7,
+        "hosts": 7
+      },
+      "wikileaks_story": {
+        "events": 40,
+        "users": 18,
+        "hosts": 1
+      }
+    }
+  },
+  "encoding_checks": {
+    "charset": "+-_abcdefghijklmnopqrstuvwxyz",
+    "tokens_with_digits": 0,
+    "base64_only_charset": false,
+    "note": "all filler tokens are lowercase alpha (plus c++/on-line); only 3 special token families carry upper/underscore"
+  }
+}
