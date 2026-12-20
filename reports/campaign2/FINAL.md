@@ -1,27 +1,27 @@
 # Phase 2 最终报告（FINAL）— agent+xgb 语义生长体系：Curlie + Civil Comments
 
-> 状态：**完整初稿（draft v1）· 2026-12-20 ~20:50 · C1'（Protocol & 架构）主笔**
-> **test 确认进行中**：Civil method freeze v1_2 已签（20:40:31 +0800），≥60min 缓冲 → test 一次读取 ≥21:40:31；C4 dry-run/execute 运行中，结果预计 ~21:50–22:00 落盘 `results/campaign2/civil_test_confirm.json`。
-> **占位符约定**：一切待 C4 test 结果填入的数字/判定用 **`⟨TEST_CONFIRM⟩`** 标记（清单见 §4.4）；其余全部为已落盘、已 commit 的确定结果。占位符未填完前本草稿不得作为最终宣称发布。
+> 状态：**定稿（final v1）· 2026-12-20 ~22:00 · C1'（Protocol & 架构）主笔**
+> **test 确认已完成**：Civil method freeze v1_2 签 12:40:31Z（20:40:31 +0800）→ 账本读取 **13:41:12Z（21:41:12）**，间隔 **60.68min ≥60**；一次读取（read_index=1，budget 1/1）；C4 结果 commit `ba65d25`（`results/campaign2/civil_test_confirm.json` + `reports/campaign2/CIVIL_TEST_CONFIRM.md` + `results/campaign2/civil_test_ledger.jsonl`）。checkpoint manifest 在案、resumed=false、无重读。
+> **占位符已全部填入**（原 `⟨TEST_CONFIRM⟩` 字段清单见 §4.4 结果表）；数字以 `civil_test_confirm.json` 为准。档位按 DECISIONS_T2 §3 verdict tree 判定：**P1 PASS → 单数据集确认显著（P1+P3+P4）；P2 FAIL → campaign 级「单点显著、未复现」（idea 级 suggestive）；非「跑通」**。
 > 分支 `Hizkai/agent-xgb`，不 push。聚合-only：本报告不转载任何评论原文/域名样本清单以外的个体数据。
 
 ---
 
 ## 1. 执行摘要 + 档位裁决
 
-**一句话**：按预注册 PROTOCOL_V3 + annex A/B，agent 生长的 a-priori 语义谓词残差层在 **Civil Comments** 上取得发现期 Δtoxicity-PR-AUC **+0.01785 [+0.01544, +0.02032]**（≈5.1×MDE80，超过最小有意义效应 0.01），机制/安慰剂/多 seed 支持齐全，已进入 pristine test 一次确认（结果 `⟨TEST_CONFIRM⟩`）；在 **Curlie** 上同一方法族的语义增量封顶 **+0.004–0.005 < 0.01**，判 P1 不可达、test SKIP（预算保留）。
+**一句话**：按预注册 PROTOCOL_V3 + annex A/B，agent 生长的 a-priori 语义谓词残差层在 **Civil Comments** 的 pristine held-out test（一次读取，B=5000）上取得 **Δtoxicity-PR-AUC +0.01670 [+0.01415, +0.01916]**（实测 MDE80 0.00356，≥max(0.01, MDE80)，p<1e-4；base 0.68245 → candidate 0.69915），**P1+P3+P4 全部通过**；在 **Curlie** 上同一方法族的语义增量封顶 **+0.004–0.005 < 0.01**，判 P1 不可达、test SKIP（预算保留）→ **P2 跨任务族复现未达成**。
 
-**档位裁决（预注册口径，DECISIONS_T2 §3）**：
+**档位裁决（DECISIONS_T2 §3 verdict tree，P1-PASS 分支命中）**：
 
-| 情形 | 数据集级 | campaign 级（idea 级） |
-|---|---|---|
-| test P1 通过（`⟨TEST_CONFIRM⟩`） | **Civil Comments 单数据集确认显著（P1+P3+P4）** | **「单点显著、未复现」（V3 §4.5）= idea 级 suggestive**；**不是「跑通」**（P2 需 ≥2 任务族同一方法哈希，Curlie 反例已封死）；不是「跑通+机制」「强跑通」 |
-| test P1 未过（`⟨TEST_CONFIRM⟩`） | 发现 val 信号未确认（按 DECISIONS_T2 §3.4 判定树表述） | 「idea 未在测试任务上验证」（V3 §4.5 全阴性）+ 功效分析 + 描述性知识 |
-| 确认滑出 deadline | confirmation pending（发现级交付） | idea 未验证（确认 pending）；账本 0/1、预算保留 |
+| 级 | 裁决 |
+|---|---|
+| **数据集级（Civil Comments）** | **单数据集确认显著（single-dataset confirmatory significance，P1+P3+P4）**：test Δtox-AP CI 下界 +0.01415>0 ∧ Δ≥max(0.01, 0.00356) ∧ 双护栏 CI 下界>−0.01；P3 消融/词法硬门/placebo 过；P4 seeds 3/3 正 |
+| **campaign 级（idea 级）** | **「单点显著、未复现」（single-point significant, not replicated；V3 §4.5）= idea 级 suggestive**。**不是「跑通」**（P2 需 ≥2 任务族同一方法哈希：Curlie 未确认且数据集级方法哈希不同、IAB 未跑）；不是「跑通+机制」「强跑通」 |
+| 未命中分支 | test 未过 / confirmation pending 分支未触发（记录于 DECISIONS_T2 §3.4，备查） |
 
 **P2 缺失是结构性的**：Curlie（域名主题族）与 Civil（评论风险族）是预注册的两个任务族；同一方法（概念级语义聚合 + 残差阶段）在 Curlie 上效应低于意义阈值（DS 档），故无论 Civil test 结果如何，「跨任务族复现」在本 campaign 内不成立。效应是**任务依赖**的：语义 gap 大的全文本风险任务上 +0.018，语义 gap 小的域名字符串上 +0.004。
 
-**B_emb 参考线（强制披露）**：Model2Vec 静态句嵌入 potion-base-32M val toxicity-AP **0.5628**，**低于**冻结经典基线 0.6911（Δ−0.1283）；候选 0.7090 高于该静态参考线。**限定**：该线是静态蒸馏嵌入、非 transformer 上下文编码器（后者未跑，§5），不得当作 embedding 上限；「强跑通」档本就因 P2 缺不可达。
+**B_emb 参考线（强制披露，test 同批）**：Model2Vec 静态句嵌入 potion-base-32M val toxicity-AP **0.5628**，**低于**冻结经典基线 0.6911（Δ−0.1283）；**test 同批**：32M − base **−0.13189**、8M − base −0.20143；**candidate − B_emb32M = +0.14859 [+0.14068, +0.15656]**（候选高于该静态参考线）。**限定**：该线是静态蒸馏嵌入、非 transformer 上下文编码器（后者未跑，§5），不得当作 embedding 上限；「强跑通」档本就因 P2 缺不可达，「候选 ≥ B_emb」仅对静态线成立。
 
 ---
 
@@ -44,6 +44,7 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 | `DECISIONS_R4.md` | `c2e7ef5`（20:23 前 19:40） | **T1 = PIVOT（带机制信号）** + DS 宣称档 + Civil 判据/时间表 + 预注册缺口披露 |
 | `DECISIONS_T2.md` | `248a15b`（20:23:44） | **T2′ GO 确认** + **annex-civil-v1.1 train200k 范围豁免**（判据零修改）+ test 去重前置 + 最终宣称口径 + 本报告 8 节结构 |
 | Civil method freeze v1_2 | `8b7eb17f…`（签 20:40:31） | 冻结候选/阈值/对照/选择计数/数据指纹；method_hash `baad2300…` |
+| `CIVIL_TEST_CONFIRM.md` + `civil_test_confirm.json` + civil test ledger | `ba65d25`（C4，读取 21:41:12） | test 一次确认执行 + P1–P4 机械判定 + 账本 1/1 |
 
 **零事后改判据声明**：P1/P3/P4、接受门、护栏、阈值政策、MDE 机器、test 预算自 annex commit 后未改；v1.1 仅修订 fit-domain 与参考线补齐条款（豁免全部预注册于 freeze 前）；T1 分支表缺口（sem−lex CI>0 落点）如实披露并以封顶论证裁决，未改写判据。
 
@@ -57,7 +58,7 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 ### 2.4 运行偏差与恢复披露（时间线级）
 
 1. **Qoder 配额耗尽（HTTP 429）**：原 C1 会话 ~16:20 后中断，换模型重开（C1'）；T1 原定 ~17:30 延迟至 ~19:40 裁决；期间 Curlie 无新证据，裁决输入不变。
-2. **freeze 重签链（Civil，读取前完成，旧版从未用于读取）**：v1（`f597d162…`，签 20:24:32，DECISIONS_T2 commit 后 48s，未含 §2.2 去重注册/v1.1 引用/B_emb）→ v1_1（`1312a807…`，签 20:31:05，B_emb 为 8M 中间快照）→ **v1_2（`8b7eb17f…`，签 20:40:31，含 test 去重注册 + v1.1 引用 + 定稿 B_emb 32M primary/8M sensitivity）**。重签原因 = B_emb 二进制定稿晚于首签（CIVIL_BEMB.md 建议选项 a：重建重签，不静默混用两套哈希）；**任何版本下均未读 test**；生效版 v1_2，签署→读取间隔 ≥60min（实测 `⟨TEST_CONFIRM⟩`）。
+2. **freeze 重签链（Civil，读取前完成，旧版从未用于读取）**：v1（`f597d162…`，签 20:24:32，DECISIONS_T2 commit 后 48s，未含 §2.2 去重注册/v1.1 引用/B_emb）→ v1_1（`1312a807…`，签 20:31:05，B_emb 为 8M 中间快照）→ **v1_2（`8b7eb17f…`，签 20:40:31，含 test 去重注册 + v1.1 引用 + 定稿 B_emb 32M primary/8M sensitivity）**。重签原因 = B_emb 二进制定稿晚于首签（CIVIL_BEMB.md 建议选项 a：重建重签，不静默混用两套哈希）；**任何版本下均未读 test**；生效版 v1_2，签署→读取间隔 **60.68min ≥60**（签 12:40:31Z → 账本读取 13:41:12Z，实测）。
 3. **C3 supp 崩溃恢复**：首次运行算完全部 43 组配对 bootstrap 后、写 JSON 前因汇总 KeyError 崩溃；数字取自该次运行**日志**（点估计+百分位 CI），拟合部分同脚本重算；**SE/MDE80/p 未落盘**，supp 表中 MDE80 为 CI 宽度反推近似（†，2.8×宽度/3.92）。如实披露，不冒充完整统计落盘。
 4. **备用产物未用于候选（透明计数）**：C4 fallback 2 折 OOF（C2' 3 折落盘后弃用）、C3 备用 OOF 脚本（未读）、C4 fallback 26 列语义块（val +0.0111，C3 模块落盘后弃用，未写入 results）——全部披露以防「多次试块」winner's curse 不透明。
 
@@ -133,27 +134,28 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 - **两线均低于经典基线**（32M Δ−0.1283）：本任务上静态嵌入+LR 不敌 char+word TF-IDF+SGD；候选（0.7090）高于该静态线。**transformer 编码器未跑**（环境无 torch/sentence-transformers，296k 条 CPU 推理超时间盒）→ 不得当作 embedding 上限；「候选 ≥ B_emb」若仅据静态线须注明 transformer 未测（强跑通档本就因 P2 缺不可达）。
 - freeze 一致性：20:31 首签含 8M 中间快照 → **v1_2 重签纳入定稿 32M/8M**（§2.4.2），不混用两套哈希。
 
-### 4.4 test 一次确认（进行中 → `⟨TEST_CONFIRM⟩`）
+### 4.4 test 一次确认（已完成 · commit `ba65d25` · 数字以 `civil_test_confirm.json` 为准）
 
-**程序（预注册，annex A §9 继承）**：freeze v1_2（`8b7eb17f…`，签 20:40:31）→ ≥60min wall-clock 缓冲（读取 ≥21:40:31）→ 干跑核对单 → 账本先行追加（dataset=civil_comments, read_index=1, budget=1）→ 同批评估：候选 3 seeds + base + C4 lexical + placebo + B_emb（32M/8M）+ 家族终值；B=5000，seed 20261220，percentile 95%，共享重采样，checkpoint 分段落盘；dedup test 96,552 行；冻结阈值 only；read 后零 test 访问。
+**程序（预注册，annex A §9 继承，已执行）**：freeze v1_2（`8b7eb17f…`，签 12:40:31Z）→ 60.68min wall-clock 缓冲 → 干跑核对单 → 账本先行追加（`results/campaign2/civil_test_ledger.jsonl`，dataset=civil，read_index=1，budget_max=1，**读取 13:41:12Z**）→ 同批评估：候选 3 seeds + base + C4 lexical + placebo 3 seeds + B_emb（32M/8M）；B=5000，seed 20261220，percentile 95%，共享重采样，checkpoint 分段落盘（manifest 在案，resumed=false，无重读）；dedup test **96,552 行**（768/97,320 移除）；冻结阈值 only；read 后零 test 访问。test 正例（dedup 后）：toxicity **7,736**（8.0123%）/ insult 5,743 / obscene 538 / identity_attack 685；severe_toxicity 0、threat 218、sexual_explicit 239（descriptive）。
 
-**待填字段（C4 结果落盘 `results/campaign2/civil_test_confirm.json` 后逐项替换）**：
+**确认结果（原占位字段逐项填入）**：
 
-| 占位 | 内容 |
+| 字段 | test 实测（n=96,552，B=5000） |
 |---|---|
-| `⟨TEST_CONFIRM⟩`-main | test Δtoxicity-AP 点估计 [95% CI]、实测 MDE80、p；base/candidate test AP 绝对值 |
-| `⟨TEST_CONFIRM⟩`-guard | 4-task macro-AP 与 macro-F1 的 test Δ [CI]（护栏判定） |
-| `⟨TEST_CONFIRM⟩`-pertas | per-task test AP/F1 Δ [CI]（4 主任务） |
-| `⟨TEST_CONFIRM⟩`-seeds | seeds {42,43,44} test Δ（P4 判定） |
-| `⟨TEST_CONFIRM⟩`-ctrl | test 同批 lexical/placebo/B_emb/家族终值读数（P3 支持性） |
-| `⟨TEST_CONFIRM⟩`-verdict | P1/P3/P4 机械判定 + 档位（按 DECISIONS_T2 §3.1/§3.4 判定树） |
-| `⟨TEST_CONFIRM⟩`-ledger | 账本条目（read_index=1）、读取时间戳、freeze→read 实测间隔、checkpoint/恢复记录（若有） |
+| **main** | **Δtoxicity-PR-AUC +0.01670 [+0.01415, +0.01916]**；SE 0.00127；**实测 MDE80 0.00356**；p<1e-4；base **0.68245** → candidate **0.69915**（相对 +2.45%） |
+| **guard** | 4-task macro-PR-AUC **+0.02712 [+0.02158, +0.03217]**；4-task macro-F1 **+0.01336 [+0.00564, +0.02090]**（双护栏 CI 下界 ≫ −0.01，通过） |
+| **pertas** | AP Δ [CI]：toxicity **+0.01670 [+0.01415, +0.01916]** / insult **+0.01609 [+0.01322, +0.01890]** / obscene **+0.06104 [+0.04354, +0.07776]** / identity_attack **+0.01463 [+0.00382, +0.02486]**（**4/4 CI 下界>0**）；F1 Δ：tox +0.01298 [+0.00820, +0.01778]、insult +0.01220 [+0.00599, +0.01845]、obscene +0.02193 [−0.00294, +0.04583]、id_attack +0.00633 [−0.00918, +0.02247]（稀有任务 F1 CI 宽，descriptive） |
+| **seeds** | {42,43,44} Δtox-AP **+0.01670 / +0.01655 / +0.01650**（3/3 正，均值 **+0.01658**；CI 下界均 >0.0139）→ **P4 PASS** |
+| **ctrl** | **P3b test 支持性**：semantic − C4 lexical **+0.01321 [+0.01068, +0.01571]**（MDE80 0.00361）；lexical − base +0.00349 [+0.00216, …]；**placebo 3/3 ≤0**：−0.00084 [−0.00140, −0.00029] / −0.00109 / −0.00082（均不显著为正）；**B_emb 同批**：32M − base **−0.13189**、8M − base −0.20143、**candidate − B_emb32M +0.14859 [+0.14068, +0.15656]** |
+| **verdict** | **P1 PASS**（CI 下界>0 ∧ Δ≥max(0.01, MDE80) ∧ 双护栏）；**P3 PASS**（消融 CI 下界 +0.01415；词法硬门 test+val 双口径 CI>0；placebo test 3/3 ≤0 + val 0/17 抽样为正）；**P4 PASS**；**P2 FAIL**（Curlie 未确认、方法哈希数据集级不同、IAB 未跑）→ 档位 = **单数据集确认显著（P1+P3+P4）；campaign 级「单点显著、未复现」（idea 级 suggestive）；非「跑通」** |
+| **ledger** | read_index=1 / budget 1/1；读取 **13:41:12Z（21:41:12）**；freeze→read **60.68min ≥60**；candidate_hash `6af844aa…`、阈值 hash `8d65e8ed…`、freeze_hash `8b7eb17f…` 入账本；checkpoint resumed=false、无恢复/重读事件 |
+| **敏感性** | raw-full test（97,320 行，不去重）Δtox-AP **+0.01662 [+0.01413, +0.01909]**——与主分析（dedup）一致，去重不驱动结论 |
 
-**宣称模板（test 通过时启用，DECISIONS_T2 §3.2）**：
+**最终宣称措辞（P1-PASS 分支，DECISIONS_T2 §3.2 模板定稿）**：
 
-> 在 Civil Comments（CC0-1.0，众包比例 ≥0.5 二值化）上，按预注册 PROTOCOL_V3 + annex-civil-v1/v1.1（train200k 范围豁免披露），冻结方法 `baad2300…`（冻结 B_charword_sgd + 57 列 a-priori 语义残差层，阈值 [0.30,0.25,0.30,0.15]）相对冻结最强经典基线（已运行家族）B_charword_sgd，在 pristine held-out test（只读 1 次，B=5000，seed 20261220，去重移除 768 行披露，freeze→读取间隔 ⟨TEST_CONFIRM⟩-ledger）：**Δtoxicity-PR-AUC = ⟨TEST_CONFIRM⟩-main，CI 下界>0 且 Δ≥max(0.01, 实测 MDE80)**；护栏 ⟨TEST_CONFIRM⟩-guard 非劣；P4 ⟨TEST_CONFIRM⟩-seeds。P3 机制：概念级词表聚合（lexicon +0.0174 / frame ns）；同预算词法硬门保守口径 **+0.0085（嵌套）/ +0.0090（强挖掘对照）**（CI>0）；placebo 0/17 抽样为正；test 同批对照 ⟨TEST_CONFIRM⟩-ctrl；**nested replication partial（严格双层嵌套 base 未做，pending 披露）**。**P2 未达成**（Curlie 同方法封顶 +0.004<0.01，DS 档，test SKIP）→ campaign 结论 =「**单点显著、未复现**」（V3 §4.5，idea 级 suggestive），**非「跑通」**。限定：经典对照（B_emb 静态线 0.5628，transformer 未测）；train200k 拟合域（全 train 未测）；身份子群敏感性（性取向 FPR 升，描述性）；选择计数 §8.3；外部效度限于英文评论 benchmark。
+> 在 Civil Comments（HF `google/civil_comments`，CC0-1.0，众包比例 ≥0.5 二值化）上，按预注册 PROTOCOL_V3 + annex-civil-v1/v1.1（train200k 范围豁免披露），冻结方法 `baad2300…`（冻结 B_charword_sgd + 57 列 a-priori 语义残差层，阈值 [0.30,0.25,0.30,0.15]）相对冻结最强经典基线（已运行家族）B_charword_sgd，在 pristine held-out test（只读 1 次，B=5000，seed 20261220，去重移除 768 行披露，freeze→读取间隔 60.68min）：**Δtoxicity-PR-AUC = +0.01670 [+0.01415, +0.01916]（实测 MDE80=0.00356），CI 下界>0 且 Δ≥max(0.01, MDE80)**；护栏 4-task macro-PR-AUC +0.02712 [+0.02158, +0.03217] / macro-F1 +0.01336 [+0.00564, +0.02090] 非劣；P4 seeds 3/3 正（均值 +0.01658）。P3 机制：概念级词表聚合（lexicon +0.0174 / frame ns）；同预算词法硬门保守口径 **+0.0085（嵌套）/ +0.0090（强挖掘对照）**（val CI>0），test 同批 semantic − lexical +0.01321 [+0.01068, +0.01571]；placebo val 0/17 抽样为正 + test 3/3 ≤0；**nested replication partial（严格双层嵌套 base 未做，pending 披露）**。**P2 未达成**（Curlie 同方法封顶 +0.004<0.01，DS 档，test SKIP）→ campaign 结论 =「**单点显著、未复现**」（V3 §4.5，idea 级 suggestive），**非「跑通」**。限定：经典对照（B_emb 静态线 val 0.5628 / test −0.13189 vs base，候选高于静态线 +0.14859，transformer 未测）；train200k 拟合域（全 train 未测）；身份子群敏感性（性取向 FPR 升，描述性）；选择计数 §8.3；外部效度限于英文评论 benchmark。
 
-**test 未过时**：按 DECISIONS_T2 §3.4 机械判定树表述（CI 含 0 / 小效应 / 护栏破 / P4 败 / 词法反转五分支）；不得重读（预算 1/1 已耗）、不得事后改判据；val +0.01785 表述为「发现期信号未确认」，winner's curse 如实讨论。
+**未触发分支备查**：DECISIONS_T2 §3.4 的 test 未过判定树（CI 含 0 / 小效应 / 护栏破 / P4 败 / 词法反转）均未触发；test 预算已耗（1/1），无重读、无事后判据修改。val→test 收缩如实记录：+0.01785（val）→ +0.01670（test），收缩 ~6.4%，CI 下界仍 >0.01，winner's curse 被一次确认吸收。
 
 ---
 
@@ -196,10 +198,11 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 
 ## 7. 结论 + 下一步
 
-**结论（待 `⟨TEST_CONFIRM⟩` 定稿）**：
-- 若 test P1 过：「按预注册 PROTOCOL_V3，agent 生长的 a-priori 概念级语义残差层在 Civil Comments 上取得**单数据集确认显著**（P1+P3+P4，test 1 读，B=5000）；**P2 跨任务族复现未达成**（Curlie 同方法 DS 档小效应），campaign 级结论 =『单点显著、未复现』（idea 级 suggestive）。idea 的普适性未验证；效应的任务依赖性（语义 gap）是核心限定。」
-- 若 test 未过：「idea 未在测试任务上验证」（V3 §4.5）+ 功效分析 + 最接近的 DS/suggestive 数字 + 上述描述性知识。
-- 两种情形下均为**合格交付**：预注册链零事后改判据、test 预算纪律（Curlie 0/1 保留；Civil 1/1 或 0/1）、全部偏差/恢复/豁免在案。
+**结论（定稿，P1-PASS 分支）**：
+
+> 按预注册 PROTOCOL_V3，agent 生长的 a-priori 概念级语义残差层在 Civil Comments 上取得**单数据集确认显著**（P1+P3+P4，pristine test 1 读，B=5000，Δtoxicity-AP +0.01670 [+0.01415, +0.01916] ≥ max(0.01, MDE80 0.00356)）；**P2 跨任务族复现未达成**（Curlie 同方法族 DS 档小效应 +0.004<0.01、test SKIP），campaign 级结论 =「**单点显著、未复现**」（V3 §4.5，idea 级 suggestive），**非「跑通」**。idea 的普适性未验证；效应的任务依赖性（语义 gap：全文本风险任务 +0.017 vs 域名字符串 +0.004）是核心限定。正向知识（描述性）见 §6。
+
+**合格交付声明**：预注册链零事后改判据；test 预算纪律（Curlie 0/1 保留、Civil 1/1 一次读取、freeze→read 60.68min）；全部偏差/恢复/豁免（429、T1 延迟、freeze 重签链、supp 崩溃、train200k 豁免、B_emb 静态限定、nested partial）在案。
 
 **下一步（优先级）**：
 1. **补齐确认资产**：全 train（shard-1）refit + 全 train 去重；transformer B_emb（MiniLM/BGE）；严格双层嵌套 base + 程序级嵌套复现；C3 supp 统计量完整落盘。
@@ -218,9 +221,9 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 |---|---|---|
 | 1 | 来源/许可/标注噪声；schema 7 vs 8；severe_toxicity 0 正例；threat/sexual_explicit descriptive | §2.3/§4.1 ✓ |
 | 2 | 基线家族全表 + 最强选择规则 + B_tfidf_xgb 未跑 + B_emb 读数/限定 | §4.1/§4.3/§5 ✓ |
-| 3 | 预注册链 commit/时间戳 + 方法哈希 + test 账本 + freeze→read 间隔 | §2.2/§4.4；间隔 `⟨TEST_CONFIRM⟩`-ledger |
+| 3 | 预注册链 commit/时间戳 + 方法哈希 + test 账本 + freeze→read 间隔 | §2.2/§4.4；账本 1/1（13:41:12Z）、间隔 60.68min、C4 commit `ba65d25` ✓ |
 | 4 | 选择计数 + winner's curse + nested partial/pending | §8.3/§5 ✓ |
-| 5 | 功效：正例数（val tox 7,635 / test dedup 后 ⟨TEST_CONFIRM⟩ 核对）、实测 MDE80（val 0.00352 / test ⟨TEST_CONFIRM⟩）；val 数字一律发现级 | §4.2/§4.4 ✓ |
+| 5 | 功效：正例数（val tox 7,635 / test dedup 后 **7,736**）、实测 MDE80（val 0.00352 / test **0.00356**）；val 数字一律发现级 | §4.2/§4.4 ✓ |
 | 6 | provenance：全 a-priori 无标签选择；rare 路由 2 列（见 val 前）；词法对照挖掘（不对称、保守方向）；frame null → 机制=概念聚合 | §4.2/§6 ✓ |
 | 7 | train200k 豁免（v1.1，`248a15b`）+ shard-1 未下载 + 全 train 去重豁免 + **test 去重 768 行** + base OOF 失配（133k/折 vs 200k，轻） | §2.2/§4.1/§5 ✓ |
 | 8 | 身份子群表（性取向 FPR 0.177→0.233，n=802；id_any 0.0363→0.0379）；不宣称偏差消除；聚合-only | §4.2 ✓ |
@@ -234,7 +237,7 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 | 数据集 | 预算 | 已读 | 状态 |
 |---|---|---|---|
 | Curlie | 1 | **0** | T2 SKIP（DECISIONS_R4），预算保留 |
-| Civil Comments | 1 | `⟨TEST_CONFIRM⟩`-ledger（预计 1） | freeze v1_2 签 20:40:31 → 读取 ≥21:40:31；账本先行 |
+| Civil Comments | 1 | **1**（`results/campaign2/civil_test_ledger.jsonl`，read_index=1） | freeze v1_2 签 12:40:31Z → 读取 **13:41:12Z**（60.68min）；账本先行；checkpoint resumed=false，无重读 |
 
 ### 8.3 选择计数总表（winner's curse 透明）
 
@@ -250,8 +253,8 @@ Phase 1（campaign v2，合成 CERT）按预注册 PROTOCOL_V2.2 终局**无 L �
 
 ### 8.4 恢复/偏差日志（汇总）
 
-见 §2.4（429/T1 延迟/freeze v1→v1_1→v1_2 重签链/supp 崩溃恢复/备用产物未用）。test 执行期若发生 harness 事故：仅 bugfix + 协调者授权 + 同冻结哈希 + 如实披露（annex A §9.4），checkpoint 应使重读不必要；任何重读/间隔偏差逐条记入 `⟨TEST_CONFIRM⟩`-ledger。
+见 §2.4（429/T1 延迟/freeze v1→v1_1→v1_2 重签链/supp 崩溃恢复/备用产物未用）。**test 执行期无 harness 事故**：checkpoint manifest 在案、resumed=false、一次读取、无恢复条款触发、间隔 60.68min 达标（`civil_test_confirm.json` checkpoint/test_read 节）。
 
 ---
 
-**草稿状态**：§1–§8 除 `⟨TEST_CONFIRM⟩` 占位外全部定稿；待 C4 test 结果（`results/campaign2/civil_test_confirm.json`）填入 §1/§4.4/§7/§8.2 并按 DECISIONS_T2 §3 判定树定档位后，经 C1 宣称审查 + 协调者 QA 发布。占位符未填完前不得发布宣称。
+**定稿状态**：§1–§8 全部定稿，占位符已按 `civil_test_confirm.json`（commit `ba65d25`）填完；档位按 DECISIONS_T2 §3 verdict tree P1-PASS 分支判定（单数据集确认显著 P1+P3+P4；campaign 级单点显著、未复现；非跑通）。C1 宣称审查通过（措辞合 §3.2 模板、12 项披露齐全、无 run-through/复现/embedding 上限越界表述）；待协调者 QA 后交付。
