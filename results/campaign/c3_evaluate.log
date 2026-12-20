@@ -1,0 +1,121 @@
+seed nodes=33 v2 taxonomy nodes=66 blocked={}
+evaluating 36 v2 predicates + 30 seed leaves + 0 seed shadow
+test: units=5513 users=1910
+oot: units=6296 users=1888
+
+non-scenario users: 1337 (positives 50, base 0.0374); smallest p among 66 tags: topic.business.business_media p=0.0198 (BH q=1.000)
+  stem interest.career_work.stem: tokens matched=584 true=524 precision=0.90 fp=['accessloginternationaltravelpitcrew', 'accesslogmagazinetennisdoublestraining', 'accompanimentinternationaltravel', 'analysisfryingleadership']
+  stem interest.tech.stem: tokens matched=815 true=734 precision=0.90 fp=['accountingcompensationlinux', 'actiongolfhalloffameguidelinespython', 'autobodyrepairautorepairyoutubexml', 'autobrakesrepairgolfruleshikingxml']
+  stem interest.shopping.stem: tokens matched=607 true=490 precision=0.81 fp=['aerobichardwaretidetreestand', 'airtravelblackjackcardgamepetbirdprofessionalfootball', 'animalsheltersoftwaredevelopmenttvseries', 'autorepairpartsguideelectricianproductivity']
+  stem interest.outdoors.stem: tokens matched=2624 true=2077 precision=0.79 fp=['acceptancetestbowlingshoestournamentcardgames', 'accesslogbandplacestohikerowing', 'accompanimentbicycleracinginventory', 'accompanimentcampfire']
+
+top template x scenario-tag single features (train AUC):
+  intent.scenario_page_any__recency__all                         auc=0.607 within_hit=0.633 n=663
+  intent.scenario_page_any__night_frac__all                      auc=0.604 within_hit=0.613 n=663
+  intent.scenario_page_any__weekend_frac__all                    auc=0.591 within_hit=0.533 n=663
+  intent.scenario_page_any__revisit_rate__all                    auc=0.578 within_hit=0.447 n=663
+  intent.scenario_page_any__n_hosts__all                         auc=0.566 within_hit=0.566 n=2000
+  intent.scenario_page_any__share__all                           auc=0.560 within_hit=0.56 n=2000
+  intent.scenario_page_any__count__all                           auc=0.559 within_hit=0.559 n=2000
+  intent.scenario_page_any__active_days__all                     auc=0.558 within_hit=0.558 n=2000
+  intent.scenario_page_any__n_sessions__all                      auc=0.556 within_hit=0.556 n=2000
+  intent.job_hunt_token__recency__all                            auc=0.555 within_hit=0.573 n=655
+  intent.job_hunt_on_board__recency__all                         auc=0.553 within_hit=0.594 n=653
+  intent.job_hunt_on_employer__recency__all                      auc=0.553 within_hit=0.553 n=654
+  intent.job_hunt_on_employer__night_frac__all                   auc=0.553 within_hit=0.552 n=654
+  intent.job_hunt_token__night_frac__all                         auc=0.553 within_hit=0.552 n=655
+  intent.job_hunt_on_employer__weekend_frac__all                 auc=0.549 within_hit=0.521 n=654
+  preview B0                           cols=22   OOF ROC-AUC=0.5431 AP=0.0665 R@5%=0.121
+  preview B0+seed_leaves(B3)           cols=292  OOF ROC-AUC=0.5500 AP=0.0732 R@5%=0.081
+  preview B0+v2_leaves                 cols=535  OOF ROC-AUC=0.5823 AP=0.0767 R@5%=0.061
+  preview B0+scenario_tags(8x9)        cols=94   OOF ROC-AUC=0.5957 AP=0.1547 R@5%=0.172
+  preview B0+scenario_tags+seq         cols=106  OOF ROC-AUC=0.5720 AP=0.1337 R@5%=0.182
+  preview Δ vs B0 B0+seed_leaves(B3)           ΔAUC=+0.0069 [-0.0537, +0.0654] ΔAP=+0.0067 ΔR@5%=-0.040
+  preview Δ vs B0 B0+v2_leaves                 ΔAUC=+0.0392 [-0.0268, +0.1003] ΔAP=+0.0102 ΔR@5%=-0.061
+  preview Δ vs B0 B0+scenario_tags(8x9)        ΔAUC=+0.0526 [+0.0062, +0.0996] ΔAP=+0.0882 ΔR@5%=+0.051
+  preview Δ vs B0 B0+scenario_tags+seq         ΔAUC=+0.0289 [-0.0172, +0.0761] ΔAP=+0.0672 ΔR@5%=+0.061
+wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign/c3_eval_v2.json and /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/docs/campaign/semantics_v2.json
+
+=== v2 predicates (train) ===
+  intent.leak_doc                              u=9     pos=9   prec=1.000 lift=20.20 rec=0.091 p=0.0000 q=0.000 auc=0.545/0.545 seed=topic.leak_site(1.00) test=3 oot=18
+  topic.leak_site.leak_wikileaks               u=9     pos=9   prec=1.000 lift=20.20 rec=0.091 p=0.0000 q=0.000 auc=0.545/0.545 seed=topic.leak_site(1.00) test=3 oot=18
+  intent.keylogger_any                         u=3     pos=3   prec=1.000 lift=20.20 rec=0.030 p=0.0001 q=0.001 auc=0.515/0.515 seed=topic.monitoring_software(1.00) test=0 oot=7
+  intent.keylogger_token                       u=3     pos=3   prec=1.000 lift=20.20 rec=0.030 p=0.0001 q=0.001 auc=0.515/0.515 seed=topic.monitoring_software(1.00) test=0 oot=7
+  topic.monitoring_software.keylogger_vendor   u=3     pos=3   prec=1.000 lift=20.20 rec=0.030 p=0.0001 q=0.001 auc=0.515/0.515 seed=topic.monitoring_software(1.00) test=0 oot=7
+  intent.scenario_page_any                     u=663   pos=49  prec=0.074 lift=1.49 rec=0.495 p=0.0004 q=0.002 auc=0.586/0.559 seed=intent.job_hunt(1.00) test=692 oot=928
+  topic.business.business_media                u=1859  pos=99  prec=0.053 lift=1.08 rec=1.000 p=0.0006 q=0.003 auc=0.537/0.503 seed=topic.business(1.00) test=1629 oot=1748
+  intent.keylogger_plaintext                   u=2     pos=2   prec=1.000 lift=20.20 rec=0.020 p=0.0024 q=0.011 auc=0.510/0.510 seed=topic.monitoring_software(1.00) test=0 oot=2
+  topic.cloud_storage.file_sharing             u=1669  pos=90  prec=0.054 lift=1.09 rec=0.909 p=0.0225 q=0.090 auc=0.539/0.549 seed=topic.cloud_storage(1.00) test=1331 oot=1583
+  intent.job_hunt_on_employer                  u=654   pos=41  prec=0.063 lift=1.27 rec=0.414 p=0.0388 q=0.119 auc=0.546/0.532 seed=topic.employer_defense(1.00) test=687 oot=915
+  topic.employer_defense.defense_prime         u=654   pos=41  prec=0.063 lift=1.27 rec=0.414 p=0.0388 q=0.119 auc=0.546/0.532 seed=topic.employer_defense(1.00) test=687 oot=915
+  intent.job_hunt_token                        u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=0.119 auc=0.546/0.532 seed=intent.job_hunt(1.00) test=689 oot=915
+  topic.job_career.job_advice                  u=646   pos=40  prec=0.062 lift=1.25 rec=0.404 p=0.0504 q=0.140 auc=0.543/0.529 seed=topic.employer_defense(1.00) test=676 oot=914
+  intent.job_hunt_on_board                     u=653   pos=40  prec=0.061 lift=1.24 rec=0.404 p=0.0590 q=0.152 auc=0.541/0.529 seed=intent.job_hunt(1.00) test=688 oot=915
+  topic.job_career.ats                         u=1043  pos=59  prec=0.057 lift=1.14 rec=0.596 p=0.0777 q=0.187 auc=0.539/0.547 seed=topic.job_career(1.00) test=551 oot=959
+  topic.tech.software_vendor                   u=1930  pos=98  prec=0.051 lift=1.03 rec=0.990 p=0.1283 q=0.283 auc=0.513/0.484 seed=topic.tech(1.00) test=1646 oot=1816
+  topic.search_portal.search_engine            u=1735  pos=90  prec=0.052 lift=1.05 rec=0.909 p=0.1335 q=0.283 auc=0.522/0.535 seed=topic.search_portal(1.00) test=1344 oot=1643
+  topic.cloud_storage.cloud_drive              u=683   pos=38  prec=0.056 lift=1.12 rec=0.384 p=0.2101 q=0.420 auc=0.522/0.527 seed=topic.cloud_storage(1.00) test=524 oot=662
+  topic.business.enterprise_saas               u=1762  pos=90  prec=0.051 lift=1.03 rec=0.909 p=0.2393 q=0.453 auc=0.515/0.520 seed=topic.business(1.00) test=1516 oot=1683
+  topic.social.social_tool                     u=1551  pos=80  prec=0.052 lift=1.04 rec=0.808 p=0.2541 q=0.457 auc=0.517/0.553 seed=topic.social(1.00) test=1097 oot=1470
+  topic.social.blog_platform                   u=1838  pos=93  prec=0.051 lift=1.02 rec=0.939 p=0.2945 q=0.493 auc=0.511/0.469 seed=topic.social(1.00) test=1555 oot=1717
+  topic.job_career.job_board                   u=1521  pos=78  prec=0.051 lift=1.04 rec=0.788 p=0.3016 q=0.493 auc=0.514/0.510 seed=topic.job_career(1.00) test=1145 oot=1521
+  topic.search_portal.portal                   u=1863  pos=94  prec=0.050 lift=1.02 rec=0.949 p=0.3148 q=0.493 auc=0.509/0.564 seed=topic.search_portal(1.00) test=1651 oot=1780
+  topic.cloud_storage.doc_sharing              u=1472  pos=74  prec=0.050 lift=1.02 rec=0.747 p=0.4474 q=0.671 auc=0.506/0.490 seed=topic.cloud_storage(1.00) test=1262 oot=1397
+  topic.social.social_network                  u=1944  pos=97  prec=0.050 lift=1.01 rec=0.980 p=0.4689 q=0.675 auc=0.504/0.496 seed=topic.social(1.00) test=1747 oot=1859
+  interest.shopping.token                      u=1988  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.5428 q=0.752 auc=0.503/0.558 seed=topic.entertainment(1.00) test=1869 oot=1881
+  topic.tech.cloud_infra                       u=1502  pos=74  prec=0.049 lift=1.00 rec=0.747 p=0.5869 q=0.783 auc=0.498/0.516 seed=topic.tech(1.00) test=1233 oot=1420
+  topic.tech.tech_media                        u=1749  pos=86  prec=0.049 lift=0.99 rec=0.869 p=0.6426 q=0.826 auc=0.497/0.531 seed=topic.tech(1.00) test=1461 oot=1671
+  interest.shopping.stem                       u=1993  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.7005 q=0.843 auc=0.502/0.546 seed=topic.entertainment(1.00) test=1896 oot=1885
+  topic.business.marketing_freelance           u=1978  pos=98  prec=0.050 lift=1.00 rec=0.990 p=0.7022 q=0.843 auc=0.500/0.528 seed=topic.business(1.00) test=1851 oot=1872
+  interest.career_work.token                   u=1999  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.9505 q=1.000 auc=0.500/0.534 seed=topic.entertainment(1.00) test=1903 oot=1886
+  interest.career_work.stem                    u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=1.000 auc=0.500/0.532 seed=topic.entertainment(1.00) test=1907 oot=1887
+  interest.outdoors.stem                       u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=1.000 auc=0.500/0.543 seed=topic.entertainment(1.00) test=1910 oot=1888
+  interest.outdoors.token                      u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=1.000 auc=0.500/0.543 seed=topic.entertainment(1.00) test=1910 oot=1888
+  interest.tech.stem                           u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=1.000 auc=0.500/0.544 seed=topic.entertainment(1.00) test=1910 oot=1888
+  interest.tech.token                          u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=1.000 auc=0.500/0.533 seed=topic.entertainment(1.00) test=1910 oot=1888
+
+=== sequence / combination predicates (train) ===
+  seq.leak_or_keylogger                        u=12    pos=12  prec=1.000 lift=20.20 rec=0.121 p=0.0000 q=0.000 auc=0.561/0.561 seed=-(0.00) test=3 oot=25
+  seq.scenario_any                             u=663   pos=49  prec=0.074 lift=1.49 rec=0.495 p=0.0004 q=0.002 auc=0.586/0.586 seed=-(0.00) test=692 oot=928
+  seq.job_then_exfil_60d                       u=622   pos=40  prec=0.064 lift=1.30 rec=0.404 p=0.0280 q=0.060 auc=0.549/0.549 seed=-(0.00) test=651 oot=884
+  seq.job_and_exfil                            u=644   pos=41  prec=0.064 lift=1.29 rec=0.414 p=0.0303 q=0.060 auc=0.548/0.548 seed=-(0.00) test=659 oot=905
+  seq.job_start_frac                           u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=0.060 auc=0.546/0.563 seed=-(0.00) test=642 oot=857
+  seq.job_end_frac                             u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=0.060 auc=0.546/0.536 seed=-(0.00) test=689 oot=915
+  seq.job_7d_burst_max                         u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=0.060 auc=0.546/0.537 seed=-(0.00) test=689 oot=915
+  seq.job_active_days_last30                   u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=0.060 auc=0.546/0.542 seed=-(0.00) test=689 oot=914
+  seq.exfil_sessions                           u=1974  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.2649 q=0.353 auc=0.507/0.487 seed=-(0.00) test=1827 oot=1864
+  seq.upload_after_browse                      u=1659  pos=81  prec=0.049 lift=0.99 rec=0.818 p=0.6793 q=0.815 auc=0.494/0.493 seed=-(0.00) test=1441 oot=1560
+  seq.cloud_and_webmail_30d                    u=1294  pos=60  prec=0.046 lift=0.94 rec=0.606 p=0.8371 q=0.913 auc=0.478/0.478 seed=-(0.00) test=1213 oot=1253
+  seq.exfil_then_job_60d                       u=132   pos=3   prec=0.023 lift=0.46 rec=0.030 p=0.9659 q=0.966 auc=0.481/0.481 seed=-(0.00) test=657 oot=761
+
+=== seed tags (reference) ===
+  topic.leak_site                              u=9     pos=9   prec=1.000 lift=20.20 rec=0.091 p=0.0000 q=nan auc=0.545/0.545 seed=topic.gaming(1.00) test=3 oot=18
+  topic.monitoring_software                    u=3     pos=3   prec=1.000 lift=20.20 rec=0.030 p=0.0001 q=nan auc=0.515/0.515 seed=topic.shipping(1.00) test=0 oot=7
+  topic.realestate                             u=1618  pos=91  prec=0.056 lift=1.14 rec=0.919 p=0.0016 q=nan auc=0.558/0.552 seed=topic.news(1.00) test=1233 oot=1546
+  topic.torrent                                u=1483  pos=83  prec=0.056 lift=1.13 rec=0.838 p=0.0133 q=nan auc=0.551/0.594 seed=topic.reference_education(1.00) test=983 oot=1372
+  topic.employer_defense                       u=654   pos=41  prec=0.063 lift=1.27 rec=0.414 p=0.0388 q=nan auc=0.546/0.532 seed=intent.job_hunt(1.00) test=687 oot=915
+  intent.job_hunt                              u=655   pos=41  prec=0.063 lift=1.26 rec=0.414 p=0.0397 q=nan auc=0.546/0.532 seed=topic.employer_defense(1.00) test=689 oot=915
+  topic.job_career                             u=1740  pos=92  prec=0.053 lift=1.07 rec=0.929 p=0.0425 q=nan auc=0.531/0.538 seed=topic.news(1.00) test=1349 oot=1669
+  topic.auto                                   u=1411  pos=77  prec=0.055 lift=1.10 rec=0.778 p=0.0635 q=nan auc=0.538/0.559 seed=topic.tech(1.00) test=830 oot=1305
+  topic.government                             u=1575  pos=84  prec=0.053 lift=1.08 rec=0.848 p=0.0778 q=nan auc=0.532/0.558 seed=topic.news(1.00) test=1249 oot=1501
+  topic.cloud_storage                          u=1921  pos=98  prec=0.051 lift=1.03 rec=0.990 p=0.0883 q=nan auc=0.515/0.528 seed=topic.shopping(1.00) test=1724 oot=1812
+  topic.travel                                 u=1928  pos=98  prec=0.051 lift=1.03 rec=0.990 p=0.1182 q=nan auc=0.514/0.497 seed=topic.news(1.00) test=1573 oot=1805
+  topic.adtech                                 u=1963  pos=99  prec=0.050 lift=1.02 rec=1.000 p=0.1502 q=nan auc=0.510/0.521 seed=topic.entertainment(1.00) test=1752 oot=1854
+  topic.webmail                                u=1759  pos=90  prec=0.051 lift=1.03 rec=0.909 p=0.2253 q=nan auc=0.516/0.483 seed=topic.reference_education(1.00) test=1316 oot=1661
+  topic.food_dining                            u=1042  pos=55  prec=0.053 lift=1.07 rec=0.556 p=0.2737 q=nan auc=0.518/0.521 seed=topic.business(1.00) test=726 oot=983
+  topic.sports                                 u=1954  pos=98  prec=0.050 lift=1.01 rec=0.990 p=0.3252 q=nan auc=0.507/0.530 seed=topic.entertainment(1.00) test=1767 oot=1852
+  topic.local_directory                        u=1762  pos=89  prec=0.051 lift=1.02 rec=0.899 p=0.3533 q=nan auc=0.509/0.537 seed=topic.entertainment(1.00) test=1414 oot=1708
+  topic.deals_coupons                          u=1983  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.4204 q=nan auc=0.504/0.500 seed=topic.news(1.00) test=1867 oot=1871
+  topic.photo_media                            u=1983  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.4204 q=nan auc=0.504/0.537 seed=topic.entertainment(1.00) test=1818 oot=1867
+  topic.gaming                                 u=1858  pos=93  prec=0.050 lift=1.01 rec=0.939 p=0.4360 q=nan auc=0.505/0.505 seed=topic.shopping(1.00) test=1422 oot=1740
+  topic.search_portal                          u=1985  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.4657 q=nan auc=0.504/0.560 seed=topic.entertainment(1.00) test=1829 oot=1876
+  topic.telecom                                u=1987  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.5158 q=nan auc=0.503/0.530 seed=topic.entertainment(1.00) test=1843 oot=1877
+  topic.shipping                               u=1178  pos=58  prec=0.049 lift=0.99 rec=0.586 p=0.5696 q=nan auc=0.498/0.507 seed=topic.reference_education(1.00) test=763 oot=1101
+  topic.tech                                   u=1990  pos=99  prec=0.050 lift=1.01 rec=1.000 p=0.6012 q=nan auc=0.503/0.525 seed=topic.news(1.00) test=1876 oot=1878
+  topic.hosting_webdev                         u=1977  pos=98  prec=0.050 lift=1.00 rec=0.990 p=0.6835 q=nan auc=0.501/0.544 seed=topic.entertainment(1.00) test=1845 oot=1867
+  topic.social                                 u=1994  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.7371 q=nan auc=0.502/0.505 seed=topic.entertainment(1.00) test=1876 oot=1882
+  topic.reference_education                    u=1995  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.7756 q=nan auc=0.501/0.485 seed=topic.entertainment(1.00) test=1890 oot=1884
+  topic.business                               u=1996  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.8161 q=nan auc=0.501/0.529 seed=topic.entertainment(1.00) test=1896 oot=1885
+  topic.news                                   u=1999  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.9505 q=nan auc=0.500/0.523 seed=topic.entertainment(1.00) test=1908 oot=1887
+  topic.shopping                               u=1999  pos=99  prec=0.050 lift=1.00 rec=1.000 p=0.9505 q=nan auc=0.500/0.536 seed=topic.entertainment(1.00) test=1900 oot=1886
+  topic.entertainment                          u=2000  pos=99  prec=0.050 lift=1.00 rec=1.000 p=1.0000 q=nan auc=0.500/0.551 seed=topic.news(1.00) test=1906 oot=1888

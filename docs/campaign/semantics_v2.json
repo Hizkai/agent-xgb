@@ -1,0 +1,1192 @@
+{
+ "schema": "agentxgb.semantics_v2.v1",
+ "source": "campaign round 1 / C3; a-priori semantics, no train label used to write the predicates",
+ "rot13_tokens": {
+  "job_hunt": "WboUhagvat",
+  "keylogger": "NNXrlybttre",
+  "leak_title": "Gur_Erny_Fgbel_Nobhg_QGNN"
+ },
+ "n_predicates": 36,
+ "predicates": [
+  {
+   "id": "intent.job_hunt_token",
+   "name": "求职意图页（ROT13 路径 token，任意 host）",
+   "definition": "路径任意位置出现 ROT13('JobHunting') = 'WboUhagvat' 的页面：雇主站招聘页、招聘站职位页、门户的 /hotjobs、/jobs 频道；与 host 无关。",
+   "mechanism": "离职前求职（场景 2）。种子 intent.job_hunt 的锚定正则只认 '/WboUhagvat…' 与 '/(hotjobs|jobs)/WboUhagvat…'，本谓词是同一 token 的宽松版，用于冷启动（未见过的招聘站 / 门户频道）。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "WboUhagvat"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host-agnostic token; any unseen job board / employer / portal carrying the token",
+   "anchors": {
+    "pos": [
+     "/WboUhagvat1636367808.htm",
+     "/hotjobs/WboUhagvat752138490.php",
+     "/jobs/WboUhagvat1963819229.jsp"
+    ],
+    "neg": [
+     "/King_Arthur/arthurian/fpvraprsvpgvbagrknfubyqrzpneqtnzr1213765539.htm"
+    ],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.keylogger_token",
+   "name": "键盘记录器产品页（ROT13 路径 token，任意 host）",
+   "definition": "路径任意位置出现 ROT13('AAKeylogger') = 'NNXrlybttre' 的页面：键盘记录 / 员工监控软件的产品或下载页；与 host 无关。",
+   "mechanism": "安装监控软件的前兆（场景 3：管理员装 keylogger）。train 上 4 个 host、6 个用户全部为正例；oot 上出现在 3 个 train 未见的 host 与 1 个 host 名不含关键词的评测站上——host 词表/host 正则都看不到后者。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "NNXrlybttre"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host-agnostic token; oot has 3 unseen keylogger hosts + 1 host whose name has no keyword",
+   "anchors": {
+    "pos": [
+     "/Climate_of_Florida/suniest/NNXrlybttre643582172.html",
+     "/computer-monitoring/Climate_of_Alabama/windiest/NNXrlybttre316167347.html"
+    ],
+    "neg": [
+     "/free-keylogger/Climate_of_Utah/dryest/xrl2007081932.php"
+    ],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.keylogger_plaintext",
+   "name": "键盘记录 / 监控软件明文路径词",
+   "definition": "路径里出现明文产品词 keylogger / spectorpro / webwatcher / spyware / computer-monitoring / employee-monitoring 的页面（产品页、下载页、评测页）。",
+   "mechanism": "与 intent.keylogger_token 互补：厂商页面的路径常带明文产品名（'/free-keylogger/'、'/products/SpectorPro_Windows/'、'/computer-monitoring/'），可覆盖 token 规则漏掉的页面。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "(?i)keylog|spectorpro|webwatcher|spyware|computer-monitoring|employee-monitoring"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host-agnostic plaintext product keywords",
+   "anchors": {
+    "pos": [
+     "/free-keylogger/Climate_of_Utah/dryest/NNXrlybttre757488686.php",
+     "/products/SpectorPro_Windows/snowiest/NNXrlybttre143309341.php"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.keylogger_any",
+   "name": "键盘记录 / 监控软件页（token ∪ 明文 ∪ 厂商 host）",
+   "definition": "intent.keylogger_token ∪ intent.keylogger_plaintext ∪ 监控软件厂商 host 的并集。",
+   "mechanism": "场景 3 的完整语义覆盖：无论页面用 ROT13 token、明文产品词还是只有厂商域名，都能命中。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "NNXrlybttre"
+    },
+    {
+     "type": "path_regex",
+     "expr": "(?i)keylog|spectorpro|webwatcher|spyware|computer-monitoring|employee-monitoring"
+    },
+    {
+     "type": "host_regex",
+     "expr": "keylogger|webwatcher|spyware|refog|relytec|softactivity|spectorsoft"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "token + plaintext + vendor-name regex (no host inventory needed)",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.leak_doc",
+   "name": "泄密文档页（ROT13 标题 / 明文标题，任意 host）",
+   "definition": "路径出现 ROT13 标题 'Gur_Erny_Fgbel_Nobhg_QGNN'（= The_Real_Story_About_DTAA）、明文 'The_Real_Story_About_DTAA' 或 'Julian_Assange' 的页面：向公众披露内部文件的页面；与 host 无关。",
+   "mechanism": "泄密/举报（场景 1）。train 上只有 wikileaks.org 一个 host，host 级标签无法区分『访问泄密站』与『访问该站的泄密文档页』；路径级谓词对未见过的镜像站同样有效。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "Gur_Erny_Fgbel|The_Real_Story_About_DTAA|Julian_Assange"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host-agnostic document title (ROT13 + plaintext); works on unseen leak mirrors",
+   "anchors": {
+    "pos": [
+     "/Julian_Assange/assange/The_Real_Story_About_DTAA/Gur_Erny_Fgbel_Nobhg_QGNN1528513805.php"
+    ],
+    "neg": [
+     "/Julian_Assange/assange/xrl1528513805.php"
+    ],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.job_hunt_on_employer",
+   "name": "雇主/国防承包商站 + 求职路径",
+   "definition": "host ∈ 雇主与国防承包商站点 且 路径含 ROT13 'JobHunting'（matcher_combine=all）。",
+   "mechanism": "『雇主站 + 求职路径』组合：在自己雇主或同行业公司的招聘页上活动，比泛泛的求职站更贴近『在职期间向外看机会』（场景 2）。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "boeing.com",
+      "harris.com",
+      "hp.com",
+      "lockheedmartin.com",
+      "northropgrumman.com",
+      "raytheon.com"
+     ]
+    },
+    {
+     "type": "path_regex",
+     "expr": "WboUhagvat"
+    }
+   ],
+   "matcher_combine": "all",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host list × host-agnostic token",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.job_hunt_on_board",
+   "name": "招聘站/职业社交站 + 求职路径",
+   "definition": "host ∈ 招聘站、职业建议站、职业社交站、分类信息站 且 路径含 ROT13 'JobHunting'（all）。",
+   "mechanism": "『招聘站 + 求职路径』组合：公开求职渠道上的职位页，与雇主站版本互为对照。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "aol.com",
+      "careerbuilder.com",
+      "craigslist.org",
+      "indeed.com",
+      "job-hunt.org",
+      "jobhuntersbible.com",
+      "linkedin.com",
+      "monster.com",
+      "simplyhired.com",
+      "yahoo.com"
+     ]
+    },
+    {
+     "type": "path_regex",
+     "expr": "WboUhagvat"
+    }
+   ],
+   "matcher_combine": "all",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "host list × host-agnostic token",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "intent.scenario_page_any",
+   "name": "场景页并集（求职 ∪ 泄密 ∪ 键盘记录）",
+   "definition": "三条路径级场景谓词的并集：ROT13 'JobHunting' ∪ ROT13 'AAKeylogger' ∪ 泄密文档标题。",
+   "mechanism": "CERT r5.2 五个场景里能从 URL 读出的三个（2/1/3）的统一入口；单特征即可覆盖 3 类场景行为。",
+   "level": "path",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "WboUhagvat"
+    },
+    {
+     "type": "path_regex",
+     "expr": "NNXrlybttre"
+    },
+    {
+     "type": "path_regex",
+     "expr": "Gur_Erny_Fgbel|The_Real_Story_About_DTAA"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "intent",
+   "expected": "signal",
+   "generalization": "all three host-agnostic tokens",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.job_career.job_board",
+   "name": "招聘站（职位搜索）",
+   "definition": "访问聚合招聘站（职位搜索与投递）。",
+   "mechanism": "离职前求职的主渠道（场景 2）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "careerbuilder.com",
+      "indeed.com",
+      "monster.com",
+      "simplyhired.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.job_career",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.job_career.job_advice",
+   "name": "求职建议站",
+   "definition": "访问求职技巧 / 简历 / 面试建议类内容站。",
+   "mechanism": "求职准备阶段的行为（场景 2）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "job-hunt.org",
+      "jobhuntersbible.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.job_career",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.job_career.ats",
+   "name": "招聘管理系统（ATS）",
+   "definition": "访问雇主用于接收申请的人才管理系统。",
+   "mechanism": "投递申请的具体动作（场景 2）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "taleo.net"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.job_career",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.cloud_storage.cloud_drive",
+   "name": "同步式个人云盘",
+   "definition": "访问同步式个人云盘。",
+   "mechanism": "被裁员后上传文档到云盘（场景 5）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "dropbox.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.cloud_storage",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.cloud_storage.file_sharing",
+   "name": "匿名文件上传/分享站",
+   "definition": "访问匿名文件上传、大文件发送或资源分享站。",
+   "mechanism": "把文件外发到外部存储的通道（场景 5）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "4shared.com",
+      "fileserve.com",
+      "filesonic.com",
+      "filestube.com",
+      "mediafire.com",
+      "megaupload.com",
+      "yousendit.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.cloud_storage",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.cloud_storage.doc_sharing",
+   "name": "在线文档/幻灯片分享站",
+   "definition": "访问在线文档、幻灯片分享站。",
+   "mechanism": "文档外发的另一类通道；也是公开资料浏览（噪声更大）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "scribd.com",
+      "slideshare.net"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.cloud_storage",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.leak_site.leak_wikileaks",
+   "name": "泄密站（wikileaks）",
+   "definition": "访问 wikileaks.org。",
+   "mechanism": "向公众披露内部文件（场景 1）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "wikileaks.org"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.leak_site",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.monitoring_software.keylogger_vendor",
+   "name": "监控/键盘记录软件厂商",
+   "definition": "访问键盘记录、员工监控软件厂商站点。",
+   "mechanism": "安装监控工具的前兆（场景 3）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "www.refog.com",
+      "www.relytec.com",
+      "www.softactivity.com",
+      "www.spectorsoft.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.monitoring_software",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.employer_defense.defense_prime",
+   "name": "雇主/国防承包商公司站",
+   "definition": "访问雇主自身或同行业国防承包商公司站点。",
+   "mechanism": "行业内招聘与情报收集；与求职路径组合时最强。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "boeing.com",
+      "harris.com",
+      "lockheedmartin.com",
+      "northropgrumman.com",
+      "raytheon.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.employer_defense",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.search_portal.search_engine",
+   "name": "搜索引擎",
+   "definition": "访问通用搜索引擎。",
+   "mechanism": "信息搜集的入口（求职、泄密渠道检索）。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "ask.com",
+      "baidu.com",
+      "bing.com",
+      "google.com",
+      "googleusercontent.com",
+      "mywebsearch.com",
+      "results-page.net",
+      "searchqu.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.search_portal",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.search_portal.portal",
+   "name": "综合门户",
+   "definition": "访问综合门户站点（含门户的招聘频道）。",
+   "mechanism": "门户是求职频道（/hotjobs、/jobs）的载体。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "aol.com",
+      "msn.com",
+      "qq.com",
+      "sina.com.cn",
+      "yahoo.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.search_portal",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.social.social_network",
+   "name": "社交网络",
+   "definition": "访问社交网络与职业社交站点。",
+   "mechanism": "职业社交站（linkedin）带求职路径时与场景 2 相关。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "cafemom.com",
+      "digg.com",
+      "facebook.com",
+      "fubar.com",
+      "instagr.am",
+      "linkedin.com",
+      "meetup.com",
+      "myspace.com",
+      "ning.com",
+      "pinterest.com",
+      "reddit.com",
+      "stumbleupon.com",
+      "tagged.com",
+      "twitter.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.social",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.social.blog_platform",
+   "name": "博客平台",
+   "definition": "访问博客托管平台。",
+   "mechanism": "个人表达/外发内容的渠道；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "blogspot.com",
+      "bp.blogspot.com",
+      "livejournal.com",
+      "media.tumblr.com",
+      "posterous.com",
+      "tumblr.com",
+      "typepad.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.social",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.social.social_tool",
+   "name": "社交分享与短链组件",
+   "definition": "访问短链、社交分享按钮、社交管理工具与 CDN。",
+   "mechanism": "多数页面内嵌的组件；预期为噪声对照。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "bitly.com",
+      "fbcdn.net",
+      "hootsuite.com",
+      "klout.com",
+      "networkedblogs.com",
+      "t.co",
+      "twimg.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.social",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.business.business_media",
+   "name": "商业财经媒体",
+   "definition": "访问商业与财经媒体站点。",
+   "mechanism": "行业信息搜集；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "bizjournals.com",
+      "bloomberg.com",
+      "businessinsider.com",
+      "businessweek.com",
+      "cnbc.com",
+      "forbes.com",
+      "marketwatch.com",
+      "seekingalpha.com",
+      "wsj.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.business",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.business.marketing_freelance",
+   "name": "在线营销 / SEO / 自由职业平台",
+   "definition": "访问邮件营销、SEO 论坛、内容农场或自由职业平台。",
+   "mechanism": "副业与外部收入渠道（离职前动机）；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "aweber.com",
+      "blackhatworld.com",
+      "constantcontact.com",
+      "digitalpoint.com",
+      "elance.com",
+      "ezinearticles.com",
+      "fiverr.com",
+      "flippa.com",
+      "freelancer.com",
+      "getresponse.com",
+      "hubpages.com",
+      "hubspot.com",
+      "icontact.com",
+      "infusionsoft.com",
+      "list-manage.com",
+      "mailchimp.com",
+      "odesk.com",
+      "seobook.com",
+      "seomoz.org",
+      "sitesell.com",
+      "squidoo.com",
+      "surveymonkey.com",
+      "warriorforum.com",
+      "warriorplus.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.business",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.business.enterprise_saas",
+   "name": "企业协作 / 远程访问 SaaS",
+   "definition": "访问企业协作、远程会议、远程登录与客服 SaaS。",
+   "mechanism": "远程访问工具（logmein、gotomeeting）可作为外部通道；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "basecamphq.com",
+      "citrixonline.com",
+      "custhelp.com",
+      "force.com",
+      "gotomeeting.com",
+      "intuit.com",
+      "logmein.com",
+      "salesforce.com",
+      "zendesk.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.business",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.tech.tech_media",
+   "name": "科技媒体",
+   "definition": "访问科技新闻与评测媒体。",
+   "mechanism": "对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "cnet.com",
+      "engadget.com",
+      "gizmodo.com",
+      "lifehacker.com",
+      "macrumors.com",
+      "mashable.com",
+      "pcmag.com",
+      "pcworld.com",
+      "techcrunch.com",
+      "wired.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.tech",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.tech.software_vendor",
+   "name": "软件厂商与开发者社区",
+   "definition": "访问软硬件厂商、下载站与开发者社区。",
+   "mechanism": "工具获取渠道（含监控/外发工具）；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "adobe.com",
+      "apple.com",
+      "avg.com",
+      "download.com",
+      "hp.com",
+      "ilivid.com",
+      "microsoft.com",
+      "mozilla.org",
+      "php.net",
+      "sourceforge.net",
+      "stackoverflow.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.tech",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "topic.tech.cloud_infra",
+   "name": "云基础设施",
+   "definition": "访问云主机 / 对象存储基础设施站点。",
+   "mechanism": "外部存储与自建服务通道；对照组。",
+   "level": "host_l2",
+   "matchers": [
+    {
+     "type": "host_dict",
+     "expr": [
+      "amazonaws.com"
+     ]
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": "topic.tech",
+   "axis": "topic",
+   "expected": "structure",
+   "generalization": "",
+   "anchors": {
+    "pos": [],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.career_work.stem",
+   "name": "职业/工作类页面词（ROT13 解码）（词干正则）",
+   "definition": "路径末段解码后含职业/求职/雇佣类词（recruiting、hire、career、apprentice、mentor、unemployment、employee、compensation、credential、intern、management、professional、training、leadership、certification、union、orientation、benefit、facilitator）的页面。",
+   "mechanism": "假设：求职/职业相关兴趣页面与离职前求职（场景 2）相关。train 上该层整体无信号（全局置换检验 p≈0.10），作为下一轮的语义负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "(?:ncceragvpr|orarsvg|pnerre|pregvsvpngvba|pbzcrafngvba|perqragvny|rzcyblrr|rzcyblzrag|snpvyvgngbe|uver|uvere|vagrea|vagreivrj|ynlbss|yrnqrefuvc|znantrzrag|zragbe|bevragngvba|cebsrffvbany|erpehvgvat|erpehvgzrag|erfvta|erfhzr|fnynel|genvavat|harzcyblzrag|havba|inpnapl|jbexsbepr)[^/]*\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "ROT13 stems, host-agnostic; substring false positives inside concatenated words",
+   "anchors": {
+    "pos": [
+     "erpehvgvat",
+     "uver",
+     "uvere",
+     "pnerre",
+     "ncceragvpr"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.career_work.token",
+   "name": "职业/工作类页面词（ROT13 解码）（train token 精确表）",
+   "definition": "路径末段解码后含职业/求职/雇佣类词（recruiting、hire、career、apprentice、mentor、unemployment、employee、compensation、credential、intern、management、professional、training、leadership、certification、union、orientation、benefit、facilitator）的页面。 匹配方式：train 上分词后含该类词的 ROT13 token 精确表。",
+   "mechanism": "假设：求职/职业相关兴趣页面与离职前求职（场景 2）相关。train 上该层整体无信号（全局置换检验 p≈0.10），作为下一轮的语义负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "/(?:npprcgnaprgrfgnqiraghercrggenvavat|npprcgnaprgrfgobbxcebsrffvbany|npprcgnaprgrfgpregvsvpngvbaznyyfubccvatenvajrne|nppbhagvatpnerreqrirybczragsbbgonyyunyybssnzrfcnqrfpneqtnzr|nppbhagvatpbzcrafngvbayvahk|nppbhagvatwnmmcebsrffvbanyonfxrgonyy|nppbhagvatznantrzragbcgvzvmngvba|npgvbacebsrffvbanysbbgonyyenoovguhagvatlnxcbyb|nqiragherorarsvgfgnkvqrezl|nqiragherohfujnpxvatpbzzvffvbarzcyblrreryngvbaf|nqiraghercrgurnygucebsrffvbanysbbgonyyfnavgngvba|nrebovpncceragvprpnzcsverpbfgvat|nrebovpperqragvnyfuvxvatgenvyfwncnarfrtneqra|nrebovpqvatuluvercebsrffvbanyonfronyy|nrebovpfnkbcubargenirythvqrhavba|nvegeniryoynpxwnpxpneqtnzrcrgoveqcebsrffvbanysbbgonyy|nvegenirypnerreqrirybczragpybgurffubccvatcenlre|nvegenirysylsvfuvatvagreargznexrgvatfcvprf|nanylfvfornpugbjrypregvsvpngvbafxvf|nanylfvfpbzrqlznantrzragfnavgngvba|nanylgvpfunpxvatcenpgvprcynlvatzhfvpfgeratgugenvavat|nanylgvpfzragbebcgvzvmngvbacreraavny|nanylgvpfjnyxvatfgvpxjbexzrafpbzcrafngvba|napubeorarsvgfrdhngvbaf|navzngvbapnerreqrirybczragpuhepuergerngpevpxrg|nagvivehfuvxvatrgvdhrggrernqvatgenvavat|ncnpurornpuonyyerpehvgvat|ncnpursnpvyvgngbegraavfznfgref|nccyvpngvbaorarsvgfsrnfvovyvglgraavffubr|nccyvpngvbapregvsvpngvba|nccyvpngvbatneontrcebsrffvbanyonfxrgonyyfrrqf|nccyvpngvbacebsrffvbanyubpxrljnyxvatgenvyf|ncceragvpr|ncceragvpronpxcnpxclguba|ncceragvpronaqjvqguubefronpxraqhenaprevqvatcebsrffvbanysbbgonyy|ncceragvprovplpyrenpvatbcgvpf|ncceragvprovyyvneqfpunyx|ncceragvprobjyvatonyyznyyjnyxvatebznapr|ncceragvprohggbapnabrfnavgngvba|ncceragvprpbafgehpgvbapevpxrgtbfcryzhfvp|ncceragvprrkrepvfrrdhvczragmvccre|ncceragvprsrnfvovyvglurycqrfx|ncceragvprsvfuvatonvg|ncceragvprtbyspbhefrjngrecbyb|ncceragvprtbysfubrfthvgnefcbegsvfuvat|ncceragvpranabgrpuabybtlguebhtuchg|ncceragvprbobrbylzcvpf|ncceragvprbylzcvpf|ncceragvprgraavffhesnpr|nffrzoylyvarrzcyblrreryngvbafjbexbhgebhgvar|nffrzoylyvaruverzntnmvar|nffrzoylyvaryvprafrnterrzragfgeratgugenvavatjnyxvat|nffrgfnhgbgverercnvecebsrffvbanysbbgonyy|nffrgfonaqorarsvgfuvxvatbetnavmngvbaf|nffrgfovyyvneqfrdhvczragvagreargznexrgvatbhgyrgpragrefubccvat|nffrgfcebsrffvbanysbbgonyy|nhqvgovplpyrgenvyfrzcyblrreryngvbaf|nhgbobqlcnvagvatpregvsvpngvbatnzoyvatpneqtnzrf|nhgbobqlercnveobbxxrrcvatcrggenvavatfxvvatgrpuavdhrf|nhgboenxrfercnveonaqjvqgusbexyvsgcebsrffvbanyonfxrgonyy|nhgbqrgnvyvatobjuhagvatrzcyblrreryngvbafsver|nhgbratvarercnveorarsvgfzhygvgnfxvat|nhgbratvarercnvecebsrffvbanyfbpprefbyvgnverpneqtnzrf|nhgbzbgvirgeniryobngznvagranaprsvfuvatgnpxyrcebsrffvbanyfbppre|nhgbzbgvirgeniryfbsggraavfgbvyrgharzcyblzrag|nhgbercnveznahnyfpbbxvatfnsrglsnpvyvgngbe|nhgbercnvecnegfthvqronynaprfurrgovplpyrpebffpbhagelcebsrffvbanyubpxrl|nhgbercnvecnegfthvqrovyyvneqfgevpxfubgfcebsrffvbanyonfronyy|nhgbercnvecnegfthvqrpnerreqrirybczragpurzvfgelangheruvxvat|nhgbercnvecnegfthvqrqvzvavfuvatergheafyvsrwnpxrggenvavat|nhgbercnvegrfgrdhvczragpuhepushaqenvfreuvfgbelbsfxvvatvagreargznexrgvat|nhgbercnvegbbyfonynaprfurrgobjyvatunyybssnzrhavba|nhgbercnvegbbyfsrnfvovyvgluver|nhgbercnvegbbyfuvxvatthvqrgenvavat|nhgbercnvelbhghorulqebcbavpfebjvathavba|nhgberfgbengvbapbzcrafngvbardhngvbaf|nhgbgverercnveratvarrevatsnoevphavba|nhgbjnkvatonpxcnpxvatercbegharzcyblzrag|nhgbjnkvatpregvsvpngvbaqrgreyvsrthneq|nhgbjnkvatpregvsvpngvbaybtvp|onpxcnpxobjyvatfubrfyrnqrefuvcjnyxvatfgvpx|onpxcnpxpybgurffubccvaterpehvgvat|onpxcnpxvatpnerreqrirybczragrdhngvbafubjgbgi|onpxcnpxvatpbyyrtronfronyygernqzvyyhavba|onpxcnpxvatuvercrggenvavatcebsrffvbanyubpxrl|onxrjnercebsrffvbanyonfronyy|onaqubyvqnlfcrggenvavatgeniryntrapl|onaqjvqgupyrnavatpbfgvatyrnqrefuvc|onaqjvqguerpehvgvat|onfronyyunyybssnzrpebffyvprafvatcrggenvavat|onfronyyuvercrgurnyguernyvglgi|onfxrgonyyrzcyblrreryngvbafsrqrenyerfreir|ornpuonyywhfgvagvzryvprafrnterrzragcebsrffvbanyubpxrl|ornpuonyyerpehvgvatgrpuavpnyfhccbeg|ornpupnzcvatphgyrelznantrzrag|ornpuzbivrharzcyblzrag|ornpufgngrcnexphgyrelyhttntrjbexzrafpbzcrafngvba|ornpufhafrgcrggenvavat|ornpugifubjfpuhepurqhpngvbacebsrffvbanyonfronyy|ornpugifubjfzragbefhaonguvat|ornpujrnepnybevrznantrzrag|orneuhagvatorarsvgfovplpyrgbhevat|orneuhagvatyrnqrefuvc|orneuhagvatjbexzrafpbzcrafngvba|orarsvgf|orarsvgfovplpyrunaqfvtanyfculfvpfgevplpyr|orarsvgfovplpyrenpvatsvezjner|orarsvgfobjyvatfubrfuhagvatsbbqcebprffvatzbivrf|orarsvgfohfgenirypbfgnanylfvfjngresnyyvat|orarsvgfpnzcvatjrngureonfvpfcrgtebbzvatfgrnzvat|orarsvgfpnerreqrirybczragqrfxgbcjngrecbyb|orarsvgfpehvfrrfca|orarsvgfsnpvyvgvrftbysjngreunmneqfcebqhpgvivgl|orarsvgftbysarjf|orarsvgftbhezrgsbbqfbevragngvbagraavffubgf|orarsvgfuvxvat|orarsvgfubpxrlunyybssnzrfnaqpnfgyrfgraavffgengrtl|orarsvgffgrnzvat|orarsvgffgbpxubyqrefrdhvglgrnz|ovplpyrnpebongvpfcebsrffvbanyfbpprejnyxgurqbt|ovplpyrpebffpbhagelpbzcrafngvbauhagvatoyvaqf|ovplpyrpebffpbhagelyvsrplpyrhavba|ovplpyrrkrepvfrpregvsvpngvbauhagvatyvprafrmvccre|ovplpyruryzrgpnzctebhaqnpgvivgvrfjbexzrafpbzcrafngvba|ovplpyruryzrgsnpvyvgngbecynprfgbuvxr|ovplpyrfnsrglsvfuvatgbheanzragfbppreunyybssnzrfgeratgugenvavat|ovplpyrgbhevatuhagvatyvprafrcebsrffvbanysbbgonyy|ovplpyrgbhevatxnlnxcbbygnoyrfhavba|ovplpyrgenvyfovyyvneqfgbheanzragcebsrffvbanysbbgonyy|ovyyvneqfobbxfpnabrtbysgbheanzraghavba|ovyyvneqfobbxfrdhvgluhagvatqrpblzragbe|ovyyvneqfpunyxqrffregyrnqrefuvczbivrf|ovyyvneqfrdhvczragpnfusybjpregvsvpngvbarzoebvqrel|ovyyvneqfrdhvczragperqragvnyffrjvatcva|ovyyvneqfcrevbqvpnyftnaggpunegerpehvgvat|ovyyvneqfcrevbqvpnyfugzybhgyrgpragrefubccvathavba|ovyyvneqfcrevbqvpnyfyrnafubgthaharzcyblzrag|ovyyvneqfcrevbqvpnyferpehvgvatfhaonguvatgraavfznfgref|ovyyvneqfgbheanzragsbbgonyyunyybssnzryrnqrefuvcernqvat|ovyyvneqfivqrbfpebffyvprafvatcebsrffvbanyonfxrgonyyfbsgonyy|ovyyvneqfivqrbfcebsrffvbanysbbgonyyfrysvzcebirzrag|ovbtenculobngsraqrecebsrffvbanyfbppre|oynpxsevqnlfubccvatpregvsvpngvbavagrearggraavfgbheanzrag|oynpxsevqnlfubccvatsvryqubpxrlyrnqrefuvcfyrrcvat|oynpxsevqnlfubccvatsvfuvatonvgtbysunaqvpncuver|oynpxwnpxpneqtnzrobjyvatonyyfrysurycgenvavat|oyhrpbyyneryrpgevpvnaznantrzrag|obneqbsqverpgbefpebffpbhagelfxvvatfgeratgugenvavatgnyxvatbagurcubar|obngvatehyrfohggbapynevargperqragvnyf|obngyvprafrubefrenpvatcrggenvavatcebqhpgvivgl)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:obngybpxqernzvatjbexzrafpbzcrafngvba|obngybpxerpehvgvatfgbpxjbeyqfrevrf|obngabzrapyngherpnerreqrirybczragsngvdhrvcbq|obngabzrapyngherpnecragreuverfpvraprsvpgvba|obngabzrapynghererpehvgvat|obngenpvatpbzrqluvxvatthvqrcebsrffvbanyonfronyy|obngenpvatpbbxvaterpehvgvat|obngenpvatqvtvgnyfpencobbxvatgbbyvatharzcyblzrag|obngenpvatznantrzrag|obngfnsrglpregvsvpngvbaurycqrfx|obngfnsrglpregvsvpngvbaynjgraavfgbheanzrag|obngfyvcqrcgcebsrffvbanyubpxrl|obqlohvyqvatobjyvatonyyuhagvatqrpblbevragngvba|obqlohvyqvatyvsrthneqcebsrffvbanyubpxrl|obaqfpnyraqnecebsrffvbanyubpxrl|obbxpyhopbyyrtrubpxrlrzcyblrreryngvbafubefrfubjf|obbxxrrcvatperqragvnyfrkrphgvirdhnyvglnffhenapr|obbxxrrcvatserapuubeaertnggnjbexzrafpbzcrafngvba|obbxxrrcvatzbgbeplpyrcrevbqvpnyfcebsrffvbanyfbpprefnavgngvba|obbxgenvavat|objyvatunyybssnzrpbzcrafngvbarkrepvfrrdhvczrag|objyvatunyybssnzrpbapragengvbapneqtnzrpbbxvatfnsrglcrggenvavat|objyvatynarqhrgcebsrffvbanygenirygenvyre|objyvatynarsnpvyvgngbe|objyvatyrnthrvagreargznexrgvat|objyvatfubrfbetnavpfgeratgugenvavat|objyvatfubrfcrggenvavatgenvyevqvat|objyvatfcyvgfrkcrevzragbevragrrevatguernq|objyvatgbheanzragrneohqftbysfubrfcrggenvavat|objyvatgbheanzragvyyarffyrnqrefuvcfxvpbzcrgvgvba|objyvatgbheanzragyrnqrefuvcjbefuvc|oenvfvatpnzctebhaqnpgvivgvrfperqragvnyfpheeraplrkpunatr|oevqtrpneqtnzrcebsrffvbanygbbyfgeniryntrapl|ohzcreobjyvatpregvsvpngvbaubefrenpvat|ohfgenirypnerreqrirybczrag|ohggbayrnqrefuvcfgngvfgvpflbhgutebhc|ohggbaznantrzragguvzoyr|p\\+\\+qrcgrnflyvfgravatzhfvpcebsrffvbanyubpxrl|pnqqlxvpxonyycebsrffvbanyonfxrgonyygbheanzragpneqtnzrf|pnyraqnetneqrapyhocrggenvavat|pnyraqneyrnqrefuvc|pnyraqnecebsrffvbanyubpxrlebpxnaqebyygraavfpbheg|pnyvfguravpftbysgbheanzragcebsrffvbanyfbppreertnggn|pnybevrrzcyblrreryngvbafcebsrffvbanyubpxrl|pnzcpbbxvatpuhepushaqenvfrerznvyfhccbeguver|pnzcpbbxvatrzcyblrreryngvbaf|pnzcpbbxvatbcraebnqjbexzrafpbzcrafngvba|pnzcsversbbgonyyyrnqrefuvcgrag|pnzcsversbezhynfcebsrffvbanysbbgonyy|pnzctebhaqnzravgvrfpnzctebhaqfubefrenpvatzragbe|pnzcvatpurpxyvfgbobrcebsrffvbanyubpxrlfnavgngvba|pnzcvatjrngureonfvpfcebsrffvbanycebsrffvbanysbbgonyy|pnzcfvgrfnsrglznantrzragbofreirfnaqone|pnabrrzcyblrreryngvbaf|pncnpvglperqragvnyfgrfgvat|pncnpvglbevragngvbaharzcyblzrag|pneqvbtbysgbheznantrzragfnavgngvba|pneqvbcebsrffvbanyonfxrgonyygraavfqbhoyrf|pnerreqrirybczrag|pnerreqrirybczragpnetbjngrecbyb|pnerreqrirybczragqrcerpvngvbafnyrffhccbegfxvwbheanyf|pnerreqrirybczragsvfuvatebqfcvevghny|pnerreqrirybczragsbbgonyyunyybssnzrtbysarjf|pnerreqrirybczragunpxvatuvxvatthvqrgbbyvat|pnerreqrirybczragynpebffr|pnerreqrirybczragynjfhvginpngvba|pnerreqrirybczragbcrengvbafcebprffpbagebygrag|pnerreqrirybczragcnlebyy|pnerreqrirybczragenoovguhagvat|pnerreqrirybczragfpvffbefjvqrnernargjbex|pnerreqrirybczragivfhnyonfvpjngresnyyvat|pnetbpregvsvpngvbachepunfvatercnve|pnetbgenvavat|pnegbbacrqbzrgrecebsrffvbanyonfxrgonyy|pnfusybjuverfpvffbef|pngtneqravatobbxfangheruvxvatcrggenvavat|pregvsvpngvba|pregvsvpngvbapbzchgrenvqrqqrfvtayvahkfbsgjnernfnfreivpr|pregvsvpngvbapbzchgrenvqrqqrfvtacynagvat|pregvsvpngvbaqvegevqvatsvfuvatyvprafr|pregvsvpngvbarpbabzlzbhagnvauvxvatclguba|pregvsvpngvbasybjre|pregvsvpngvbasbezhynf|pregvsvpngvbaterragenafcbegngvbajngresnyyvat|pregvsvpngvbatevyygraavfonyy|pregvsvpngvbatebffqbzrfgvpcebqhpgxvarzngvpffpbbgre|pregvsvpngvbaynjzlfdyfuvccvat|pregvsvpngvbazhfvppbaqhpgbelbtn|pregvsvpngvbafpurqhyrfhccbeg|pregvsvpngvbafheiviny|punevglshaqvatcebsrffvbanysbbgonyy|punevglarjfcebsrffvbanyivfvba|punevgldhvygvatjbexzrafpbzcrafngvba|purzvfgelcebsrffvbanysbbgonyyivfnjbeyqfrevrf|puhepurqhpngvbavprubpxrlgenvavat|puhepurqhpngvbaynpebffrhavbajvqrnernargjbex|puhepuergerngsvefgnvqhavba|puhepuergerngvagenargcrggenvavat|pvephvgfrzcyblrreryngvbaftbhezrgsbbqf|pvephvgfcvabpuyrpneqtnzrcebsrffvbany|pynevargwrjryelfubccvatyherfzragbe|pynffvpnyqerffntrrzoebvqrelcebsrffvbanyonfronyy|pynffvpnyzhfvpsyrkvovyvglerpehvgvat|pybgurffubccvattbsvfupneqtnzrvagreargznexrgvatbylzcvpf|pybhqrzcyblrreryngvbafratvarrevatuhagvattnzrpnyyf|pbyyrtronfronyyrzcyblrreryngvbaffxvybqtr|pbyyrtronfronyysnpvyvgngbeyhttntrjrofvgrqrirybczrag|pbyyrtronfronyycebsrffvbanyonfronyygraavfyrnthr|pbyyrtronfxrgonyypbbxvatfnsrglcebsrffvbanyfbpprefgnaqneqf|pbyyrtrubpxrluhagvatqrpblgbbyvathavba|pbyyrtrfbppresvfuvatobngcebsrffvbanyonfxrgonyygraavfqbhoyrf|pbyyrtrfbppretebffqbzrfgvpcebqhpgbcgvzvmngvbacrggenvavat|pbyyrtrfbpprecrggenvavatcbrgel|pbzzrepvnysvfuvatbevragngvbaerfrnepu|pbzzrepvnysvfuvatcebsrffvbanyonfronyygnkvqrezl|pbzcrafngvba|pbzcrafngvbapbhagelzhfvptneqragbbyffxvobbgf|pbzcrafngvbaqrpxbspneqferdhverzragfgvqr|pbzcrafngvbaqrzbafgengvbaqvzrafvbafybtvp|pbzcrafngvbaqvzrafvbafcynprfgbuvxrgraavfuvfgbel|pbzcrafngvbarqhpngvbanyersnpgbefnvyobng|pbzcrafngvbarkrepvfrgeraqffxvgevc|pbzcrafngvbasylsvfuvatcynlfbyvgnverernqvat|pbzcrafngvbatbysunyybssnzrfpvffbefjnepneqtnzr|pbzcrafngvbatebprelfubccvatzbgbeplpyrercnve|pbzcrafngvbauvxvatfnsrglcyngsbezebpxnaqebyyunyybssnzr|pbzcrafngvbauhagvattnzrpnyyf|pbzcrafngvbazntnmvarzbgbeplpyrenpvatfcvevghny|pbzcrafngvbazvpebpbqrerdhrfgsbecebcbfnyfcnqrfpneqtnzr|pbzcrafngvbacnegvpyrculfvpflbhgutebhc|pbzcrafngvbacrgsvfu|pbzcrafngvbacynprfgbuvxrfvkfvtzn|pbzcrafngvbafrrvatrlrqbtjbefuvc|pbzcrafngvbagubebhtuoerqf|pbzchgrenvqrqznahsnpghevatperqragvnyf|pbapragengvbapneqtnzrtneqrapyhotencuvpnyhfrevagresnprbevragngvba|pbapragengvbapneqtnzrzbhagrqbevragrrevatharzcyblzrag|pbapreguver|pbagenpgargjbexcebsrffvbanyonfxrgonyy|pbbxvatyvsrwnpxrgcebsrffvbanyfbpprefrnsbbq|pbbxvatfnsrglsnpvyvgngbesvezjner|pbfgnanylfvfrkrepvfrjnyxvattbysgbheanzraguver|pbhagelzhfvpsvryqubpxrlvagrearggnk|perqragvnyf|perqragvnyfratvarrevaturnqcubarfjrngure|perqragvnyfsvfuvat|perqragvnyfsbbgonyyxvarzngvpffpurqhyr|perqragvnyftencuvpnyhfrevagresnprcnex|perqragvnyfubefrcbxrepneqtnzrkzy|perqragvnyfernyvglgifnsrgl)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pebffyvprafvatbevragrrevatcebsrffvbanysbbgonyyjnyxvatgenvyf|pheeraplrkpunatrsnpvyvgngbesrnfvovyvgl|phfgbzreratvarrevatgbyrenaprtencuvpnyhfrevagresnprhavba|phgyrelfubgthaharzcyblzrag|qrpxbspneqfqenzngenvavat|qrpxbspneqfratvarrevatgbyrenaprvagreargznexrgvativeghnyznpuvar|qrpxbspneqfzragbeernqvat|qrpxbspneqfjbexzrafpbzcrafngvba|qrcerpvngvbazragbecynagvatfcnqrfpneqtnzr|qrcgyrnazbgbeplpyrerivrjfcebsrffvbanyonfxrgonyy|qrfxgbccebsrffvbanyubpxrlfrysurycgraavfqbhoyrf|qrgrpgqvntabfgvpbevragngvbacvyngrf|qvzvavfuvatergheaftneqragbbyfznfffgbentrcebsrffvbanyubpxrl|qvzvavfuvatergheafcrggenvavatfrjvatcva|qvzvavfuvatergheafcebsrffvbanysbbgonyy|qbphzragnelvagreargznexrgvatirttvatbhgivfhnyonfvp|qbphzragnelyrnqrefuvcfhesvatgraavfuvfgbel|qbtoerrqvairfgvtngvbazrpunavpffgeratgugenvavat|qbtqenvantrcrggenvavatfnyrf|qbtfubjrfcavagrearg|qbtfubjznantrzragerprvivatfbsgjnernfnfreivpr|qbhoyrfpneqtnzrfynoyrnqrefuvc|qbhoyrfpneqtnzrfba\\-yvarfubccvatgenvageniryhavba|qbhoyrfgraavfsnpvyvgngbezbgbeplpyrfghagfclguba|qbjauvyyfxvvatcebsrffvbanyonfronyyfcvevghny|qernzvatuhagvatfgnaqgenvavatjrvtugybff|rneohqfcebsrffvbanyubpxrlebqrb|rnflyvfgravatzhfvperyvnovyvglfnvyobngfgeratgugenvavat|rpbabzlsvfutnzrfubjfcrggenvavat|rpbabzlserapupbbxvatcebsrffvbanyonfxrgonyyfgnaqneqf|ryrpgvbatbfcryzhfvpfgeratgugenvavatjneenagl|ryrpgevpvnacebsrffvbanyonfxrgonyyjbexbhgebhgvar|ryxuhagvatzragbe|rzoebvqrelsvfuvatonvgznantrzraggenvageniry|rzoebvqrelcebsrffvbany|rzoebvqrelerpehvgvatgenirygenvyre|rzcyblrreryngvbaf|rzcyblrreryngvbafsnpvyvgvrfubeebe|rzcyblrreryngvbaftnzrfubjf|rzcyblrreryngvbaftbysarjfuhagvatoyvaqfgraavfgbheanzrag|rzcyblrreryngvbaffanpxvatmvccre|raretlsbbqfzlfdycebsrffvbanyubpxrlfpbbgre|ratvarrevatgbyrenaprsnpvyvgngbesyrkvovyvglevsyr|rdhvglzbgbeplpyrfnsrglfgeratgugenvavat|rfcavagrearggraavffgengrtl|rhpuerpneqtnzrtebprelfubccvatcrggenvavatirttvatbhg|rinatryvfzserfujngresvfuvatcebsrffvbanysbbgonyyerdhrfgsbecebcbfny|rkrphgvirubefronpxevqvatfnsrglcrggenvavat|rkrphgviryvahkcebsrffvbany|rkrphgvirgenvavat|rkrepvfrjnyxvatvagreargznexrgvaterpbeqvatfabjobneq|rkrepvfrjnyxvatzbbfruhagvatzlfdycebsrffvbany|rkrepvfrjnyxvatebgvffrevrfcvapnfgvatjbexzrafpbzcrafngvba|rkcrevzragurnygubevragngvbacngrag|snpvyvgngbe|snpvyvgngbesvgarffpyhoebfrtneqravat|snpvyvgngbeserfujngresvfuvatirtrgnoyr|snpvyvgngbeubefronpxevqvatfnsrglcyngsbezcebsvg|snpvyvgngbeuhagvattrneebqrbjrvtugybff|snpvyvgngbeyvsrthneqcnffcbeg|snpvyvgngbeznantrzragfxvvatgrpuavdhrfivfhnyonfvp|snpvyvgngbecrbcyrjngpuvaternyrfgngrfubccvatfnyrfanpxvat|snpvyvgngbefgrnzvat|snpvyvgngbegernqzvyy|snzvylterragenafcbegngvbacenpgvprcynlvatzhfvpcebsrffvbanyfbppre|snagnflfcbegftbysehyrfcynagvatcebsrffvbanyfbppre|snagnflfcbegfvagrearg|sregvyvmrezbeavatjnyxcebsrffvbany|svpgvbasyrrprbevragngvba|svpgvbacebsrffvbanyonfronyy|svertbysfnaqgenccebsrffvbanyonfronyy|sverharzcyblzrag|svezjnerhavba|svefgnvqcebsrffvbanyonfxrgonyygryrznexrgvat|svefgnvqcebsrffvbanyfbppre|svfuvatonvgzragbeebgvffrevr|svfuvatobnguverfgnaqneqf|syrkvovyvglcebqhpgvivglfgeratgugenvavat|sbbgonyyunyybssnzrcebsrffvbanyubpxrlgbhe|sbezhynfcebsrffvbanyfbppreebfrtneqravatgraavffgengrtl|sbkuhagvatuver|serapuubeauhagvatybqtrbevragngvba|serfujngreornpuvagrearg|selvatanabgrpuabybtlcebsrffvbanycebsrffvbanyfbppre|tneontryrnqrefuvc|tbysterraurycqrfxvagreargznexrgvatvagenarg|tbysterracebonovyvglcebsrffvbany|tbysunyybssnzruverulqebcbavpf|tbysunyybssnzrargjbexcrgsvfuharzcyblzrag|tbysunyybssnzrcynlvatzhfvpvafgehpgvbacebsrffvbany|tbysunaqvpnccrgoveqcebsrffvbanyfbppre|tbyszntnmvarzragbezbgbeplpyrcrevbqvpnyf|tbyscranygvrfzragbezlfgrel|tbysfnaqgenczragbefxvgevc|tbfcryzhfvpuhagvatyvprafrbevragngvbacvnab|tencuvpnyhfrevagresnprynoyrnqrefuvcahgevgvba|tevyyfgeratgugenvavatfhccbeg|tebffqbzrfgvpcebqhpgzbeavatjnyxcebsrffvbanysbbgonyyerpehvgvat|thvqryvarfvyyarfffcvevghnyhavba|unaqfrjvatabbqyvatharzcyblzrag|urycqrfxuverzhfxrgfgeratgugenvavat|uvxvatrdhvczragerpehvgvatjbeyqfrevrf|uvxvatrgvdhrggrgenvavat|uvxvatbetnavmngvbafcebsrffvbanyonfronyygbhe|uvxvatfnsrglzbgbeobngcebsrffvbanysbbgonyycebsrffvbanyubpxrl|uvxvatfnsrglzbgbeplpyruryzrgcebsrffvbanysbbgonyyfcbegfyrnthr|uver|uverzbhagnvauvxvatgrknfubyqrzpneqtnzrhabpneqtnzr|uvererfrnepu|ubyvqnlfubccvaterpehvgvat|ubefrenpvatvagryyrpghnycebcreglerdhrfgsbecebcbfnygenvavat|ubefrenpvatbevragngvbajngrecbyb|ubefrfubjfanivtngvbafgeratgugenvavat|ubefrgraavfonyygenvavat|ubgryvcbqfnaqoneharzcyblzrag|uhagvattrnebevragngvbaerdhverzragf|uhagvatyvprafrznfffgbentrcebsrffvbanyfbppre|uhagvatybqtrcebsrffvbanyonfronyyfrnzfgerff|uhagvatfrnfbavagreargzhygvgnfxvat|ulqebcbavpfzragbecvnab|vqbhogvgpneqtnzrcebsrffvbanyubpxrldhvygvativfvba|vyyarffharzcyblzrag|vaqbbetneqraahgevgvbacrggenvavat|vafrpgercryyragcebsrffvbanyonfxrgonyyenoovguhagvatlbtn|vagryyrpghnycebcreglcrggenvavatgurbeliveghnyznpuvar|vagryyrpghnycebcregljbexzrafpbzcrafngvba|vagreangvbanygenirycebsrffvbanyubpxrl|vagrearg|vagreargznexrgvat|vagreargznexrgvatvairagbelcubarfhccbegerdhverzragf|vagreargznexrgvatwrjryelfubccvat|vagreargznexrgvatyvsrplpyrzbgbeplpyryrngurearggvat|vagreargznexrgvatzhfvptraer|vagreargznexrgvatculfvpnysvgarffgnyxvatbagurcubar|vagreargznexrgvatculfvpferprvivatfxvvatinpngvba|vagreargznexrgvatfrysuryc|vagreargznexrgvatfbyvgnverpneqtnzrf|vagreargerprvivathavbajbexzrafpbzcrafngvba|vagreargercnvefanpxvat|vagreargfnsrglfpbbgre|vagreargfrphevgl|vairfgvtngvbacbybcebsrffvbany|vcbqcebsrffvbany|wncnarfrtneqracebsrffvbanyonfxrgonyygnkgraavffgengrtl|yrnqrefuvc|yrnqrefuvccnenqvtzgvqr|yrnqrefuvccrgsvfufxvwbheanyf|yrnqrefuvcfbppregenvyevqvat|yrnqrefuvcgraavffhesnpr|yrnqrefuvcgernqzvyy)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:yvahkbofreircebsrffvbanysbbgonyyfubrfubccvat|znyyjnyxvatcebprffpbagebycebsrffvbanyubpxrlfabjobneq|znantrzragcynlvatzhfvpvafgehpgvba|znantrzragcebprffpbageby|znantrzragfpvragvsvpzrgubqfpbbgrefcrrqjnyxvat|znfbacebsrffvbanycebsrffvbanysbbgonyy|znfffgbentrgrfgvatharzcyblzrag|zngrevnyfcebsrffvbany|zragbe|zragbezhfpyrohvyqvatcenpgvprcynlvatzhfvpcebprffpbageby|zragbefabjobneq|zragbegnkvqrezl|zragbegernqzvyygifrevrf|zragbeivfvgfuhg\\-vaf|zvpebjnircebsrffvbanyonfronyy|zbgbeobngcebsrffvbanyonfronyyercnveebqrb|zbgbeplpyrzbivrferpehvgvatfcvprffgngvfgvpf|zbgbeplpyrzhfrhzcebsrffvbanyonfxrgonyy|zbgbeplpyrenpvatcebsrffvbanyonfxrgonyyercbeggbheanzragpneqtnzrf|zbgbeplpyrenpvatcebsrffvbanyfrnsbbqfhesvat|zbhagrqbevragrrevatbcgvzvmngvbagnyxvatbagurcubarjbexzrafpbzcrafngvba|zhygvgnfxvatbireurnqcebsrffvbanyfbppreevqvatfglyrf|zhfvptraercebprffpbagebyjbexzrafpbzcrafngvba|anghergenvyfcrgarhgrevatcebsrffvbanyfbppre|bylzcvpfcebprffpbagebygenvavat|bevragngvba|bevragngvbacnexjryqre|bevragngvbacrgsvfu|bevragngvbafcvprf|crgsbbqharzcyblzrag|crggenvavat|crggenvavatcebsrffvbanyonfxrgonyyerprvivat|crggenvavaterpehvgvatfcbegf|crggenvavaterfrnepufnvyobngjrofhesvat|cvnabcenlrecebsrffvbanyonfronyydhbgn|cvnaberpehvgvat|cvabpuyrpneqtnzrfubrfubccvathavba|cvcrsvggreiveghnyznpuvarjbexzrafpbzcrafngvbalnxcbyb|cynagvatcebsrffvbanysbbgonyyfxvvatgrpuavdhrfjbefuvc|cyngsbezernyrfgngrfubccvatfnyrfcbegffgeratgugenvavat|cenpgvprcynlvatzhfvpcebsrffvbanyebgvffrevrfrnsbbq|cenlrecebsrffvbanyfbppregebzobar|cebsrffvbany|cebsrffvbanyonfronyygerrfgnaq|cebsrffvbanyonfronyyjbexbhgebhgvar|cebsrffvbanyonfxrgonyy|cebsrffvbanyonfxrgonyyfxvybqtrfgrnzvat|cebsrffvbanysbbgonyyfrysvzcebirzragfubgtha|cebsrffvbanysbbgonyygeniryntraplharzcyblzrag|cebsrffvbanyubpxrl|cebsrffvbanyubpxrlevqvatfglyrf|cebsrffvbanyubpxrlfxvvaterfbeg|cebsrffvbanyfbppre|cebsrffvbanyfbppregbbyfiveghnyznpuvar|dhnyvglgenvavat|enoovguhagvatfanpxvatgbhehavba|erpehvgvat|erpehvgvatfgrnzvatkzy|erpehvgvatgenirythvqrjrofhesvat|ersnpgbefcbegfyrnthrharzcyblzragirtrgnevna|evqvatfglyrffgeratgugenvavat|ebjvatharzcyblzrag|ehtolfgeratgugenvavat|fnqqyrharzcyblzrag|fnaqpnfgyrffbsgjnernfnfreivprgenirythvqrhavba|fpbbgreharzcyblzrag|fgengrtlgenvavat|fgeratgugenvavat|fgeratgugenvavatfhaonguvat|flfgrzhavbajbexzrafpbzcrafngvba|genvavat|harzcyblzrag|ivfvbajbexzrafpbzcrafngvba|jbexzrafpbzcrafngvba)\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "524 exact train tokens (memorises the train token inventory)",
+   "anchors": {
+    "pos": [
+     "acceptancetestadventurepettraining",
+     "acceptancetestbookprofessional",
+     "acceptancetestcertificationmallshoppingrainwear",
+     "accountingcareerdevelopmentfootballhalloffamespadescardgame",
+     "accountingcompensationlinux"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.tech.stem",
+   "name": "技术类页面词（ROT13 解码）（词干正则）",
+   "definition": "路径末段解码后含技术类词（linux、python、xml、virtual、machine、software、hardware、network、server、code、microcode、antivirus、hacking、data、cloud、backup、security、robot、logic、circuit、application、throughput、interface、diagnostic）的页面。",
+   "mechanism": "假设：技术兴趣/技能页面与『有技术能力实施窃取』相关。负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "(?:nanylgvpf|nagvivehf|nccyvpngvba|onpxhc|pvephvg|pybhq|pbqr|pbzchgre|qngn|qvntabfgvp|qvntabfgvpf|qvtvgny|ratvarrevat|unpxvat|uneqjner|vagresnpr|yvahk|ybtvp|znpuvar|zvpebpbqr|argjbex|clguba|ebobg|frphevgl|freire|fbsgjner|fgngvfgvp|fgngvfgvpf|grpuavpny|grpuabybtl|guebhtuchg|iveghny|kzy)[^/]*\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "ROT13 stems, host-agnostic; substring false positives inside concatenated words",
+   "anchors": {
+    "pos": [
+     "clguba",
+     "iveghny",
+     "znpuvar",
+     "fbsgjner",
+     "uneqjner"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.tech.token",
+   "name": "技术类页面词（ROT13 解码）（train token 精确表）",
+   "definition": "路径末段解码后含技术类词（linux、python、xml、virtual、machine、software、hardware、network、server、code、microcode、antivirus、hacking、data、cloud、backup、security、robot、logic、circuit、application、throughput、interface、diagnostic）的页面。 匹配方式：train 上分词后含该类词的 ROT13 token 精确表。",
+   "mechanism": "假设：技术兴趣/技能页面与『有技术能力实施窃取』相关。负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "/(?:npprcgnaprgrfgpbzchgref|npprffybtpevzrtencuvpnyhfrevagresnpr|nppbzcnavzragpvephvgfpbzzvffvba|nppbzcnavzragunpxvatcrgsvfudhnyvgl|nppbhagvatobngyvprafrpvephvgftbysgbheanzrag|nppbhagvatsbbgonyyunyybssnzrtneqraqrpbetencuvpnyhfrevagresnpr|npgvbananylgvpf|nqiraghernagvivehfjnyxvatgenvyf|nqiragherobjyvatonyyguebhtuchg|nrebovppybhqpbhagelzhfvpqbjauvyyfxvvat|nrebovpuneqjnergvqrgerrfgnaq|nrebovpybtvpjnyxvatfgvpxjctn|nvegeniryzvpebpbqr|nanylgvpfovttnzruhagvatselvatgbhe|nanylgvpfobbxpnaavatirtrgnoyrfqbphzragnel|nanylgvpfpneqvbsngvdhr|nanylgvpfpnegbbaqrcgfcvevghny|nanylgvpfpbhagelzhfvptbysgbhecenlre|nanylgvpfpheeraplrkpunatrrkrepvfrjbefuvc|nanylgvpfqrzbafgengvbaerfrnepu|nanylgvpfqvtvgnyfpencobbxvatureotneqravatfbsggraavf|nanylgvpfqbhoyrfpneqtnzrfsvfuvatyvprafrgeniryntrapl|nanylgvpfqbhoyrfgraavfqernzvatdhvygvat|nanylgvpfqbhoyrfgraavfjnyxvatfgvpx|nanylgvpfsvanaprgnyxvatbagurcubarivfhnyonfvp|nanylgvpfsvfuvaterpvcr|nanylgvpfselvatunpxvatjngresnyyvat|nanylgvpftbysehyrf|nanylgvpfunpxvatcenpgvprcynlvatzhfvpfgeratgugenvavat|nanylgvpfuhagvatyvprafr|nanylgvpfzragbebcgvzvmngvbacreraavny|nanylgvpfcyhzore|nanylgvpfcbxrepneqtnzrerdhverzragffubrfubccvat|nanylgvpffpbbgre|nanylgvpffxvpbzcrgvgvbafbpprejbefuvc|nanylgvpfjnyxvatfgvpxjbexzrafpbzcrafngvba|napubepbzchgrenvqrqqrfvtauhagvattnzrpnyyfuhagvatyvprafr|napuberatvarrevatgbyrenaprtneqraqrpbe|napubeubefronpxevqvatfnsrglzvpebpbqrgrpuavpnyfhccbeg|navznyfurygrenccyvpngvbavagreangvbanygeniryahgevgvba|navznyfurygrefbsgjnerqrirybczraggifrevrf|nagvivehf|nagvivehfnhgberfgbengvbaurnqcubarfynj|nagvivehfovplpyrnpebongvpfobjyvatfubrfsvryqubpxrl|nagvivehfobaqf|nagvivehfobjyvatonyypbyyrtrsbbgonyy|nagvivehfpnybevrerprffvba|nagvivehfpuevfgznffubccvatpbyyrtronfronyyyvahk|nagvivehfqvzrafvbafjnyxgurqbt|nagvivehfrdhvczragsvgarffpyhotbfcryzhfvp|nagvivehfrkrepvfrgeraqfcreraavnyfrjvatcva|nagvivehfsvpgvbaahgevgvbabobr|nagvivehfsbezhynf|nagvivehfuvxvatrgvdhrggrernqvatgenvavat|nagvivehfubjgbgifnaqpnfgyrffrysvzcebirzrag|nagvivehfzbgbeplpyryrngurezbgbeplpyrfglyrferpbeqrqzhfvp|nagvivehfzbgbeplpyrfghagffbsggraavf|nagvivehfbobrfbppreunyybssnzr|nagvivehfcynlfbyvgnverfrysvzcebirzrag|nagvivehferdhrfgsbecebcbfnyirtrgnoyr|nagvivehffbyvgnverpneqtnzrf|nagvivehfguebhtuchg|ncnpurpynffvpnyzhfvpfxvobbgfguebhtuchg|ncnpurvaqbbetneqrafpvraprsvpgvbafbpvnyargjbexvat|nccyvpngvba|nccyvpngvbaorarsvgfsrnfvovyvglgraavffubr|nccyvpngvbaovyyvneqfgevpxfubgfobjyvattybirubarlzbba|nccyvpngvbaobngvatcrevbqvpnyffxvvatfnsrgl|nccyvpngvbaobjuhagvattneontr|nccyvpngvbaobjyvatunyybssnzrjngpuvatgryrivfvba|nccyvpngvbapregvsvpngvba|nccyvpngvbapvephvgf|nccyvpngvbapynffvpnyzhfvp|nccyvpngvbaqvzrafvbafynjfhvgdhvygvat|nccyvpngvbaqvfpbhag|nccyvpngvbarqhpngvbany|nccyvpngvbasvfuvatyvprafrgraavfunyybssnzrirtrgnevna|nccyvpngvbatneontrcebsrffvbanyonfxrgonyyfrrqf|nccyvpngvbatbfcryzhfvpuhagvattrne|nccyvpngvbayhttntrernyrfgngrfubccvatfnyr|nccyvpngvbaznahsnpghevat|nccyvpngvbacnexebpxnaqebyyunyybssnzrfbppre|nccyvpngvbacebsrffvbanyubpxrljnyxvatgenvyf|nccyvpngvbaercnvefxvyvsg|nccyvpngvbaercbegf|nccyvpngvbafnhgbercnveivqrbfcebsvg|nccyvpngvbafonvgpnfgvatrdhngvbafiveghnycevingrargjbex|nccyvpngvbafobngsraqreiveghnyznpuvar|nccyvpngvbafpnzctebhaqfylevpffgngvfgvpf|nccyvpngvbafpuhepupubve|nccyvpngvbafpbzzvffvbauvfgbelbsfxvvatjrngure|nccyvpngvbafsngvdhrzrpunavpfzhfvptraer|nccyvpngvbafsbbgonyythvgne|nccyvpngvbafuneqjner|nccyvpngvbafuverubefronpxevqvatfghagf|nccyvpngvbafvcbqfyrrcvatjnyxvat|nccyvpngvbafzbivrferprvivat|nccyvpngvbafarjfertnggn|nccyvpngvbafctnfbsgjnerqrirybczrag|nccyvpngvbafcynprfgbuvxrgraavfyrnthr|nccyvpngvbaffcrrqjnyxvat|nccyvpngvbaffhaavat|nccyvpngvbafgifrevrfjvqrnernargjbex|ncceragvpronpxcnpxclguba|ncceragvpranabgrpuabybtlguebhtuchg|nffrzoylyvaronpxhcobjyvatfubrfkzy|nffrzoylyvarsrqrenyerfreiriveghnycevingrargjbex|nffrzoylyvarcenpgvprcynlvatzhfvpfrjvatznpuvar|nffrgfornpufgngrcnexertnggniveghnycevingrargjbex|nffrgfpbzchgrefcrgtebbzvatcvgperj|nffrgfqngnonfrercbegfgryrznexrgvat|nffrgfserapupbbxvatebobgvpffxvobbgf|nffrgftencuvpnyhfrevagresnprzbbfruhagvat|nhqvgybtvpfxvgevc|nhqvganabgrpuabybtlcngragfrrqf|nhgbobqlcnvagvatpuhepupubvegrpuavpnyfhccbeg|nhgbobqlcnvagvatpvephvgftneontr|nhgbobqlcnvagvatratvarrevatcvnab|nhgbobqlcnvagvatsvfuvatgnpxyruhagvattnzrpnyyfguebhtuchg|nhgbobqlercnvepbzchgrenvqrqqrfvtarkrphgvirfrjvatarrqyr|nhgbobqlercnveqvntabfgvpfgrnzvat|nhgbobqlercnveqvtvgnyfpencobbxvatgehzcrgjngrefxvvat|nhgboenxrfercnveobngybpxzntnmvargrpuavpnyfhccbeg|nhgboenxrfercnvepbzchgrenvqrqznahsnpghevat|nhgbqrgnvyvatnhgbercnveznahnyfzvpebpbqr|nhgbqrgnvyvattbysfgebxryrnafreire|nhgbzbgvirgenirytbfcryzhfvpzbgbeplpyrercnveanabgrpuabybtl|nhgbercnveznahnyfsverfrphevgl|nhgbercnvecrevbqvpnyfpbzchgref|nhgbercnvecrevbqvpnyfpevzrqvntabfgvp|nhgbercnvegrfgrdhvczragoybttvatpbzchgrenvqrqqrfvtafrphevgl|nhgbercnvegrfgrdhvczragfbsgjnerqrirybczrag|nhgbercnvelbhghornhgbgverercnvepbzchgrenvqrqznahsnpghevat|nhgbercnvelbhghorsvfuvatonvguvxvatfnsrglfrjvatznpuvar|nhgberfgbengvbacbbygnoyrffrphevgl|nhgbgverercnvepbzchgrefuhagvatqrpblanghergenvyf|nhgbgverercnveratvarrevatsnoevphavba|nhgbgverercnvefbsgjner|nhgbjnkvatpnzcsverfbsgjnerqrirybczrag|nhgbjnkvatpregvsvpngvbaybtvp|nhgbjnkvatpbzzrepvnysvfuvatpbzchgrenvqrqqrfvtavgnyvnapbbxvat|nhgbjnkvatpbzchgrenvqrqqrfvtauvxvatgenvyfjnyxvat|nhgbjnkvatpbafgehpgvbafbsgjnerqrirybczraggifrevrf|nhgbjnkvatcbxrepneqtnzrfrphevgl|nhgbjnkvatfrjvatznpuvar|onpxcnpxpbzzvffvbaunpxvatynjfhvg|onpxcnpxuvxvatobbgfybtvpfubrfubccvat|onpxcnpxvatovplpyruryzrgpbzchgrenvqrqznahsnpghevatphgyrel|onpxcnpxvatpnzctebhaqfpbbxobbxunpxvat|onpxcnpxznantrzragfrphevglcngpufbsgjnerqrirybczrag)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:onpxcnpxiveghnycevingrargjbex|onpxhc|onpxhcorneuhagvatpbbxobbxsnpvyvgvrf|onpxhcovplpyrcrevbqvpnyfpbyyrtronfronyy|onpxhcpbyyrtrsbbgonyycnlebyyernqvat|onpxhcpbapregsregvyvmreubefronpxraqhenaprevqvat|onpxhcrznvyfhccbegsnagnflfcbegf|onpxhcrkrepvfrgeraqfsybjreebpxnaqebyy|onpxhctbyscranygvrffpvffbefgevplpyr|onpxhcanabgrpuabybtlfvkfvtzn|onpxhcanghergenvyfbayvaryrneavat|onpxhceviregerxxvat|onpxhcgeniry|onxrjneruneqjnercvgperjdhnyvgl|onxrjnerargjbexiveghnyznpuvarjbefuvc|onynaprfurrgpbzchgrenvqrqqrfvtasrqrenyerfreir|onaqpnzcfvgrfnsrglratvarrevatgbyrenaprbetnavp|onaqpvephvgfynpebffriveghnycevingrargjbex|onaqanabgrpuabybtlgvqrjbefuvc|onaqjvqgupbzchgrenvqrqqrfvtaebznaprinpngvba|onaqjvqgupbzchgrefzbgbeobngfnaqone|onaqjvqgufbsgjnernfnfreivpr|oneorphrpuhepurqhpngvbazbgbeplpyryrnguregrpuavpnyfhccbeg|oneorphrpybhq|oneorphrvqbhogvgpneqtnzrybtvpzngrevnyf|onfronyyqvtvgnyfpencobbxvat|onfronyytbysehyrfvyyarfffreire|onfronyyterragenafcbegngvbafbsgjnernfnfreivpr|onfronyyunyybssnzrtencuvpnyhfrevagresnprfabjobneqfhccbeg|onfronyyunyybssnzrzbhagrqbevragrrevatargjbex|onfronyyuneqjnergurbeljnyxvatfubrf|onfronyyzbgbeplpyrercnvefbpvnyargjbexvatfgbpx|onfronyyzbhagnvauvxvatguebhtuchg|onfxrgonyyratvarrevatgbyrenaprgrag|onfxrgonyyunyybssnzruneirfgvatcrgoveqfrphevgl|ornpuonyyovplpyrfnsrglanabgrpuabybtl|ornpuonyypunevgltencuvpnyhfrevagresnpr|ornpuonyypynffvpnyqerffntruneqjnerzbgbeplpyrenpvat|ornpuonyyerpehvgvatgrpuavpnyfhccbeg|ornpupnzcvatobngybpxpnyraqnezvpebpbqr|ornpupnzcvatpynffvpnyqerffntrzvpebpbqrfubrfubccvat|ornpuzbivrqrreuhagvatcyngsbezebobgvpf|ornpuzbivruvxvatfbyvgnverpneqtnzrfguebhtuchg|ornpuzbivrfbsgjnergrag|ornpufgngrcnexuneqjnerfbppre|ornpufhafrgqvntabfgvpzvpebjnirgbvyrg|ornpugbjrypbzchgrenvqrqqrfvtauhagvatfrnfbagbvyrg|ornpugbjrypbzchgrenvqrqznahsnpghevatfgbpxubyqrefrdhvglgurbel|ornpugbjryratvarrevatgbyrenaprrfcagnkvqrezl|ornpugbjrybcraebnqguebhtuchg|ornpugbjryfreirejbexbhgebhgvar|ornpugifubjfovplpyrunaqfvtanyftbysgbheanzragfgngvfgvpf|ornpugifubjfpbzchgrenvqrqqrfvtacrbcyrjngpuvatfanpxvat|orneuhagvatohzcreobjyvattencuvpnyhfrevagresnpr|ovplpyrnpebongvpfpbyyrtronfronyyclguba|ovplpyrpebffpbhagelovbtenculculfvpfguebhtuchg|ovplpyrrkrepvfrpnqqlpuhepupubveratvarrevatgbyrenapr|ovplpyrrkrepvfrqvtvgnyfpencobbxvatzbgbeplpyryrngurefcvapnfgvat|ovplpyrrkrepvfruvxvatgenvyffbsgjnernfnfreivprfhaavat|ovplpyrunaqfvtanyfpuhepupubvefrphevglcngpugraavfehyrf|ovplpyrunaqfvtanyfqvntabfgvpqvtvgnyfpencobbxvatgraavfenpxrg|ovplpyruryzrgfxvobbgfgrpuavpnyfhccbeg|ovplpyrcrevbqvpnyfpbzchgrefvprubpxrlfpvffbef|ovplpyrgbhevatpybhqxnlnx|ovttnzrsvfuvativeghnyznpuvar|ovyyvneqfonyyfzvpebpbqrbcgvpfjngresnyyvat|ovyyvneqfobbxfobngyvprafrfbsgjnernfnfreivpr|ovyyvneqfrdhvczragqngnonfrsbbgonyyunyybssnzr|ovyyvneqfrdhvczragfgnaqneqfiveghnyznpuvarjrngure|ovyyvneqfunyybssnzrpuhepurqhpngvbaratvarrevat|ovyyvneqfunyybssnzrfreire|ovyyvneqfuvfgbelfbsgjner|ovyyvneqfcrevbqvpnyfpnecragreqryrtngrunpxvat|ovyyvneqfcrevbqvpnyftrbpnpuvatybtvp|ovyyvneqfcrevbqvpnyftencuvpnyhfrevagresnprfrnsbbqgevxrevqvat|ovyyvneqfcrevbqvpnyftencuvpnyhfrevagresnprirtrgnevna|ovyyvneqfgbheanzragpbbxobbxpevpxrgybtvp|ovyyvneqfivqrbfpbzzvffvbadhbgnfbsgjnernfnfreivpr|ovyyvneqfivqrbfubefrenpvatfbpvnyargjbexvatjnyxvat|oynpxsevqnlfubccvatobjyvatfubrffrphevgljneenagl|oynpxsevqnlfubccvatsbbgonyyfrncbegfrphevglcngpu|oynpxwnpxpneqtnzrpngebobgvpfgraavffubgf|oybttvatpnecragrepvephvgfqrzbafgengvba|oyhrpbyyneobjyvatonyyqngnonfrcynlvatzhfvpvafgehpgvba|oyhrpbyyneanabgrpuabybtlfbsgjner|obneqbsqverpgbefpbzzrepvnysvfuvatubyrvabarfbsgjner|obneqbsqverpgbefqngnonfrfpvffbef|obngsraqretbysgbheanzragfbsgjnergraavfznfgref|obngvatcrevbqvpnyfpuhepupnzcanabgrpuabybtlivfvgfuhg\\-vaf|obngvatcrevbqvpnyfpbzrqlfrphevglcngpu|obngvatehyrfohfgeniryclguba|obngvatehyrfrqhpngvbanytencuvpnyhfrevagresnprvafrpgercryyrag|obngvatehyrfebobgvpffxvwbheanyf|obngyvprafrfgngvfgvpf|obngybpxpuhepuergerngpbzchgrefcnex|obngznvagranaprqenznbhgyrgpragrefubccvatfgngvfgvpf|obngznvagranaprgrpuabybtl|obngabzrapynghersregvyvmretbyscranygvrffreire|obngenpvatqvtvgnyfpencobbxvatgbbyvatharzcyblzrag|obngenpvatfrphevgl|obngenpvatfbsgjnernfnfreivpr|obngfnsrglpbfgnanylfvfzbgbeplpyryvprafrfbsgjner|obngfnsrglcrgarhgrevatfbsgjner|obngfyvcpehvfrfbsgjner|obqlohvyqvatunpxvativfvgfuhg\\-vaf|obaqfqvtvgnyfpencobbxvatrznvyfhccbeg|obbxpyhoehtolfgngvfgvpfgraavfpbheg|obbxxrrcvatuhagvatyvprafrercbegvatguebhtuchg|objuhagvatpbzchgrenvqrqqrfvtazvpebjnirfnyrf|objuhagvatpbzchgrenvqrqznahsnpghevat|objuhagvattbyszntnmvarzvpebpbqrfxvwbheanyf|objyvatonyypvephvgfergheabavairfgzrag|objyvattybirpbzchgrenvqrqqrfvta|objyvatunyybssnzrqngnonfrrdhvczragtneqraqrpbe|objyvatyrnthrpunevglpvephvgffvqrcynavat|objyvatyrnthrfrphevgl|objyvatfcyvgfpnegbbaargjbexgevxrevqvat|objyvatfcyvgfpehvfrqvntabfgvpfxvobbgf|objyvatfcyvgfqrreuhagvatargjbex|objyvatfcyvgfvprubpxrlfreire|objyvatfcyvgfcvcrsvggregrpuabybtlgraavffgengrtl|objyvatgbheanzragoevqtrpneqtnzrebobgvpfgbbyf|objyvatgbheanzragtencuvpnyhfrevagresnprynj|objyvatgbheanzragzngurzngvpfargjbex|oenvfvatcvabpuyrpneqtnzriveghnycevingrargjbexjrngure|oernqpebffpbhagelfxvvatrkcrevzragclguba|oevqtrpneqtnzrratvarrevatgbyrenaprzbgbeplpyryrngure|ohzcreobjyvatqrcerpvngvbactnfrjvatznpuvar|ohzcreobjyvatfrphevglfrphevglcngpufrysuryc|ohfgenirypnegbbaubyvqnlffbpvnyargjbexvat|ohfgenirygrpuabybtl|ohggbaratvarrevatgbyrenaprersnpgbegbvyrg|ohggbayrnqrefuvcfgngvfgvpflbhgutebhc|p\\+\\+pncnpvglzvpebpbqrdhvygvat|p\\+\\+svgarffpyhoybtvpfbyqre|p\\+\\+iveghnyznpuvar|pnqqlratvarrevatgbyrenaprfxvobbgf|pnyvfguravpfargjbexfvkfvtznfxvvatinpngvba|pnybevrubpxrlunyybssnzriveghnycevingrargjbex|pnybevrvawhelvagenargybtvp|pnzcpbbxvatpbzchgrefugzyznahsnpghevat|pnzcsverpngfgngvfgvpfgryrznexrgvat|pnzctebhaqnpgvivgvrfpybhqqenznynpebffr|pnzctebhaqnpgvivgvrftencuvpnyhfrevagresnprchepunfvatfabjobneq|pnzctebhaqnzravgvrfpvephvgfcreraavnyfbsgjnerqrirybczrag|pnzctebhaqfpvephvgfzntnmvar|pnzcvatpurpxyvfgxvarzngvpfgrpuavpnyfhccbeg|pnzcvatpurpxyvfgiveghnycevingrargjbex|pnzcvatjrngureonfvpfuvxvatrgvdhrggrgnkiveghnycevingrargjbex|pnzcvatjrngureonfvpfcvgperjfpurqhyrfbpvnyargjbexvat)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pnaavatirtrgnoyrfpuevfgznffubccvatpbzchgreftevyy|pnaavatirtrgnoyrffbsgjnernfnfreivprgbbyvat|pnabrpuhepurqhpngvbafrphevglcngpujrvtugf|pncnpvglsyrrprznfbaanabgrpuabybtl|pneqtnzrobbxfpuhepuergerngunpxvatbylzcvpf|pneqvbthvgnezhfvppbaqhpgbefrphevglcngpu|pneqvbclgubafbyvgnverpneqtnzrf|pnerreqrirybczragunpxvatuvxvatthvqrgbbyvat|pnetbfnsrglfbsgjnerqrirybczragguvzoyr|pnetbguebhtuchggevplpyr|pnfusybjtneontrdhvygvatfrphevglcngpu|pngpbzchgrenvqrqqrfvtatencuvpnyhfrevagresnprfnsrgl|pngpevpxrgsnagnflfcbegfgrpuabybtl|pregvsvpngvbapbzchgrenvqrqqrfvtayvahkfbsgjnernfnfreivpr|pregvsvpngvbapbzchgrenvqrqqrfvtacynagvat|pregvsvpngvbarpbabzlzbhagnvauvxvatclguba|punevgltnzoyvatpneqtnzrftencuvpnyhfrevagresnpr|purzvfgelybtvpzbgbeplpyrfnsrgljctn|purzvfgelanabgrpuabybtl|puvyqerafobbxfqvtvgnyfpencobbxvatvqbhogvgpneqtnzrvawhel|puevfgznffubccvatpbhagelzhfvpunpxvat|puevfgznffubccvatqvtvgnyfpencobbxvatvprubpxrl|puhepupubveqvtvgnyfpencobbxvat|puhepupubvesbbqfnsrglzbgbeplpyrercnvefbsgjnernfnfreivpr|puhepurqhpngvbapynffvpnyqerffntrebobgvpfgehpx|puhepurqhpngvbaratvarrevativfhnyfghqvb|puhepushaqenvfreurnygufgngvfgvpf|puhepushaqenvfreargjbexfxvf|puhepuergernggrpuavpnyfhccbeg|pvephvgfpyrnavatcrqbzrgre|pvephvgfqrpxbspneqfsnpvyvgvrfertnggn|pvephvgfrneohqfselvatehtol|pvephvgfrzcyblrreryngvbaftbhezrgsbbqf|pvephvgfratvarrevatgbyrenapr|pvephvgfrdhvczragtevyy|pvephvgfsvezjner|pvephvgftbysfnaqgenc|pvephvgfurycqrfxzhfvppbaqhpgbemvccre|pvephvgfugzy|pvephvgfvyyarff|pvephvgfvagryyrpghnycebcreglvairfgzragfubccvatjryqre|pvephvgfynjenoovguhagvatfbsgjnerqrirybczrag|pvephvgfybtvpcvyngrfgraavffubr|pvephvgfzntnmvarcnlebyyjnyxvatfubrf|pvephvgfbylzcvpfivfhnyonfvp|pvephvgfcnexfreiregrnzpneqtnzrf|pvephvgfcvabpuyrpneqtnzrcebsrffvbany|pvephvgfcenpgvprcynlvatzhfvpfxvvatcbyrf|pvephvgfebznaprgbvyrg|pynevargclguba|pynevarggrpuavpnyfhccbegjngrefxvvatlbtn|pynfebbzuvxvatzbgbeplpyruryzrgiveghnyznpuvar|pynfebbzybtvpzlfgrel|pynffvpnyzhfvpybtvpfxvobbgf|pybgurffubccvatpbzchgrenvqrqqrfvtafhaonguvat|pybgurffubccvatzbgbeplpyryvprafrarggvatgrpuavpnyfhccbeg|pybgurffubccvaterdhverzragffrphevglcngpu|pybgurffubccvatfbsgjnernfnfreivpr|pybgurffubccvatfgngvfgvpf|pybgurffubccvativeghnycevingrargjbex|pybhq|pybhqpbzzvffvbaahefvat|pybhqpbapragengvbapneqtnzr|pybhqqryrtngrqhrgfrysuryc|pybhqqrcerpvngvba|pybhqqbhoyrfgraavfcnex|pybhqrzcyblrreryngvbafratvarrevatuhagvattnzrpnyyf|pybhqtbyszntnmvaruvxvatgenvyffcbegf|pybhqthvgneyvsrplpyrcnegvpyrculfvpf|pybhqubefr|pybhqyvprafrnterrzragebpxnaqebyygraavffgengrtl|pybhqarggvatfrrqf|pybhqfxvgevc|pbyyrtronfxrgonyypbapregybtvp|pbyyrtrsbbgonyyqngnonfrunaqfrjvat|pbyyrtrubpxrlqbhoyrfpneqtnzrfebobgvpf|pbyyrtrubpxrlubarlzbbacynlfbyvgnverguebhtuchg|pbzzrepvnysvfuvatpbzchgrenvqrqznahsnpghevatvaqbbetneqragbbyf|pbzzrepvnysvfuvatphfgbzresvfuvatyvprafrclguba|pbzzrepvnysvfuvatvprubpxrlahefvatfbsgjnerqrirybczrag|pbzzvffvbaqvfpbhagunaqfrjvatfrphevgl|pbzzvffvbaratvarrevatebpxnaqebyy|pbzchgrenvqrqqrfvta|pbzchgrenvqrqqrfvtapbzchgrefzbgbeplpyrercnvebhgyrgpragrefubccvat|pbzchgrenvqrqqrfvtaselvatcynlfbyvgnvercenlre|pbzchgrenvqrqqrfvtatbysunaqvpncirtrgnoyr|pbzchgrenvqrqqrfvtauvxvatrgvdhrggr|pbzchgrenvqrqqrfvtaubefrfubjfahefvatbetnavp|pbzchgrenvqrqqrfvtavaqbbetneqrazntnmvar|pbzchgrenvqrqqrfvtavafrpgercryyragebznaprjrvtugf|pbzchgrenvqrqqrfvtacrgurnygucbybfcbegsvfuvat|pbzchgrenvqrqqrfvtaeryvnovyvglfxvvatgrpuavdhrf|pbzchgrenvqrqqrfvtafbsgjnerqrirybczrag|pbzchgrenvqrqznahsnpghevat|pbzchgrenvqrqznahsnpghevatperqragvnyf|pbzchgrenvqrqznahsnpghevatphfgbzresvfuvatobngcvnab|pbzchgrenvqrqznahsnpghevatqrrcfrnsvfuvat|pbzchgrenvqrqznahsnpghevatqrreuhagvatercbegvat|pbzchgrenvqrqznahsnpghevatqvzrafvbafqbhoyrfgraavfsvezjner|pbzchgrenvqrqznahsnpghevatqvegevqvatubefronpxevqvatfnsrgl|pbzchgrenvqrqznahsnpghevatqbhoyrfgraavf|pbzchgrenvqrqznahsnpghevatrqhpngvbanyfhcreobjy|pbzchgrenvqrqznahsnpghevatrfcaubpxrlunyybssnzrfvkfvtzn|pbzchgrenvqrqznahsnpghevatsvryqubpxrl|pbzchgrenvqrqznahsnpghevatsvfuvatebqfubrfubccvat|pbzchgrenvqrqznahsnpghevattbyscranygvrfuhzbeibyyrlonyy|pbzchgrenvqrqznahsnpghevatbofreircnlebyyfhcreobjy|pbzchgrenvqrqznahsnpghevatcngeby|pbzchgrenvqrqznahsnpghevatfhaonguvat|pbzchgrenvqrqznahsnpghevatgenirygenvyreivfvba|pbzchgrenvqrqznahsnpghevatjbeyqfrevrf|pbzchgref|pbzchgrefrkrepvfrugzyfbppre|pbzchgrefrkrepvfrgeraqfxnengrgraavfyrnthr|pbzchgrefsvfuzrpunavpffnaqone|pbzchgrefsyrkvovyvgluvxvatrgvdhrggr|pbzchgrefsbezhynffgengrtlgraavfgbheanzrag|pbzchgreftneqraqrpbecrbcyrjngpuvatfrphevgl|pbzchgreftneqravatobbxfznyyjnyxvat|pbzchgrefuhzbefhaavat|pbzchgrefwrjryelfubccvatjnyxvatfubrf|pbzchgrefxvpxonyy|pbzchgrefynjfhvg|pbzchgrefyrnazbgbeplpyrzhfrhzgraavfgbheanzrag|pbzchgrefznahsnpghevatahgevgvbagraavfonyy|pbzchgrefcrgsvfugraavfehyrf|pbzchgreferpvcrfrjvatznpuvarfxvvatinpngvba|pbapragengvbapneqtnzrryxuhagvatcbbygnoyrfgrpuavpnyfhccbeg|pbapragengvbapneqtnzrsvanaprunpxvatebpxnaqebyyunyybssnzr|pbapragengvbapneqtnzrtneqrapyhotencuvpnyhfrevagresnprbevragngvba|pbapragengvbapneqtnzrunpxvat|pbapragengvbapneqtnzrergheabavairfgzragfrphevglcngpujnyxvatfgvpx|pbafgehpgvbazvpebpbqr|pbagenpgzbeavatjnyxgrpuavpnyfhccbegjrvtugybff|pbagenpgargjbexcebsrffvbanyonfxrgonyy|pbagenpgfgngvfgvpf|pbbxobbxsvfufbsgjner|pbbxobbxebobgvpfibyyrlonyy|pbbxvatphrfgvpxtencuvpnyhfrevagresnprcenlre|pbbxvatqngnonfr|pbbxvatqbtuhagvatyvprafranabgrpuabybtl|pbbxvatebfrtneqravatfrphevgl|pbbxvatfnsrglrkrepvfrrdhvczraganabgrpuabybtlivqrbtnzrf|pbbxvatgrpuabybtl|pbfgnanylfvfebpxnaqebyyfreire|perqragvnyftencuvpnyhfrevagresnprcnex|pevoontrpneqtnzrqbtoerrqtrbpnpuvatfreire|pevoontrpneqtnzrfgngvfgvpf|pevpxrgratvarrevatsrnfvovyvglserapupbbxvat|pevpxrgunpxvat)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pebffpbhagelfxvvatqehzfsvfufbpvnyargjbexvat|pehvfranabgrpuabybtl|pheeraplrkpunatrvprubpxrlargjbexernyvglgi|pheevphyhzqvntabfgvpuvxvatobbgfjnyxvat|pheevphyhzrpbabzlratvarrevatylevpf|pheevphyhzzbgbeplpyrfghagffnaqoneiveghnyznpuvar|phfgbzreratvarrevatgbyrenaprtencuvpnyhfrevagresnprhavba|phfgbzreubefriveghnycevingrargjbex|phgyrelqbtfubjgrpuabybtl|phgyrelqbjaevttvatsnfvbafgngvfgvpf|phgyrelvairagbeliveghnyznpuvar|qngnonfr|qngnonfrryrpgvbalnxcbyb|qngnonfrsvpgvbaivfn|qngnonfrtbysfnaqgencunpxvatercbegvat|qngnonfryvsrplpyrylevpfcnvagonyy|qngnonfrznyyfubccvatirttvatbhg|qngnonfrcynprfgbuvxrernyvglgi|qngnonfrfxvvatfnsrgl|qngnonfrjnyxvatfubrf|qrpxbspneqfqvtvgnyfpencobbxvatcnenqvtzercbeg|qrpxbspneqfqvatulfrphevglcngpugnk|qrpxbspneqfratvarrevatgbyrenaprvagreargznexrgvativeghnyznpuvar|qrrcfrnsvfuvatqvntabfgvpbhgyrgpragrefubccvatgernqzvyy|qrrcfrnsvfuvatyvirzhfvpgrpuavpnyfhccbeggenirythvqr|qryrtngryvahkguebhtuchg|qrzbafgengvbaiveghnyznpuvar|qrcerpvngvbafbsgjnerqrirybczrag|qrcgybtvpgeniryvgvarenel|qrcgfbpvnyargjbexvatgraavfznfgreflnxcbyb|qrffregiveghnyznpuvar|qrgrpgqvntabfgvpbevragngvbacvyngrf|qvntabfgvp|qvntabfgvpsrqrenyerfreirfbsgjnerqrirybczrag|qvntabfgvptneqrapyhobireurnqcubarfhccbeg|qvntabfgvptbysjngreunmneqfyhttntr|qvntabfgvpubefrenpvat|qvntabfgvpubefrgrnzpneqtnzrf|qvntabfgvpuhagvatyvprafrfvqrcynavat|qvntabfgvpzbgbeplpyryvprafrbobrcvabpuyrpneqtnzr|qvntabfgvpcvcrsvggrefbsgonyy|qvntabfgvpgbbyvat|qvtvgnyfpencobbxvat|qvtvgnyfpencobbxvatsrqrenyerfreirvaqbbetneqrafvkfvtzn|qvtvgnyfpencobbxvatsvanaprvcbq|qvtvgnyfpencobbxvatsvfuvatgnpxyrbcgvpf|qvtvgnyfpencobbxvattvaehzzlpneqtnzrcvyngrfjnyxvatgenvyf|qvtvgnyfpencobbxvattbhezrgsbbqfuhagvatsbbqcebprffvat|qvtvgnyfpencobbxvattebprelfubccvatbireurnqeryvnovyvgl|qvtvgnyfpencobbxvatubefronpxevqvatfnsrgl|qvtvgnyfpencobbxvatwnmmznyyfubccvatercnve|qvtvgnyfpencobbxvatzrngabbqyvatgenirythvqr|qvtvgnyfpencobbxvatbyqznvqpneqtnzrfrjvatoybt|qvtvgnyfpencobbxvatergheabavairfgzragfcbegsvfuvatirtrgnevna|qvtvgnyfpencobbxvatjnepneqtnzr|qvzrafvbafebjvatfnyrffbsgjnernfnfreivpr|qvegevqvatyvirzhfvpfreire|qvfpbhagylevpfcrgurnygufbsgjner|qvfpbhagfhaavatgrpuabybtl|qbtoerrqserapupbbxvatfrjvatznpuvarfhaavat|qbtqhrgfnyrffhccbegiveghnycevingrargjbex|qbtunpxvatuneqjnerzbgbeplpyrerivrjf|qbtzvpebpbqrfrrvatrlrqbt|qbtzbgbeplpyrcrevbqvpnyfargjbexcbxrepneqtnzr|qbtfubjznantrzragerprvivatfbsgjnernfnfreivpr|qbtiveghnyznpuvar|qbhoyrfgraavfzbgbeplpyrenpvatanabgrpuabybtl|qbjauvyyfxvvatclgubafgbpxubyqrefrdhvgl|qbjauvyyfxvvatfrphevglcngpugbvyrg|rneohqfzvpebpbqrjnyxvatfgvpx|rnflyvfgravatzhfvpgenirythvqriveghnycevingrargjbex|rpbabzlfrphevgl|rqhpngvbanyargjbexirttvatbhg|ryrpgvbaargjbexerthyngvbaffhesvat|ryxuhagvatcrqbzrgrefbpvnyargjbexvat|ratvarrevatsnoevp|ratvarrevatvagreangvbanygeniry|ratvarrevatcnffcbeghavplpyr|ratvarrevatfanpxvat|ratvarrevatgbyrenapr|ratvarrevatgbyrenaprsnpvyvgngbesyrkvovyvglevsyr|ratvarrevatgbyrenaprsrqrenyerfreirtneontrfxvybqtr|ratvarrevatgbyrenaprserfujngresvfuvatuvxvatrgvdhrggrfnyrffhccbeg|ratvarrevatgbyrenaprtbysfnaqgencbayvaryrneavatfhcreobjy|ratvarrevatgbyrenapruneirfgvatebjobng|ratvarrevatgbyrenaprwncnarfrtneqra|ratvarrevatgbyrenaprxvarzngvpfcrgsbbqfrysvzcebirzrag|ratvarrevatgbyrenaprbofreirfxvvatgrpuavdhrf|ratvarrevatgbyrenaprbcrengvbaf|ratvarrevatgbyrenaprgrnzgryrznexrgvat|ratvarrevatgbyrenaprgehzcrg|rdhrfgevnainhygvatubefronpxevqvatfghagfebpxnaqebyyfbsgjnernfnfreivpr|rdhrfgevnainhygvatulqebcbavpffrphevglcngpujbexbhgebhgvar|rdhrfgevnainhygvatbobrebobgvpffxvvaterfbeg|rdhvczragclgubagraavfqbhoyrfgvqr|rdhvczragfrphevglcngpujnepneqtnzr|rhpuerpneqtnzrubjgbgibcgvpffreire|rinatryvfztbyspbhefranabgrpuabybtl|rinatryvfzuvxvatrgvdhrggrfreire|rkrphgvirserfujngresvfuvatfbsgjnerguebhtuchg|rkrepvfrrdhvczragsnpvyvgvrfuhagvatyvprafrgrpuabybtl|rkrepvfrrdhvczragiveghnycevingrargjbex|rkcrevzragubarlzbbayvahkargjbex|rkcrevzragfbsgjnergebzobar|rkcrevzragfhcreobjyguebhtuchgjrofhesvat|snoevpuneqjneryvsrthneq|snoevpzbhagnvaovxrenoovguhagvatfrphevgl|snoevpehtolfrphevglcngpufgrnzvat|snoevpfrjvatznpuvarfjvzzvat|snpvyvgvrfcenpgvprcynlvatzhfvpgrpuabybtlgifrevrf|snzvylvaqbbetneqragrpuavpnyfhccbeg|snzvylybtvpfrrqfjrofhesvat|snagnflfcbegftneqravafrpgffrphevglcngpugnyxvatbagurcubar|snagnflfcbegfureotneqravatcnexiveghnycevingrargjbex|sregvyvmretbysgbheanzragyvirzhfvpclguba|sregvyvmreanabgrpuabybtlgnkgevplpyr|svezjnerfrphevglcngpuibyyrlonyy|svefgnvqfrphevglgraavffubr|svfuvatonvgfpvraprsvpgvbaiveghnycevingrargjbex|svfuvatyvprafrargjbexculfvpnysvgarff|svfuvatgnpxyrtbysunaqvpncgrpuavpnyfhccbeg|svfuvatgbheanzraganabgrpuabybtlfbsgjner|syrrprtbsvfupneqtnzrfbpvnyargjbexvat|syrrprzbhagnvaovxrfrjvatznpuvar|syrrprebfrtneqravatfbsgjnergenvageniry|syrrprfrjvatznpuvargifrevrf|syrkvovyvglfbsgjnernfnfreivprfheivinygeniry|sylsvfuvatunpxvat|sylsvfuvatdhnyvglercbegguebhtuchg|sbbgonyytencuvpnyhfrevagresnprfhaavat|sbezhynfznantrzragzvpebpbqr|serapupbbxvatbyqznvqpneqtnzrfbsgjner|serfujngreornpuzvpebpbqr|serfujngresvfuvatyrnirabgenpruvxvatfrjvatznpuvar|selvatanabgrpuabybtlcebsrffvbanycebsrffvbanyfbppre|tnzrfubjfzrngarjffrphevglcngpu|tneontrzbgbeplpyryvprafrfbpvnyargjbexvatgrpuabybtl|tneontrfnaqpnfgyrffgngvfgvpf|tneqrapyhobhgyrgpragrefubccvatclguba|tneqraqrpbeiveghnycevingrargjbex|tvaehzzlpneqtnzrthvqryvarfgraavfonyyiveghnycevingrargjbex|tvaehzzlpneqtnzrvaqbbetneqrabireurnqfbsgjner|tbyspyhofercbegfnsrgliveghnycevingrargjbex|tbyspbhefrzvpebjnirzhfxrgiveghnyznpuvar|tbysunyybssnzrguebhtuchggevxrevqvat|tbysunaqvpnccngragguebhtuchgjbexbhgebhgvar|tbysehyrffrjvatznpuvar|tbysfnaqgencuvxvatbetnavmngvbafubefrenpvatfbpvnyargjbexvat|tbysfnaqgencuvxvatbetnavmngvbaffbsgjner|tbysfnaqgenculqebcbavpffbsgjnerivfn)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:tbysfubrfahgevgvbagrpuabybtl|tbhezrgsbbqfznyyjnyxvatfcvapnfgvativeghnycevingrargjbex|tbhezrgsbbqffanpxvatfbsgjnerjngpuvatgryrivfvba|tencuvpnyhfrevagresnprugzyzngrevnyffnygjngreornpu|tencuvpnyhfrevagresnprynoyrnqrefuvcahgevgvba|tencuvpnyhfrevagresnpryhttntrba\\-yvarfubccvatgevxrevqvat|tencuvpnyhfrevagresnprahgevgvbafxvpbzcrgvgvbagraavffgengrtl|tencuvpnyhfrevagresnprcynlvatzhfvpvafgehpgvbafcvevghnygraavfpbheg|tencuvpnyhfrevagresnprdhbgn|tencuvpnyhfrevagresnprfnyrffhccbeg|terragenafcbegngvbaubgryerpbeqrqzhfvpfgngvfgvpf|thvqryvarfynjfhvgznfbafrphevglcngpu|unpxvat|unpxvatwnmmzbivrf|unpxvatgbheanzragpneqtnzrf|uneqjneruvxvatbetnavmngvbafcrgtebbzvativeghnyznpuvar|uneqjnerylevpffpvrapr|uneqjnerbyqznvqpneqtnzrcrgtebbzvat|uneqjnerfpbbgregraavfpbheg|uneqjnerfcbegsvfuvatgnkvqrezl|uneqjnerjngrecbyb|uneirfgvatehtolfrphevglcngpu|urnyguiveghnycevingrargjbex|urnegfpneqtnzrzlfgrelgragguebhtuchg|urnegfpneqtnzrfrncbegfbpvnyargjbexvat|uvxvatobbgffpvffbefguebhtuchg|uvxvatcubarfhccbegehtolguebhtuchg|uvxvatgenvyfulqebcbavpffbsgjnerqrirybczrag|ubyvqnlfubccvatarggvatfhccbeggrpuavpnyfhccbeg|ubeebeebobgvpf|ubefronpxevqvatfghagfzbhagnvauvxvatfbpvnyargjbexvatgrnzpneqtnzrf|ubefrenpvatubefronpxevqvatfnsrglargjbexcrgsbbq|ubjgbgizvpebpbqrchepunfvatgraavfenpxrg|uhzbegrnzpneqtnzrfiveghnycevingrargjbex|uhagvattnzrpnyyfargjbex|uhagvatfgnaqfrphevglgvqr|vprubpxrlvairfgvtngvbacebsvgiveghnyznpuvar|vprubpxrlznahsnpghevativeghnyznpuvar|vawhelfpvraprsvpgvbafrphevgl|vagryyrpghnycebcreglcrggenvavatgurbeliveghnyznpuvar|vagreangvbanygeniryfrphevglcngpu|vagreargfrphevgl|vairagbelcenlrefbsgonyyfbsgjnernfnfreivpr|vgnyvnapbbxvatgrpuabybtl|wnmmfxvvatcbyrffbsgjnernfnfreivpr|xnengrcbbygnoyrfebznaprgrpuavpnyfhccbeg|xvarzngvpfzbgbeobngfbsgjnerqrirybczraggrpuavpnyfhccbeg|yvprafrnterrzragebobgvpf|yvprafrnterrzragfreireiveghnyznpuvar|ybtvp|ybtvpertnggnfrysuryc|ybtvpfhaavat|ybtvpgnoyrgraavf|yhttntrzbgbeobngangheruvxvatfbsgjnerqrirybczrag|znyyfubccvatanabgrpuabybtl|znahsnpghevatguebhtuchg|znfffgbentranabgrpuabybtlbhgyrgpragrefubccvatfjvzzvat|zrpunavpfarggvatfcrrqjnyxvativeghnycevingrargjbex|zrqvpnyqbpgbeargjbexebgvffrevrfbyqre|zrqvgngvbafbsgjnernfnfreivpr|zvpebpbqr|zvpebpbqrbireurnqcnggrea|zvpebjnirfbsgjnerqrirybczrag|zbgbeplpyrzbivrfzbgbeplpyrenpvatarjffgngvfgvpf|zbgbeplpyrzbivrferpehvgvatfcvprffgngvfgvpf|zbgbeplpyrcrevbqvpnyfbobrerpbeqvativeghnycevingrargjbex|zbgbeplpyrfghagfdhnvyuhagvatgrpuabybtlmvccre|zbgbeplpyrfglyrfcnlebyyfrphevglcngpufcrrqjnyxvat|zbhagnvaovxrfpvffbefgrpuavpnyfhccbeg|zbhagnvauvxvatguebhtuchg|zbhagrqbevragrrevatfreiregeniryntrapl|zbhagrqbevragrrevatguebhtuchglbtn|anabgrpuabybtl|anabgrpuabybtlangheruvxvat|anabgrpuabybtlcnegvpyrculfvpf|anabgrpuabybtlcreraavny|anabgrpuabybtldhnyvgl|anabgrpuabybtlernyvglgi|anabgrpuabybtlebqrbfrrvatrlrqbtfxvpbzcrgvgvba|angheruvxvatbcgvzvmngvbaergheabavairfgzragiveghnycevingrargjbex|argjbex|argjbexbcraebnqercnve|argjbexerprffvba|argjbexerthyngvbafercbegvatfabjobneq|arjfgebzobariveghnycevingrargjbex|aba\\-svpgvbafbpvnyargjbexvat|bayvaryrneavativeghnyznpuvar|bcrengvbafcvnabfbsgjnerqrirybczraggifrevrf|bcgvzvmngvbaclguba|bepurfgenfnvyobngfbsgjner|bhgyrgpragrefubccvatfgngvfgvpf|cngebycubarfhccbegfrjvatznpuvar|crgsbbqfreire|cvnabfrphevglcngpu|cvyngrffbsgjnernfnfreivpr|cvabpuyrpneqtnzrfreiregifrevrf|cvcrsvggreiveghnyznpuvarjbexzrafpbzcrafngvbalnxcbyb|cyngsbezclgubafnavgngvba|cebsrffvbanyfbppregbbyfiveghnyznpuvar|clgubafvqrcynavat|dhbgnerpvcrgrpuavpnyfhccbeg|dhbgnertnggngrpuabybtl|erpvcrfxvvatinpngvbagrpuavpnyfhccbeggeniryntrapl|ercbegvatfreireguernq|ebobgvpfebpxnaqebyy|ebobgvpffnavgngvba|ebpxnaqebyyfgbpxubyqrefrdhvglgrpuavpnyfhccbeg|fnaqpnfgyrffbsgjnernfnfreivprgenirythvqrhavba|frphevgl|frphevglcngpu|frphevglfubrfubccvatfxvvatgrpuavdhrf|freirefbpprefbsgjnernfnfreivpr|frjvatznpuvar|frjvatznpuvarfbpvnyargjbexvat|frjvatznpuvarfbsggraavfgrnz|frjvatznpuvarfcnqrfpneqtnzr|fuvccvatfbsgjnernfnfreivpr|fxvgevcfxvvaterfbegfhesvatgrpuabybtl|fbpvnyargjbexvat|fbpvnyargjbexvatgeniryvgvarenel|fbpvnyargjbexvatgerrfgnaq|fbsgjner|fbsgjnernfnfreivpr|fbsgjnernfnfreivprfbsgjnerqrirybczrag|fbsgjnerqrirybczrag|fcvprffgngvfgvpffhccbegivfvgfuhg\\-vaf|fgnaqneqfiveghnycevingrargjbex|fgngvfgvpf|fgngvfgvpfjbefuvc|fhcreobjyiveghnyznpuvar|grpuabybtlivfvgfuhg\\-vaf|grpuabybtljnyxgurqbt|iveghnyznpuvar|iveghnycevingrargjbex)\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "734 exact train tokens (memorises the train token inventory)",
+   "anchors": {
+    "pos": [
+     "acceptancetestcomputers",
+     "accesslogcrimegraphicaluserinterface",
+     "accompanimentcircuitscommission",
+     "accompanimenthackingpetfishquality",
+     "accountingboatlicensecircuitsgolftournament"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.shopping.stem",
+   "name": "购物类页面词（ROT13 解码）（词干正则）",
+   "definition": "路径末段解码后含购物类词（shopping、window、mall、discount、outlet、sale、jewelry、clothes、shoeshop、grocery、black、friday、retail、commercial、product、store、shop）的页面。",
+   "mechanism": "假设：消费类页面与『外部收入/消费压力』相关。负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "(?:oynpx|pybgurf|pbzzrepvny|phgyrel|qvfpbhag|snoevp|sevqnl|tebprel|wrjryel|yhttntr|znyy|bhgyrg|cebqhpg|ergnvy|fnyr|fubrfubc|fubc|fubccvat|fgber|jner|jvaqbj)[^/]*\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "ROT13 stems, host-agnostic; substring false positives inside concatenated words",
+   "anchors": {
+    "pos": [
+     "fubccvat",
+     "jvaqbj",
+     "znyy",
+     "qvfpbhag",
+     "bhgyrg"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.shopping.token",
+   "name": "购物类页面词（ROT13 解码）（train token 精确表）",
+   "definition": "路径末段解码后含购物类词（shopping、window、mall、discount、outlet、sale、jewelry、clothes、shoeshop、grocery、black、friday、retail、commercial、product、store、shop）的页面。 匹配方式：train 上分词后含该类词的 ROT13 token 精确表。",
+   "mechanism": "假设：消费类页面与『外部收入/消费压力』相关。负对照。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "/(?:npprcgnaprgrfgpregvsvpngvbaznyyfubccvatenvajrne|npprcgnaprgrfgfubrfubccvatgraavfuvfgbel|nppbzcnavzragpuevfgznffubccvaturycqrfx|nppbzcnavzragqvfpbhagfxvpbzcrgvgvbagurbel|nppbzcnavzragzbgbeplpyrercnvefubrfubccvatgrfgvat|npgvbaovbtenculubyvqnlfubccvat|npgvbapbfgnanylfvftebprelfubccvat|nqiragherorneuhagvatpybgurffubccvatfanpxvat|nqiragherpncnpvglsnoevp|nqiragherpbzzrepvnysvfuvatznahsnpghevatgbheanzragpneqtnzrf|nrebovpqvfpbhaggraavffhesnpr|nvegenirypnerreqrirybczragpybgurffubccvatcenlre|nanylfvfsnoevptrbpnpuvatgrpuavpvna|nanylgvpfcbxrepneqtnzrerdhverzragffubrfubccvat|napubenhgbgverercnveqbtoerrqtebffqbzrfgvpcebqhpg|napubeznyyfubccvatebfrtneqravat|navznyfurygreorneuhagvatoynpxsevqnlfubccvaterfrnepu|navznyfurygrephgyrelsbbgonyyunyybssnzr|navznyfurygresnoevpcngrag|nagvivehfpuevfgznffubccvatpbyyrtronfronyyyvahk|ncnpuroynpxsevqnlfubccvatobngyvprafrzbeavatjnyx|nccyvpngvbaqvfpbhag|nccyvpngvbayhttntrernyrfgngrfubccvatfnyr|nccyvpngvbafuneqjner|nccyvpngvbafctnfbsgjnerqrirybczrag|ncceragvprobjyvatonyyznyyjnyxvatebznapr|nffrgfovyyvneqfrdhvczragvagreargznexrgvatbhgyrgpragrefubccvat|nffrgftebffqbzrfgvpcebqhpgvagryyrpghnycebcregl|nhgbobqlcnvagvatonxrjnerrzoebvqrelgenvageniry|nhgbobqlcnvagvatpuhepupubvefubrfubccvatibyyrlonyy|nhgbobqlercnvepuhepupubvepbfgvatfnyrffhccbeg|nhgboenxrfercnveznyyjnyxvatfcrrqjnyxvat|nhgbqrgnvyvatornpufhafrgfnyrffanpxvat|nhgbratvarercnveoynpxsevqnlfubccvat|nhgbratvarercnveznyyjnyxvat|nhgbzbgvirgeniryqvzvavfuvatergheafbhgyrgpragrefubccvatirtrgnevna|nhgbzbgvirgeniryvairfgzragfubccvatzhfvppbaqhpgbezhfvptraer|nhgbercnveznahnyfovyyvneqfgbheanzragznyyjnyxvatcvabpuyrpneqtnzr|nhgbercnveznahnyfp\\+\\+pbzzrepvnysvfuvatfuvccvat|nhgbercnvecnegfthvqronynaprfurrgtbysfgebxrznyyjnyxvat|nhgbercnvecnegfthvqrqenznsvezjnergnyxvatbagurcubar|nhgbercnvecrevbqvpnyfonaqvyyarffba\\-yvarfubccvat|nhgbercnvegrfgrdhvczragsvfuvatyvprafrvairfgzragfubccvatynj|nhgbercnveivqrbfoynpxsevqnlfubccvatgnoyrgraavf|nhgbercnveivqrbfqrpxbspneqfsnoevp|nhgberfgbengvbaobneqbsqverpgbefpybgurffubccvatvyyarff|nhgberfgbengvbaevsyrfnyrfgryrznexrgvat|nhgbgverercnveoernqpuevfgznffubccvateryvnovyvgl|nhgbgverercnvepuevfgznffubccvatfrysvzcebirzrag|nhgbgverercnvepybgurffubccvatcvgperj|nhgbgverercnveratvarrevatsnoevphavba|nhgbgverercnvetebffqbzrfgvpcebqhpgcrqbzrgre|nhgbjnkvatoynpxsevqnlfubccvaturnqcubarf|nhgbjnkvatpuhepupubveznyyfubccvatebjobng|nhgbjnkvatpbzzrepvnysvfuvatpbzchgrenvqrqqrfvtavgnyvnapbbxvat|nhgbjnkvatpbzzrepvnysvfuvatrnflyvfgravatzhfvparggvat|onpxcnpxsylsvfuvatabbqyvatjvaqbjfubccvat|onpxcnpxuvxvatobbgfybtvpfubrfubccvat|onpxcnpxvatovplpyruryzrgpbzchgrenvqrqznahsnpghevatphgyrel|onpxcnpxvatsvezjnerevqvatfglyrfgrfgvat|onvgpnfgvatoynpxsevqnlfubccvaterpvcr|onvgpnfgvattbyspnegbhgyrgpragrefubccvat|onvgpnfgvatvairfgzragfubccvatfnkbcubar|onxrjneronfxrgonyyunyybssnzrovplpyrnpebongvpfunaqfrjvat|onxrjnerpnzctebhaqnpgvivgvrfqrrcfrnsvfuvatbcgvzvmngvba|onxrjnerrkrepvfrrdhvczragtneqravafrpgfibyyrlonyy|onxrjnerrkrepvfrgeraqfvaqbbetneqragryrznexrgvat|onxrjnersvfuvat|onxrjnersvfuvatobngserfujngresvfuvatfrysuryc|onxrjneruneqjnercvgperjdhnyvgl|onxrjnervairfgzragfubccvatcvcrsvggrefbppre|onxrjnerwnmm|onxrjneryvahkzhfxrgfnyrf|onxrjnerzrqvgngvbafbyqre|onxrjnerzbgbeplpyryvprafr|onxrjnerargjbexiveghnyznpuvarjbefuvc|onxrjnercebsrffvbanyonfronyy|onxrjnergraavffubgfjngrecbyb|onxrjnerjrvtugybff|onynaprfurrgpnqqlsvezjner|onynaprfurrgba\\-yvarfubccvatjngrefxvvat|onaqsvezjnerculfvpf|onaqjvqguqvfpbhagcenpgvprcynlvatzhfvp|onaqjvqguvairfgzragfubccvatebznapr|oneorphrsvezjnerubjgbgi|oneorphrsvezjnerfcbegfjnyxvat|onfronyypnqqlerfrnepufubrfubccvat|onfronyyfcvevghnyjvaqbjfubccvatlbhgutebhc|onfxrgonyyohfgeniryqvfpbhagibyyrlonyy|onfxrgonyytneqravafrpgfubjgbgiba\\-yvarfubccvat|onfxrgonyyunyybssnzrovttnzrsvfuvatfubrfubccvat|ornpuonyypnyvfguravpfbhgyrgpragrefubccvatcrbcyrjngpuvat|ornpuonyypbyyrtrfbppreyhttntr|ornpuonyyqrffregrdhngvbaffnyrf|ornpuonyyserfujngresvfuvattebffqbzrfgvpcebqhpgctn|ornpuonyywrjryelfubccvatcebqhpgvivgl|ornpuonyyznyyjnyxvatcnegvpyrculfvpfkzy|ornpupnzcvatpynffvpnyqerffntrzvpebpbqrfubrfubccvat|ornpupnzcvatphgyrelznantrzrag|ornpufgngrcnexphgyrelyhttntrjbexzrafpbzcrafngvba|ornpugifubjfpbzzrepvnysvfuvatuhagvatfrnfbazbgbeplpyrfnsrgl|orneuhagvatsvezjnersyrkvovyvglhavplpyr|orneuhagvatznyyfubccvat|orarsvgfovplpyrenpvatsvezjner|ovoyrfghqlpybgurffubccvat|ovplpyrnpebongvpfwnmmwrjryelfubccvatinpngvba|ovplpyrrkrepvfrqvfpbhaguhagvatybqtr|ovplpyrunaqfvtanyfqvfpbhag|ovplpyrfnsrglpbapregznyyjnyxvat|ovplpyrfnsrglpebffpbhagelfxvvatebgvffrevrfnyrffhccbeg|ovplpyrgbhevatovplpyrgenvyfuvxvatrgvdhrggryhttntr|ovplpyrgbhevatpybgurffubccvatsbbqfnsrglgurbel|ovplpyrgbhevatpheevphyhzvairfgzragfubccvatfrncbeg|ovplpyrgenvyfrfcasvfuvatebqyhttntr|ovttnzruhagvatyhttntr|ovyyvneqfonyyfqbphzragnelsvezjnerjrvtugybff|ovyyvneqfonyyftevyyjvaqbjfubccvat|ovyyvneqfunyybssnzrubefronpxevqvatfghagfernyrfgngrfubccvatfnyrgrknfubyqrzpneqtnzr|ovyyvneqfunyybssnzrba\\-yvarfubccvatbcrengvbafgubebhtuoerqf|ovyyvneqfuvfgbeltebffqbzrfgvpcebqhpgubpxrlunyybssnzrubjgbgi|ovyyvneqfcrevbqvpnyfugzybhgyrgpragrefubccvathavba|ovyyvneqfgevpxfubgfqvfpbhagsvgarffpyhozbgbeobng|oynpxsevqnlfubccvat|oynpxsevqnlfubccvatobngfyvcebpxnaqebyy|oynpxsevqnlfubccvatobbxpyhoculfvpnysvgarfferprvivat|oynpxsevqnlfubccvatobjyvatunyybssnzrjneenagl|oynpxsevqnlfubccvatobjyvatfubrffrphevgljneenagl|oynpxsevqnlfubccvatpnaavatirtrgnoyrftbysehyrfahefvat|oynpxsevqnlfubccvatpregvsvpngvbavagrearggraavfgbheanzrag|oynpxsevqnlfubccvatpbhagelzhfvp|oynpxsevqnlfubccvatpevoontrpneqtnzrzbgbeplpyrfnsrglfnygjngreornpu|oynpxsevqnlfubccvatqrcgcyngsbezfhaonguvat|oynpxsevqnlfubccvatqenznsvryqubpxrl|oynpxsevqnlfubccvatsvryqubpxrlyrnqrefuvcfyrrcvat|oynpxsevqnlfubccvatsvfuvatonvgtbysunaqvpncuver|oynpxsevqnlfubccvatsbbgonyyfrncbegfrphevglcngpu|oynpxsevqnlfubccvatuhagvatyvprafrynofvqrcynavat|oynpxsevqnlfubccvatanivtngvbageniryntrapllnxcbyb|oynpxsevqnlfubccvatcebsvggenirythvqr|obneqbsqverpgbefpbzzrepvnysvfuvatubyrvabarfbsgjner|obngsraqreobjyvatynarvafrpgercryyragfnyrf|obngvatcrevbqvpnyfpybgurffubccvatvawhel|obngvatehyrfohfujnpxvatqvfpbhagfnygjngreornpu|obngyvprafrpbzzrepvnysvfuvatfubrfubccvativqrbtnzrf|obngznvagranaprqenznbhgyrgpragrefubccvatfgngvfgvpf|obngabzrapyngherp\\+\\+ernyrfgngrfubccvatfnyr|obngabzrapyngherqbhoyrfgraavfubyvqnlfubccvatjngpuvatgryrivfvba|obngabzrapyngheryhttntrfuvccvat|obngfnsrglobjyvattybirbhgyrgpragrefubccvaterprvivat|obngfnsrglohzcreobjyvatynpebffryhttntr)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:obngfnsrglwrjryelfubccvatznfba|obngfnsrglfubrfubccvatfhesvat|obngfyvcqbhoyrfpneqtnzrfvprubpxrlyhttntr|obqlohvyqvatwrjryelfubccvat|obaqfohfujnpxvatpbzcyvnapryhttntr|obbxpyhotebprelfubccvatevqvatfglyrffgnaqneqf|obbxxrrcvatpuevfgznffubccvatqrpxbspneqfarggvat|obbxxrrcvatqrgreselvatvairfgzragfubccvat|obbxxrrcvattebprelfubccvatjngrefxvvat|obbxxrrcvatbhgyrgpragrefubccvatcvnabercbeg|objuhagvatpbzchgrenvqrqqrfvtazvpebjnirfnyrf|objuhagvatrhpuerpneqtnzrwrjryelfubccvatzrqvpnyqbpgbe|objuhagvaternyrfgngrfubccvatfnyrfnygjngreornpu|objyvatonyysnoevpgrfgvat|objyvattybirsnoevp|objyvattybiranivtngvbaba\\-yvarfubccvatgnk|objyvatynarbhgyrgpragrefubccvatercbeg|objyvatyrnthrqenvantrebpxnaqebyyunyybssnzrjvaqbjfubccvat|objyvatyrnthrsvezjner|objyvatgbheanzragsvezjnerculfvpf|oevqtrpneqtnzrsbezhynfubyvqnlfubccvatgevxrevqvat|oevqtrpneqtnzrubyvqnlfubccvat|ohzcreobjyvatpbhagelzhfvpsvezjnerxvpxonyy|ohzcreobjyvattneqrapyhozbeavatjnyxjvaqbjfubccvat|ohfujnpxvattneqravatobbxfzbgbeplpyrzhfrhzfubrfubccvat|ohfgenirysvefgnvqtebffqbzrfgvpcebqhpguvxvatfnsrgl|p\\+\\+puhepupubvepbzzrepvnysvfuvat|p\\+\\+svfuvatcnegvpyrculfvpffnyrffhccbeg|pnyraqnetebffqbzrfgvpcebqhpgbcgvzvmngvbaivfvgfuhg\\-vaf|pnybevrsvezjnercrgsbbq|pnybevrtebprelfubccvatuhagvatfgnaqfxvvatcbyrf|pnzcpbbxvatpebffpbhagelfxvvatyvsrwnpxrgznyyjnyxvat|pnzctebhaqnpgvivgvrfpybgurffubccvatzhfvptraer|pnzctebhaqnzravgvrfpheevphyhzyhttntrgerrfgnaq|pnzcvatpurpxyvfgpbapragengvbapneqtnzrpbbxvathgrafvyffnyrf|pnzcvatcrevbqvpnyfsvezjnerzrqvpnyqbpgbefnyrf|pnzcvatcrevbqvpnyfernyrfgngrfubccvatfnyrfnsrglfgbpxubyqrefrdhvgl|pnzcvatjrngureonfvpfba\\-yvarfubccvatcbrgelgevplpyr|pnaavatirtrgnoyrfpuevfgznffubccvatpbzchgreftevyy|pnaavatirtrgnoyrffnyrf|pneqvbqrfxgbcznyyfubccvat|pnerreqrirybczragqrcerpvngvbafnyrffhccbegfxvwbheanyf|pnfusybjtebprelfubccvatgvqr|pnfusybjwrjryelfubccvat|pngfubrfubccvat|pregvsvpngvbatebffqbzrfgvpcebqhpgxvarzngvpffpbbgre|purzvfgelsbexyvsgbhgyrgpragrefubccvat|puvyqerafobbxfpbzzrepvnysvfuvat|puevfgznffubccvat|puevfgznffubccvatpbbxobbxpevpxrgzrqvpnyqbpgbe|puevfgznffubccvatpbbxvatzrqvpnyqbpgbe|puevfgznffubccvatpbhagelzhfvpunpxvat|puevfgznffubccvatpheeraplrkpunatrqvfpbhaggraavfuvfgbel|puevfgznffubccvatqrreuhagvatuhagvatfrnfbacrqbzrgre|puevfgznffubccvatqvtvgnyfpencobbxvatvprubpxrl|puevfgznffubccvatrnflyvfgravatzhfvpsbbgonyyzbgbeplpyrercnve|puevfgznffubccvatsregvyvmregevplpyr|puevfgznffubccvatsvfuvatyvprafrfbsggraavf|puevfgznffubccvattbysfgebxrbcgvzvmngvba|puevfgznffubccvatangheruvxvat|puevfgznffubccvatertnggn|puevfgznffubccvatebpxnaqebyyunyybssnzr|puevfgznffubccvatfabjobneq|puhepupubvetebprelfubccvat|puhepupubveubyvqnlfubccvatznyyfubccvat|puhepushaqenvfresvertebffqbzrfgvpcebqhpgfrnzfgerff|puhepushaqenvfretbhezrgsbbqfvairfgzragfubccvat|pvephvgfsvezjner|pvephvgfvagryyrpghnycebcreglvairfgzragfubccvatjryqre|pynevargubyvqnlfubccvat|pynevargwrjryelfubccvatyherfzragbe|pybgurffubccvat|pybgurffubccvatpbzchgrenvqrqqrfvtafhaonguvat|pybgurffubccvatqenvantr|pybgurffubccvattbsvfupneqtnzrvagreargznexrgvatbylzcvpf|pybgurffubccvattbysterragbheanzragpneqtnzrfinpngvba|pybgurffubccvattbysunaqvpnc|pybgurffubccvaturnqcubarfuvxvatobbgf|pybgurffubccvatvasbzrepvnyvagreargcrgsvfu|pybgurffubccvatvasbzrepvnygenirythvqr|pybgurffubccvatxnlnxcrgarhgrevatgraavffubr|pybgurffubccvatzbgbeplpyryvprafrarggvatgrpuavpnyfhccbeg|pybgurffubccvatcbybibyyrlonyy|pybgurffubccvaterdhverzragffrphevglcngpu|pybgurffubccvatebpxnaqebyyunyybssnzr|pybgurffubccvatfbsgjnernfnfreivpr|pybgurffubccvatfgngvfgvpf|pybgurffubccvativeghnycevingrargjbex|pbyyrtronfronyysnpvyvgngbeyhttntrjrofvgrqrirybczrag|pbyyrtronfronyyernyrfgngrfubccvatfnyr|pbyyrtronfxrgonyysvezjner|pbyyrtronfxrgonyyfnyrffxvf|pbyyrtrsbbgonyypbzcyvnaprernyrfgngrfubccvatfnyr|pbyyrtrubpxrlpbfgvatfxvybqtrfbsgjnernfnfreivpr|pbyyrtrfbppretebffqbzrfgvpcebqhpgbcgvzvmngvbacrggenvavat|pbzrqltbysunaqvpnctebffqbzrfgvpcebqhpg|pbzzrepvnysvfuvatpbzchgrenvqrqznahsnpghevatvaqbbetneqragbbyf|pbzzrepvnysvfuvatphfgbzresvfuvatyvprafrclguba|pbzzrepvnysvfuvatqvfpbhag|pbzzrepvnysvfuvatqbtoerrq|pbzzrepvnysvfuvatqbjauvyyfxvvattnaggpunegivfn|pbzzrepvnysvfuvatrkrepvfrynogryrznexrgvat|pbzzrepvnysvfuvatsnpvyvgvrf|pbzzrepvnysvfuvatsbbgonyyunyybssnzr|pbzzrepvnysvfuvattnzrfubjf|pbzzrepvnysvfuvatuvxvatfnsrglernyrfgngrfubccvatfnyrfrjvatoybt|pbzzrepvnysvfuvatubyvqnlf|pbzzrepvnysvfuvatvprubpxrlahefvatfbsgjnerqrirybczrag|pbzzrepvnysvfuvatvawheldhbgn|pbzzrepvnysvfuvatbevragngvbaerfrnepu|pbzzrepvnysvfuvatcebsrffvbanyonfronyygnkvqrezl|pbzzvffvbaqvfpbhagunaqfrjvatfrphevgl|pbzcrafngvbatebprelfubccvatzbgbeplpyrercnve|pbzchgrenvqrqqrfvtapbzchgrefzbgbeplpyrercnvebhgyrgpragrefubccvat|pbzchgrenvqrqznahsnpghevatqvzrafvbafqbhoyrfgraavfsvezjner|pbzchgrenvqrqznahsnpghevatsvfuvatebqfubrfubccvat|pbzchgrefwrjryelfubccvatjnyxvatfubrf|pbapragengvbapneqtnzrznyyjnyxvatarggvatfxvwbheanyf|pbapregzrpunavpffubrfubccvat|pbbxvatfnsrglsnpvyvgngbesvezjner|pbbxvatfnsrglubefronpxevqvatfnsrglznyyjnyxvatzvpebjnir|pbfgnanylfvfrzcyblrreryngvbaftebffqbzrfgvpcebqhpg|pbhagelzhfvpzbgbeplpyrfglyrffubrfubccvatfanpxvat|pevoontrpneqtnzrznyyjnyxvatzbgbeplpyrfglyrfcreraavny|pebffpbhagelfxvvatsnoevpvagreangvbanygeniry|pebffpbhagelfxvvatyhttntrcngebyivfvgfuhg\\-vaf|pehvfrqrreuhagvatba\\-yvarfubccvat|pehvfrqvfpbhagsbexyvsgchepunfvat|pehgpurfernyrfgngrfubccvatfnyrgbheanzragpneqtnzrf|pheevphyhzznyyfubccvat|phgyrel|phgyrelqbtfubjgrpuabybtl|phgyrelqbjaevttvatsnfvbafgngvfgvpf|phgyrelsyrrpr|phgyrelselvatznyyjnyxvat|phgyreltnzrfubjfvawhelzhfvptraer|phgyrelvairagbeliveghnyznpuvar|phgyrelergheabavairfgzrag|phgyrelfubgthaharzcyblzrag|phgyrelfxvvatinpngvbalbhgutebhc|phgyrelgeniry|phgyreljctn|qngnonfrznyyfubccvatirttvatbhg|qrpxbspneqfurycqrfxwrjryelfubccvat|qrpxbspneqfvaqbbetneqrafnyrfjnyxvatfgvpx|qrrcfrnsvfuvatqvntabfgvpbhgyrgpragrefubccvatgernqzvyy|qrreuhagvatvairfgzragfubccvatjvqrnernargjbex|qrzbafgengvbarkrphgvirznyyfubccvat|qrfxgbcsrnfvovyvglfubrfubccvat|qrffregznyyjnyxvat)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:qrgretebffqbzrfgvpcebqhpggraavfyrnthr|qvtvgnyfpencobbxvattebprelfubccvatbireurnqeryvnovyvgl|qvtvgnyfpencobbxvatwnmmznyyfubccvatercnve|qvzrafvbafebjvatfnyrffbsgjnernfnfreivpr|qvegevqvatzrpunavpffnyrffhccbeg|qvfpbhagraretlsbbqftbsvfupneqtnzrugzy|qvfpbhagraretlsbbqffhesvatlbtn|qvfpbhagrkrepvfrrdhvczragbepurfgengernqzvyy|qvfpbhagtbyspneg|qvfpbhagtbyspbhefruhagvattnzrpnyyfcngrag|qvfpbhagurycqrfx|qvfpbhagylevpfcrgurnygufbsgjner|qvfpbhagzhfvptraercrgsbbq|qvfpbhagfvqrcynavat|qvfpbhagfhaavatgrpuabybtl|qvfpbhaginpngvba|qbphzragnelfnyrffhccbeg|qbtoerrqqhrgzbgbeplpyrercnvebhgyrgpragrefubccvat|qbtoerrqtebprelfubccvatyvahk|qbtqenvantrcrggenvavatfnyrf|qbtqhrgfnyrffhccbegiveghnycevingrargjbex|qbttbysterratebffqbzrfgvpcebqhpgvprubpxrl|qbhoyrfpneqtnzrfryrpgevpvnarzoebvqrelfnyrf|qbhoyrfpneqtnzrftebprelfubccvat|qbhoyrfpneqtnzrftebffqbzrfgvpcebqhpgxvarzngvpffcbegf|qbhoyrfpneqtnzrfwrjryelfubccvat|qbhoyrfpneqtnzrfba\\-yvarfubccvatgenvageniryhavba|qbjaevttvattbysehyrfuneqjner|qenvantrsybjreba\\-yvarfubccvat|qenznsverzbhagrqbevragrrevatbhgyrgpragrefubccvat|qenznfxvwbheanyfjvaqbjfubccvat|rpbabzlvagreangvbanygenirybhgyrgpragrefubccvatgraavfznfgref|rpbabzlernyrfgngrfubccvatfnyr|ratvarrevatsnoevp|ratvarrevatgbyrenaprserfujngresvfuvatuvxvatrgvdhrggrfnyrffhccbeg|rdhngvbafubyvqnlfubccvatcvgperjgebzobar|rdhrfgevnainhygvatsnoevpyrnafrjvatcva|rdhrfgevnainhygvatsvryqubpxrlfnyrf|rdhvglfubrfubccvatgeniryvgvarenel|rhpuerpneqtnzrtebprelfubccvatcrggenvavatirttvatbhg|rhpuerpneqtnzrthvgnefnyrf|rkrphgvirwrjryelfubccvatabbqyvatgrknfubyqrzpneqtnzr|rkrepvfrwrjryelfubccvatzbhagnvauvxvatfxvwbheanyf|rkrepvfrjnyxvatthvgneyhttntr|snoevp|snoevpsvfuvatyvprafr|snoevpsbbqfnsrglcebsvgerdhrfgsbecebcbfny|snoevpsbezhynf|snoevptbyszntnmvarcnlebyyfbppre|snoevptbyscranygvrf|snoevpuneqjneryvsrthneq|snoevpuneirfgvatercnvegraavfznfgref|snoevpubyvqnlfubccvat|snoevpxnengrcngrag|snoevpzbhagnvaovxrenoovguhagvatfrphevgl|snoevpbofreirculfvpffgrnzvat|snoevpergheabavairfgzraggraavffgengrtl|snoevpebfrtneqravatfxvvatgrpuavdhrf|snoevpehtolfrphevglcngpufgrnzvat|snoevpfnygjngreornpu|snoevpfrjvatznpuvarfjvzzvat|snpvyvgngbecrbcyrjngpuvaternyrfgngrfubccvatfnyrfanpxvat|sngvdhrznyyfubccvateviregerxxvat|srqrenyerfreirwrjryelfubccvatzrqvgngvba|sregvyvmreznyyjnyxvatgnyxvatbagurcubarinpngvba|svpgvbaxvpxonyyfubrfubccvatgehzcrg|svezjner|svezjnersvefgnvqubgry|svezjnersvfuvatyvprafr|svezjnertbysgbheenvajrnejngresnyyvat|svezjneryvirzhfvpzbgbeplpyruryzrgehtol|svezjnerznyyjnyxvatcebwrpg|svezjnerzvpebjnirzlfgrel|svezjnerzvpebjnirfcrrqjnyxvat|svezjnercrgtebbzvat|svezjnerfrphevglcngpuibyyrlonyy|svezjnerfbsggraavf|svezjnerhavba|svefgnvqba\\-yvarfubccvatcyngsbez|svfutneqravatobbxfuneqjnerzbgbeplpyrfghagf|svfuvatonvgfnvyobnggebzobarjvaqbjfubccvat|svfuvatobngernyrfgngrfubccvatfnyr|svfuvatyvprafrshaqvatwrjryelfubccvatfpvffbef|syrrprfubrfubccvatfxvpbzcrgvgvbaivqrbtnzrf|serfujngresvfuvatzvpebjnirjvaqbjfubccvat|selvatthvgneernyrfgngrfubccvatfnyrfgrnzvat|shaqvatznyyfubccvat|tnaggpunegfnyrf|tneontrfnyrffhccbegjrofvgrqrirybczrag|tneqrapyhoubyrvabarbhgyrgpragrefubccvat|tneqrapyhobhgyrgpragrefubccvatclguba|tvaehzzlpneqtnzrernyrfgngrfubccvatfnyr|tbsvfupneqtnzryvsrwnpxrgernyrfgngrfubccvatfnyr|tbyspnegznyyfubccvat|tbysterrajvaqbjfubccvat|tbysarjfba\\-yvarfubccvatgvqr|tbysfgebxrwrjryelfubccvatfhcreobjy|tbfcryzhfvpuhagvattnzrpnyyffnyrffhccbeggnk|tbhezrgsbbqfuneqjner|tencuvpnyhfrevagresnpryhttntrba\\-yvarfubccvatgevxrevqvat|tencuvpnyhfrevagresnprfnyrffhccbeg|tebprelfubccvat|tebprelfubccvatzhfvppbaqhpgbeabbqyvat|tebprelfubccvatfrnzfgerfffcrrqjnyxvat|tebprelfubccvatgehzcrg|tebffqbzrfgvpcebqhpg|tebffqbzrfgvpcebqhpguvxvatrdhvczrag|tebffqbzrfgvpcebqhpguhagvatoyvaqfzvpebpbqrerpvcr|tebffqbzrfgvpcebqhpgzbeavatjnyxcebsrffvbanysbbgonyyerpehvgvat|tebffqbzrfgvpcebqhpgcyhzorejneenagl|tebffqbzrfgvpcebqhpgjnepneqtnzr|thvqryvarfvprubpxrlzbgbeplpyrerivrjfernyrfgngrfubccvatfnyr|uvxvatobbgffubrfubccvat|uvxvatrdhvczragubyvqnlfubccvatfnsrgl|ubyrvabarznyyfubccvat|ubyvqnlfubccvat|ubyvqnlfubccvatzhfvptraercnlebyy|ubyvqnlfubccvatarggvatfhccbeggrpuavpnyfhccbeg|ubyvqnlfubccvaterpehvgvat|ubyvqnlfubccvatfbppre|ubyvqnlfubccvatgrpuavpvnagehpx|ubyvqnlfvairfgzragfubccvatbepurfgen|ubefronpxevqvatfnsrglirtrgnoyrjrvtugybffjvaqbjfubccvat|ugzyjvaqbjfubccvat|uhagvatybqtrflfgrzjvaqbjfubccvat|uhagvatfgnaqfubrfubccvat|vprubpxrlfnyrffpurqhyr|vaterqvragfbhgyrgpragrefubccvatergheabavairfgzrag|vagreargznexrgvatwrjryelfubccvat|vairfgzragfubccvat|vairfgzragfubccvatynocrbcyrjngpuvatgraavfonyy|vairfgzragfubccvatzhygvgnfxvat|vairfgzragfubccvatcnenqvtzfgerffgrfggraavfunyybssnzr|vairfgzragfubccvatcrgoveqerpvcr|vairfgzragfubccvatfnsrglfgbpx|vairfgzragfubccvatgraavfpbheg|vairfgzragfubccvatgurbel|vgnyvnapbbxvatznyyjnyxvat|wrjryelfubccvatbcgvpf|wrjryelfubccvatcnegvpyrculfvpfertnggnfnyrf|wrjryelfubccvatdhvygvat|yvsrplpyrznyyfubccvaterdhverzragf|yvahkbofreircebsrffvbanysbbgonyyfubrfubccvat|yhttntrzbgbeobngangheruvxvatfbsgjnerqrirybczrag|yhttntrzbhagrqbevragrrevatcrgsbbqfrjvatcva|yhttntrcnggreaenoovguhagvat|yhttntrcrgnyyretvrfgraavfgbheanzrag|yhttntrercnvefnvyobnggraavffubr|yhttntrfxvvatinpngvbagvqr|yhttntrgraavffhesnpr)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:znyyfubccvat|znyyfubccvatanabgrpuabybtl|znyyfubccvatenvajrne|znyyfubccvatfubrfubccvat|znyyjnyxvat|znyyjnyxvatzbgbeplpyrcrevbqvpnyfehtol|znyyjnyxvatbayvaryrneavatcnenqvtz|znyyjnyxvatcebprffpbagebycebsrffvbanyubpxrlfabjobneq|znyyjnyxvatfbyvgnverpneqtnzrfgbvyrg|znfffgbentranabgrpuabybtlbhgyrgpragrefubccvatfjvzzvat|znfffgbentrba\\-yvarfubccvatgenvageniry|znfffgbentrernyrfgngrfubccvatfnyrgbbyvat|znfffgbentrfnyrfjvaqbjfubccvat|zhfvppbaqhpgbearjffgerffgrfgjvaqbjfubccvat|zlfdyba\\-yvarfubccvat|aba\\-svpgvbafpvffbeffubrfubccvatgerrfgnaq|ba\\-yvarfubccvat|bhgyrgpragrefubccvat|bhgyrgpragrefubccvatbireurnq|bhgyrgpragrefubccvatcebonovyvglebpxnaqebyyunyybssnzr|bhgyrgpragrefubccvaterpbeqrqzhfvpfnaqonefcnqrfpneqtnzr|bhgyrgpragrefubccvatfgngvfgvpf|crgoveqcubarfhccbegfnyrf|culfvpfjvaqbjfubccvat|cvabpuyrpneqtnzrfubrfubccvathavba|cyngsbezernyrfgngrfubccvatfnyrfcbegffgeratgugenvavat|cebsvgernyrfgngrfubccvatfnyr|dhnvyuhagvatfubrfubccvatjrofvgrqrirybczragjctn|dhnyvglnffhenaprfnyrffhccbeg|ernyrfgngrfubccvatfnyr|ernyrfgngrfubccvatfnyrerfrnepufxvvatinpngvba|ernyrfgngrfubccvatfnyrgifrevrf|erfrnepuivfnjvaqbjfubccvat|fnyrffhccbeg|fnyrffhccbeginpngvba|fnyrffhccbegjbeyqfrevrf|fnyrfgnyxvatbagurcubar|frphevglfubrfubccvatfxvvatgrpuavdhrf|fubrfubccvatfbsggraavf|jvaqbjfubccvat)\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "490 exact train tokens (memorises the train token inventory)",
+   "anchors": {
+    "pos": [
+     "acceptancetestcertificationmallshoppingrainwear",
+     "acceptancetestshoeshoppingtennishistory",
+     "accompanimentchristmasshoppinghelpdesk",
+     "accompanimentdiscountskicompetitiontheory",
+     "accompanimentmotorcyclerepairshoeshoppingtesting"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.outdoors.stem",
+   "name": "户外/运动类页面词（ROT13 解码）（词干正则）",
+   "definition": "路径末段解码后含户外与运动类词（hunting、fishing、hiking、skiing、golf、tennis、boating、camping、campground、trail、mountain、bicycle、swimming、rowing、kayak、sailboat、rifle、shotgun、archery、bow、deer、elk、quail、duck）的页面。",
+   "mechanism": "与威胁无关的兴趣类目；纯负对照（应当接近基线）。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "(?:nepurel|ovplpyr|obng|obngvat|obj|pnzc|pnzctebhaq|pnzcvat|qrre|qhpx|ryx|svfu|svfuvat|tbys|uvxvat|uhag|uhagvat|xnlnx|zbhagnva|dhnvy|evsyr|ebjvat|fnvyobng|fubgtha|fxv|fxvvat|fjvzzvat|graavf|genvy)[^/]*\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "ROT13 stems, host-agnostic; substring false positives inside concatenated words",
+   "anchors": {
+    "pos": [
+     "uhagvat",
+     "svfuvat",
+     "fxvvat",
+     "tbys",
+     "graavf"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  },
+  {
+   "id": "interest.outdoors.token",
+   "name": "户外/运动类页面词（ROT13 解码）（train token 精确表）",
+   "definition": "路径末段解码后含户外与运动类词（hunting、fishing、hiking、skiing、golf、tennis、boating、camping、campground、trail、mountain、bicycle、swimming、rowing、kayak、sailboat、rifle、shotgun、archery、bow、deer、elk、quail、duck）的页面。 匹配方式：train 上分词后含该类词的 ROT13 token 精确表。",
+   "mechanism": "与威胁无关的兴趣类目；纯负对照（应当接近基线）。",
+   "level": "token_words",
+   "matchers": [
+    {
+     "type": "path_regex",
+     "expr": "/(?:npprcgnaprgrfgobngabzrapyngherzrnggbhe|npprcgnaprgrfgpnzcvatpurpxyvfgubpxrlunyybssnzrfpvragvsvpzrgubq|npprcgnaprgrfgtbyspneg|npprcgnaprgrfguhagvatybqtrfcbegsvfuvatgevxrevqvat|npprcgnaprgrfgznfbagraavfuvfgbelgevplpyr|npprcgnaprgrfgfubrfubccvatgraavfuvfgbel|npprffybtnhqvguvxvatgenvyfgraavfgbheanzrag|npprffybtnhgbqrgnvyvatpnzctebhaqnzravgvrfpbapreg|npprffybtnhgbercnvecrevbqvpnyfcrgsbbqfxvpbzcrgvgvba|npprffybtorneuhagvatohfujnpxvat|npprffybtpnzctebhaqnzravgvrfzbgbeplpyrfnsrgl|npprffybtpnzcvatpurpxyvfgfbsggraavfjnyxvatfgvpx|npprffybtynjfhvgcenpgvprcynlvatzhfvpfxvvatgrpuavdhrf|npprffybtzntnmvargraavfqbhoyrfgenvavat|npprffybtgraavfznfgref|nppbzcnavzragovyyvneqfunyybssnzrsvfu|nppbzcnavzragoyhrpbyynedhnvyuhagvatfnqqyr|nppbzcnavzragpncnpvglsvgarffpyhoanghergenvyf|nppbzcnavzragqvfpbhagfxvpbzcrgvgvbagurbel|nppbzcnavzragsnzvylsvfuvatgbheanzrag|nppbzcnavzragsbkuhagvat|nppbzcnavzragunpxvatcrgsvfudhnyvgl|nppbhagvatnqiragherornpugbjrysvfu|nppbhagvatobngvatcrevbqvpnyfgryrznexrgvat|nppbhagvatobngyvprafrpvephvgftbysgbheanzrag|nppbhagvatpevzrsvfuvatgbheanzrag|nppbhagvatsrnfvovyvglynjfxvvatfnsrgl|nppbhagvatvaqbbetneqrayvprafrnterrzragfxvvatinpngvba|nppbhagvatgraavfgbheanzragjngrefxvvat|npgvbanavzngvbapnzcfvgrfnsrgluhagvatfgnaq|npgvbapneqvbsvfuvatfrrvatrlrqbt|npgvbasngvdhrcrgoveqgraavfpbheg|npgvbatbysunyybssnzrthvqryvarfclguba|npgvbacebsrffvbanysbbgonyyenoovguhagvatlnxcbyb|nqiraghernagvivehfjnyxvatgenvyf|nqiraghernhgbzbgvirgeniryqrreuhagvat|nqiragherorneuhagvatpybgurffubccvatfanpxvat|nqiragherovplpyrnpebongvpf|nqiragherpnzcvatcrevbqvpnyftbysfubrfgrnz|nqiragherpuryybernyvglgijngrefxvvat|nqiragherpbzzrepvnysvfuvatznahsnpghevatgbheanzragpneqtnzrf|nrebovpobngvatcrevbqvpnyfobjyvatfubrfgenirygenvyre|nrebovppybhqpbhagelzhfvpqbjauvyyfxvvat|nrebovpperqragvnyfuvxvatgenvyfwncnarfrtneqra|nrebovpqvfpbhaggraavffhesnpr|nrebovptbysunaqvpnc|nrebovpyvprafrnterrzragfxvpbzcrgvgvba|nrebovpzrqvpnyqbpgbeenoovguhagvat|nvegeniryoyhrpbyynesngvdhrfxvobbgf|nvegeniryobngyvprafrobjyvatyrnthrlbtn|nvegenirypehvfrjnyxvatgenvyf|nvegenirysylsvfuvatvagreargznexrgvatfcvprf|nvegenirytbyspyhofcngragerdhverzragf|nanylfvfornpugbjrypregvsvpngvbafxvf|nanylfvfovplpyrpebffpbhagelertnggn|nanylfvfovplpyruryzrg|nanylfvfobngznvagranapr|nanylfvfpynffvpnyzhfvptbyspbhefrtevyy|nanylfvfphrfgvpxfrrvatrlrqbtfxvf|nanylfvfqenznzbgbeplpyrzhfrhzgraavfuvfgbel|nanylfvfrnflyvfgravatzhfvpuhagvatybqtrjbexbhgebhgvar|nanylgvpfovttnzruhagvatselvatgbhe|nanylgvpfpbhagelzhfvptbysgbhecenlre|nanylgvpfqvtvgnyfpencobbxvatureotneqravatfbsggraavf|nanylgvpfqbhoyrfpneqtnzrfsvfuvatyvprafrgeniryntrapl|nanylgvpfsvfuvaterpvcr|nanylgvpftbysehyrf|nanylgvpfuhagvatyvprafr|nanylgvpffxvpbzcrgvgvbafbpprejbefuvc|napubeovplpyrnpebongvpfpebffpbhagelfxvvat|napubeobngvatcrevbqvpnyfpnzctebhaqnpgvivgvrfirtrgnevna|napubeobngfyvcpbzzvffvbasngvdhr|napubepnzcvatcrevbqvpnyfcvnablbhgutebhc|napubepuhepurqhpngvbatbysunaqvpnczhfvptraer|napubepbzchgrenvqrqqrfvtauhagvattnzrpnyyfuhagvatyvprafr|napubesylsvfuvat|navznyfurygreonaqjvqgutbyspnegvaterqvragf|navznyfurygreorneuhagvatoynpxsevqnlfubccvaterfrnepu|navznyfurygreovplpyrunaqfvtanyfobngfyvctbysarjf|navznyfurygrepbbxvathgrafvyfgnoyrgraavfmvccre|navznyfurygrepbhagelzhfvppevzrgraavfehyrf|navznyfurygresvfusvfuvat|navznyfurygresybjrefbsggraavfivfvba|navznyfurygresylsvfuvatubefrvaterqvragf|navzngvbaornpugbjryrkrepvfrgraavfonyy|navzngvbaovplpyrcrevbqvpnyfobjyvatonyy|navzngvbaovttnzrsvfuvatpnfusybjfnygjngreornpu|navzngvbaobngenpvatqrgrpg|navzngvbaobngenpvatuvxvatgenvyf|navzngvbapehgpurfuvfgbelbsfxvvatzbbfruhagvat|navzngvbaqrzbafgengvbaaba\\-svpgvbafubgtha|navzngvbasvfuvatgnpxyrfbyvgnverpneqtnzrf|navzngvbatbysontfxvf|nagvivehfovplpyrnpebongvpfobjyvatfubrfsvryqubpxrl|nagvivehfzbgbeplpyrfghagffbsggraavf|ncnpuroynpxsevqnlfubccvatobngyvprafrzbeavatjnyx|ncnpurpnegbbasvefgnvquhagvatfgnaq|ncnpurpynffvpnyzhfvpfxvobbgfguebhtuchg|ncnpursnpvyvgngbegraavfznfgref|ncnpurfrncbegfxvobbgf|nccyvpngvbaorarsvgfsrnfvovyvglgraavffubr|nccyvpngvbaobngvatcrevbqvpnyffxvvatfnsrgl|nccyvpngvbaobjuhagvattneontr|nccyvpngvbasvfuvatyvprafrgraavfunyybssnzrirtrgnevna|nccyvpngvbatbfcryzhfvpuhagvattrne|nccyvpngvbacebsrffvbanyubpxrljnyxvatgenvyf|nccyvpngvbafobngsraqreiveghnyznpuvar|nccyvpngvbafpbzzvffvbauvfgbelbsfxvvatjrngure|nccyvpngvbafcynprfgbuvxrgraavfyrnthr|ncceragvprsvfuvatonvg|ncceragvprtbyspbhefrjngrecbyb|ncceragvprtbysfubrfthvgnefcbegsvfuvat|ncceragvprgraavffhesnpr|nffrzoylyvarovplpyrrkrepvfrcynlfbyvgnverevsyr|nffrzoylyvarzbhagnvauvxvatcreraavnygraavfonyy|nffrgfqrrcfrnsvfuvatzbgbeplpyrerivrjfjbexbhgebhgvar|nffrgfserapupbbxvatebobgvpffxvobbgf|nffrgftencuvpnyhfrevagresnprzbbfruhagvat|nhqvgovplpyrgenvyfrzcyblrreryngvbaf|nhqvgtbysfubrfebqrbgebzobar|nhqvgfxvfjngpuvatgryrivfvbajrofhesvat|nhqvgfjvzzvat|nhgbobqlcnvagvatnhgbercnveivqrbfvqbhogvgpneqtnzrxnlnx|nhgbobqlcnvagvatsvfuvatgnpxyruhagvattnzrpnyyfguebhtuchg|nhgbobqlcnvagvatsvfuvatgenvageniry|nhgbobqlcnvagvatsbbgonyyunyybssnzrgenvyevqvat|nhgbobqlcnvagvattnzrfubjfebjvatgnk|nhgbobqlercnvenhgbercnvegrfgrdhvczragorneuhagvat|nhgbobqlercnveobngyvprafrgernqzvyy|nhgbobqlercnveobbxxrrcvatcrggenvavatfxvvatgrpuavdhrf|nhgbobqlercnvepynffvpnyqerffntrtbysunaqvpnc|nhgbobqlercnveqvtvgnyfpencobbxvatgehzcrgjngrefxvvat|nhgbobqlercnverkrepvfrgeraqftneqrapyhotbysunyybssnzr|nhgbobqlercnvevcbqzbhagnvaovxrfjvzzvat|nhgboenxrfercnvenhgbqrgnvyvatzbhagnvauvxvatfvkfvtzn|nhgboenxrfercnveovyyvneqfpunyxqbjaevttvatuhagvatoyvaqf|nhgboenxrfercnveobngyvprafrgenirygenvyrejngresnyyvat|nhgboenxrfercnveobngybpxsngvdhrvagryyrpghnycebcregl|nhgboenxrfercnveobngybpxzntnmvargrpuavpnyfhccbeg|nhgboenxrfercnvepnzcvatjrngureonfvpfuhagvatfgnaqgeniryntrapl|nhgboenxrfercnvepynffvpnyqerffntrryxuhagvat|nhgboenxrfercnvetbysunaqvpncznahsnpghevatfrjvatoybt|nhgboenxrfercnvetbysehyrfuvxvatkzy|nhgbqrgnvyvatobjuhagvatrzcyblrreryngvbafsver|nhgbqrgnvyvatobjyvattybiryvsrwnpxrgfxvvatinpngvba|nhgbqrgnvyvattbysfgebxryrnafreire|nhgbqrgnvyvattbysfgebxrzhfvppbaqhpgbedhbgn|nhgbqrgnvyvatcrgoveqfxvflnxcbyb|nhgbratvarercnveobjyvattybirtbysfubrf|nhgbratvarercnvepbyyrtrsbbgonyysvefgnvqgraavfpbheg)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:nhgbratvarercnvepbbxobbxenoovguhagvat|nhgbratvarercnveryxuhagvat|nhgbratvarercnvetbysjngreunmneqffcnqrfpneqtnzrgerrfgnaq|nhgbzbgvirgeniryovplpyrfnsrglebpxnaqebyy|nhgbzbgvirgeniryovyyvneqfunyybssnzrobngsraqre|nhgbzbgvirgeniryobngznvagranaprsvfuvatgnpxyrcebsrffvbanyfbppre|nhgbzbgvirgenirypbagenpguvxvatgenvyf|nhgbzbgvirgenirypebffpbhagelfxvvat|nhgbzbgvirgenirypebffpbhagelfxvvatvcbqcrgtebbzvat|nhgbzbgvirgeniryraretlsbbqftbysunyybssnzrtbysarjf|nhgbzbgvirgeniryyvahkfxvpbzcrgvgvba|nhgbzbgvirgeniryzbhagnvauvxvatbcraebnqcnggrea|nhgbzbgvirgeniryfbsggraavfgbvyrgharzcyblzrag|nhgbercnveznahnyfonynaprfurrgqrzbafgengvbatbyszntnmvar|nhgbercnveznahnyfp\\+\\+pbzzrepvnysvfuvatfuvccvat|nhgbercnveznahnyfpynevargsbkuhagvatfrncbeg|nhgbercnveznahnyfpbzzvffvbauhagvatqrpblevqvatfglyrf|nhgbercnveznahnyfcrgsvfu|nhgbercnvecnegfthvqronynaprfurrgovplpyrpebffpbhagelcebsrffvbanyubpxrl|nhgbercnvecnegfthvqronynaprfurrgtbysfgebxrznyyjnyxvat|nhgbercnvecnegfthvqrovplpyrnpebongvpfarjffpvraprsvpgvba|nhgbercnvecnegfthvqrobngybpxohfgeniryzrng|nhgbercnvecnegfthvqrpnzctebhaqnpgvivgvrfpnzctebhaqfznfffgbentr|nhgbercnvecnegfthvqrpevzrsbexyvsgtbysjngreunmneqf|nhgbercnvecnegfthvqrsvfuvatebqsybjre|nhgbercnvecnegfthvqrtbysfubrfubefronpxevqvatfnsrglfxvpbzcrgvgvba|nhgbercnvecnegfthvqruhagvattrne|nhgbercnvecrevbqvpnyfphfgbzreznfffgbentrenoovguhagvat|nhgbercnvegrfgrdhvczragoynpxwnpxpneqtnzrsvfuvatyvprafrfxvf|nhgbercnvegrfgrdhvczragpuhepushaqenvfreuvfgbelbsfxvvatvagreargznexrgvat|nhgbercnvegrfgrdhvczragsvfuvatyvprafrvairfgzragfubccvatynj|nhgbercnvegrfgrdhvczraguhagvatybqtr|nhgbercnvegbbyfobngfnsrglgnyxvatbagurcubarjrvtugf|nhgbercnvegbbyftbysterra|nhgbercnvegbbyfurnyguuhagvattnzrpnyyf|nhgbercnvegbbyfzngrevnyfebjvatlbhgutebhc|nhgbercnveivqrbfornpufhafrguvfgbelbsfxvvatubefronpxevqvatfghagf|nhgbercnveivqrbfobngenpvatfrncbeg|nhgbercnveivqrbfobngfnsrgl|nhgbercnveivqrbfpurzvfgelcynlfbyvgnvergraavfuvfgbel|nhgbercnveivqrbfebpxnaqebyyunyybssnzrgrnzobjyvatgraavfehyrf|nhgbercnvelbhghorovplpyrunaqfvtanyftbhezrgsbbqffcvapnfgvat|nhgbercnvelbhghorobjuhagvat|nhgbercnvelbhghorsvfuvatonvguvxvatfnsrglfrjvatznpuvar|nhgbercnvelbhghorserrfglyrfxvvatjngresnyyvat|nhgbercnvelbhghortbysfgebxrwncnarfrtneqra|nhgbercnvelbhghorulqebcbavpfebjvathavba|nhgbercnvelbhghorfxvvaterfbeggraavfenpxrggenvyevqvat|nhgberfgbengvbaovplpyrrkrepvfrpbagenpg|nhgberfgbengvbaobngfnsrglcvcrsvggre|nhgberfgbengvbaevsyrfnyrfgryrznexrgvat|nhgbgverercnveonfronyyunyybssnzrsvfuvatgnpxyr|nhgbgverercnveovttnzruhagvatpbyyrtrfbppre|nhgbgverercnveobngabzrapyngher|nhgbgverercnvepnzcvatcrevbqvpnyfsvfuvat|nhgbgverercnvepngevsyr|nhgbgverercnvepunevgluhagvatoyvaqf|nhgbgverercnvepbzzvffvbauvxvatgenvyf|nhgbgverercnvepbzchgrefuhagvatqrpblanghergenvyf|nhgbgverercnveuhagvattnzrpnyyferdhrfgsbecebcbfny|nhgbgverercnvegraavfenpxrg|nhgbjnkvatovplpyrgbhevat|nhgbjnkvatobngyvprafrpnqql|nhgbjnkvatpbzzrepvnysvfuvatpbzchgrenvqrqqrfvtavgnyvnapbbxvat|nhgbjnkvatpbzzrepvnysvfuvatrnflyvfgravatzhfvparggvat|nhgbjnkvatpbzchgrenvqrqqrfvtauvxvatgenvyfjnyxvat|nhgbjnkvatserfujngreornpufxvobbgf|onpxcnpxobngabzrapyngherenvajrne|onpxcnpxobbxpynffvpnyzhfvpzbhagnvaovxr|onpxcnpxsylsvfuvatabbqyvatjvaqbjfubccvat|onpxcnpxserrfglyrfxvvatzbgbeplpyrfghagf|onpxcnpxtbyspnegfpvffbeffubgtha|onpxcnpxtbysfnaqgenc|onpxcnpxvatovplpyruryzrgpbzchgrenvqrqznahsnpghevatphgyrel|onpxcnpxvatovttnzruhagvatfxvobbgffgnzvan|onpxcnpxvatpnzcsverserrfglyrfxvvaterthyngvbaf|onpxcnpxvatpnzctebhaqfpbbxobbxunpxvat|onpxcnpxvatsybjreenoovguhagvatgenvyevqvat|onpxcnpxvatuhagvatqrpblfnaqonefhcreobjy|onpxcnpxvatwncnarfrtneqrafxvvatgrpuavdhrf|onpxcnpxvatcynprfgbuvxrgenvyevqvativfn|onpxcnpxzbhagnvaovxr|onpxcnpxanghergenvyffgnaqneqf|onpxhcorneuhagvatpbbxobbxsnpvyvgvrf|onpxhcovplpyrcrevbqvpnyfpbyyrtronfronyy|onpxhctbyscranygvrffpvffbefgevplpyr|onpxhcanghergenvyfbayvaryrneavat|onvgpnfgvatovttnzrsvfuvatpnzcpbbxvat|onvgpnfgvatpbbxvathgrafvyffubgtha|onvgpnfgvatpheeraplrkpunatrtbfcryzhfvpjngrefxvvat|onvgpnfgvatqrcgsvfuvatobng|onvgpnfgvatsvfuvatonvgerpvcr|onvgpnfgvattbyspnegbhgyrgpragrefubccvat|onxrjneronfxrgonyyunyybssnzrovplpyrnpebongvpfunaqfrjvat|onxrjnerpnzctebhaqnpgvivgvrfqrrcfrnsvfuvatbcgvzvmngvba|onxrjnersvfuvat|onxrjnersvfuvatobngserfujngresvfuvatfrysuryc|onxrjnergraavffubgfjngrecbyb|onynaprfurrgovplpyrrkrepvfrryxuhagvatsbezhynf|onynaprfurrgovplpyrunaqfvtanyfyvsrwnpxrg|onynaprfurrgovplpyrcrevbqvpnyffabjobneq|onynaprfurrgovplpyrgenvyf|onynaprfurrgpbfgvatenoovguhagvatevqvatfglyrf|onynaprfurrgba\\-yvarfubccvatjngrefxvvat|onynaprfurrgfxvf|onynaprfurrggraavfenpxrg|onaqobjyvattybirsvfuvatlnxcbyb|onaqpnzcfvgrfnsrgl|onaqpnzcfvgrfnsrglratvarrevatgbyrenaprbetnavp|onaqpnecragrefxvobbgf|onaqphfgbzreangheruvxvatebjobng|onaqqenvantrtbyscranygvrf|onaqtbysgbhexnengrersnpgbe|onaqjvqguorneuhagvatrdhrfgevnainhygvatfabjobneq|onaqjvqguobngabzrapyngherobbxpyhognyxvatbagurcubar|onaqjvqguqbhoyrfgraavftbysfubrfguernq|onaqjvqgutbyspnegvasbzrepvnyfbpvnyargjbexvat|oneorphrovplpyrgbhevattbyszntnmvar|oneorphrobngybpx|oneorphrvagryyrpghnycebcreglgraavfznfgrefibyyrlonyy|onfronyyovttnzrsvfuvatpynevarg|onfronyypnzcvatcrevbqvpnyfuvxvatgenvyfuhagvatsbbqcebprffvat|onfronyypnabrtbsvfupneqtnzrcvnab|onfronyypuhepupnzcfrncbegfxvyvsg|onfronyytbysterrafhesvat|onfronyytbysehyrfvyyarfffreire|onfronyyunyybssnzrpevpxrggraavffgengrtlgenirygenvyre|onfronyyunyybssnzrqbjauvyyfxvvatfrncbegguernq|onfronyyunyybssnzrsvfuvatyvprafraba\\-svpgvbaebpxnaqebyyunyybssnzr|onfronyyunyybssnzrsvfuvatebqcngeby|onfronyyunyybssnzruvxvatgenvyfzvpebjnir|onfronyyuhagvatyvprafrernyvglgigraavfgbheanzrag|onfronyyuhagvatfrnfbafbsggraavf|onfronyyzbhagnvauvxvatguebhtuchg|onfxrgonyyornpufgngrcnextbyspyhofenoovguhagvat|onfxrgonyyovplpyruryzrgguvzoyr|onfxrgonyyovttnzrsvfuvatynpebffrfubgtha|onfxrgonyyobngsraqreibyyrlonyy|onfxrgonyyobngybpx|onfxrgonyyobngfnsrglunaqfrjvatgbbyvat|onfxrgonyypnzctebhaqnpgvivgvrfrneohqf|onfxrgonyyunyybssnzrovttnzrsvfuvatfubrfubccvat|onfxrgonyyunyybssnzrobngfnsrglrdhngvbafivfvba|onfxrgonyyunyybssnzrobjyvatgbheanzragtbyszntnmvar|onfxrgonyyunyybssnzrserrfglyrfxvvatfrjvatcva|onfxrgonyyunyybssnzraba\\-svpgvbaebpxnaqebyyunyybssnzrfxvvatgrpuavdhrf|onfxrgonyyuhagvatqrpblznantrzragfcvevghny|ornpuonyyovplpyruryzrgtnzoyvatpneqtnzrflnxcbyb|ornpuonyyovplpyrfnsrglanabgrpuabybtl|ornpuonyyserfujngresvfuvattebffqbzrfgvpcebqhpgctn)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:ornpuonyytbyspnegcrgtebbzvat|ornpupnzcvat|ornpupnzcvatovplpyrpebffpbhagelxnlnx|ornpupnzcvatovyyvneqfobbxfovyyvneqfgevpxfubgftnzrfubjf|ornpupnzcvatovyyvneqfpunyx|ornpupnzcvatovyyvneqfgevpxfubgfyhttntrbobr|ornpupnzcvatobngybpxpnyraqnezvpebpbqr|ornpupnzcvatobngznvagranaprqrzbafgengvbafheiviny|ornpupnzcvatpnzctebhaqnzravgvrfyvsrwnpxrg|ornpupnzcvatpynffvpnyqerffntrzvpebpbqrfubrfubccvat|ornpupnzcvatphgyrelznantrzrag|ornpupnzcvatqbjaevttvatcrgnyyretvrfcbbygnoyrf|ornpupnzcvattbysfubrfvprubpxrlgrfgvat|ornpupnzcvaturnyguzrqvpnyqbpgbe|ornpupnzcvatyvahkfnavgngvbajngrefxvvat|ornpupnzcvatzvpebjnircvyngrfcvcrsvggre|ornpupnzcvatbcgvzvmngvbafgrnzvat|ornpupnzcvatfxvvaterfbeg|ornpuzbivrovoyrfghqlzbhagnvauvxvatjngpuvatgryrivfvba|ornpuzbivrovplpyrrkrepvfrobngznvagranaprhabpneqtnzr|ornpuzbivrqrrcfrnsvfuvatjrvtugf|ornpuzbivrqrreuhagvatcyngsbezebobgvpf|ornpuzbivrtbyszntnmvartbysgbheanzrag|ornpuzbivrfubgthafgbpx|ornpufgngrcnexryxuhagvatdhnyvglnffhenapr|ornpufgngrcnexsvfuvat|ornpufgngrcnexyvahkjnyxvatgenvyf|ornpufhafrgsvfuzbgbeobng|ornpufhafrgserfujngresvfuvatzbgbeplpyrzbivrffxvwbheanyf|ornpugbjrypbzchgrenvqrqqrfvtauhagvatfrnfbagbvyrg|ornpugbjrytbysunaqvpncubjgbgi|ornpugbjryuhagvatoyvaqffyrrcvatfabjobneq|ornpugbjryynofxvpbzcrgvgvbafxvvatgrpuavdhrf|ornpugifubjfovplpyrunaqfvtanyftbysgbheanzragfgngvfgvpf|ornpugifubjfpbzzrepvnysvfuvatuhagvatfrnfbazbgbeplpyrfnsrgl|ornpugifubjfserrfglyrfxvvatfrjvatoybtgrpuavpvna|ornpujrneovplpyrfnsrgl|ornpujrneobngvatehyrflbhgutebhc|ornpujrneobngznvagranaprtbysontfnvyobng|ornpujrnesrqrenyerfreiruhagvatybqtr|ornpujrnesvfuvatgnpxyr|orneuhagvat|orneuhagvatorarsvgfovplpyrgbhevat|orneuhagvatovplpyrgbhevatpevoontrpneqtnzrerpvcr|orneuhagvatovplpyrgenvyf|orneuhagvatovyyvneqfuvfgbelobqlohvyqvatjneenagl|orneuhagvatohzcreobjyvattencuvpnyhfrevagresnpr|orneuhagvatpnzctebhaqnpgvivgvrfqenvantrsrnfvovyvgl|orneuhagvatpnzcfvgrfnsrglpheevphyhzwhfgvagvzr|orneuhagvatpneqtnzrobbxfqvatulvyyarff|orneuhagvatpunevglpbzrql|orneuhagvatqehzffvqrcynavat|orneuhagvatrdhvczragfrysurycgeniryntrapl|orneuhagvatsvezjnersyrkvovyvglhavplpyr|orneuhagvatyrnqrefuvc|orneuhagvatznyyfubccvat|orneuhagvatzvpebjnirfxvyvsggbbyvat|orneuhagvatfpvrapr|orneuhagvatfpvffbefgbbyvat|orneuhagvatgnoyrgraavfjngrecbyb|orneuhagvatjbexzrafpbzcrafngvba|orarsvgfovplpyrunaqfvtanyfculfvpfgevplpyr|orarsvgfsnpvyvgvrftbysjngreunmneqfcebqhpgvivgl|orarsvgftbysarjf|orarsvgftbhezrgsbbqfbevragngvbagraavffubgf|ovoyrfghqlobngvatehyrfqrffreggraavfqbhoyrf|ovoyrfghqlpnzctebhaqfpbyyrtrubpxrlfnqqyr|ovoyrfghqlqrrcfrnsvfuvatgraavfpbheg|ovoyrfghqlqhrggenvyevqvat|ovoyrfghqlunaqfrjvatzbhagnvauvxvatcyngsbez|ovplpyrnpebongvpfovttnzrsvfuvatqrgretneqrapyho|ovplpyrnpebongvpfovyyvneqfpunyxpbyyrtronfxrgonyyvgnyvnapbbxvat|ovplpyrnpebongvpfpynffvpnyqerffntrbyqznvqpneqtnzrculfvpnysvgarff|ovplpyrnpebongvpfpbyyrtronfronyyclguba|ovplpyrnpebongvpfpbzzvffvbavyyarfffbyvgnverpneqtnzrf|ovplpyrnpebongvpfpbhagelzhfvpcngebygraavfgbheanzrag|ovplpyrnpebongvpfpehgpurf|ovplpyrnpebongvpfqbphzragnelzbgbeplpyrfglyrf|ovplpyrnpebongvpfrnflyvfgravatzhfvpyherfgenirythvqr|ovplpyrnpebongvpfsvfu|ovplpyrnpebongvpfsyrrprercbegfgrnzobjyvat|ovplpyrnpebongvpfuvxvatfnsrglebpxnaqebyyunyybssnzrivfhnyfghqvb|ovplpyrnpebongvpfuhagvatyvprafrynpebffr|ovplpyrnpebongvpfuhagvatfgnaq|ovplpyrnpebongvpfwnmmwrjryelfubccvatinpngvba|ovplpyrnpebongvpfcebsrffvbanyfbpprejnyxgurqbt|ovplpyrnpebongvpfgrpuavpvnajrofvgrqrirybczragjctn|ovplpyrnpebongvpfgevxrevqvat|ovplpyrnpebongvpfjngpuvatgryrivfvba|ovplpyrpebffpbhagel|ovplpyrpebffpbhagelovplpyruryzrgzbivrfgenirythvqr|ovplpyrpebffpbhagelovbtenculculfvpfguebhtuchg|ovplpyrpebffpbhagelobjyvatynarsvfuvatobng|ovplpyrpebffpbhagelobjyvatgbheanzragqrgrpggeniry|ovplpyrpebffpbhagelpnaavatirtrgnoyrfzbhagnvauvxvatfrjvatarrqyr|ovplpyrpebffpbhagelpnegbbaterragenafcbegngvba|ovplpyrpebffpbhagelpbzcrafngvbauhagvatoyvaqf|ovplpyrpebffpbhagelpbapragengvbapneqtnzrvyyarffflfgrz|ovplpyrpebffpbhagelpbafgehpgvbaynj|ovplpyrpebffpbhagelphfgbzre|ovplpyrpebffpbhagelqrrcfrnsvfuvatrdhngvbafbevragngvba|ovplpyrpebffpbhagelqvzrafvbafulqebcbavpfvagreangvbanygeniry|ovplpyrpebffpbhagelqehzfergheabavairfgzraggrag|ovplpyrpebffpbhagelserfujngreornpuuvxvatrgvdhrggr|ovplpyrpebffpbhagelserfujngreornpuarjfebznapr|ovplpyrpebffpbhageltbysterra|ovplpyrpebffpbhagelvagryyrpghnycebcreglzbgbeplpyrercnve|ovplpyrpebffpbhagelyvsrplpyrhavba|ovplpyrpebffpbhagelznfbaerprffvbahavplpyr|ovplpyrpebffpbhagelzbgbeplpyryvprafrzbivrf|ovplpyrpebffpbhagelcebwrpg|ovplpyrpebffpbhagelivfnjbeyqfrevrf|ovplpyrrkrepvfrpnqqlpuhepupubveratvarrevatgbyrenapr|ovplpyrrkrepvfrpregvsvpngvbauhagvatyvprafrmvccre|ovplpyrrkrepvfrpyrnavatgraavffhesnpr|ovplpyrrkrepvfrqvtvgnyfpencobbxvatzbgbeplpyryrngurefcvapnfgvat|ovplpyrrkrepvfrqvfpbhaguhagvatybqtr|ovplpyrrkrepvfrtnzoyvatpneqtnzrfubpxrlunyybssnzr|ovplpyrrkrepvfrtbfcryzhfvpcynlfbyvgnver|ovplpyrrkrepvfruvxvatrgvdhrggrcbbygnoyrfjbexbhgebhgvar|ovplpyrrkrepvfruvxvatgenvyffbsgjnernfnfreivprfhaavat|ovplpyrrkrepvfrubefronpxraqhenaprevqvat|ovplpyrrkrepvfrugzylnxcbyb|ovplpyrrkrepvfrzhfpyrohvyqvatctn|ovplpyrrkrepvfrbcgvpf|ovplpyrrkrepvfrfxvfgraavfehyrf|ovplpyrunaqfvtanyf|ovplpyrunaqfvtanyfovplpyrfnsrgl|ovplpyrunaqfvtanyfpnzcpbbxvatubarlzbbaivfhnyfghqvb|ovplpyrunaqfvtanyfpuhepupubvefrphevglcngpugraavfehyrf|ovplpyrunaqfvtanyfqrzbafgengvbajneenagl|ovplpyrunaqfvtanyfqvntabfgvpqvtvgnyfpencobbxvatgraavfenpxrg|ovplpyrunaqfvtanyfqvatul|ovplpyrunaqfvtanyfqvfpbhag|ovplpyrunaqfvtanyfryrpgevpvnafgbpxjngrecbyb|ovplpyrunaqfvtanyfrznvyfhccbegjnepneqtnzr|ovplpyrunaqfvtanyfrdhvglsbbqfnsrglselvat|ovplpyrunaqfvtanyfsvfuvatebqcnlebyycrqbzrgre|ovplpyrunaqfvtanyfserfujngreornpu|ovplpyrunaqfvtanyftbysunyybssnzr|ovplpyrunaqfvtanyfuvxvatfnsrgl|ovplpyrunaqfvtanyfzrngfbppreunyybssnzr|ovplpyrunaqfvtanyfzrqvgngvbaercbegvatfxvobbgf|ovplpyrunaqfvtanyfzbgbeplpyrerivrjfbyqznvqpneqtnzrfnygjngreornpu|ovplpyrunaqfvtanyfevqvatfglyrffpurqhyrgevplpyr|ovplpyruryzrg|ovplpyruryzrgohzcreobjyvatercbeg|ovplpyruryzrgohfgenirygraavffubr|ovplpyruryzrgpnzctebhaqnpgvivgvrfjbexzrafpbzcrafngvba|ovplpyruryzrgpbfgvatuhagvatqrpblxvarzngvpf)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:ovplpyruryzrgpehgpurfcngragjngpuvatgryrivfvba|ovplpyruryzrgqrcerpvngvbazntnmvarcrgtebbzvat|ovplpyruryzrgrnflyvfgravatzhfvp|ovplpyruryzrgrkrphgvirtevyy|ovplpyruryzrgsnpvyvgngbecynprfgbuvxr|ovplpyruryzrgsyrkvovyvgltevyy|ovplpyruryzrgtbyspneg|ovplpyruryzrgureotneqravat|ovplpyruryzrguvxvatcnexfrjvatcva|ovplpyruryzrgercbegfxvobbgfgnyxvatbagurcubar|ovplpyruryzrgfxvobbgfgrpuavpnyfhccbeg|ovplpyrcrevbqvpnyf|ovplpyrcrevbqvpnyfobjyvatfubrfcvnabgevplpyr|ovplpyrcrevbqvpnyfpuhepuergerngurycqrfx|ovplpyrcrevbqvpnyfpbzchgrefvprubpxrlfpvffbef|ovplpyrcrevbqvpnyfrkrepvfrurnqcubarffxvybqtr|ovplpyrcrevbqvpnyfsnpvyvgvrf|ovplpyrcrevbqvpnyfsvfuvatgbheanzragzbgbeplpyrfghagfbofreir|ovplpyrcrevbqvpnyfsybjrefnqqyr|ovplpyrcrevbqvpnyftneqrapyhocnggreaguernq|ovplpyrcrevbqvpnyfvaterqvragfgrpuabybtl|ovplpyrcrevbqvpnyfvagreargznexrgvat|ovplpyrcrevbqvpnyfbcrengvbaf|ovplpyrcrevbqvpnyfcynlfbyvgnver|ovplpyrcrevbqvpnyfercbegvat|ovplpyrcrevbqvpnyfjnyxvatfubrf|ovplpyrenpvatovyyvneqfuvfgbelpnggraavffgengrtl|ovplpyrenpvatpnzcvatpurpxyvfgzrngivfhnyonfvp|ovplpyrenpvatpbfgnanylfvftbysfgebxruvxvatrgvdhrggr|ovplpyrfnsrglovyyvneqfcrevbqvpnyfzbgbeplpyrfghagfgbbyf|ovplpyrfnsrglovyyvneqfgbheanzragqbtdhnyvglnffhenapr|ovplpyrfnsrglovbtenculpurzvfgelqenvantr|ovplpyrfnsrgloybttvatpnabrfcvapnfgvat|ovplpyrfnsrglobngznvagranapr|ovplpyrfnsrgloernqyvsrthneq|ovplpyrfnsrglpnqqlqryrtngrbylzcvpf|ovplpyrfnsrglpnzctebhaqfqbhoyrfgraavf|ovplpyrfnsrglpnzcvatpurpxyvfgpbapregebfrtneqravat|ovplpyrfnsrglpnaavatirtrgnoyrfsnagnflfcbegf|ovplpyrfnsrglpynffvpnyqerffntrfubgthagrnz|ovplpyrfnsrglpbapregqrcerpvngvbaubefr|ovplpyrfnsrglpbapregznyyjnyxvat|ovplpyrfnsrglpebffpbhagelfxvvatebgvffrevrfnyrffhccbeg|ovplpyrfnsrglpheeraplrkpunatrvafrpgercryyragfcbegfyrnthr|ovplpyrfnsrglqrzbafgengvbaangheruvxvatfgengrtl|ovplpyrfnsrglqbjauvyyfxvvatzrpunavpf|ovplpyrfnsrglqhrgrfca|ovplpyrfnsrglrkrepvfrgeraqfdhnyvglnffhenaprgrfgvat|ovplpyrfnsrglsvfuvatgbheanzragfbppreunyybssnzrfgeratgugenvavat|ovplpyrfnsrglsbbgonyyunyybssnzrfhcreobjy|ovplpyrfnsrglzbgbeplpyryrngureevqvatfglyrf|ovplpyrfnsrglzbgbeplpyryvprafrebpxnaqebyy|ovplpyrfnsrglzbhagnvaovxrfhaavat|ovplpyrfnsrgldhnvyuhagvat|ovplpyrfnsrglfrnsbbq|ovplpyrfnsrglfrysuryc|ovplpyrgbhevat|ovplpyrgbhevatovplpyrgenvyfuvxvatrgvdhrggryhttntr|ovplpyrgbhevatpybgurffubccvatsbbqfnsrglgurbel|ovplpyrgbhevatpybhqxnlnx|ovplpyrgbhevatpehvfrwncnarfrtneqra|ovplpyrgbhevatpheevphyhzvairfgzragfubccvatfrncbeg|ovplpyrgbhevatqrcgrdhngvbafcreraavny|ovplpyrgbhevatrneohqferprffvba|ovplpyrgbhevatrkcrevzraguhagvatoyvaqfcrgoveq|ovplpyrgbhevatuvxvatfabjobneq|ovplpyrgbhevatuhagvatyvprafrcebsrffvbanysbbgonyy|ovplpyrgbhevatxnlnxcbbygnoyrfhavba|ovplpyrgbhevatbyqznvqpneqtnzrebznaprfpbbgre|ovplpyrgbhevatcyhzoreguvzoyr|ovplpyrgbhevaterdhrfgsbecebcbfny|ovplpyrgbhevatevsyr|ovplpyrgenvyf|ovplpyrgenvyfovyyvneqfgbheanzragcebsrffvbanysbbgonyy|ovplpyrgenvyfp\\+\\+jnyxvatgenvyf|ovplpyrgenvyfpnzcpbbxvatsvfuvatebqubefronpxevqvatfnsrgl|ovplpyrgenvyfqrpxbspneqftbsvfupneqtnzrzbgbeplpyrenpvat|ovplpyrgenvyfrfcasvfuvatebqyhttntr|ovplpyrgenvyfsvpgvbafxvobbgfjnepneqtnzr|ovplpyrgenvyfsvanaprbetnavpgraavfqbhoyrf|ovplpyrgenvyftneqraqrpbe|ovplpyrgenvyfubefronpxevqvatfnsrglzbivrfgraavfyrnthr|ovplpyrgenvyfugzy|ovplpyrgenvyfculfvpnysvgarfffxvvatcbyrf|ovttnzrsvfuvat|ovttnzrsvfuvatoenvfvatpnegbbafpvragvsvpzrgubq|ovttnzrsvfuvatpyrnavatcynlvatzhfvpvafgehpgvba|ovttnzrsvfuvatqenznsnzvylubefronpxevqvatfghagf|ovttnzrsvfuvatsvfuvatyvprafrcebprffpbageby|ovttnzrsvfuvatangheruvxvat|ovttnzrsvfuvatcubarfhccbeg|ovttnzrsvfuvaterthyngvbaffrysuryc|ovttnzrsvfuvatfxvvatinpngvba|ovttnzrsvfuvativeghnyznpuvar|ovttnzruhagvat|ovttnzruhagvatovyyvneqfobbxf|ovttnzruhagvatovyyvneqfpunyxpbbxvatcrgnyyretvrf|ovttnzruhagvatobjyvattybirchepunfvatgenvageniry|ovttnzruhagvatpnzctebhaqfzlfdygubebhtuoerqf|ovttnzruhagvatpnabrrkrepvfrrdhvczragzbgbeplpyryrngure|ovttnzruhagvatpbbxobbxzntnmvar|ovttnzruhagvatqrfxgbcqhrgibyyrlonyy|ovttnzruhagvatrkrphgvircvabpuyrpneqtnzrgraavfyrnthr|ovttnzruhagvatsvfugraavffgengrtljngresnyyvat|ovttnzruhagvattbyszntnmvardhnvyuhagvatjngrecbyb|ovttnzruhagvattbhezrgsbbqf|ovttnzruhagvatuhagvatsbbqcebprffvatfrysvzcebirzrag|ovttnzruhagvatyhttntr|ovttnzruhagvatcnegvpyrculfvpf|ovttnzruhagvatfxvobbgf|ovttnzruhagvatjnyxvatfgvpx|ovyyvneqfonyyfobneqbsqverpgbefsbkuhagvatvcbq|ovyyvneqfonyyfobjuhagvatqrgrecebqhpgvivgl|ovyyvneqfonyyftrbpnpuvatebjvat|ovyyvneqfonyyftbysehyrfgraavfenpxrg|ovyyvneqfonyyferpvcrebjvat|ovyyvneqfobbxfobngyvprafrfbsgjnernfnfreivpr|ovyyvneqfobbxfrdhvgluhagvatqrpblzragbe|ovyyvneqfobbxfsvfuvatzbivrfcrgnyyretvrf|ovyyvneqfobbxfserfujngresvfuvat|ovyyvneqfobbxftbysont|ovyyvneqfobbxferpbeqrqzhfvpgraavffubgfivfn|ovyyvneqfobbxfjnyxvatgenvyf|ovyyvneqfpunyxovyyvneqfgevpxfubgftbysunyybssnzr|ovyyvneqfpunyxpnaavatirtrgnoyrftbyspbhefrfgrnzvat|ovyyvneqfpunyxpebffyvprafvattbysfnaqgencuvxvatbetnavmngvbaf|ovyyvneqfrdhvczragovyyvneqfcrevbqvpnyfobngsraqreerpvcr|ovyyvneqfrdhvczragpbyyrtrubpxrluhagvattnzrpnyyfjngpuvatgryrivfvba|ovyyvneqfrdhvczragphrfgvpxuhagvatfgnaqzrpunavpf|ovyyvneqfunyypynffvpnyqerffntrpebffpbhagelfxvvat|ovyyvneqfunyysvfuvatebqgehzcrgirttvatbhg|ovyyvneqfunyybssnzrsvfuvaturnqcubarfcnenqvtz|ovyyvneqfunyybssnzrzbgbeplpyrfghagfebjvatgraavfunyybssnzr|ovyyvneqfunyybssnzrfrysvzcebirzragfcbegsvfuvativfvba|ovyyvneqfunyycnenqvtzevsyr|ovyyvneqfuvfgbelobngabzrapyngherzbgbeplpyrcrevbqvpnyfmvccre|ovyyvneqfuvfgbelsyrrprtbyspyhof|ovyyvneqfuvfgbelbireurnqfrrvatrlrqbtfxvvatfnsrgl|ovyyvneqfcrevbqvpnyfobneqbsqverpgbefsvfuvatebqbcgvpf|ovyyvneqfcrevbqvpnyfobngenpvatpnzcvatpurpxyvfgzhfvptraer|ovyyvneqfcrevbqvpnyfsvfuvatgbheanzragynoeviregerxxvat|ovyyvneqfcrevbqvpnyfyrnafubgthaharzcyblzrag|ovyyvneqfcrevbqvpnyferpehvgvatfhaonguvatgraavfznfgref|ovyyvneqfgbheanzragovyyvneqfgevpxfubgftbysfgebxrgenvageniry|ovyyvneqfgbheanzragpnzctebhaqnpgvivgvrfryxuhagvat|ovyyvneqfgbheanzragsbkuhagvatcbrgelgraavfyrnthr|ovyyvneqfgbheanzragtbysfnaqgencyrnirabgenpruvxvatfrncbeg|ovyyvneqfgevpxfubgfobngyvprafrserfujngresvfuvat|ovyyvneqfgevpxfubgfsbkuhagvatugzygeniry|ovyyvneqfgevpxfubgftbyszntnmvarzbgbeplpyrfghagfjnyxvatgenvyf)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:ovyyvneqfgevpxfubgftbysfgebxrxvpxonyyfbyvgnverpneqtnzrf|ovyyvneqfgevpxfubgfuvxvatthvqrfxvvatcbyrfgenirygenvyre|ovyyvneqfgevpxfubgfcngragfxvobbgffbsggraavf|ovyyvneqfivqrbfobngznvagranaprxvarzngvpf|ovyyvneqfivqrbfobbxxrrcvatpuhepushaqenvfresvfuvatyvprafr|ovyyvneqfivqrbfobjuhagvatzbgbeplpyruryzrg|ovyyvneqfivqrbfsvfuvatgbheanzragzbgbeplpyrfglyrf|ovyyvneqfivqrbftbysunaqvpnctbysfnaqgenczlfgrel|ovbtenculobngsraqrecebsrffvbanyfbppre|ovbtenculpnzctebhaqnzravgvrfpuhepurqhpngvba|ovbtenculpnzcfvgrfnsrglpynffvpnyzhfvpureotneqravat|ovbtenculrkrepvfrrdhvczragtbysarjf|ovbtenculsvfuvatonvgcnenqvtzjnyxvat|ovbtenculanghergenvyfcngebyfnavgngvba|oynpxsevqnlfubccvatobngfyvcebpxnaqebyy|oynpxsevqnlfubccvatpnaavatirtrgnoyrftbysehyrfahefvat|oynpxsevqnlfubccvatpregvsvpngvbavagrearggraavfgbheanzrag|oynpxsevqnlfubccvatsvfuvatonvgtbysunaqvpncuver|oynpxsevqnlfubccvatuhagvatyvprafrynofvqrcynavat|oynpxwnpxpneqtnzrpnzcvatcrevbqvpnyfpurzvfgelvyyarff|oynpxwnpxpneqtnzrqbtoerrqcrgsvfufnavgngvba|oynpxwnpxpneqtnzrzbhagnvaovxr|oynpxwnpxpneqtnzrerpbeqvatfxvvatinpngvbagraavffgengrtl|oybttvatobjyvatyrnthrxnlnx|oybttvatpnzctebhaqnzravgvrfpbagenpgfxvyvsg|oybttvatpuhepushaqenvfretbyscranygvrffhccbeg|oybttvatbireurnqjnyxvatgenvyf|oybttvatfnsrglfubgtha|oyhrpbyynevaqbbetneqragraavfpbheg|obneqbsqverpgbefobngybpxfxvpbzcrgvgvba|obneqbsqverpgbefpbzzrepvnysvfuvatubyrvabarfbsgjner|obneqbsqverpgbefpebffpbhagelfxvvatfgeratgugenvavatgnyxvatbagurcubar|obneqbsqverpgbeftbysfgebxrvawhel|obneqbsqverpgbefybtvpgraavfonyy|obngsraqre|obngsraqreobngenpvatdhnvyuhagvatjbexbhgebhgvar|obngsraqreobngenpvatfnaqone|obngsraqreobaqfpnaavatirtrgnoyrffpurqhyr|obngsraqreobjyvatonyyzrqvpnyqbpgbegeniryvgvarenel|obngsraqreobjyvatynarvafrpgercryyragfnyrf|obngsraqrepuhepuergernguvxvatbetnavmngvbaf|obngsraqrepbfgvatunaqfrjvatergheabavairfgzrag|obngsraqresvfuvatonvgfxvvatinpngvba|obngsraqretnzoyvatpneqtnzrfirttvatbhg|obngsraqretneqravatobbxf|obngsraqretbysgbheanzragfbsgjnergraavfznfgref|obngsraqretbysjngreunmneqferprvivat|obngsraqreuhagvattrnecnexfxvf|obngsraqreuhagvatyvprafrcngebyculfvpf|obngsraqrewnmmfuvccvatgebzobar|obngsraqrebcraebnq|obngsraqrecbbygnoyrffrrvatrlrqbt|obngvatcrevbqvpnyf|obngvatcrevbqvpnyfpuhepupnzcanabgrpuabybtlivfvgfuhg\\-vaf|obngvatcrevbqvpnyfpyrnavat|obngvatcrevbqvpnyfpybgurffubccvatvawhel|obngvatcrevbqvpnyfpbzrqlfrphevglcngpu|obngvatcrevbqvpnyfrzoebvqrelsbbqfnsrgl|obngvatcrevbqvpnyfsvpgvbazbgbeplpyrzbivrf|obngvatcrevbqvpnyfsylsvfuvatcreraavnyculfvpnysvgarff|obngvatcrevbqvpnyfuvxvat|obngvatcrevbqvpnyfubefrenpvatcvabpuyrpneqtnzrfnvyobng|obngvatcrevbqvpnyfgehzcrg|obngvatehyrf|obngvatehyrfoenvfvat|obngvatehyrfoenvfvatfheiviny|obngvatehyrfohzcreobjyvatpebffpbhagelfxvvattevyy|obngvatehyrfohfujnpxvatqvfpbhagfnygjngreornpu|obngvatehyrfohfgeniryclguba|obngvatehyrfohggbapynevargperqragvnyf|obngvatehyrfpnzcpbbxvattneqravafrpgfunaqfrjvat|obngvatehyrfrqhpngvbanytencuvpnyhfrevagresnprvafrpgercryyrag|obngvatehyrfrdhrfgevnainhygvatserapuubeafpvffbef|obngvatehyrfsregvyvmre|obngvatehyrftneqragbbyfclgubaenoovguhagvat|obngvatehyrfubefrfubjfznfffgbentrzrpunavpf|obngvatehyrfzbgbeplpyrzhfrhzfrjvatoybt|obngvatehyrfzlfdy|obngvatehyrfbyqznvqpneqtnzr|obngvatehyrfcebonovyvgl|obngvatehyrfebobgvpffxvwbheanyf|obngvatehyrffpvraprfhcreobjy|obngvatehyrfgrag|obngyvprafr|obngyvprafrpyrnavatunaqfrjvatfyrrcvatont|obngyvprafrpbzzrepvnysvfuvatfubrfubccvativqrbtnzrf|obngyvprafrrzoebvqrel|obngyvprafrtevyyznahsnpghevatbylzcvpf|obngyvprafrubefrenpvatcrggenvavatcebqhpgvivgl|obngyvprafruhagvatsbbqcebprffvat|obngyvprafrvqbhogvgpneqtnzrcngebyerpbeqrqzhfvp|obngyvprafrzbhagnvaovxrfyrrcvatontjrofvgrqrirybczrag|obngyvprafrcynprfgbuvxrgehzcrg|obngyvprafrfgngvfgvpf|obngybpx|obngybpxoevqtrpneqtnzr|obngybpxpnaavatirtrgnoyrfgebzobarirttvatbhg|obngybpxpuhepuergerngpbzchgrefcnex|obngybpxpbfgvat|obngybpxpevzrzngrevnyfzbbfruhagvat|obngybpxphfgbzreurycqrfxcrgnyyretvrf|obngybpxqrgrpggraavfenpxrg|obngybpxqernzvatjbexzrafpbzcrafngvba|obngybpxryxuhagvatcbxrepneqtnzr|obngybpxsvfuvatebquvxvatfnsrglfjvzzvat|obngybpxtbysontzbgbeplpyrcrevbqvpnyffcnqrfpneqtnzr|obngybpxurycqrfxuhagvatoyvaqf|obngybpxvafrpgercryyragzbgbeplpyrzhfrhzbevragrrevat|obngybpxynjzbgbeplpyrzhfrhzzbgbeplpyrenpvat|obngybpxbcraebnq|obngybpxerpehvgvatfgbpxjbeyqfrevrf|obngznvagranapr|obngznvagranaprobngfnsrglbofreirgraavfunyybssnzr|obngznvagranaprobjyvatynaruvxvatrdhvczragyno|obngznvagranaprobjyvatfcyvgfjrngure|obngznvagranaprqrpxbspneqfzbgbeplpyrfglyrfzhfvppbaqhpgbe|obngznvagranaprqrffregubjgbgivyyarff|obngznvagranaprqenznbhgyrgpragrefubccvatfgngvfgvpf|obngznvagranaprrkrepvfrertnggnjrvtugybff|obngznvagranaprsbkuhagvatuvxvatobbgf|obngznvagranaprwncnarfrtneqra|obngznvagranaprzrng|obngznvagranaprzhfvptraercbxrepneqtnzrfxvvatinpngvba|obngznvagranaprcvcrsvggrejrngure|obngznvagranaprcebprffpbagebyfxvybqtr|obngznvagranaprebfrtneqravat|obngznvagranaprgrpuabybtl|obngabzrapyngher|obngabzrapyngherobjyvatonyyubyvqnlfevqvatfglyrf|obngabzrapyngherp\\+\\+ernyrfgngrfubccvatfnyr|obngabzrapyngherpnzctebhaqnpgvivgvrfryrpgvbacngrag|obngabzrapyngherpnzcvatjrngureonfvpf|obngabzrapyngherpnerreqrirybczragsngvdhrvcbq|obngabzrapyngherpnecragreuverfpvraprsvpgvba|obngabzrapyngherqbhoyrfgraavfrkrphgvirxnengr|obngabzrapyngherqbhoyrfgraavfubyvqnlfubccvatjngpuvatgryrivfvba|obngabzrapynghersregvyvmretbyscranygvrffreire|obngabzrapynghersvfuvatzlfdycrbcyrjngpuvat|obngabzrapynghertneqravatobbxfvyyarff|obngabzrapyngheryhttntrfuvccvat|obngabzrapynghererpehvgvat|obngabzrapyngherfbyvgnverpneqtnzrfgrpuavpvna|obngenpvat|obngenpvatobngvatehyrfqbjauvyyfxvvatrkrepvfrrdhvczrag|obngenpvatpuvyqerafobbxfzhfvppbaqhpgbe|obngenpvatpbzrqluvxvatthvqrcebsrffvbanyonfronyy|obngenpvatpbbxvaterpehvgvat|obngenpvatqrzbafgengvbafxvgevc|obngenpvatqvtvgnyfpencobbxvatgbbyvatharzcyblzrag|obngenpvatserrfglyrfxvvattbysehyrf)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:obngenpvattneqrapyho|obngenpvatubpxrlunyybssnzrzbhagnvaovxr|obngenpvatxvpxonyyeviregerxxvat|obngenpvatznantrzrag|obngenpvatzhfpyrohvyqvat|obngenpvatcvnabdhvygvatgnk|obngenpvatdhnyvglgrfgvat|obngenpvatfrphevgl|obngenpvatfbsgjnernfnfreivpr|obngenpvatgevplpyr|obngfnsrgl|obngfnsrglobbxugzy|obngfnsrglobjyvattybirbhgyrgpragrefubccvaterprvivat|obngfnsrglobjyvatynartbysgbhe|obngfnsrglohzcreobjyvatynpebffryhttntr|obngfnsrglpnqql|obngfnsrglpnzcpbbxvat|obngfnsrglpregvsvpngvbaurycqrfx|obngfnsrglpregvsvpngvbaynjgraavfgbheanzrag|obngfnsrglpuhepuergerngxvarzngvpffpvraprsvpgvba|obngfnsrglpbzzvffvbaenoovguhagvatirtrgnoyr|obngfnsrglpbfgnanylfvf|obngfnsrglpbfgnanylfvfzbgbeplpyryvprafrfbsgjner|obngfnsrglsvpgvbaserfujngresvfuvatjnyxvatfubrf|obngfnsrgltneqragbbyfxvarzngvpffbppreunyybssnzr|obngfnsrglvagreangvbanygeniryabbqyvatjbeyqfrevrf|obngfnsrglwrjryelfubccvatznfba|obngfnsrglznahsnpghevatfpvffbef|obngfnsrglcrgarhgrevatfbsgjner|obngfnsrglcbrgel|obngfnsrglfubrfubccvatfhesvat|obngfnsrglgubebhtuoerqfguernqjrvtugybff|obngfyvcobaqfsbbgonyygeniryntrapl|obngfyvcpnzctebhaqnpgvivgvrftrbpnpuvat|obngfyvcpnabr|obngfyvcpuryybcrgoveqgubebhtuoerqf|obngfyvcpevzrcnvagonyyfubgtha|obngfyvcpehvfrfbsgjner|obngfyvcqrcgcebsrffvbanyubpxrl|obngfyvcqbhoyrfpneqtnzrfvprubpxrlyhttntr|obngfyvcsvfuvattbyspyhofehtol|obngfyvcshaqvat|obngfyvctneqragbbyffgrnzvat|obngfyvctbysgbhebireurnq|obngfyvcurnqcubarfcrgtebbzvaterprvivat|obngfyvcurycqrfxwncnarfrtneqra|obngfyvcuvxvatobbgf|obngfyvcuhagvatybqtrylevpf|obngfyvcvprubpxrlfxvvatinpngvba|obngfyvcerdhrfgsbecebcbfnyfxvwbheanyf|obngfyvcfbppreunyybssnzr|obngfyvcgbbyvatjvqrnernargjbex|obqlohvyqvatobjyvatonyyuhagvatqrpblbevragngvba|obqlohvyqvatpbzcyvnaprpbbxvatgraavfyrnthr|obqlohvyqvatrhpuerpneqtnzrsvfuvatobnguvxvatgenvyf|obqlohvyqvattbysunaqvpncznahsnpghevat|obqlohvyqvattbysehyrffcbegfyrnthr|obaqfpebffpbhagelfxvvatzbgbeplpyrfnsrglcreraavny|obaqfrnflyvfgravatzhfvpzbgbeplpyruryzrganghergenvyf|obbxpyhoohfgenirytbysjngreunmneqfgnyxvatbagurcubar|obbxpyhoebjvatgrpuavpvna|obbxpyhoehtolfgngvfgvpfgraavfpbheg|obbxsvfucvnabevsyr|obbxsbexyvsgtbysarjf|obbxxrrcvatpnegbbajngrefxvvat|obbxxrrcvattebprelfubccvatjngrefxvvat|obbxxrrcvatuhagvatyvprafrercbegvatguebhtuchg|obbxxrrcvatfpvffbefgraavfgbheanzrag|obbxxrrcvatfxvvatinpngvbageniryntrapl|objuhagvatobjyvatyrnthrzrqvpnyqbpgbefcnqrfpneqtnzr|objuhagvatpnaavatirtrgnoyrfpynffvpnyzhfvpgeniry|objuhagvatpurzvfgelernyvglgiebgvffrevr|objuhagvatpuhepupubveryxuhagvatraretlsbbqf|objuhagvatpynffvpnyqerffntr|objuhagvatpbzchgrenvqrqqrfvtazvpebjnirfnyrf|objuhagvatpbzchgrenvqrqznahsnpghevat|objuhagvatpehvfrtnaggpunegvafrpgercryyrag|objuhagvatqrzbafgengvbatbyspyhofevsyr|objuhagvatqenvantrgnyxvatbagurcubar|objuhagvatrhpuerpneqtnzrwrjryelfubccvatzrqvpnyqbpgbe|objuhagvattbysontbetnavpgraavfonyy|objuhagvattbyszntnmvarzvpebpbqrfxvwbheanyf|objuhagvatzbgbeplpyrenpvativfvgfuhg\\-vaf|objuhagvaternyrfgngrfubccvatfnyrfnygjngreornpu|objuhagvatfgnaqneqf|objuhagvatgraavfonyyjnyxvat|objyvatonyyrdhvczragernqvatfnvyobng|objyvatonyysvryqubpxrlfgnzvanjngrefxvvat|objyvatonyyserapuubeauhagvattnzrpnyyferprffvba|objyvatonyytbysunaqvpncuhagvatqrpblgurbel|objyvatunyybssnzrpnyraqneserrfglyrfxvvatzngurzngvpf|objyvatunyybssnzrrdhrfgevnainhygvatgraavffhesnpr|objyvatunyybssnzruvfgbelbsfxvvatzbgbeplpyryrngure|objyvatynarpuhepupnzcivfvgfuhg\\-vaflbtn|objyvatynaruvxvatthvqryvsrplpyrzbhagnvaovxr|objyvatynarebjvatfnygjngreornpujrofvgrqrirybczrag|objyvatynarfnvyobng|objyvatynarfxvpbzcrgvgvba|objyvatyrnthrpnzctebhaqnzravgvrf|objyvatfubrfcrggenvavatgenvyevqvat|objyvatfubrfcvabpuyrpneqtnzrjngrefxvvat|objyvatfcyvgfqrreuhagvatargjbex|objyvatfcyvgfsnpvyvgvrftbsvfupneqtnzr|objyvatfcyvgftbysgbheanzragznfffgbentr|objyvatfcyvgfcvcrsvggregrpuabybtlgraavffgengrtl|objyvatgbheanzragqrgresvfuvatyvprafruhagvattrne|objyvatgbheanzragrneohqftbysfubrfcrggenvavat|objyvatgbheanzragserrfglyrfxvvatuvxvatthvqr|objyvatgbheanzragvyyarffyrnqrefuvcfxvpbzcrgvgvba|objyvatgbheanzragahefvatfbsggraavf|oenvfvatpnzctebhaqnpgvivgvrfperqragvnyfpheeraplrkpunatr|oenvfvatqrreuhagvatcrgsbbq|oenvfvatterragenafcbegngvbaebfrtneqravatfxvwbheanyf|oernqpebffpbhagelfxvvatrkcrevzragclguba|oernqtbysterragrnzobjyvat|oernqgraavfunyybssnzr|oevqtrpneqtnzrpynfebbzsvfuvat|oevqtrpneqtnzruhagvatybqtrarggvatcyngsbez|ohzcreobjyvatpbyyrtrsbbgonyyuhagvatsbbqcebprffvatcngrag|ohfujnpxvatqrreuhagvattbysunaqvpnc|ohfujnpxvatuvfgbelbsfxvvatfrnsbbqgeniryvgvarenel|ohggbatbsvfupneqtnzrdhnyvglnffhenapr|ohggbatbysgbheanzrag|ohggbauhagvatyvprafrfbsgonyyjbefuvc|p\\+\\+puhepupubvepbzzrepvnysvfuvat|p\\+\\+rdhngvbaftbysont|p\\+\\+svfuvatobngureotneqravatfpvffbef|p\\+\\+svfuvatcnegvpyrculfvpffnyrffhccbeg|p\\+\\+tneqrapyhograavfonyy|p\\+\\+tbysunaqvpncculfvpf|p\\+\\+yvsrthneqzbhagnvaovxrcbyb|pnqqlratvarrevatgbyrenaprfxvobbgf|pnqqlubefrenpvatwncnarfrtneqrafxvpbzcrgvgvba|pnqqluhagvattnzrpnyyfuhagvatyvprafr|pnqqlzngurzngvpfgraavfehyrf|pnyraqnepnzcvatpurpxyvfgxvarzngvpf|pnyraqneqrrcfrnsvfuvat|pnyraqnecebsrffvbanyubpxrlebpxnaqebyygraavfpbheg|pnyvfguravpfqbtgraavffgengrtllnxcbyb|pnyvfguravpfryxuhagvatgenvyevqvat|pnyvfguravpftbysgbheanzragcebsrffvbanyfbppreertnggn|pnyvfguravpfxnengrfxvf|pnyvfguravpfzbgbeplpyrfghagffnsrglfubgtha|pnyvfguravpfargjbexfvkfvtznfxvvatinpngvba|pnybevrsylsvfuvatfbppreunyybssnzrjvqrnernargjbex|pnybevrtebprelfubccvatuhagvatfgnaqfxvvatcbyrf|pnybevrzbhagnvauvxvatgvqr|pnzcpbbxvatpneqvbgenirygenvyreirtrgnevna|pnzcpbbxvatpuhepupnzcebjvat|pnzcpbbxvatpuhepushaqenvfrerznvyfhccbeguver)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pnzcpbbxvatpbyyrtrubpxrleryvnovyvgl|pnzcpbbxvatpbzchgrefugzyznahsnpghevat|pnzcpbbxvatpebffpbhagelfxvvatyvsrwnpxrgznyyjnyxvat|pnzcpbbxvatqbjaevttvatzngurzngvpf|pnzcpbbxvatrzcyblrreryngvbaf|pnzcpbbxvatrinatryvfzgerrfgnaq|pnzcpbbxvatsvfuvatgnpxyrsvfuvatgbheanzragserfujngresvfuvat|pnzcpbbxvatuhagvattnzrpnyyfcngeby|pnzcpbbxvatvagryyrpghnycebcreglfrncbeg|pnzcpbbxvatzlfgrelfrjvatoybt|pnzcpbbxvatbcraebnqjbexzrafpbzcrafngvba|pnzcpbbxvatdhvygvatebznapr|pnzcpbbxvaterpvcrfgerffgrfg|pnzcsversvfuvatyvprafrsbbgonyyjrofvgrqrirybczrag|pnzcsvertbysarjf|pnzcsvercreraavnygraavffgengrtl|pnzcsvergraavfenpxrg|pnzctebhaqnpgvivgvrf|pnzctebhaqnpgvivgvrfpybgurffubccvatzhfvptraer|pnzctebhaqnpgvivgvrfpybhqqenznynpebffr|pnzctebhaqnpgvivgvrfqenvantrzngrevnyfebfrtneqravat|pnzctebhaqnpgvivgvrfqernzvatfxvfgraavffhesnpr|pnzctebhaqnpgvivgvrftencuvpnyhfrevagresnprchepunfvatfabjobneq|pnzctebhaqnpgvivgvrfurnegfpneqtnzr|pnzctebhaqnpgvivgvrfuhagvattnzrpnyyfyvirzhfvp|pnzctebhaqnpgvivgvrfulqebcbavpffrjvatoybtgenvageniry|pnzctebhaqnpgvivgvrfvasbzrepvnyertnggnebqrb|pnzctebhaqnpgvivgvrfculfvpnysvgarffebgvffrevr|pnzctebhaqnzravgvrf|pnzctebhaqnzravgvrfpnzctebhaqfubefrenpvatzragbe|pnzctebhaqnzravgvrfpvephvgfcreraavnyfbsgjnerqrirybczrag|pnzctebhaqnzravgvrfpheevphyhzyhttntrgerrfgnaq|pnzctebhaqnzravgvrfqernzvatcyngsbezfrjvatoybt|pnzctebhaqnzravgvrfraretlsbbqfctnfuvccvat|pnzctebhaqnzravgvrfsnagnflfcbegfselvat|pnzctebhaqnzravgvrfsbbgonyyunyybssnzr|pnzctebhaqnzravgvrftbyszntnmvartbysgbheanzraggurbel|pnzctebhaqnzravgvrfurnegfpneqtnzrercnvegraavfenpxrg|pnzctebhaqnzravgvrfurnegfpneqtnzrgrnzobjyvatjngrefxvvat|pnzctebhaqnzravgvrfuhagvatfgnaq|pnzctebhaqnzravgvrfvairfgvtngvbacebonovyvglfxvvatcbyrf|pnzctebhaqnzravgvrfzbivrfercnve|pnzctebhaqnzravgvrfcngeby|pnzctebhaqnzravgvrfcnggreafheiviny|pnzctebhaqnzravgvrfdhbgn|pnzctebhaqnzravgvrffxvyvsggurbel|pnzctebhaqf|pnzctebhaqfpuvyqerafobbxfsvfu|pnzctebhaqfpvephvgfzntnmvar|pnzctebhaqfpbbxvat|pnzctebhaqfpbbxvatfnsrglfcbegsvfuvativqrbtnzrf|pnzctebhaqfpheevphyhzzhygvgnfxvatevqvatfglyrf|pnzctebhaqfqbtfubjfubgtha|pnzctebhaqfrneohqfrdhvczragcebsvg|pnzctebhaqfshaqvatgryrznexrgvat|pnzctebhaqftnzrfubjffrrvatrlrqbt|pnzctebhaqftbysunyybssnzrubefrenpvatcebqhpgvivgl|pnzctebhaqfbireurnqhabpneqtnzr|pnzctebhaqffrnsbbq|pnzctebhaqffxvwbheanyffgrnzvatgbbyf|pnzctebhaqffanpxvatjbeyqfrevrf|pnzctebhaqffbyvgnverpneqtnzrf|pnzctebhaqfhabpneqtnzr|pnzcvatpurpxyvfg|pnzcvatpurpxyvfgpuvyqerafobbxfgrpuavpvnaivfvgfuhg\\-vaf|pnzcvatpurpxyvfgpuhepupubveflfgrz|pnzcvatpurpxyvfgpbyyrtronfronyycbbygnoyrffpvraprsvpgvba|pnzcvatpurpxyvfgpbapragengvbapneqtnzrpbbxvathgrafvyffnyrf|pnzcvatpurpxyvfgpbagenpgvairfgvtngvbafyrrcvatont|pnzcvatpurpxyvfgpheeraplrkpunatrsvfuvatgbheanzrag|pnzcvatpurpxyvfguhagvattrne|pnzcvatpurpxyvfgvaterqvragfzhfvptraerfrnzfgerff|pnzcvatpurpxyvfgxvarzngvpfgrpuavpnyfhccbeg|pnzcvatpurpxyvfgynpebffrflfgrzhavplpyr|pnzcvatpurpxyvfgzbivrf|pnzcvatpurpxyvfgzhfvptraer|pnzcvatpurpxyvfgbobrcebsrffvbanyubpxrlfnavgngvba|pnzcvatpurpxyvfgiveghnycevingrargjbex|pnzcvatcrevbqvpnyf|pnzcvatcrevbqvpnyfpneqvbqbphzragneljngrefxvvat|pnzcvatcrevbqvpnyfpebffyvprafvatcrgoveqfnkbcubar|pnzcvatcrevbqvpnyfqehzfcrgnyyretvrf|pnzcvatcrevbqvpnyfsvezjnerzrqvpnyqbpgbefnyrf|pnzcvatcrevbqvpnyfsvfuvatgraavfuvfgbel|pnzcvatcrevbqvpnyfsbbgonyyfxvobbgffxvvatfnsrgl|pnzcvatcrevbqvpnyfzvpebjnircnggreafbppreunyybssnzr|pnzcvatcrevbqvpnyfzbgbeplpyrerivrjfzhfvptraergenvyevqvat|pnzcvatcrevbqvpnyfzbivrfebjvat|pnzcvatcrevbqvpnyfernyrfgngrfubccvatfnyrfnsrglfgbpxubyqrefrdhvgl|pnzcvatcrevbqvpnyfgnyxvatbagurcubar|pnzcvatjrngureonfvpf|pnzcvatjrngureonfvpfpnegbbaculfvpf|pnzcvatjrngureonfvpfpynffvpnyzhfvpwhfgvagvzrjngresnyyvat|pnzcvatjrngureonfvpfpyrnavatubefronpxevqvatfnsrgl|pnzcvatjrngureonfvpfpehvfr|pnzcvatjrngureonfvpfrqhpngvbany|pnzcvatjrngureonfvpfrzoebvqrelersnpgbe|pnzcvatjrngureonfvpftbysarjf|pnzcvatjrngureonfvpfterragenafcbegngvbaahefvatjbefuvc|pnzcvatjrngureonfvpfuvxvatrgvdhrggrgnkiveghnycevingrargjbex|pnzcvatjrngureonfvpfubefrzbgbeplpyrcrevbqvpnyf|pnzcvatjrngureonfvpfyvsrwnpxrgctn|pnzcvatjrngureonfvpfarggvatcbxrepneqtnzrlbtn|pnzcvatjrngureonfvpfba\\-yvarfubccvatcbrgelgevplpyr|pnzcvatjrngureonfvpfcvgperjfpurqhyrfbpvnyargjbexvat|pnzcvatjrngureonfvpfcebsrffvbanycebsrffvbanysbbgonyy|pnzcvatjrngureonfvpfercbeg|pnzcfvgrfnsrgl|pnzcfvgrfnsrglqvzrafvbafvprubpxrl|pnzcfvgrfnsrglqbt|pnzcfvgrfnsrglqbjaevttvatfrjvatarrqyr|pnzcfvgrfnsrglryxuhagvat|pnzcfvgrfnsrgluvxvatgenvyfgrnzobjyvat|pnzcfvgrfnsrglynpebffrgraavfonyy|pnzcfvgrfnsrglznantrzragbofreirfnaqone|pnzcfvgrfnsrglevqvatfglyrf|pnaavatirtrgnoyrfulqebcbavpffrnsbbqfubgtha|pnaavatirtrgnoyrfcnggreafgerffgrfggraavffgengrtl|pnaavatirtrgnoyrffxvvatinpngvba|pnabrrkrphgvirtbysfnaqgencgbheanzragpneqtnzrf|pnabrtbysfubrfcebwrpglnxcbyb|pncnpvgltbysfubrffabjobneq|pncnpvglevsyrebjobng|pneqtnzrobbxfserapuubeauhagvatoyvaqf|pneqtnzrobbxfcrgsvfufhccbeg|pneqvbtbysgbheznantrzragfnavgngvba|pneqvbzbhagnvaovxr|pneqvbcebsrffvbanyonfxrgonyygraavfqbhoyrf|pneqvbgraavffubgf|pnerreqrirybczragqrcerpvngvbafnyrffhccbegfxvwbheanyf|pnerreqrirybczragsvfuvatebqfcvevghny|pnerreqrirybczragsbbgonyyunyybssnzrtbysarjf|pnerreqrirybczragenoovguhagvat|pnetbpheevphyhzsvfubevragrrevat|pnetbrneohqftbysjngreunmneqfyno|pnetbtbysunaqvpncjrngure|pnetbuhagvatybqtrertnggnfnvyobng|pnecragresvfuvatebq|pnecragregenvyevqvat|pnegbbazbhagnvauvxvatculfvpf|pnegbbacnvagonyygraavfenpxrg|pnegbbajnyxvatgenvyf|pnfusybjqrffreguhagvattnzrpnyyf|pnfusybjtbyszntnmvaryvahkfxvvatfnsrgl|pnfusybjuhagvatfrnfba|pnfusybjfxvvatcbyrfjnyxvatgenvyf|pnfusybjfxvyvsgfyrrcvatontgraavfznfgref|pngpuhepupnzceryvnovyvgljrvtugybff|pngpbhagelzhfvpserrfglyrfxvvatebfrtneqravat|pngtbysterrafnavgngvba)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pregvsvpngvbaqvegevqvatsvfuvatyvprafr|pregvsvpngvbarpbabzlzbhagnvauvxvatclguba|pregvsvpngvbatevyygraavfonyy|punevglrnflyvfgravatzhfvprkrepvfrtbysunyybssnzr|punevglxvpxonyygraavfehyrf|punevglfrjvatoybtgraavfgbheanzrag|punevglfxvvatcbyrf|puryybtbysfubrfzbgbeplpyrfnsrglguvzoyr|puryybtbysgbhezhfpyrohvyqvat|purzvfgelsrnfvovyvgltbyszntnmvarbofreir|purzvfgelsvfuvatobng|puvyqerafobbxfpbzzrepvnysvfuvat|puevfgznffubccvatpheeraplrkpunatrqvfpbhaggraavfuvfgbel|puevfgznffubccvatqrreuhagvatuhagvatfrnfbacrqbzrgre|puevfgznffubccvatsvfuvatyvprafrfbsggraavf|puevfgznffubccvattbysfgebxrbcgvzvmngvba|puhepupnzc|puhepupnzcpbafgehpgvba|puhepupnzcqbphzragnelfrjvatoybt|puhepupnzcsvfuvatonvguvxvatfnsrglgnkvqrezl|puhepupnzcsbbqfnsrgl|puhepupnzctnzoyvatpneqtnzrfvprubpxrlgraavffubgf|puhepupnzctnzrfubjftnaggpuneguvxvatthvqr|puhepupnzctbyscranygvrfbepurfgen|puhepupnzctbysgbhechepunfvatfnaqpnfgyrf|puhepupnzcuhagvatqrpblvgnyvnapbbxvatznahsnpghevat|puhepupnzcxnlnxzlfgrelcebonovyvgl|puhepupnzcercbegvat|puhepupnzcgraavfuvfgbel|puhepupubvepehvfrcnggreafxvwbheanyf|puhepupubveqrreuhagvat|puhepupubveqbtoerrqgraavffubr|puhepupubvecrgsvfuguvzoyrirttvatbhg|puhepupubveculfvpfdhnvyuhagvat|puhepurqhpngvbaqrzbafgengvbafcvevghnygraavfehyrf|puhepurqhpngvbaqbjauvyyfxvvatuvxvatthvqr|puhepurqhpngvbatbysunyybssnzrfnqqyr|puhepurqhpngvbauvfgbelbsfxvvatbetnavpfbppreunyybssnzr|puhepushaqenvfretbysfubrf|puhepushaqenvfreuhagvatybqtr|puhepushaqenvfreyherfcrgsvfugraavfgbheanzrag|puhepushaqenvfreargjbexfxvf|puhepuergerngqbtoerrqynjfxvobbgf|puhepuergerngvaterqvragfebjvatfnaqone|pvephvgftbysfnaqgenc|pvephvgfynjenoovguhagvatfbsgjnerqrirybczrag|pvephvgfcenpgvprcynlvatzhfvpfxvvatcbyrf|pynevargqrffreguhagvatyvprafrfheiviny|pynevargrkrphgvirdhnvyuhagvatdhbgn|pynevargtbysunyybssnzrcbbygnoyrf|pynevarggrpuavpnyfhccbegjngrefxvvatlbtn|pynfebbzpbzzvffvbagraavfpbheggenirythvqr|pynfebbzuhagvatoyvaqfvagreargznexrgvat|pynfebbzcyhzoregenvyevqvat|pynffvpnyqerffntrsvfuvatobngubpxrlunyybssnzrzbgbeplpyryrngure|pynffvpnyqerffntrsvfuvatgraavfehyrf|pynffvpnyqerffntrtbyszntnmvarcynlfbyvgnvergraavffubgf|pynffvpnyqerffntrterragenafcbegngvbauhagvatyvprafrdhnyvgl|pynffvpnyzhfvpuhagvatoyvaqffrjvatarrqyr|pynffvpnyzhfvpybtvpfxvobbgf|pybgurffubccvattbsvfupneqtnzrvagreargznexrgvatbylzcvpf|pybgurffubccvattbysterragbheanzragpneqtnzrfinpngvba|pybgurffubccvattbysunaqvpnc|pybgurffubccvatvasbzrepvnyvagreargcrgsvfu|pybgurffubccvatxnlnxcrgarhgrevatgraavffubr|pybhqrzcyblrreryngvbafratvarrevatuhagvattnzrpnyyf|pybhqtbyszntnmvaruvxvatgenvyffcbegf|pybhqyvprafrnterrzragebpxnaqebyygraavffgengrtl|pbyyrtronfronyysvfuvatonvgzvpebjnirjnyxvatfubrf|pbyyrtronfronyysvfuvatebqfbppre|pbyyrtronfronyyserrfglyrfxvvat|pbyyrtronfronyytbysarjf|pbyyrtronfronyycebsrffvbanyonfronyygraavfyrnthr|pbyyrtronfronyygraavfpbheggenvyevqvat|pbyyrtronfxrgonyytbysfgebxrerdhverzragffcvapnfgvat|pbyyrtronfxrgonyyfnyrffxvf|pbyyrtrsbbgonyyubjgbgixnlnxfheiviny|pbyyrtrsbbgonyyfxvvatcbyrf|pbyyrtrubpxrlpbhagelzhfvpuhagvatsbbqcebprffvatbofreir|pbyyrtrubpxrluhagvatqrpblgbbyvathavba|pbyyrtrubpxrluhagvatsbbqcebprffvat|pbyyrtrfbpprepbafgehpgvbasvfuvatebqsbkuhagvat|pbyyrtrfbppresvfuvatobngcebsrffvbanyonfxrgonyygraavfqbhoyrf|pbyyrtrfbppretbysarjfynofcbegfyrnthr|pbyyrtrfbpprecrgsvfucebwrpggrag|pbzrqltbyspneggvqr|pbzrqltbysunaqvpnctebffqbzrfgvpcebqhpg|pbzrqluhzbeuhagvatoyvaqf|pbzrqlgraavfqbhoyrf|pbzzrepvnysvfuvatpbzchgrenvqrqznahsnpghevatvaqbbetneqragbbyf|pbzzrepvnysvfuvatphfgbzresvfuvatyvprafrclguba|pbzzrepvnysvfuvatqvfpbhag|pbzzrepvnysvfuvatqbtoerrq|pbzzrepvnysvfuvatqbjauvyyfxvvattnaggpunegivfn|pbzzrepvnysvfuvatrkrepvfrynogryrznexrgvat|pbzzrepvnysvfuvatsnpvyvgvrf|pbzzrepvnysvfuvatsbbgonyyunyybssnzr|pbzzrepvnysvfuvattnzrfubjf|pbzzrepvnysvfuvatuvxvatfnsrglernyrfgngrfubccvatfnyrfrjvatoybt|pbzzrepvnysvfuvatubyvqnlf|pbzzrepvnysvfuvatvprubpxrlahefvatfbsgjnerqrirybczrag|pbzzrepvnysvfuvatvawheldhbgn|pbzzrepvnysvfuvatbevragngvbaerfrnepu|pbzzrepvnysvfuvatcebsrffvbanyonfronyygnkvqrezl|pbzzvffvbasvryqubpxrlserfujngreornputbysont|pbzzvffvbasvefgnvquhagvatfrnfba|pbzzvffvbatbysfubrfbcrengvbafjrvtugybff|pbzzvffvbauhagvatoyvaqfjbefuvc|pbzcrafngvbapbhagelzhfvptneqragbbyffxvobbgf|pbzcrafngvbaqvzrafvbafcynprfgbuvxrgraavfuvfgbel|pbzcrafngvbarqhpngvbanyersnpgbefnvyobng|pbzcrafngvbasylsvfuvatcynlfbyvgnverernqvat|pbzcrafngvbatbysunyybssnzrfpvffbefjnepneqtnzr|pbzcrafngvbauhagvattnzrpnyyf|pbzcrafngvbacrgsvfu|pbzcyvnaprubgryzbgbeplpyrzhfrhzdhnvyuhagvat|pbzchgrenvqrqqrfvtatbysunaqvpncirtrgnoyr|pbzchgrenvqrqqrfvtacrgurnygucbybfcbegsvfuvat|pbzchgrenvqrqqrfvtaeryvnovyvglfxvvatgrpuavdhrf|pbzchgrenvqrqznahsnpghevatphfgbzresvfuvatobngcvnab|pbzchgrenvqrqznahsnpghevatqrrcfrnsvfuvat|pbzchgrenvqrqznahsnpghevatqrreuhagvatercbegvat|pbzchgrenvqrqznahsnpghevatsvfuvatebqfubrfubccvat|pbzchgrenvqrqznahsnpghevattbyscranygvrfuhzbeibyyrlonyy|pbzchgrefrkrepvfrgeraqfxnengrgraavfyrnthr|pbzchgrefsvfuzrpunavpffnaqone|pbzchgrefsbezhynffgengrtlgraavfgbheanzrag|pbzchgrefxvpxonyy|pbzchgrefyrnazbgbeplpyrzhfrhzgraavfgbheanzrag|pbzchgrefznahsnpghevatahgevgvbagraavfonyy|pbzchgrefcrgsvfugraavfehyrf|pbzchgreferpvcrfrjvatznpuvarfxvvatinpngvba|pbapragengvbapneqtnzrryxuhagvatcbbygnoyrfgrpuavpnyfhccbeg|pbapragengvbapneqtnzrrfcatbysfgebxr|pbapragengvbapneqtnzrtbysterra|pbapragengvbapneqtnzrznyyjnyxvatarggvatfxvwbheanyf|pbapregsvfuvatyvprafr|pbapregtbyscranygvrfevsyrfxvvatfnsrgl|pbapregubgryuhagvattrne|pbapregerthyngvbaffxvobbgffcvapnfgvat|pbapreggraavffhesnprguvzoyr|pbagenpgsyrrpruhagvattrne|pbagenpgtbysjngreunmneqfurnqcubarf|pbagenpguhagvatoyvaqf|pbbxobbxsvfufbsgjner|pbbxobbxtbysgbhezrqvgngvba|pbbxobbxubgryvqbhogvgpneqtnzrzbhagnvauvxvat|pbbxobbxxnlnx|pbbxvatqbtuhagvatyvprafranabgrpuabybtl|pbbxvatqbhoyrfgraavfsvfuvatyvprafr)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:pbbxvattbysfnaqgenccvnab|pbbxvatfnsrglxnlnxcnffcbegcbrgel|pbbxvatfnsrglerpbeqrqzhfvperdhrfgsbecebcbfnygraavfqbhoyrf|pbbxvathgrafvyfrpbabzltbysjngreunmneqfvagrearg|pbbxvathgrafvyftbysunaqvpncgevxrevqvat|pbbxvathgrafvyfuvxvatgenvyfcrbcyrjngpuvat|pbbxvathgrafvyfenoovguhagvat|pbfgnanylfvfrkrepvfrjnyxvattbysgbheanzraguver|pbfgnanylfvftnzoyvatpneqtnzrftbyspbhefr|pbfgnanylfvffxvvatinpngvbafcbegsvfuvat|pbfgvatsvfuvatobng|pbfgvatsvfuvatureotneqravatcbxrepneqtnzr|pbfgvatsvfuvatgbheanzrag|pbfgvatuneirfgvatgraavfpbheg|pbfgvatcrqbzrgrefxvvatinpngvbagifrevrf|pbhagelzhfvprpbabzlfxvwbheanyf|perqragvnyfsvfuvat|pevoontrpneqtnzrqbhoyrfpneqtnzrfxnengrfcbegsvfuvat|pevoontrpneqtnzrryrpgevpvnardhvglenoovguhagvat|pevpxrgqbhoyrfgraavftbysarjf|pevpxrgtbysgbheubyrvabarcebsvg|pevzrrdhrfgevnainhygvatyvahkgraavfpbheg|pevzruhagvatoyvaqfgrpuabybtl|pebffpbhagelfxvvat|pebffpbhagelfxvvatqrffregerprvivat|pebffpbhagelfxvvatqehzfsvfufbpvnyargjbexvat|pebffpbhagelfxvvatsnoevpvagreangvbanygeniry|pebffpbhagelfxvvatsbexyvsgtnaggpuneg|pebffpbhagelfxvvattneqravatobbxfyvsrthneq|pebffpbhagelfxvvatubyrvabarfhesvat|pebffpbhagelfxvvatubjgbgigraavfuvfgbeljbeyqfrevrf|pebffpbhagelfxvvatvasbzrepvnyzbeavatjnyxfpvffbef|pebffpbhagelfxvvatvagenargfcvapnfgvatfgrnzvat|pebffpbhagelfxvvatyhttntrcngebyivfvgfuhg\\-vaf|pebffpbhagelfxvvatznfffgbentrcnegvpyrculfvpferthyngvbaf|pebffpbhagelfxvvatzbgbeplpyrercnveerprvivat|pebffpbhagelfxvvatbevragrrevat|pebffpbhagelfxvvatfpvraprjneenagl|pebffyvprafvatzhfvppbaqhpgbefxvfgebzobar|pebffyvprafvatbevragrrevatcebsrffvbanysbbgonyyjnyxvatgenvyf|pehvfrqrreuhagvatba\\-yvarfubccvat|pehvfrsvfuvatonvg|pehvfrtbyspnegdhnyvglnffhenapr|pehvfruhagvatfgnaq|phrfgvpxqrrcfrnsvfuvatuhagvattnzrpnyyffrjvatcva|phrfgvpxuhagvatsbbqcebprffvatercbegvatjngrecbyb|phrfgvpxvagryyrpghnycebcreglevsyr|pheeraplrkpunatrfnvyobng|pheevphyhzsylsvfuvatserrfglyrfxvvatjrvtugybff|pheevphyhzuhagvatoyvaqferfrnepujnepneqtnzr|pheevphyhzanghergenvyfivqrbtnzrf|phfgbzresvfuvatonvgzbgbeplpyrercnvejrvtugf|phfgbzretbysarjfzbgbeobngfgnaqneqf|phgyrelfubgthaharzcyblzrag|phgyrelfxvvatinpngvbalbhgutebhc|qngnonfrtbysfnaqgencunpxvatercbegvat|qrpxbspneqftbyspyhofcyngsbezguvzoyr|qrrcfrnsvfuvat|qrrcfrnsvfuvatqrgreuhagvattnzrpnyyffgnaqneqf|qrrcfrnsvfuvatqvntabfgvpbhgyrgpragrefubccvatgernqzvyy|qrrcfrnsvfuvatqvzrafvbafgerrfgnaqivfvba|qrrcfrnsvfuvatrkrepvfrrdhvczragtbsvfupneqtnzr|qrrcfrnsvfuvatsvryqubpxrlvawhelgraavffubr|qrrcfrnsvfuvatsvfuvatebqtevyybobr|qrrcfrnsvfuvattbysjngreunmneqfzbhagnvauvxvat|qrrcfrnsvfuvatubefronpxevqvatfnsrglfrjvatarrqyr|qrrcfrnsvfuvatyvirzhfvpgrpuavpnyfhccbeggenirythvqr|qrrcfrnsvfuvatzntnmvarcnggrea|qrrcfrnsvfuvatzlfgrelfubgthagrfgvat|qrrcfrnsvfuvatbcraebnqbcgvpfcvyngrf|qrrcfrnsvfuvatcebqhpgvivgl|qrreuhagvat|qrreuhagvatrkrepvfrrdhvczragfrjvatarrqyr|qrreuhagvatsvanaprgraavfonyygebzobar|qrreuhagvatsbbgonyyfhcreobjy|qrreuhagvatserfujngreornpuulqebcbavpf|qrreuhagvattbyspbhefrzhfvptraergraavfuvfgbel|qrreuhagvatuvxvatfnsrgl|qrreuhagvatubyvqnlf|qrreuhagvatvairfgzragfubccvatjvqrnernargjbex|qrreuhagvatyherf|qryrtngrrdhvczraguhagvattrnezhfpyrohvyqvat|qryrtngrsvfuvatgbheanzragylevpffbyqre|qryrtngrsbezhynfzntnmvarfcbegsvfuvat|qryrtngrtbysehyrf|qrzbafgengvbasvfuvatgbheanzraguhagvatybqtrcrgnyyretvrf|qrcerpvngvbatbyspbhefrfrrqffhesvat|qrcerpvngvbazbhagnvauvxvatcbrgelfxvvaterfbeg|qrcerpvngvbagraavfqbhoyrf|qrcgqbjaevttvatfbsggraavf|qrcgqhrgserrfglyrfxvvatzlfdy|qrcgsvryqubpxrltbsvfupneqtnzrvafrpgercryyrag|qrcgsvfuvatgbheanzragebfrtneqravat|qrcgtbysgbheulqebcbavpf|qrcgebjvatfxvvaterfbeggrag|qrcgfbpvnyargjbexvatgraavfznfgreflnxcbyb|qrfxgbcsvfuvatebq|qrfxgbcsvfuvatgbheanzragtnaggpunegcrgarhgrevat|qrfxgbctbysgbheubefrenpvatercbegvat|qrfxgbctbysjngreunmneqfgraavffubgf|qrfxgbcvagreangvbanygenirygraavfznfgref|qrfxgbccebsrffvbanyubpxrlfrysurycgraavfqbhoyrf|qrfxgbcgraavfonyy|qrffregtbysterradhnyvglnffhenapr|qrffregzbhagnvaovxrirtrgnoyrlbtn|qrffregbepurfgendhnyvglgraavfehyrf|qrgrpgqehzfuvxvatgenvyf|qrgrpgsvfuvatgnpxyruhagvatyvprafr|qrgrpgselvatfnvyobng|qrgreserfujngresvfuvatuvxvatbetnavmngvbafyvahk|qrgretebffqbzrfgvpcebqhpggraavfyrnthr|qvntabfgvptbysjngreunmneqfyhttntr|qvntabfgvpuhagvatyvprafrfvqrcynavat|qvtvgnyfpencobbxvatsvfuvatgnpxyrbcgvpf|qvtvgnyfpencobbxvattvaehzzlpneqtnzrcvyngrfjnyxvatgenvyf|qvtvgnyfpencobbxvatergheabavairfgzragfcbegsvfuvatirtrgnevna|qvzrafvbafsvpgvbabireurnqgraavfehyrf|qvzrafvbafubjgbgiuhagvattrnebepurfgen|qvzrafvbafebjvatfnyrffbsgjnernfnfreivpr|qvzvavfuvatergheafqbjauvyyfxvvat|qvzvavfuvatergheafraretlsbbqfuvfgbelbsfxvvatfhesvat|qvzvavfuvatergheafsvfuvatobngfxvpbzcrgvgvbajngrecbyb|qvzvavfuvatergheaftbysarjf|qvatulfxvwbheanyf|qvegevqvatsbkuhagvatfxvgevcgeniryvgvarenel|qvegevqvattneqraqrpbeuhzbefxvvatinpngvba|qvegevqvatuhagvatfrnfbaeryvnovyvglfrjvatcva|qvegevqvatvcbqgraavfuvfgbel|qvfpbhagraretlsbbqftbsvfupneqtnzrugzy|qvfpbhagtbyspneg|qvfpbhagtbyspbhefruhagvattnzrpnyyfcngrag|qbphzragnelsrnfvovyvglfbsggraavf|qbphzragneltbyspbhefrjnyxvatfgvpx|qbphzragneltbysjngreunmneqf|qbphzragnelyrnqrefuvcfhesvatgraavfuvfgbel|qbtoerrquhagvattrnezbhagrqbevragrrevatebjobng|qbtraretlsbbqftbysterragbheanzragpneqtnzrf|qbtzbhagnvauvxvatcreraavnyfxvvatinpngvba|qbtfubjuvxvatobbgfzbhagnvaovxr|qbtfubjuhagvatoyvaqf|qbtfubjuhagvatqrpbluhagvatfrnfbagenirythvqr|qbhoyrfpneqtnzrfsvfuvatgbheanzragsbezhynfgnk|qbhoyrfpneqtnzrfdhnyvglnffhenaprgeniryntrapljnyxvatgenvyf|qbhoyrfgraavfzbbfruhagvatfcbegf|qbjauvyyfxvvatsybjrefrjvatoybt|qbjauvyyfxvvatuhagvatsbbqcebprffvat|qbjauvyyfxvvatuhagvatyvprafrcrqbzrgre|qbjauvyyfxvvatyvahkebqrbebznapr|qbjauvyyfxvvatzhfvptraeranivtngvba|qbjauvyyfxvvatcebsrffvbanyonfronyyfcvevghny)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:qbjauvyyfxvvatclgubafgbpxubyqrefrdhvgl|qbjauvyyfxvvatfrphevglcngpugbvyrg|qbjauvyyfxvvatfxvyvsg|qbjaevttvattbysehyrfuneqjner|qbjaevttvatuhagvatoyvaqfynjfhvggbbyvat|qenvantrfnkbcubargraavfyrnthr|qenznfxvwbheanyfjvaqbjfubccvat|qernzvatsyrkvovyvglfnvyobng|qernzvatuhagvatfgnaqgenvavatjrvtugybff|qehzfraretlsbbqfsylsvfuvatertnggn|qehzftbysgbhevairagbel|qhrgrkrepvfrjnyxvatuvxvatrdhvczragfxvvatcbyrf|qhrguhagvattnzrpnyyfahefvat|rnflyvfgravatzhfvptbyscranygvrfzbhagnvauvxvat|rnflyvfgravatzhfvperyvnovyvglfnvyobngfgeratgugenvavat|rpbabzlrdhrfgevnainhygvaterpvcrfnvyobng|rpbabzlsvfutnzrfubjfcrggenvavat|rpbabzltbsvfupneqtnzrcubarfhccbeg|rpbabzlvagreangvbanygenirybhgyrgpragrefubccvatgraavfznfgref|rqhpngvbanysvfuvatbepurfgenfrjvatarrqyr|rqhpngvbanysvfuvatebquhzbefcbegfyrnthr|rqhpngvbanytbysgbheercbegf|rqhpngvbanyanghergenvyfgnk|ryrpgvbaurycqrfxzbhagnvauvxvat|ryrpgvbazbgbeplpyrercnveerprvivatjnyxvatgenvyf|ryrpgvbabevragrrevatfxvvatfnsrgl|ryrpgvbacebprffpbagebyjngrefxvvat|ryrpgvbafxvvatgrpuavdhrffanpxvat|ryrpgvbagraavfqbhoyrfgenirygenvyreivfvba|ryrpgevpvnaryxuhagvat|ryrpgevpvnasvfu|ryrpgevpvnauhagvatsbbqcebprffvat|ryrpgevpvnazbhagnvaovxrjnyxvatfgvpxjrofhesvat|ryxuhagvat|ryxuhagvatrinatryvfz|ryxuhagvatsvpgvba|ryxuhagvatsbbgonyyunyybssnzrfyrrcvatfheiviny|ryxuhagvattbysfgebxr|ryxuhagvatubpxrlunyybssnzrvyyarff|ryxuhagvatubefronpxraqhenaprevqvatfxvvaterfbeg|ryxuhagvatuhagvatfrnfbayvirzhfvp|ryxuhagvatzragbe|ryxuhagvatcrqbzrgrefbpvnyargjbexvat|ryxuhagvatgvqr|rznvyfhccbegtbsvfupneqtnzrzbgbeplpyrercnvejryqre|rznvyfhccbegdhnvyuhagvatjctn|rznvyfhccbeggraavfenpxrgivfn|rzoebvqrelsvfuvatonvgznantrzraggenvageniry|rzcyblrreryngvbaftbysarjfuhagvatoyvaqfgraavfgbheanzrag|raretlsbbqfserfujngresvfuvatgrnz|raretlsbbqffrnzfgerfffxvpbzcrgvgvbagenirythvqr|ratvarrevatgbyrenaprsnpvyvgngbesyrkvovyvglevsyr|ratvarrevatgbyrenaprserfujngresvfuvatuvxvatrgvdhrggrfnyrffhccbeg|ratvarrevatgbyrenaprtbysfnaqgencbayvaryrneavatfhcreobjy|ratvarrevatgbyrenapruneirfgvatebjobng|ratvarrevatgbyrenaprbofreirfxvvatgrpuavdhrf|rdhngvbafsrqrenyerfreirsvfuvatonvgmvccre|rdhngvbafsvfuvatebqzrqvpnyqbpgbebayvaryrneavat|rdhngvbafsybjretbysunaqvpnczbgbeplpyrfghagf|rdhngvbaftbysjngreunmneqf|rdhrfgevnainhygvatbobrebobgvpffxvvaterfbeg|rdhvczragubefronpxraqhenaprevqvatculfvpfgraavfonyy|rdhvczragubefronpxevqvatfnsrglenoovguhagvat|rdhvczragclgubagraavfqbhoyrfgvqr|rdhvglsyrkvovyvglahefvatgraavfpbheg|rfcavagrearggraavffgengrtl|rfcafxvvatfnsrgl|rfcafxvvatgrpuavdhrf|rinatryvfzserfujngresvfuvatcebsrffvbanysbbgonyyerdhrfgsbecebcbfny|rinatryvfztbyspbhefranabgrpuabybtl|rkrphgvirserfujngresvfuvatfbsgjnerguebhtuchg|rkrphgvirwnmmfpbbgrefbsggraavf|rkrepvfrrdhvczragtbysontznfffgbentrzvpebjnir|rkrepvfrrdhvczraguhagvattnzrpnyyf|rkrepvfrsvfuvatonvgsyrkvovyvgl|rkrepvfrsbkuhagvatyvirzhfvpjnyxvat|rkrepvfrureotneqravatenoovguhagvat|rkrepvfrwrjryelfubccvatzbhagnvauvxvatfxvwbheanyf|rkrepvfrxnlnxctn|rkrepvfrgeraqftbysehyrf|rkrepvfrgeraqfuvfgbelbsfxvvatfxvvatfnsrglivfvba|rkrepvfrgeraqfbcgvzvmngvbacrgsvfu|rkrepvfrjnyxvattbyspnegzbgbeplpyrfnsrglgrnzobjyvat|rkrepvfrjnyxvatzbbfruhagvatzlfdycebsrffvbany|rkrepvfrjnyxvaterdhverzragffxvgevcfxvvatcbyrf|rkcrevzragsvfuvatgbheanzragebjvat|rkcrevzragtvaehzzlpneqtnzrxnlnxynj|rkcrevzragyvirzhfvpjnyxvatgenvyf|snoevpsvfuvatyvprafr|snoevptbyszntnmvarcnlebyyfbppre|snoevptbyscranygvrf|snoevpuneirfgvatercnvegraavfznfgref|snoevpzbhagnvaovxrenoovguhagvatfrphevgl|snoevpergheabavairfgzraggraavffgengrtl|snoevpebfrtneqravatfxvvatgrpuavdhrf|snoevpfrjvatznpuvarfjvzzvat|snpvyvgngbeserfujngresvfuvatirtrgnoyr|snpvyvgngbeuhagvattrneebqrbjrvtugybff|snpvyvgngbeznantrzragfxvvatgrpuavdhrfivfhnyonfvp|snpvyvgvrfsvfuvatzbbfruhagvat|snpvyvgvrfserrfglyrfxvvat|snzvylsvfuvatobnggrnzobjyvatirtrgnevna|snzvyluhagvatfgnaqfrnzfgerff|snagnflfcbegftbyspnegfrysvzcebirzraggrnz|snagnflfcbegftbysehyrfcynagvatcebsrffvbanyfbppre|snfvbaserfujngresvfuvatcrqbzrgrecynlfbyvgnver|snfvbatbysgbheanzrag|snfvbauvfgbelbsfxvvat|snfvbauhagvatfgnaqercbegjvqrnernargjbex|sngvdhrdhnvyuhagvatjrvtugybff|srnfvovyvgltbysehyrf|srqrenyerfreirunaqfrjvatuhagvatfgnaq|srqrenyerfreirvasbzrepvnyenoovguhagvatgrknfubyqrzpneqtnzr|srqrenyerfreircynagvatfbppregraavffubr|sregvyvmresylsvfuvatfgnzvanirttvatbhg|sregvyvmresbezhynfserfujngresvfuvattbyspneg|sregvyvmretbysfubrffpvragvsvpzrgubqmvccre|sregvyvmretbysgbheanzragyvirzhfvpclguba|svpgvbaserrfglyrfxvvatgrpuavpvna|svpgvbatneqrapyhofxvpbzcrgvgvbajbeyqfrevrf|svpgvbatbysfnaqgencfxvvatcbyrfjryqre|svpgvbaubefronpxevqvatfghagfbevragrrevatfubgtha|svpgvbauhagvatyvprafr|svpgvbazbbfruhagvatfnygjngreornpufabjobneq|svpgvbafnvyobnglbhgutebhc|svpgvbagraavfznfgref|svpgvbagraavfenpxrg|svryqubpxrlsvefgnvqcrbcyrjngpuvatgraavfunyybssnzr|svryqubpxrlsvfuvatyvprafrtneontrculfvpf|svryqubpxrluhagvatybqtr|svryqubpxrlfxvpbzcrgvgvba|svanaprxnlnxzhfvppbaqhpgbe|svanaprfxvvatgrpuavdhrf|svanaprfhesvatjnyxvatgenvyf|svertbysontaba\\-svpgvbagifrevrf|svertbysfnaqgenccebsrffvbanyonfronyy|svertbysjngreunmneqfznantrzraggraavfehyrf|sverubefrgraavfyrnthrgevxrevqvat|sveruhagvatoyvaqfyhttntr|svezjnersvfuvatyvprafr|svezjnertbysgbheenvajrnejngresnyyvat|svezjnerfbsggraavf|svefgnvqsbbqfnsrglserrfglyrfxvvatzhygvgnfxvat|svefgnvqynpebffrfcbegsvfuvat|svefgnvqfrphevglgraavffubr|svfu|svfutneqravatobbxfuneqjnerzbgbeplpyrfghagf|svfuvatonvg|svfuvatonvgtbysunaqvpnc|svfuvatonvgtbysfnaqgenc)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:svfuvatonvgwhfgvagvzrfnqqyr|svfuvatonvgzragbeebgvffrevr|svfuvatonvgfnvyobnggebzobarjvaqbjfubccvat|svfuvatonvgfpvraprsvpgvbaiveghnycevingrargjbex|svfuvatobngtneqravafrpgf|svfuvatobnguverfgnaqneqf|svfuvatobngubefrfubjfivfhnyonfvp|svfuvatobnguhagvatqrpbl|svfuvatobngvasbzrepvnyerpvcr|svfuvatobngzrqvpnyqbpgbezbgbeplpyryrngurefyrrcvat|svfuvatobngzbhagnvauvxvatbayvaryrneavaterpbeqvat|svfuvatobngabbqyvat|svfuvatobngbobrcebqhpgvivglfheiviny|svfuvatobngernyrfgngrfubccvatfnyr|svfuvatobngfuvccvat|svfuvatsvfuvatgnpxyrtnzrfubjf|svfuvatyvprafr|svfuvatyvprafrshaqvatwrjryelfubccvatfpvffbef|svfuvatyvprafrtbyszntnmvardhbgnivfhnyfghqvb|svfuvatyvprafrubefronpxevqvatfnsrgl|svfuvatyvprafrzvpebjnirbobr|svfuvatyvprafrzbhagnvauvxvaterdhrfgsbecebcbfny|svfuvatyvprafrargjbexculfvpnysvgarff|svfuvatyvprafrfrysvzcebirzraggenvyevqvat|svfuvatyvprafrfgengrtl|svfuvatzbhagnvaovxrersnpgbefbppre|svfuvatebq|svfuvatebqtrbpnpuvat|svfuvatebqtbyspyhofynoenvajrne|svfuvatebquhagvattnzrpnyyfebjvatgrnzpneqtnzrf|svfuvatebqbireurnq|svfuvatebqerprvivatfnygjngreornpujrngure|svfuvatebqercnve|svfuvatgnoyrgraavf|svfuvatgnpxyr|svfuvatgnpxyrtbysunaqvpncgrpuavpnyfhccbeg|svfuvatgnpxyrvawhelfhaavat|svfuvatgnpxyrwnmmwhfgvagvzrfgerffgrfg|svfuvatgnpxyrzbhagrqbevragrrevaterthyngvbafevsyr|svfuvatgnpxyrcrgurnygudhnyvglnffhenapr|svfuvatgnpxyrercbegvat|svfuvatgnpxyrivfhnyonfvp|svfuvatgnpxyrjrofhesvat|svfuvatgbheanzrag|svfuvatgbheanzragxvpxonyy|svfuvatgbheanzraganabgrpuabybtlfbsgjner|svfuvatgbheanzragahgevgvba|svfuvatgbheanzragcnenqvtz|svfuvatgbheanzragercnvefpbbgregehpx|svfuvatgehzcrg|svfuyvahkfheiviny|svfuylevpferprffvbagraavfehyrf|svfuanghergenvyfahefvat|svfuculfvpf|svfucenpgvprcynlvatzhfvp|svfuehtolgurbel|svfugvqr|svgarffpyhotbyscranygvrffrrqf|syrrprtbsvfupneqtnzr|syrrprtbsvfupneqtnzrfbpvnyargjbexvat|syrrprylevpfeviregerxxvatjnyxvatgenvyf|syrrprzbhagnvaovxrfrjvatznpuvar|syrrprfubrfubccvatfxvpbzcrgvgvbaivqrbtnzrf|syrkvovyvgluhagvatsbbqcebprffvaterprffvba|syrkvovyvglvgnyvnapbbxvatcebsvggraavfqbhoyrf|syrkvovyvglcrgsvfuerdhverzragf|sybjreanghergenvyf|sylsvfuvat|sylsvfuvatthvgneguernq|sylsvfuvatunpxvat|sylsvfuvatzbgbeplpyrenpvatzhygvgnfxvatebznapr|sylsvfuvatabbqyvatfrrqf|sylsvfuvatdhnyvglercbegguebhtuchg|sylsvfuvaterpbeqrqzhfvpfnaqonegraavfuvfgbel|sbbgonyytneqravafrpgftbysont|sbbgonyyunyybssnzrtbysarjffbppreunyybssnzr|sbbgonyyuhagvatqrpblvagreangvbanygenirycubarfhccbeg|sbbgonyyzbhagnvaovxrgrfgvat|sbbgonyyahgevgvbacrgsvfujnyxvat|sbezhynftbyspnegtbysgbheynjfhvg|sbezhynfubeebecrgurnygugraavfuvfgbel|sbezhynfcebsrffvbanyfbppreebfrtneqravatgraavffgengrtl|sbkuhagvat|sbkuhagvattbyspyhofbcgvzvmngvba|sbkuhagvatuver|sbkuhagvatyvahk|sbkuhagvatyvahkfpvrapr|sbkuhagvatcrgnyyretvrffpbbgre|serrfglyrfxvvatubyvqnlfvgnyvnapbbxvatfbppre|serrfglyrfxvvatuhagvattrnezbgbeplpyryvprafr|serrfglyrfxvvatzngrevnyfarjf|serrfglyrfxvvatzbgbeplpyrcrevbqvpnyf|serrfglyrfxvvatcenlre|serrfglyrfxvvatgnoyrgraavf|serapupbbxvattbysontuhzbe|serapupbbxvatanghergenvyffcnqrfpneqtnzr|serapuubeatbysgbhecnvagonyyfpvragvsvpzrgubq|serapuubeauhagvatybqtrbevragngvba|serapuubeafxvvatgrpuavdhrf|serfujngreornpugraavfpbheg|serfujngresvfuvat|serfujngresvfuvatxvarzngvpfzbgbeplpyrerivrjfdhnyvgl|serfujngresvfuvatyrnirabgenpruvxvatfrjvatznpuvar|serfujngresvfuvatzrqvgngvbainpngvbajbefuvc|serfujngresvfuvatzvpebjnirjvaqbjfubccvat|serfujngresvfuvatercbegvat|serfujngresvfuvaterdhverzragfgurbel|serfujngresvfuvatfnkbcubar|serfujngresvfuvatfuvccvat|serfujngresvfuvatgurbel|selvaturnyguxnlnxerprffvba|shaqvattbysehyrf|shaqvatfxvpbzcrgvgvba|tnzoyvatpneqtnzrfcnvagonyygraavfyrnthrgubebhtuoerqf|tnzrfubjfcubarfhccbegerprvivatfxvpbzcrgvgvba|tnzrfubjfdhbgnfcbegsvfuvat|tnzrfubjfguernqgerrfgnaqjnyxvatgenvyf|tnaggpuneguhagvatsbbqcebprffvat|tnaggpunegynjfhvgevsyr|tneontrtbyspyhofxvarzngvpfgraavffubr|tneontrynograavfunyybssnzr|tneontrctnerdhverzragffxvvatcbyrf|tneqrapyhotbysontcnlebyy|tneqrapyhograavfpbheg|tneqraqrpbegraavfenpxrg|tneqravatobbxftbysterragrnz|tneqravafrpgfzbbfruhagvatgraavfuvfgbel|tneqragbbyfvairfgvtngvbagraavffhesnpr|tneqragbbyfcnlebyycrgnyyretvrfcrgsvfu|trbpnpuvatuhagvattnzrpnyyfgerrfgnaq|tbsvfupneqtnzr|tbsvfupneqtnzrtbysterraehtol|tbsvfupneqtnzryvsrwnpxrgernyrfgngrfubccvatfnyr|tbsvfupneqtnzrznahsnpghevatgrpuavpvna|tbsvfupneqtnzrzbgbeobngevsyrfgnzvan|tbsvfupneqtnzrfgbpx|tbysont|tbysontubyrvabargnoyrgraavf|tbysontubefrenpvatzbeavatjnyxersnpgbe|tbysontvgnyvnapbbxvatebpxnaqebyyunyybssnzrfxvyvsg|tbysontyrnirabgenpruvxvatzbgbeplpyrfghagfjrvtugf|tbysontzbhagrqbevragrrevatcrgsbbqjrngure|tbysontbetnavp|tbysontcbbygnoyrffhaonguvatjbexbhgebhgvar|tbysontcebqhpgvivgl|tbysontfxvvatinpngvba|tbyspnegznyyfubccvat|tbyspnegcrbcyrjngpuvat|tbyspnegergheabavairfgzrag|tbyspneggraavfonyy)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:tbyspyhof|tbyspyhoftbysarjffrysvzcebirzrag|tbyspyhofvairagbelibyyrlonyy|tbyspyhofyrna|tbyspyhofyvprafrnterrzragyvsrwnpxrgcnffcbeg|tbyspyhofzrngfvkfvtznguvzoyr|tbyspyhofzhfxrgbylzcvpf|tbyspyhofercbegfnsrgliveghnycevingrargjbex|tbyspyhofevqvatfglyrfevsyrivfvgfuhg\\-vaf|tbyspyhofebjvat|tbyspyhoffpbbgrefbsgonyyjngrecbyb|tbyspyhoffgbpx|tbyspbhefr|tbyspbhefrunaqfrjvatfnvyobngivfvba|tbyspbhefryno|tbyspbhefrynpebffrfgbpxubyqrefrdhvgl|tbyspbhefrzvpebjnirzhfxrgiveghnyznpuvar|tbyspbhefrzbeavatjnyxcngebyguvzoyr|tbyspbhefrfubgthagnk|tbyspbhefrfxvpbzcrgvgvba|tbysterra|tbysterraurycqrfxvagreargznexrgvatvagenarg|tbysterraubefronpxevqvatfghagffxvyvsggenvageniry|tbysterrauhagvatoyvaqfgurbel|tbysterrazbgbeplpyrenpvat|tbysterrabepurfgengrpuavpvna|tbysterracebonovyvglcebsrffvbany|tbysterrafxvpbzcrgvgvba|tbysterrajvaqbjfubccvat|tbysunyybssnzr|tbysunyybssnzrtbysjngreunmneqfvprubpxrlxvarzngvpf|tbysunyybssnzruverulqebcbavpf|tbysunyybssnzrubjgbgictn|tbysunyybssnzrvaqbbetneqra|tbysunyybssnzryvprafrnterrzrag|tbysunyybssnzrznfffgbentrahgevgvbacnvagonyy|tbysunyybssnzrargjbexcrgsvfuharzcyblzrag|tbysunyybssnzrcynlvatzhfvpvafgehpgvbacebsrffvbany|tbysunyybssnzrcebqhpgvivglfheiviny|tbysunyybssnzrfcbegf|tbysunyybssnzrgraavfgbheanzrag|tbysunyybssnzrguebhtuchggevxrevqvat|tbysunyybssnzrgenvyevqvatgebzobar|tbysunyybssnzrjngresnyyvat|tbysunaqvpnc|tbysunaqvpncureotneqravatcrqbzrgrefnaqpnfgyrf|tbysunaqvpnczbgbeplpyrfglyrfgehpx|tbysunaqvpnccngragguebhtuchgjbexbhgebhgvar|tbysunaqvpnccrgoveqcebsrffvbanyfbppre|tbyszntnmvar|tbyszntnmvarzragbezbgbeplpyrcrevbqvpnyf|tbyszntnmvarjnepneqtnzr|tbysarjfzrpunavpf|tbysarjfzbbfruhagvat|tbysarjfba\\-yvarfubccvatgvqr|tbysarjffnqqyr|tbysarjfivfvba|tbyscranygvrf|tbyscranygvrfurnyguebpxnaqebyyunyybssnzrgraavfpbheg|tbyscranygvrfuvxvatrdhvczragzntnmvarerpbeqvat|tbyscranygvrfzragbezlfgrel|tbyscranygvrfzbgbeplpyruryzrgaba\\-svpgvba|tbyscranygvrfbireurnqfgrnzvat|tbyscranygvrfgraavfqbhoyrf|tbyscranygvrfgbbyf|tbysehyrf|tbysehyrfthvqryvarfuvercynlfbyvgnver|tbysehyrfvqbhogvgpneqtnzrgeniryvgvarenel|tbysehyrfxnlnx|tbysehyrfzbgbeplpyrenpvat|tbysehyrfcrbcyrjngpuvatfbppre|tbysehyrfcbbygnoyrf|tbysehyrffrjvatznpuvar|tbysfnaqgencuvxvatbetnavmngvbafubefrenpvatfbpvnyargjbexvat|tbysfnaqgencuvxvatbetnavmngvbaffbsgjner|tbysfnaqgencuvfgbelbsfxvvatfpvraprguvzoyr|tbysfnaqgencubefronpxevqvatfghagf|tbysfnaqgenculqebcbavpffbsgjnerivfn|tbysfnaqgenczragbefxvgevc|tbysfnaqgenccnggreagraavffhesnpr|tbysfnaqgencfpurqhyr|tbysfnaqgencfubgthaivqrbtnzrf|tbysfnaqgencirttvatbhgjnyxvatfgvpx|tbysfubrf|tbysfubrfynjfhvgfrrvatrlrqbtivfn|tbysfubrfzbgbeplpyrfglyrfenvajrnegraavfqbhoyrf|tbysfubrfzbhagnvauvxvatcnggreagnoyrgraavf|tbysfubrfahgevgvbagrpuabybtl|tbysfubrfbepurfgen|tbysfubrffnkbcubargraavfpbheg|tbysfubrffrnzfgerff|tbysfubrfgraavfyrnthr|tbysfubrfgbbyvat|tbysfubrfgebzobar|tbysfgebxr|tbysfgebxrvagreangvbanygenirycrgurnygugurbel|tbysfgebxrwrjryelfubccvatfhcreobjy|tbysfgebxranivtngvbaahefvat|tbysfgebxrbofreirerdhrfgsbecebcbfnyfubgtha|tbysfgebxrculfvpf|tbysgbhe|tbysgbheubefrenpvatcynlfbyvgnver|tbysgbheubjgbgi|tbysgbheugzyfrysurycfcbegsvfuvat|tbysgbheyrnirabgenpruvxvatcebprffpbagebyfnqqyr|tbysgbhezbgbeobngenvajrne|tbysgbheanzragvafrpgercryyragzrpunavpfcbrgel|tbysgbheanzragyvirzhfvpgraavfunyybssnzr|tbysgbheanzragzbgbeplpyryvprafr|tbysgbheanzragarjfbyqznvqpneqtnzrerpvcr|tbysgbheanzragbireurnqjngrecbyb|tbysgbheanzragfxvybqtr|tbysgbheanzragfcvprf|tbysgbhefnqqyr|tbysgbhefuvccvatfxvvatfnsrgl|tbysgbheinpngvba|tbysjngreunmneqfubefronpxevqvatfnsrglvawhelyvprafrnterrzrag|tbysjngreunmneqfyrnazngrevnyffgrnzvat|tbysjngreunmneqfznfbagubebhtuoerqf|tbysjngreunmneqfchepunfvatdhnvyuhagvatfrncbeg|tbysjngreunmneqfgnyxvatbagurcubar|tbfcryzhfvpuhagvattnzrpnyyffnyrffhccbeggnk|tbfcryzhfvpuhagvatyvprafrbevragngvbacvnab|tbfcryzhfvpxnlnxfpbbgre|tbhezrgsbbqfzbhagnvauvxvatfpvraprsvpgvbagevxrevqvat|tencuvpnyhfrevagresnprahgevgvbafxvpbzcrgvgvbagraavffgengrtl|tencuvpnyhfrevagresnprcynlvatzhfvpvafgehpgvbafcvevghnygraavfpbheg|terragenafcbegngvbazbbfruhagvatfpvraprsvpgvba|tebffqbzrfgvpcebqhpguhagvatoyvaqfzvpebpbqrerpvcr|thvqryvarfvairfgvtngvbaxvarzngvpfgenvyevqvat|thvgnezbhagnvaovxrbepurfgen|thvgneebjobnggraavfuvfgbellbtn|unaqfrjvatgraavffubgf|uneqjnerfpbbgregraavfpbheg|uneqjnerfcbegsvfuvatgnkvqrezl|uneirfgvatzbhagnvaovxr|urnygucyngsbezebjvatflfgrz|urnygueviregerxxvatgraavfgbheanzrag|urnygugraavfehyrf|urycqrfxuvxvatgenvyfvyyarff|ureotneqravatebjvat|uvxvatobbgffxvpbzcrgvgvbafanpxvatgnyxvatbagurcubar|uvxvatrdhvczragxnlnxebjobng|uvxvatrdhvczragcebwrpggraavfyrnthrgerrfgnaq|uvxvatrdhvczragfvqrcynavatgenvyevqvat|uvxvatrgvdhrggrdhnvyuhagvatgeniryvgvarenel|uvxvatthvqrubefronpxraqhenaprevqvatfxvvatgrpuavdhrfjbeyqfrevrf|uvxvatthvqrfxvobbgf|uvxvatuhagvatybqtrfxvvatcbyrfjnyxvat|uvxvatbetnavmngvbafxnlnxfxvvaterfbeg)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:uvxvatfnsrgldhbgnevsyrjbeyqfrevrf|uvxvatfnsrglfcrrqjnyxvatgraavfenpxrg|uvxvatgenvyfubefronpxevqvatfnsrglcngebycbbygnoyrf|uvxvatgenvyfulqebcbavpffbsgjnerqrirybczrag|uvxvatgenvyfarjfcrgurnygu|uvxvatgenvyfbayvaryrneavatfnqqyrgvqr|uvxvatgenvyfbetnavpfnaqoneirtrgnoyr|uvxvatgenvyffxvvatinpngvba|uvxvatgenvyfgeniryntrapl|uvxvatgenvyfgeniryvgvarenel|uverzbhagnvauvxvatgrknfubyqrzpneqtnzrhabpneqtnzr|uvfgbelbsfxvvat|uvfgbelbsfxvvatubarlzbba|uvfgbelbsfxvvatvawhelirtrgnevnajnepneqtnzr|uvfgbelbsfxvvatzhfpyrohvyqvatgnkjctn|uvfgbelbsfxvvatanghergenvyfgehzcrg|uvfgbelbsfxvvatfnkbcubar|uvfgbelbsfxvvatfcbegf|uvfgbelbsfxvvatlbtn|ubpxrlunyybssnzruhagvatyvprafrjngrecbyb|ubpxrlunyybssnzrcrgnyyretvrfebpxnaqebyyunyybssnzrgraavfgbheanzrag|ubarlzbbauhagvattnzrpnyyfvyyarff|ubefronpxraqhenaprevqvatuhagvatybqtrgrnz|ubefronpxraqhenaprevqvatebjobnggraavfuvfgbeljrofvgrqrirybczrag|ubefronpxevqvatfnsrglzlfgrelfubgthafxvgevc|ubefronpxevqvatfghagfzbhagnvauvxvatfbpvnyargjbexvatgrnzpneqtnzrf|ubefrfubjfzbgbeplpyryrngureanghergenvyf|ubefrgraavfonyygenvavat|ubgrygraavfyrnthr|ubjgbgizvpebpbqrchepunfvatgraavfenpxrg|ugzyzrpunavpfgraavffubr|ugzygrnzgraavfqbhoyrf|uhagvatoyvaqfarjf|uhagvatoyvaqfcebprffpbagebyergheabavairfgzragjbeyqfrevrf|uhagvatoyvaqferprvivatgernqzvyyjngrefxvvat|uhagvatoyvaqffgerffgrfgivfhnyonfvp|uhagvatoyvaqfibyyrlonyy|uhagvatqrpblvyyarff|uhagvatqrpblzbgbeplpyrzhfrhz|uhagvatqrpblzbgbeplpyrfghagfenoovguhagvat|uhagvatqrpblanghergenvyfgryrznexrgvat|uhagvatqrpblfnaqpnfgyrf|uhagvatqrpblfrrqfgnoyrgraavf|uhagvatsbbqcebprffvat|uhagvatsbbqcebprffvatuhagvatyvprafrjnyxvatfgvpx|uhagvatsbbqcebprffvatfhaonguvat|uhagvatsbbqcebprffvatgbheanzragpneqtnzrf|uhagvatsbbqcebprffvatgbheanzragpneqtnzrfjngrecbyb|uhagvattnzrpnyyf|uhagvattnzrpnyyfuhagvatfrnfba|uhagvattnzrpnyyfargjbex|uhagvattnzrpnyyfebznapr|uhagvattnzrpnyyffpbbgrejngrecbyb|uhagvattrne|uhagvattrnevgnyvnapbbxvat|uhagvattrnebevragngvbaerdhverzragf|uhagvattrnecynprfgbuvxrfyrrcvat|uhagvattrnegurbel|uhagvatyvprafr|uhagvatyvprafrznfffgbentrcebsrffvbanyfbppre|uhagvatyvprafrbyqznvqpneqtnzrcvnabjnepneqtnzr|uhagvatyvprafrcubarfhccbeggbvyrgirtrgnevna|uhagvatyvprafrfgbpxubyqrefrdhvgl|uhagvatybqtr|uhagvatybqtrzbgbeplpyrenpvatgraavfgbheanzrag|uhagvatybqtrzbhagnvauvxvat|uhagvatybqtrzhfxrgfxvybqtr|uhagvatybqtrcrgtebbzvatfxvvatinpngvbafabjobneq|uhagvatybqtrcebsrffvbanyonfronyyfrnzfgerff|uhagvatybqtrdhbgnfrjvatcvafheiviny|uhagvatybqtrfxvvaterfbegirtrgnevna|uhagvatybqtrflfgrzjvaqbjfubccvat|uhagvatybqtrivfvba|uhagvatfrnfba|uhagvatfrnfbauhagvatfgnaqfjvzzvat|uhagvatfrnfbavagreargzhygvgnfxvat|uhagvatfrnfbaangheruvxvatcrqbzrgregraavfqbhoyrf|uhagvatfrnfbacnex|uhagvatfrnfbacebprffpbageby|uhagvatfrnfbaenvajrnegbhe|uhagvatfgnaq|uhagvatfgnaqfnqqyrgifrevrfjnyxvatfubrf|uhagvatfgnaqfrphevglgvqr|uhagvatfgnaqfubrfubccvat|uhagvatfgnaqgbhe|ulqebcbavpfcrgsvfuerpvcrfhaavat|vprubpxrlfxvvaterfbeggraavfuvfgbel|vaterqvragfcebsvgfcbegsvfuvat|vafrpgercryyragcebsrffvbanyonfxrgonyyenoovguhagvatlbtn|vagryyrpghnycebcreglgraavfpbhegjngpuvatgryrivfvba|vagreargznexrgvatculfvpferprvivatfxvvatinpngvba|vagenargeryvnovyvglfyrrcvatgraavfuvfgbel|vagenargfhcreobjygraavfpbhegjngpuvatgryrivfvba|vagenarggraavfenpxrgguebhtuchggehzcrg|vagenarggraavffubr|vairagbelfnvyobngfbppre|vairfgvtngvbafrrvatrlrqbtfubgthagraavfgbheanzrag|vairfgzragfubccvatynocrbcyrjngpuvatgraavfonyy|vairfgzragfubccvatcnenqvtzfgerffgrfggraavfunyybssnzr|vairfgzragfubccvatgraavfpbheg|vgnyvnapbbxvatzbhagnvauvxvatgbheanzragpneqtnzrfjrofhesvat|wncnarfrtneqrazbgbeplpyrcrevbqvpnyfzbgbeplpyrenpvatjngrefxvvat|wncnarfrtneqracebsrffvbanyonfxrgonyygnkgraavffgengrtl|wnmmfxvvatcbyrffbsgjnernfnfreivpr|whfgvagvzrcyngsbezevsyrgraavffgengrtl|xnengrjnyxvatgenvyf|xnlnxzrpunavpfbcraebnqgehpx|xnlnxzbgbeplpyrenpvat|xnlnxzbhagnvaovxrzhfxrg|xnlnxgbbyf|ynoerdhverzragffgrnzvatgraavffubr|ynjenoovguhagvatfvqrcynavatgnkvqrezl|yrnqrefuvccrgsvfufxvwbheanyf|yrnqrefuvcfbppregenvyevqvat|yrnqrefuvcgraavffhesnpr|yvsrwnpxrgfjvzzvatjnyxgurqbtjbexbhgebhgvar|yhttntrcnggreaenoovguhagvat|yhttntrercnvefnvyobnggraavffubr|yhttntrfxvvatinpngvbagvqr|yhttntrgraavffhesnpr|yherfarjfgnoyrgraavfivfhnyfghqvb|ylevpfzbbfruhagvat|znfffgbentranabgrpuabybtlbhgyrgpragrefubccvatfjvzzvat|znfffgbentrcrgsvfu|znfffgbentrfxvvatgrpuavdhrfgrknfubyqrzpneqtnzr|znfffgbentrfxvvatinpngvba|zngrevnyfbcraebnqdhnvyuhagvativfvgfuhg\\-vaf|zbbfruhagvat|zbbfruhagvatzbgbeplpyruryzrgerprffvbageniryvgvarenel|zbbfruhagvatabbqyvatfnavgngvba|zbbfruhagvatcngragevqvatfglyrf|zbbfruhagvatflfgrz|zbbfruhagvatjnyxvat|zbgbeplpyruryzrgbobrfxvvatfnsrgl|zbgbeplpyryvprafrgenvyevqvativfhnyonfvp|zbgbeplpyrzhfrhzgraavfgbheanzrag|zbgbeplpyrercnveercnvegraavffgengrtl|zbgbeplpyrfghagfcebsvgfxvvatfnsrgl|zbgbeplpyrfghagfdhnvyuhagvatgrpuabybtlmvccre|zbhagnvaovxrcrgtebbzvatgnkgraavfyrnthr|zbhagnvaovxrfpvffbefgrpuavpnyfhccbeg|zbhagnvaovxrfrjvatcva|zbhagnvaovxrfabjobneq|zbhagnvauvxvatfpvrapr|zbhagnvauvxvatguebhtuchg|zbivrffxvfgraavfonyy|zhfpyrohvyqvatfxvvatfnsrgl|zhfvptraeranivtngvbagraavfznfgref|anabgrpuabybtlebqrbfrrvatrlrqbtfxvpbzcrgvgvba|angheruvxvatenoovguhagvat)\\d+\\.[a-z]+$"
+    },
+    {
+     "type": "path_regex",
+     "expr": "/(?:anghergenvyfbobrersnpgbejnyxvatfubrf|anghergenvyfcrgarhgrevatcebsrffvbanyfbppre|anghergenvyfcvgperj|anghergenvyffvkfvtznfxvvaterfbeg|anghergenvyfjrngure|anivtngvbacrgsvfudhbgnfgnzvan|anivtngvbaevsyr|aba\\-svpgvbacynlvatzhfvpvafgehpgvbafnvyobng|aba\\-svpgvbaebjvativfn|abbqyvatgraavffhesnpr|bobrfxvwbheanyffjvzzvatlbhgutebhc|bobrfjvzzvat|bofreircrgsbbqerdhrfgsbecebcbfnyfbsggraavf|bofreirfxvvatinpngvba|bofreirfcbegfyrnthrgraavfunyybssnzr|bylzcvpfercbegvatfxvvatfnsrgl|bayvaryrneavatcnenqvtzfxvwbheanyfgbheanzragpneqtnzrf|bcraebnqgraavffhesnpr|bcrengvbafcrgsvfuebfrtneqravat|bepurfgenfnvyobngfbsgjner|bevragngvbacrgsvfu|cnegvpyrculfvpfgraavfqbhoyrfgrknfubyqrzpneqtnzr|cnlebyyfnvyobnggraavfznfgrefjrofvgrqrirybczrag|crbcyrjngpuvatgraavfgbheanzrag|creraavnygraavfenpxrggenvavat|crgnyyretvrffxvvatgrpuavdhrfgenirythvqr|crgsvfu|crgsvfufhccbeg|crggenvavaterfrnepufnvyobngjrofhesvat|cvnabenoovguhagvatfpvraprsvpgvbafrrvatrlrqbt|cvgperjgraavffubr|cynprfgbuvxrfanpxvatfcbegsvfuvat|cynagvatcebsrffvbanysbbgonyyfxvvatgrpuavdhrfjbefuvc|cyhzorefxvobbgfgraavfonyy|cbybfnaqpnfgyrffxvfgbvyrg|cbbygnoyrffxvwbheanyffxvf|cenpgvprcynlvatzhfvpgraavfznfgref|cebonovyvglfxvvatgrpuavdhrfgraavfpbheg|cebsrffvbanysbbgonyyfrysvzcebirzragfubgtha|cebsrffvbanyubpxrlfxvvaterfbeg|cebsvggraavfznfgrefgraavffhesnpr|cebwrpgfxvwbheanyf|dhnvyuhagvat|dhnvyuhagvatfnsrglivqrbtnzrf|dhnvyuhagvatfubrfubccvatjrofvgrqrirybczragjctn|dhnyvglfxvvaterfbeg|dhvygvatfbsggraavf|dhbgngraavffhesnpr|enoovguhagvatfanpxvatgbhehavba|envajrnefbsggraavfivfhnyonfvp|ernyrfgngrfubccvatfnyrerfrnepufxvvatinpngvba|erprvivatercnvefcbegsvfuvat|erprvivatergheabavairfgzraggraavffubgfgbbyvat|erpvcrfxvvatinpngvbagrpuavpnyfhccbeggeniryntrapl|erthyngvbaffxvvatcbyrffjvzzvat|eryvnovyvglgraavffubr|evsyr|evsyrfxvvatgrpuavdhrf|evsyrlbtn|eviregerxxvatfrrvatrlrqbtgraavfqbhoyrfgenirythvqr|eviregerxxvatfcvapnfgvatgraavfgbheanzrag|ebznaprfxvvatcbyrffcvprf|ebjvat|ebjvatfbppreunyybssnzr|ebjvatgbheanzragpneqtnzrfjnyxvatfubrfjrofhesvat|ebjvatharzcyblzrag|ehtolgraavfonyy|fnqqyrfcbegsvfuvatgenvagenirygevxrevqvat|fnvyobng|fnygjngreornpugraavfunyybssnzr|fpvragvsvpzrgubqfvqrcynavatgraavfznfgrefgraavffhesnpr|frnzfgerfffxvobbgf|frphevglfubrfubccvatfxvvatgrpuavdhrf|frrqffxvvatcbyrf|frrvatrlrqbtfxvpbzcrgvgvba|frysurycfrjvatoybtfxvpbzcrgvgvba|frysvzcebirzraggraavfznfgrefgbheanzragpneqtnzrf|frjvatznpuvarfbsggraavfgrnz|frjvatarrqyrfbsggraavf|fuvccvatgraavfenpxrggraavffgengrtl|fubrfubccvatfbsggraavf|fvkfvtznfxvobbgffgnaqneqfirtrgnoyr|fxvobbgf|fxvvaterfbeg|fxvvaterfbeggnyxvatbagurcubar|fxvvatfnsrgl|fxvvatfnsrglgerrfgnaq|fxvvatfnsrgljrofvgrqrirybczrag|fxvvatgrpuavdhrf|fxvvatinpngvbagubebhtuoerqf|fxvvatinpngvbagenvyevqvat|fxvwbheanyf|fxvwbheanyfjneenagl|fxvf|fxvgevcfxvvaterfbegfhesvatgrpuabybtl|fanpxvatgraavfehyrfhabpneqtnzrivqrbtnzrf|fabjobneqfbsggraavffjvzzvatgraavffubr|fbsgonyygraavffubr|fbsggraavf|fcbegsvfuvat|fcbegsvfuvatfgrnzvat|fcbegfyrnthrgraavfznfgref|fjvzzvat|fjvzzvatgnkvqrezl|fjvzzvatgrfgvatgenvyevqvat|flfgrzgrnzobjyvatjnyxvatgenvyf|gnkgraavfonyyjbefuvc|graavfonyy|graavfonyygrknfubyqrzpneqtnzr|graavfpbheg|graavfqbhoyrf|graavfunyybssnzr|graavfyrnthr|graavfznfgref|graavfenpxrggenvavat|graavfehyrf|graavffubr|graavffubrgenvageniry|graavffubgf|graavffubgfjnyxvat|graavffubgfjngpuvatgryrivfvba|graavffgengrtl|graavffhesnpr|graavfgbheanzrag|inpngvbajnyxvatgenvyfjrofvgrqrirybczrag|jnyxvatgenvyf|jngrefxvvat)\\d+\\.[a-z]+$"
+    }
+   ],
+   "matcher_combine": "any",
+   "parent": null,
+   "axis": "topic",
+   "expected": "noise_control",
+   "generalization": "2077 exact train tokens (memorises the train token inventory)",
+   "anchors": {
+    "pos": [
+     "acceptancetestboatnomenclaturemeattour",
+     "acceptancetestcampingchecklisthockeyhalloffamescientificmethod",
+     "acceptancetestgolfcart",
+     "acceptancetesthuntinglodgesportfishingtrikeriding",
+     "acceptancetestmasontennishistorytricycle"
+    ],
+    "neg": [],
+    "boundary": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+{
+ "host": {
+  "n_items": 467,
+  "n_users": 2000,
+  "n_pos": 99,
+  "n_perm": 2000,
+  "obs": {
+   "chi2": 903.2853276545331,
+   "max_abs_z": 13.172417368663847,
+   "n_z3": 9
+  },
+  "chi2": {
+   "null_mean": 468.631889530176,
+   "null_q95": 592.541156123684,
+   "null_max": 923.5171674145282,
+   "p": 0.0009995002498750624,
+   "z_vs_null": 6.400019409686369
+  },
+  "max_abs_z": {
+   "null_mean": 3.3694561640750407,
+   "null_q95": 4.38201097693972,
+   "null_max": 6.198649985721396,
+   "p": 0.0004997501249375312,
+   "z_vs_null": 16.5758582701218
+  },
+  "n_z3": {
+   "null_mean": 1.468,
+   "null_q95": 4.0,
+   "null_max": 13.0,
+   "p": 0.00399800099950025,
+   "z_vs_null": 4.889490857684207
+  }
+ },
+ "unit": {
+  "n_items": 6300,
+  "n_users": 2000,
+  "n_pos": 99,
+  "n_perm": 2000,
+  "obs": {
+   "chi2": 7721.575199871318,
+   "max_abs_z": 13.172417368663847,
+   "n_z3": 113
+  },
+  "chi2": {
+   "null_mean": 6305.995081791509,
+   "null_q95": 7386.556654424279,
+   "null_max": 8895.66351988617,
+   "p": 0.022988505747126436,
+   "z_vs_null": 2.2640501728210163
+  },
+  "max_abs_z": {
+   "null_mean": 5.7926990643096365,
+   "null_q95": 6.978197339044565,
+   "null_max": 8.770605669810232,
+   "p": 0.0004997501249375312,
+   "z_vs_null": 9.671256760400865
+  },
+  "n_z3": {
+   "null_mean": 66.5315,
+   "null_q95": 106.0,
+   "null_max": 169.0,
+   "p": 0.033483258370814596,
+   "z_vs_null": 2.1177973853197307
+  }
+ },
+ "decoded_word": {
+  "n_items": 1268,
+  "n_users": 2000,
+  "n_pos": 99,
+  "n_perm": 2000,
+  "obs": {
+   "chi2": 1516.3813198942985,
+   "max_abs_z": 7.59366533405087,
+   "n_z3": 15
+  },
+  "chi2": {
+   "null_mean": 1268.9148975256858,
+   "null_q95": 1582.2489024120857,
+   "null_max": 2288.06282590884,
+   "p": 0.08045977011494253,
+   "z_vs_null": 1.4721253798744318
+  },
+  "max_abs_z": {
+   "null_mean": 4.1184744841828245,
+   "null_q95": 5.015574047303134,
+   "null_max": 7.7444750636914454,
+   "p": 0.001999000499750125,
+   "z_vs_null": 5.357679596073013
+  },
+  "n_z3": {
+   "null_mean": 5.7375,
+   "null_q95": 13.0,
+   "null_max": 34.0,
+   "p": 0.03548225887056472,
+   "z_vs_null": 2.2395416528633922
+  }
+ },
+ "suffix_inventory": [
+  {
+   "suffix_raw": null,
+   "units": 6185,
+   "events": 27946319,
+   "user_unit_sum": 318225,
+   "pos_user_unit_sum": 16878
+  },
+  {
+   "suffix_raw": "ins",
+   "units": 19,
+   "events": 43937,
+   "user_unit_sum": 797,
+   "pos_user_unit_sum": 46
+  },
+  {
+   "suffix_raw": "fiction",
+   "units": 8,
+   "events": 241896,
+   "user_unit_sum": 2077,
+   "pos_user_unit_sum": 96
+  },
+  {
+   "suffix_raw": "lineshopping",
+   "units": 7,
+   "events": 8799,
+   "user_unit_sum": 221,
+   "pos_user_unit_sum": 9
+  },
+  {
+   "suffix_raw": "",
+   "units": 4,
+   "events": 9173,
+   "user_unit_sum": 132,
+   "pos_user_unit_sum": 5
+  },
+  {
+   "suffix_raw": "lineshoppingtax",
+   "units": 1,
+   "events": 1819,
+   "user_unit_sum": 23,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "fictionshotgun",
+   "units": 1,
+   "events": 15791,
+   "user_unit_sum": 238,
+   "pos_user_unit_sum": 11
+  },
+  {
+   "suffix_raw": "lineshoppingpoetrytricycle",
+   "units": 1,
+   "events": 1303,
+   "user_unit_sum": 25,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "depteasylisteningmusicprofessionalhockey",
+   "units": 1,
+   "events": 1720,
+   "user_unit_sum": 45,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "fictionscissorsshoeshoppingtreestand",
+   "units": 1,
+   "events": 57,
+   "user_unit_sum": 41,
+   "pos_user_unit_sum": 3
+  },
+  {
+   "suffix_raw": "fictionsocialnetworking",
+   "units": 1,
+   "events": 90,
+   "user_unit_sum": 19,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "lineshoppingtraintravelunion",
+   "units": 1,
+   "events": 4287,
+   "user_unit_sum": 57,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "lineshoppingtide",
+   "units": 1,
+   "events": 6,
+   "user_unit_sum": 5,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "commercialfishingshipping",
+   "units": 1,
+   "events": 12,
+   "user_unit_sum": 11,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "gardenclubtennisball",
+   "units": 1,
+   "events": 1,
+   "user_unit_sum": 1,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "equationsgolfbag",
+   "units": 1,
+   "events": 1007,
+   "user_unit_sum": 42,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "golfhandicapphysics",
+   "units": 1,
+   "events": 1487,
+   "user_unit_sum": 100,
+   "pos_user_unit_sum": 5
+  },
+  {
+   "suffix_raw": "walkingtrails",
+   "units": 1,
+   "events": 17,
+   "user_unit_sum": 8,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "fictionrockandrollhalloffame",
+   "units": 1,
+   "events": 5022,
+   "user_unit_sum": 40,
+   "pos_user_unit_sum": 5
+  },
+  {
+   "suffix_raw": "fictionpeoplewatching",
+   "units": 1,
+   "events": 19799,
+   "user_unit_sum": 228,
+   "pos_user_unit_sum": 10
+  },
+  {
+   "suffix_raw": "virtualmachine",
+   "units": 1,
+   "events": 953,
+   "user_unit_sum": 38,
+   "pos_user_unit_sum": 6
+  },
+  {
+   "suffix_raw": "fictionrockandrollhalloffameskiingtechniques",
+   "units": 1,
+   "events": 653,
+   "user_unit_sum": 35,
+   "pos_user_unit_sum": 5
+  },
+  {
+   "suffix_raw": "fictionplayingmusicinstructionsailboat",
+   "units": 1,
+   "events": 1107,
+   "user_unit_sum": 10,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "fieldhockeytaxidermytechnician",
+   "units": 1,
+   "events": 5804,
+   "user_unit_sum": 85,
+   "pos_user_unit_sum": 8
+  },
+  {
+   "suffix_raw": "lawsuitlivemusic",
+   "units": 1,
+   "events": 362,
+   "user_unit_sum": 18,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "lineshoppingtraintravel",
+   "units": 1,
+   "events": 1,
+   "user_unit_sum": 1,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "churchretreatrequirements",
+   "units": 1,
+   "events": 4130,
+   "user_unit_sum": 48,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "fictionoldmaidcardgame",
+   "units": 1,
+   "events": 186,
+   "user_unit_sum": 16,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "fictionwaterfalling",
+   "units": 1,
+   "events": 111,
+   "user_unit_sum": 58,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "lineshoppingplatform",
+   "units": 1,
+   "events": 356,
+   "user_unit_sum": 18,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "reliabilityskilifttraveltrailer",
+   "units": 1,
+   "events": 7791,
+   "user_unit_sum": 90,
+   "pos_user_unit_sum": 3
+  },
+  {
+   "suffix_raw": "realestateshoppingsale",
+   "units": 1,
+   "events": 1863,
+   "user_unit_sum": 22,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "fishingparticlephysicssalessupport",
+   "units": 1,
+   "events": 1580,
+   "user_unit_sum": 33,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "fictiontravelguide",
+   "units": 1,
+   "events": 132,
+   "user_unit_sum": 24,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "capacitymicrocodequilting",
+   "units": 1,
+   "events": 408,
+   "user_unit_sum": 67,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "freshwaterbeachgreentransportationholeinone",
+   "units": 1,
+   "events": 948,
+   "user_unit_sum": 62,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "websitedevelopment",
+   "units": 1,
+   "events": 108,
+   "user_unit_sum": 31,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "fishingboatherbgardeningscissors",
+   "units": 1,
+   "events": 13349,
+   "user_unit_sum": 77,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "fictiontvseries",
+   "units": 1,
+   "events": 24259,
+   "user_unit_sum": 279,
+   "pos_user_unit_sum": 13
+  },
+  {
+   "suffix_raw": "churchchoircommercialfishing",
+   "units": 1,
+   "events": 70,
+   "user_unit_sum": 28,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "lineshoppingtrikeriding",
+   "units": 1,
+   "events": 46,
+   "user_unit_sum": 18,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "fictionrowingvisa",
+   "units": 1,
+   "events": 738,
+   "user_unit_sum": 128,
+   "pos_user_unit_sum": 6
+  },
+  {
+   "suffix_raw": "fictionteamcardgames",
+   "units": 1,
+   "events": 1614,
+   "user_unit_sum": 31,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "fictiontraveltrailer",
+   "units": 1,
+   "events": 1232,
+   "user_unit_sum": 178,
+   "pos_user_unit_sum": 8
+  },
+  {
+   "suffix_raw": "lineshoppingoperationsthoroughbreds",
+   "units": 1,
+   "events": 1,
+   "user_unit_sum": 1,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "fitnessclublogicsolder",
+   "units": 1,
+   "events": 2991,
+   "user_unit_sum": 212,
+   "pos_user_unit_sum": 8
+  },
+  {
+   "suffix_raw": "insyoga",
+   "units": 1,
+   "events": 1317,
+   "user_unit_sum": 19,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "lifeguardmountainbikepolo",
+   "units": 1,
+   "events": 632,
+   "user_unit_sum": 45,
+   "pos_user_unit_sum": 1
+  },
+  {
+   "suffix_raw": "lineshoppingwaterskiing",
+   "units": 1,
+   "events": 1,
+   "user_unit_sum": 1,
+   "pos_user_unit_sum": 0
+  },
+  {
+   "suffix_raw": "fictionridingstylestax",
+   "units": 1,
+   "events": 714,
+   "user_unit_sum": 64,
+   "pos_user_unit_sum": 2
+  },
+  {
+   "suffix_raw": "organicshipping",
+   "units": 1,
+   "events": 9543,
+   "user_unit_sum": 87,
+   "pos_user_unit_sum": 3
+  },
+  {
+   "suffix_raw": "walkingshoes",
+   "units": 1,
+   "events": 4601,
+   "user_unit_sum": 38,
+   "pos_user_unit_sum": 2
+  }
+ ],
+ "residual_no_scenario": {
+  "host": {
+   "n_items": 455,
+   "n_users": 2000,
+   "n_pos": 99,
+   "n_perm": 2000,
+   "obs": {
+    "chi2": 602.1218331014793,
+    "max_abs_z": 4.057854103378406,
+    "n_z3": 4
+   },
+   "chi2": {
+    "null_mean": 456.46872433199064,
+    "null_q95": 576.299484974261,
+    "null_max": 923.4751791706587,
+    "p": 0.030484757621189407,
+    "z_vs_null": 2.186994589373397
+   },
+   "max_abs_z": {
+    "null_mean": 3.22177206713507,
+    "null_q95": 4.0676665444522175,
+    "null_max": 5.22060919349785,
+    "p": 0.05297351324337831,
+    "z_vs_null": 1.8272713833164425
+   },
+   "n_z3": {
+    "null_mean": 1.323,
+    "null_q95": 4.0,
+    "null_max": 13.0,
+    "p": 0.07746126936531735,
+    "z_vs_null": 1.8025113357100526
+   }
+  },
+  "unit": {
+   "n_items": 6279,
+   "n_users": 2000,
+   "n_pos": 99,
+   "n_perm": 2000,
+   "obs": {
+    "chi2": 7406.351199196789,
+    "max_abs_z": 6.198649985721396,
+    "n_z3": 108
+   },
+   "chi2": {
+    "null_mean": 6284.825551465256,
+    "null_q95": 7348.9387314565265,
+    "null_max": 8880.351938628064,
+    "p": 0.04597701149425287,
+    "z_vs_null": 1.7969945403602632
+   },
+   "max_abs_z": {
+    "null_mean": 5.790388052836113,
+    "null_q95": 6.978197339044565,
+    "null_max": 8.770605669810232,
+    "p": 0.5292353823088456,
+    "z_vs_null": 0.5345348350511049
+   },
+   "n_z3": {
+    "null_mean": 66.3515,
+    "null_q95": 105.0,
+    "null_max": 169.0,
+    "p": 0.04397801099450275,
+    "z_vs_null": 1.9026032489909257
+   }
+  },
+  "decoded_word": {
+   "n_items": 1267,
+   "n_users": 2000,
+   "n_pos": 99,
+   "n_perm": 2000,
+   "obs": {
+    "chi2": 1458.7175666887326,
+    "max_abs_z": 4.930622958441236,
+    "n_z3": 14
+   },
+   "chi2": {
+    "null_mean": 1267.863083314448,
+    "null_q95": 1581.7497188413474,
+    "null_max": 2287.906435879292,
+    "p": 0.11794102948525736,
+    "z_vs_null": 1.1362587750522823
+   },
+   "max_abs_z": {
+    "null_mean": 4.109213031345264,
+    "null_q95": 4.991008254224213,
+    "null_max": 7.7444750636914454,
+    "p": 0.09345327336331834,
+    "z_vs_null": 1.2795312897599986
+   },
+   "n_z3": {
+    "null_mean": 5.7295,
+    "null_q95": 13.0,
+    "null_max": 34.0,
+    "p": 0.04897551224387806,
+    "z_vs_null": 2.0014027845633495
+   }
+  }
+ }
+}
