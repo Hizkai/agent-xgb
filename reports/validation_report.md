@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | **E1 压缩损失**（路线 A） | ≤30–40 可读标签桩可压缩教师（掉 ≤0.005） | 教师 B2b OOF 0.5500；学生@40 OOF 0.5584（gap **−0.0083**，ΔCI [−0.060, +0.072]）；学生@5 已 0.580；in-sample 学生 0.892 vs 教师 1.000（gap **0.108**） | gap≤0.005 成立 / 0.005–0.02 部分 / >0.02 不成立（示意线） | **退化（无法判定）**：OOF 机械落入「成立」但教师近随机；函数保真口径 gap 0.108 > 0.02 → 不成立 | `reports/gates_compression.md` |
 | **E2 校准闸门**（路线 B 前置） | Spearman(残差增益 G, 重训 ΔAUC) > 0 | **primary nested：ρ=−0.1166，单侧 p=0.7716，CI [−0.440, +0.212]，n=42**；oof 并行（有偏）：ρ=+0.4392 p=0.0019 | ρ>0 且单侧置换 p<0.05 | **未通过**（oof 的「通过」是同一批用户挖掘+评估的选择偏差伪相关：mined+0.676 → nested −0.064） | `reports/gates_calibration.md` |
-| **E3 语义 vs 同基数对照** | 语义分裂增益 > 同基数非语义切分 | 无偏种子分裂（cloud_storage→3 子）：G_sem 36.56 vs G_ctl 35.37 / G_rand 39.65 → ΔG **−3.08**，CI **[−28.64, +0.65]**；10 个有偏 miner 候选 2/10 percentile>0、**0/10 严格门** | ΔG 用户级 bootstrap CI 下界 > 0 | **未通过**（语义分裂未赢过频次分位/随机对照；甚至低于随机分组均值） | `reports/gates_semantic_control.md` |
+| **E3 语义 vs 同基数对照** | 语义分裂增益 > 同基数非语义切分 | 无偏种子分裂（cloud_storage→3 子）：G_sem 36.56 vs G_ctl 35.37 / G_rand 39.64 → ΔG **−3.08**，CI **[−28.64, +0.65]**；10 个有偏 miner 候选 2/10 percentile>0、**0/10 严格门** | ΔG 用户级 bootstrap CI 下界 > 0 | **未通过**（语义分裂未赢过频次分位/随机对照；甚至低于随机分组均值） | `reports/gates_semantic_control.md` |
 | **E4 生长验证 / B3** | B3 显著优于 B1 / B2b 并过 G1–G5 | B3 OOF **0.5500**（AP 0.0732，R@5% 0.081）vs B1 0.5658 / B2b 0.5500 / B0 0.5431；B3−B1 Δ **−0.0158** [−0.076, +0.042]；B3−B2b **−0.0000** [−0.062, +0.061]；B3−B0 +0.0069 [−0.054, +0.065]；G1–G4 全 ✗；真实 DSH 生长循环 **namer 0/6 通过**、0 shadow、体系不变 | G1–G5 + G6；Go 线 B3 vs B1 ≥0.01 等 | **未通过**（全部 CI 含 0，Δ ≪ MDE80 0.084–0.088；无候选可晋升；Go 判据不满足） | `reports/validation_e4_growth.md` |
 | **E5 RSI** | 案例库/playbook/元层/裁判先行可验证、策略强化可度量 | 33 案例 / 11 唯一候选 / 1 轮 / 0 shadow；真实 DSH 命名 **0/11**；被拒原因→playbook 覆盖 **28.2%**；元层不可测（n=11、1 轮、0 接受正例）；裁判人工裁决 n=0；回滚演练成功 | 元层 p<0.05 或 LOO AUC CI下界>0.5；裁判 n≥200 & AUC≥0.8 & CI下界>0.7；策略强化需跨时间/任务 | **RSI 未建立**（仅工程可测项 + feasibility；不计算/不宣称元层与裁判） | `reports/validation_e5_rsi.md` |
 | **E6 稳健性** | 增益非记忆/大户/短窗/漂移假象 | train OOF 近随机（B3 0.5500）vs in-sample 1.0000；top 1% 大户 0 正例、去大户 Δ 不变；前 50%/25% 窗 B3 OOF 0.5658/0.5212（CI 含 0）；1 个月窗 154/292 特征 PSI>0.25，压力测试 B3 0.550→0.500；多 seed B3 噪声 MDE80 0.028–0.030 | 见 validation_plan §3.6 | **无稳健增益可证实**；记忆/漂移/噪声画像与基线一致 | `reports/validation_e6_robustness.md` |
@@ -54,7 +54,7 @@
 
 ### E3 · 语义 vs 同基数非语义对照（`reports/gates_semantic_control.md`）
 
-- main=B3（OOF 0.5500）；无偏固定语义分裂 `topic.cloud_storage`（10 hosts）→ `cloud_drive`/`doc_sharing`/`file_sharing`，残差来自移除父特征组后重训：`G_split` 36.56；`G_ctl`（父内频次分位块，同基数）= 35.37；`G_rand`（200 随机 host 组均值）= **39.65**（q95 46.65）；**ΔG = −3.08，95% CI [−28.64, +0.65]** → **未通过**（CI 含 0，点估计为负）；placebo p=0.005（超过噪声底，说明任何细化都过 placebo）。
+- main=B3（OOF 0.5500）；无偏固定语义分裂 `topic.cloud_storage`（10 hosts）→ `cloud_drive`/`doc_sharing`/`file_sharing`，残差来自移除父特征组后重训：`G_split` 36.56；`G_ctl`（父内频次分位块，同基数）= 35.37；`G_rand`（200 随机 host 组均值）= **39.64**（q95 46.65）；**ΔG = −3.08，95% CI [−28.64, +0.65]** → **未通过**（CI 含 0，点估计为负）；placebo p=0.005（超过噪声底，说明任何细化都过 placebo）。
 - 异质性分裂候选：0 个（B3 残差上）。窄 miner 派生候选 10 个（选择偏差）：placebo 9/10 过；percentile CI 下界 >0 仅 2/10；**严格门 ci_low_gate>0 为 0/10**（`ci_low_gate = min(percentile, normal)`，凸性使 percentile 上偏）。
 - **结论**：「语义有用」未成立；只剩省人力/可解释/合规的工程价值主张（且未在本 PoC 量化）。
 
