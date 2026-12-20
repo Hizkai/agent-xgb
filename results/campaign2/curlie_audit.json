@@ -1,0 +1,457 @@
+{
+  "label_names": [
+    "Arts",
+    "Business",
+    "Computers",
+    "Games",
+    "Health",
+    "Home",
+    "Kids and Teens",
+    "News",
+    "Recreation",
+    "Reference",
+    "Science",
+    "Shopping",
+    "Society",
+    "Sports"
+  ],
+  "splits": {
+    "train": {
+      "rows": 566826,
+      "unique_domains": 566826,
+      "duplicate_rows_within_split": 0
+    },
+    "validation": {
+      "rows": 161950,
+      "unique_domains": 161950,
+      "duplicate_rows_within_split": 0
+    },
+    "test": {
+      "rows": 80976,
+      "unique_domains": 80976,
+      "duplicate_rows_within_split": 0
+    }
+  },
+  "cross_split_domain_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "domain_quality": {
+    "length_min": 2,
+    "length_p01": 6.0,
+    "length_p50": 14.0,
+    "length_p99": 29.0,
+    "length_max": 66,
+    "no_dot": 2,
+    "whitespace": 0,
+    "uppercase": 0,
+    "slash": 0,
+    "port_colon": 0,
+    "ipv4_literal": 0,
+    "punycode_xn": 779,
+    "length_le_3": 1
+  },
+  "tld": {
+    "train": {
+      "unique": 448,
+      "top15": [
+        [
+          "com",
+          222572
+        ],
+        [
+          "de",
+          73719
+        ],
+        [
+          "org",
+          52841
+        ],
+        [
+          "jp",
+          20218
+        ],
+        [
+          "net",
+          16757
+        ],
+        [
+          "ru",
+          16739
+        ],
+        [
+          "uk",
+          16651
+        ],
+        [
+          "nl",
+          16334
+        ],
+        [
+          "it",
+          15501
+        ],
+        [
+          "ch",
+          9412
+        ],
+        [
+          "dk",
+          9195
+        ],
+        [
+          "pl",
+          8429
+        ],
+        [
+          "cz",
+          6269
+        ],
+        [
+          "au",
+          6089
+        ],
+        [
+          "fr",
+          5689
+        ]
+      ],
+      "top10_share": 0.8128
+    },
+    "validation": {
+      "unique": 312,
+      "top15": [
+        [
+          "com",
+          63572
+        ],
+        [
+          "de",
+          21046
+        ],
+        [
+          "org",
+          15086
+        ],
+        [
+          "jp",
+          5799
+        ],
+        [
+          "ru",
+          4818
+        ],
+        [
+          "uk",
+          4794
+        ],
+        [
+          "net",
+          4677
+        ],
+        [
+          "nl",
+          4668
+        ],
+        [
+          "it",
+          4503
+        ],
+        [
+          "ch",
+          2696
+        ],
+        [
+          "dk",
+          2671
+        ],
+        [
+          "pl",
+          2509
+        ],
+        [
+          "cz",
+          1766
+        ],
+        [
+          "au",
+          1725
+        ],
+        [
+          "fr",
+          1620
+        ]
+      ],
+      "top10_share": 0.813
+    },
+    "test": {
+      "unique": 240,
+      "top15": [
+        [
+          "com",
+          31947
+        ],
+        [
+          "de",
+          10572
+        ],
+        [
+          "org",
+          7544
+        ],
+        [
+          "jp",
+          2810
+        ],
+        [
+          "ru",
+          2454
+        ],
+        [
+          "net",
+          2448
+        ],
+        [
+          "uk",
+          2354
+        ],
+        [
+          "nl",
+          2293
+        ],
+        [
+          "it",
+          2140
+        ],
+        [
+          "ch",
+          1299
+        ],
+        [
+          "dk",
+          1294
+        ],
+        [
+          "pl",
+          1272
+        ],
+        [
+          "cz",
+          908
+        ],
+        [
+          "au",
+          862
+        ],
+        [
+          "fr",
+          851
+        ]
+      ],
+      "top10_share": 0.8133
+    }
+  },
+  "labels": {
+    "train": {
+      "rows": 566826,
+      "class_positives": {
+        "Arts": 50476,
+        "Business": 172452,
+        "Computers": 34539,
+        "Games": 8385,
+        "Health": 35417,
+        "Home": 8409,
+        "Kids and Teens": 5958,
+        "News": 6509,
+        "Recreation": 48317,
+        "Reference": 17937,
+        "Science": 22562,
+        "Shopping": 47325,
+        "Society": 79580,
+        "Sports": 40017
+      },
+      "class_positive_rates": {
+        "Arts": 0.08905,
+        "Business": 0.30424,
+        "Computers": 0.06093,
+        "Games": 0.01479,
+        "Health": 0.06248,
+        "Home": 0.01484,
+        "Kids and Teens": 0.01051,
+        "News": 0.01148,
+        "Recreation": 0.08524,
+        "Reference": 0.03164,
+        "Science": 0.0398,
+        "Shopping": 0.08349,
+        "Society": 0.1404,
+        "Sports": 0.0706
+      },
+      "labels_per_row": {
+        "1": 556128,
+        "2": 10354,
+        "3": 329,
+        "4": 15
+      },
+      "multi_label_rows": 10698,
+      "multi_label_share": 0.01887,
+      "top_cooccurrence": [
+        {
+          "count": 126,
+          "a": "Business",
+          "b": "Home"
+        },
+        {
+          "count": 121,
+          "a": "Business",
+          "b": "Reference"
+        },
+        {
+          "count": 121,
+          "a": "Kids and Teens",
+          "b": "Recreation"
+        },
+        {
+          "count": 115,
+          "a": "News",
+          "b": "Society"
+        },
+        {
+          "count": 113,
+          "a": "Arts",
+          "b": "Science"
+        },
+        {
+          "count": 113,
+          "a": "Games",
+          "b": "Kids and Teens"
+        },
+        {
+          "count": 109,
+          "a": "Arts",
+          "b": "Recreation"
+        },
+        {
+          "count": 96,
+          "a": "Home",
+          "b": "Science"
+        },
+        {
+          "count": 93,
+          "a": "Business",
+          "b": "Health"
+        },
+        {
+          "count": 89,
+          "a": "Arts",
+          "b": "News"
+        }
+      ],
+      "single_label_share": 0.98113
+    },
+    "validation": {
+      "rows": 161950,
+      "class_positives": {
+        "Arts": 14514,
+        "Business": 49489,
+        "Computers": 9897,
+        "Games": 2436,
+        "Health": 10045,
+        "Home": 2458,
+        "Kids and Teens": 1770,
+        "News": 1905,
+        "Recreation": 13756,
+        "Reference": 5103,
+        "Science": 6589,
+        "Shopping": 13287,
+        "Society": 22572,
+        "Sports": 11290
+      },
+      "class_positive_rates": {
+        "Arts": 0.08962,
+        "Business": 0.30558,
+        "Computers": 0.06111,
+        "Games": 0.01504,
+        "Health": 0.06203,
+        "Home": 0.01518,
+        "Kids and Teens": 0.01093,
+        "News": 0.01176,
+        "Recreation": 0.08494,
+        "Reference": 0.03151,
+        "Science": 0.04069,
+        "Shopping": 0.08204,
+        "Society": 0.13938,
+        "Sports": 0.06971
+      },
+      "labels_per_row": {
+        "1": 158902,
+        "2": 2938,
+        "3": 107,
+        "4": 3
+      },
+      "multi_label_rows": 3048,
+      "multi_label_share": 0.01882,
+      "top_cooccurrence": [
+        {
+          "count": 118,
+          "a": "Science",
+          "b": "Society"
+        },
+        {
+          "count": 113,
+          "a": "Business",
+          "b": "Society"
+        },
+        {
+          "count": 106,
+          "a": "Reference",
+          "b": "Society"
+        },
+        {
+          "count": 105,
+          "a": "Business",
+          "b": "Computers"
+        },
+        {
+          "count": 104,
+          "a": "Business",
+          "b": "Recreation"
+        },
+        {
+          "count": 97,
+          "a": "Kids and Teens",
+          "b": "Science"
+        },
+        {
+          "count": 90,
+          "a": "Arts",
+          "b": "Reference"
+        },
+        {
+          "count": 88,
+          "a": "Reference",
+          "b": "Science"
+        },
+        {
+          "count": 85,
+          "a": "News",
+          "b": "Reference"
+        },
+        {
+          "count": 83,
+          "a": "Arts",
+          "b": "Society"
+        }
+      ],
+      "single_label_share": 0.98118
+    }
+  },
+  "notes": [
+    "Test parquet read only columns=['domain'] — test labels are not touched.",
+    "y_single = labels[0] (primary/first category; equals the only label for 98.1% single-label rows).",
+    "train/val/test domain sets are disjoint; no within-split duplicate domains.",
+    "No missing/empty/uppercase/whitespace/no-dot/IPv4 domains; all lengths >= 4; punycode ~1 per 1000."
+  ],
+  "generated_utc": "2026-12-20T06:48:53Z",
+  "runtime_s": 3.1
+}

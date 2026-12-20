@@ -1,0 +1,203 @@
+{
+  "generated_utc": "2026-12-20T07:25:48Z",
+  "brand_overlap": {
+    "definition": "stem = substring before first dot (approx registrable label, no PSL)",
+    "unique_stems": {
+      "train": 544442,
+      "val": 159556,
+      "test": 80287
+    },
+    "val_rows_with_stem_in_train": 10875,
+    "val_rows_with_stem_in_train_share": 0.0672,
+    "test_rows_with_stem_in_train": 5551,
+    "test_rows_with_stem_in_train_share": 0.0686,
+    "train_rows_with_stem_in_val_share": 0.0271,
+    "stem_overlap_train_val": 9420,
+    "stem_overlap_train_test": 5106,
+    "examples_val_same_stem_diff_tld": [
+      {
+        "val_domain": "117.cz",
+        "train_domains": [
+          "117.ne.jp",
+          "117.ru"
+        ]
+      },
+      {
+        "val_domain": "123recht.net",
+        "train_domains": [
+          "123recht.de"
+        ]
+      },
+      {
+        "val_domain": "1866.dk",
+        "train_domains": [
+          "1866.cz"
+        ]
+      },
+      {
+        "val_domain": "24sata.info",
+        "train_domains": [
+          "24sata.hr"
+        ]
+      },
+      {
+        "val_domain": "24translate.de",
+        "train_domains": [
+          "24translate.ch"
+        ]
+      },
+      {
+        "val_domain": "29er.dk",
+        "train_domains": [
+          "29er.ch"
+        ]
+      },
+      {
+        "val_domain": "29er.org.uk",
+        "train_domains": [
+          "29er.ch"
+        ]
+      },
+      {
+        "val_domain": "2d.com.tr",
+        "train_domains": [
+          "2d.lviv.ua"
+        ]
+      },
+      {
+        "val_domain": "2pass.eu",
+        "train_domains": [
+          "2pass.co.uk"
+        ]
+      },
+      {
+        "val_domain": "2rad.nrw",
+        "train_domains": [
+          "2rad.ch"
+        ]
+      }
+    ],
+    "flag_over_1pct": true,
+    "note": "same brand across TLDs is legitimate generalization (not exact duplicate); disclosed per annex §1.3"
+  },
+  "tld_only_shortcut_probe": {
+    "macro_f1": 0.1752,
+    "micro_f1": 0.2354,
+    "mAP": 0.1176,
+    "macro_auc": 0.6247,
+    "accuracy_argmax_all_rows": 0.3427,
+    "n_unique_tld_train": 448,
+    "n_unseen_tld_val_rows": 35,
+    "note": "TLD->train class prior (Laplace-20 to global prior); no other features"
+  },
+  "single_numeric_feature_auc": {
+    "length": {
+      "macro_abs_auc": 0.5461,
+      "per_class_abs_auc": {
+        "Arts": 0.5295,
+        "Business": 0.5516,
+        "Computers": 0.6284,
+        "Games": 0.5314,
+        "Health": 0.5624,
+        "Home": 0.5234,
+        "Kids and Teens": 0.508,
+        "News": 0.5583,
+        "Recreation": 0.5447,
+        "Reference": 0.5291,
+        "Science": 0.5482,
+        "Shopping": 0.5372,
+        "Society": 0.545,
+        "Sports": 0.548
+      }
+    },
+    "n_dots": {
+      "macro_abs_auc": 0.5151,
+      "per_class_abs_auc": {
+        "Arts": 0.5188,
+        "Business": 0.529,
+        "Computers": 0.5212,
+        "Games": 0.5278,
+        "Health": 0.5157,
+        "Home": 0.5204,
+        "Kids and Teens": 0.5078,
+        "News": 0.5061,
+        "Recreation": 0.509,
+        "Reference": 0.5303,
+        "Science": 0.5006,
+        "Shopping": 0.5137,
+        "Society": 0.5087,
+        "Sports": 0.5024
+      }
+    },
+    "n_digits": {
+      "macro_abs_auc": 0.5056,
+      "per_class_abs_auc": {
+        "Arts": 0.5012,
+        "Business": 0.5057,
+        "Computers": 0.5115,
+        "Games": 0.5167,
+        "Health": 0.5037,
+        "Home": 0.5025,
+        "Kids and Teens": 0.5073,
+        "News": 0.5047,
+        "Recreation": 0.5093,
+        "Reference": 0.5046,
+        "Science": 0.5041,
+        "Shopping": 0.5016,
+        "Society": 0.5022,
+        "Sports": 0.5037
+      }
+    },
+    "n_hyphens": {
+      "macro_abs_auc": 0.5188,
+      "per_class_abs_auc": {
+        "Arts": 0.5055,
+        "Business": 0.5068,
+        "Computers": 0.529,
+        "Games": 0.5044,
+        "Health": 0.5547,
+        "Home": 0.5182,
+        "Kids and Teens": 0.5097,
+        "News": 0.5462,
+        "Recreation": 0.5008,
+        "Reference": 0.5109,
+        "Science": 0.5168,
+        "Shopping": 0.5252,
+        "Society": 0.5079,
+        "Sports": 0.5267
+      }
+    },
+    "n_segments": {
+      "macro_abs_auc": 0.5151,
+      "per_class_abs_auc": {
+        "Arts": 0.5188,
+        "Business": 0.529,
+        "Computers": 0.5212,
+        "Games": 0.5278,
+        "Health": 0.5157,
+        "Home": 0.5204,
+        "Kids and Teens": 0.5078,
+        "News": 0.5061,
+        "Recreation": 0.509,
+        "Reference": 0.5303,
+        "Science": 0.5006,
+        "Shopping": 0.5137,
+        "Society": 0.5087,
+        "Sports": 0.5024
+      }
+    }
+  },
+  "brand_variant_sensitivity": {
+    "definition": "strongest classic B_char_lr; val rows whose stem is NOT in train (brand-overlap removed)",
+    "n_removed": 10875,
+    "n_kept": 151075,
+    "macro_f1": 0.4474,
+    "micro_f1": 0.5362,
+    "mAP": 0.437,
+    "macro_auc": 0.845,
+    "accuracy_argmax_all_rows": 0.54,
+    "note": "descriptive sensitivity only (annex §1.3); thresholds re-tuned on the kept subset for this sensitivity"
+  },
+  "test_labels_read": false,
+  "runtime_s": 11.3
+}
