@@ -15,6 +15,7 @@ Conventions (pre-registered):
 
 from __future__ import annotations
 
+import hashlib
 import math
 import warnings
 
@@ -557,3 +558,482 @@ def paired_delta_generic(
 
 # Public alias for callers that validate a metric name before running folds.
 normalize_metric = _normalize_metric
+
+
+# ==========================================================================
+# Multi-label evaluator (Phase 2 / Curlie annex A, metrics_version = "v2")
+# --------------------------------------------------------------------------
+# 14 independent OvR binary labels; scores are an (n, C) probability matrix.
+# Primary metric: macro-F1 at per-class thresholds (selected on validation by
+# maximising per-class F1 over grid {0.05..0.95}, ties -> smallest threshold;
+# threshold vector hash is reported). Auxiliary metrics: micro_f1, mAP
+# (sklearn step-wise AP averaged over classes), macro_auc (OvR ROC-AUC mean),
+# exact_match, hamming_accuracy, per-class precision/recall/F1/AP/AUC/support.
+#
+# Bootstrap: resample rows (domain; entity-disjoint in Curlie) or unique
+# groups when groups= is given, shared resamples across models and metrics,
+# percentile 95% CI, seed 20261220, B >= 2000, SE_delta / MDE80 = 2.8*SE_delta,
+# p_two_sided. Resampling is done through integer row multiplicities W so all
+# threshold metrics are exact linear statistics of W (fast), while mAP /
+# macro-AUC use a weighted sorted-score algorithm that is exactly equivalent
+# to recomputing sklearn AP / ROC-AUC on the resampled rows (including ties).
+# ==========================================================================
+
+MULTILABEL_METRICS = (
+    "macro_f1", "micro_f1", "mAP", "macro_auc", "exact_match", "hamming_accuracy",
+)
+THRESHOLD_GRID = np.round(np.arange(0.05, 0.951, 0.05), 2)
+
+
+def threshold_vector_hash(thresholds) -> str:
+    """Stable sha256 of a threshold vector (2-decimal canonical form)."""
+    t = np.asarray(thresholds, dtype=np.float64)
+    if t.ndim != 1:
+        raise ValueError("thresholds must be 1-D")
+    payload = ",".join(f"{float(x):.2f}" for x in t)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _validate_ml_arrays(y_true, prob):
+    y = np.asarray(y_true)
+    if y.ndim != 2:
+        raise ValueError("y_true must be a 2-D (n, C) binary matrix")
+    if y.dtype.kind not in "biuf":
+        raise ValueError("y_true must be numeric binary 0/1")
+    if y.size == 0:
+        raise ValueError("y_true must be non-empty")
+    if not np.isin(y, (0, 1)).all():
+        raise ValueError("y_true must contain only 0/1")
+    p = np.asarray(prob, dtype=np.float64)
+    if p.shape != y.shape:
+        raise ValueError(f"prob must have shape {y.shape}, got {p.shape}")
+    if not np.isfinite(p).all():
+        raise ValueError("prob must be finite")
+    return y.astype(np.int8), p
+
+
+def _validate_ml_thresholds(thresholds, n_labels):
+    t = np.asarray(thresholds, dtype=np.float64)
+    if t.shape != (n_labels,):
+        raise ValueError(f"thresholds must have shape ({n_labels},), got {t.shape}")
+    if not np.isfinite(t).all() or ((t < 0) | (t > 1)).any():
+        raise ValueError("thresholds must be finite and within [0, 1]")
+    return t
+
+
+def select_thresholds_multilabel(y_true, prob, grid=None) -> np.ndarray:
+    """Per-class F1-maximising thresholds on the given (validation) data.
+
+    Grid defaults to {0.05, 0.10, ..., 0.95}; ties -> smallest threshold.
+    """
+    y, p = _validate_ml_arrays(y_true, prob)
+    grid_arr = np.asarray(THRESHOLD_GRID if grid is None else grid, dtype=np.float64)
+    if grid_arr.ndim != 1 or grid_arr.size == 0:
+        raise ValueError("grid must be a non-empty 1-D array")
+    if not np.isfinite(grid_arr).all() or ((grid_arr < 0) | (grid_arr > 1)).any():
+        raise ValueError("grid values must be within [0, 1]")
+    grid_arr = np.sort(grid_arr)
+    n, C = y.shape
+    yb = y.astype(bool)
+    pos_counts = yb.sum(axis=0).astype(np.float64)
+    out = np.empty(C, dtype=np.float64)
+    for j in range(C):
+        yj = yb[:, j]
+        pj = p[:, j]
+        best_f1, best_t = -1.0, float(grid_arr[0])
+        for t in grid_arr:
+            pred = pj >= t
+            tp = np.count_nonzero(pred & yj)
+            denom = float(pred.sum()) + pos_counts[j]
+            f1 = (2.0 * tp / denom) if denom > 0 else 0.0
+            if f1 > best_f1 + 1e-12:
+                best_f1, best_t = f1, float(t)
+        out[j] = best_t
+    return out
+
+
+def _prepare_groups_ml(y, groups):
+    if groups is None:
+        return None
+    g = np.asarray(groups)
+    if g.shape != (y.shape[0],):
+        raise ValueError("groups must align with y_true rows")
+    uniq, inv = np.unique(g, return_inverse=True)
+    return {"n_groups": int(uniq.size), "group_id": inv.astype(np.int64)}
+
+
+def _draw_ml_weights(rng, n, gstat, batch):
+    """Bootstrap row-multiplicity matrix W (batch, n). Row- or group-resampling."""
+    if gstat is None:
+        W = np.empty((batch, n), dtype=np.float64)
+        for b in range(batch):
+            idx = rng.integers(0, n, size=n)
+            W[b] = np.bincount(idx, minlength=n)
+        return W
+    G = gstat["n_groups"]
+    gid = gstat["group_id"]
+    Wg = np.empty((batch, G), dtype=np.float64)
+    for b in range(batch):
+        idx = rng.integers(0, G, size=G)
+        Wg[b] = np.bincount(idx, minlength=G)
+    return Wg[:, gid]
+
+
+def _nanmean_rows(M):
+    finite = np.isfinite(M)
+    cnt = finite.sum(axis=1)
+    sums = np.where(finite, M, 0.0).sum(axis=1)
+    out = np.full(M.shape[0], np.nan)
+    mask = cnt > 0
+    out[mask] = sums[mask] / cnt[mask]
+    return out
+
+
+class _MultiLabelContext:
+    """Precomputed sufficient statistics for exact weighted batch evaluation."""
+
+    def __init__(self, y, prob, thresholds, y_single=None, include_rank=True):
+        self.n, self.C = y.shape
+        self.yb = y.astype(bool)
+        self.prob = prob
+        self.thresholds = thresholds
+        self.pred = prob >= thresholds[None, :]
+        self.tp_mat = (self.pred & self.yb).astype(np.float64)
+        self.fp_mat = (self.pred & ~self.yb).astype(np.float64)
+        self.fn_mat = (~self.pred & self.yb).astype(np.float64)
+        self.match_row = np.all(self.pred == self.yb, axis=1).astype(np.float64)
+        self.correct_row = (self.pred == self.yb).sum(axis=1).astype(np.float64)
+        self.y_single = None
+        if y_single is not None:
+            ys = np.asarray(y_single)
+            if ys.shape != (self.n,):
+                raise ValueError("y_single must align with y_true rows")
+            single_mask = self.yb.sum(axis=1) == 1
+            argmax = np.argmax(prob, axis=1)
+            self.y_single = {
+                "mask": single_mask.astype(np.float64),
+                "argmax_correct": (single_mask & (argmax == ys)).astype(np.float64),
+                "match": (single_mask & (self.match_row > 0.5)).astype(np.float64),
+            }
+        self.include_rank = bool(include_rank)
+        self.rank_orders, self.rank_starts, self.rank_y = [], [], []
+        if include_rank:
+            for j in range(self.C):
+                order = np.argsort(-prob[:, j], kind="mergesort")
+                s = prob[order, j]
+                starts = np.r_[0, np.flatnonzero(s[1:] != s[:-1]) + 1].astype(np.int64)
+                self.rank_orders.append(order)
+                self.rank_starts.append(starts)
+                self.rank_y.append(self.yb[order, j].astype(np.float64))
+
+    def _rank_metrics_batch(self, W):
+        B = W.shape[0]
+        C = self.C
+        auc = np.full((B, C), np.nan)
+        ap = np.full((B, C), np.nan)
+        for j in range(C):
+            order = self.rank_orders[j]
+            Ws = W[:, order]
+            yv = self.rank_y[j]
+            wp = Ws * yv
+            wn = Ws - wp
+            starts = self.rank_starts[j]
+            Pg = np.add.reduceat(wp, starts, axis=1)
+            Ng = np.add.reduceat(wn, starts, axis=1)
+            totalP = Pg.sum(axis=1)
+            totalN = Ng.sum(axis=1)
+            cumN = np.cumsum(Ng, axis=1)
+            cumP = np.cumsum(Pg, axis=1)
+            neg_below = totalN[:, None] - cumN
+            auc_num = (Pg * (neg_below + 0.5 * Ng)).sum(axis=1)
+            denom = totalP * totalN
+            with np.errstate(invalid="ignore", divide="ignore"):
+                auc[:, j] = np.where(denom > 0, auc_num / denom, np.nan)
+                cumAll = cumP + cumN
+                ratio = np.zeros_like(cumP)
+                nz = cumAll > 0
+                ratio[nz] = cumP[nz] / cumAll[nz]
+                ap_num = (Pg * ratio).sum(axis=1)
+                ap[:, j] = np.where(totalP > 0, ap_num / totalP, np.nan)
+        return auc, ap
+
+    def weight_metrics(self, W, include_rank=None):
+        """Metrics for a batch of weight vectors W (b, n). Returns dict of arrays."""
+        W = np.asarray(W, dtype=np.float64)
+        if W.ndim == 1:
+            W = W[None, :]
+        b = W.shape[0]
+        tp = W @ self.tp_mat
+        fp = W @ self.fp_mat
+        fn = W @ self.fn_mat
+        denom_c = 2.0 * tp + fp + fn
+        f1_c = np.divide(2.0 * tp, denom_c, out=np.zeros_like(tp), where=denom_c > 0)
+        prec_c = np.divide(tp, tp + fp, out=np.zeros_like(tp), where=(tp + fp) > 0)
+        rec_c = np.divide(tp, tp + fn, out=np.zeros_like(tp), where=(tp + fn) > 0)
+        TP, FP, FN = tp.sum(axis=1), fp.sum(axis=1), fn.sum(axis=1)
+        micro_den = 2.0 * TP + FP + FN
+        micro_f1 = np.divide(2.0 * TP, micro_den, out=np.zeros(b), where=micro_den > 0)
+        n_draw = W.sum(axis=1)
+        exact = np.divide(W @ self.match_row, n_draw, out=np.zeros(b), where=n_draw > 0)
+        hamming = np.divide(W @ self.correct_row, n_draw * self.C,
+                            out=np.zeros(b), where=n_draw > 0)
+        out = {
+            "macro_f1": f1_c.mean(axis=1),
+            "micro_f1": micro_f1,
+            "exact_match": exact,
+            "hamming_accuracy": hamming,
+            "_per_class_f1": f1_c,
+            "_per_class_precision": prec_c,
+            "_per_class_recall": rec_c,
+        }
+        if self.y_single is not None:
+            sm = W @ self.y_single["mask"]
+            out["single_label_argmax_accuracy"] = np.divide(
+                W @ self.y_single["argmax_correct"], sm,
+                out=np.full(b, np.nan), where=sm > 0)
+            out["single_label_exact_match"] = np.divide(
+                W @ self.y_single["match"], sm,
+                out=np.full(b, np.nan), where=sm > 0)
+        need_rank = self.include_rank if include_rank is None else include_rank
+        if need_rank and self.include_rank:
+            auc_m, ap_m = self._rank_metrics_batch(W)
+            out["macro_auc"] = _nanmean_rows(auc_m)
+            out["mAP"] = _nanmean_rows(ap_m)
+            out["_per_class_auc"] = auc_m
+            out["_per_class_ap"] = ap_m
+        return out
+
+
+def _ml_labels(labels, n_labels):
+    if labels is None:
+        return [str(i) for i in range(n_labels)]
+    labels = [str(x) for x in labels]
+    if len(labels) != n_labels:
+        raise ValueError(f"labels must have length {n_labels}")
+    return labels
+
+
+def evaluate_multilabel(
+    y_true, prob, thresholds=None, sample_ids=None, groups=None,
+    y_single=None, labels=None,
+) -> dict:
+    """Point metrics for multi-label predictions (metrics_version v2)."""
+    y, p = _validate_ml_arrays(y_true, prob)
+    n, C = y.shape
+    t = (select_thresholds_multilabel(y, p) if thresholds is None
+         else _validate_ml_thresholds(thresholds, C))
+    if sample_ids is not None and np.asarray(sample_ids).shape != (n,):
+        raise ValueError("sample_ids must align with y_true")
+    gstat = _prepare_groups_ml(y, groups)
+    ctx = _MultiLabelContext(y, p, t, y_single=y_single, include_rank=True)
+    vals = ctx.weight_metrics(np.ones((1, n)))
+    label_names = _ml_labels(labels, C)
+    out = {
+        "metrics_version": METRICS_VERSION_GENERIC,
+        "task": "multilabel",
+        "n": int(n),
+        "n_labels": int(C),
+        "label_names": label_names,
+        "thresholds": [float(x) for x in t],
+        "thresholds_hash": threshold_vector_hash(t),
+        "metrics": {m: float(vals[m][0]) for m in MULTILABEL_METRICS},
+        "per_class_f1": {label_names[j]: float(vals["_per_class_f1"][0, j]) for j in range(C)},
+        "per_class_precision": {label_names[j]: float(vals["_per_class_precision"][0, j])
+                                for j in range(C)},
+        "per_class_recall": {label_names[j]: float(vals["_per_class_recall"][0, j])
+                             for j in range(C)},
+        "per_class_support": {label_names[j]: int(y[:, j].sum()) for j in range(C)},
+        "per_class_ap": {label_names[j]: float(vals["_per_class_ap"][0, j]) for j in range(C)},
+        "per_class_auc": {label_names[j]: float(vals["_per_class_auc"][0, j]) for j in range(C)},
+        "n_pos_total": int(y.sum()),
+        "n_multi_label_rows": int((y.sum(axis=1) > 1).sum()),
+    }
+    if y_single is not None:
+        out["single_label_argmax_accuracy"] = float(
+            vals["single_label_argmax_accuracy"][0])
+        out["single_label_exact_match"] = float(vals["single_label_exact_match"][0])
+    if gstat is not None:
+        out["n_groups"] = gstat["n_groups"]
+    return out
+
+
+def _ml_metric_selection(metrics, primary="macro_f1"):
+    if metrics is None:
+        sel = list(MULTILABEL_METRICS)
+    else:
+        sel = [str(m) for m in metrics]
+    bad = [m for m in sel if m not in MULTILABEL_METRICS]
+    if bad:
+        raise ValueError(f"unknown multilabel metrics {bad}; supported {MULTILABEL_METRICS}")
+    if primary not in MULTILABEL_METRICS:
+        raise ValueError(f"unknown primary metric {primary!r}")
+    if primary not in sel:
+        sel = [primary, *sel]
+    return sel, primary
+
+
+def single_ci_multilabel(
+    y_true, prob, thresholds=None, sample_ids=None, groups=None,
+    y_single=None, labels=None, metrics=None, B: int = 2000,
+    seed: int = BOOTSTRAP_SEED, batch_size: int = 64,
+) -> dict:
+    """Bootstrapped percentile CIs for all multi-label metrics of one model."""
+    if B < 2000:
+        raise ValueError("B must be >= 2000 (pre-registered)")
+    y, p = _validate_ml_arrays(y_true, prob)
+    n, C = y.shape
+    t = (select_thresholds_multilabel(y, p) if thresholds is None
+         else _validate_ml_thresholds(thresholds, C))
+    if sample_ids is not None and np.asarray(sample_ids).shape != (n,):
+        raise ValueError("sample_ids must align with y_true")
+    sel, _ = _ml_metric_selection(metrics)
+    need_rank = any(m in ("mAP", "macro_auc") for m in sel)
+    gstat = _prepare_groups_ml(y, groups)
+    ctx = _MultiLabelContext(y, p, t, y_single=y_single, include_rank=need_rank)
+    point = evaluate_multilabel(y, p, thresholds=t, sample_ids=sample_ids,
+                                groups=groups, y_single=y_single, labels=labels)
+    label_names = point["label_names"]
+    vals = {m: np.empty(B, dtype=np.float64) for m in sel}
+    f1_c = np.empty((B, C), dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    pos = 0
+    while pos < B:
+        b = min(batch_size, B - pos)
+        W = _draw_ml_weights(rng, n, gstat, b)
+        out = ctx.weight_metrics(W, include_rank=need_rank)
+        for m in sel:
+            vals[m][pos:pos + b] = out[m]
+        f1_c[pos:pos + b] = out["_per_class_f1"]
+        pos += b
+    ci_low, ci_high, n_valid = {}, {}, {}
+    for m in sel:
+        v = vals[m][np.isfinite(vals[m])]
+        n_valid[m] = int(v.size)
+        if v.size:
+            lo, hi = np.quantile(v, [0.025, 0.975])
+            ci_low[m], ci_high[m] = float(lo), float(hi)
+        else:
+            ci_low[m] = ci_high[m] = float("nan")
+    pc_lo = np.nanquantile(f1_c, 0.025, axis=0)
+    pc_hi = np.nanquantile(f1_c, 0.975, axis=0)
+    out = {
+        "metrics_version": METRICS_VERSION_GENERIC,
+        "task": "multilabel",
+        "point": point,
+        "metrics": sel,
+        "ci_low": ci_low,
+        "ci_high": ci_high,
+        "n_valid": n_valid,
+        "per_class_f1_ci_low": {label_names[j]: float(pc_lo[j]) for j in range(C)},
+        "per_class_f1_ci_high": {label_names[j]: float(pc_hi[j]) for j in range(C)},
+        "thresholds": [float(x) for x in t],
+        "thresholds_hash": threshold_vector_hash(t),
+        "B": int(B), "n_skipped": 0, "seed": int(seed), "n": int(n),
+        "n_labels": int(C),
+    }
+    if gstat is not None:
+        out["n_groups"] = gstat["n_groups"]
+    return out
+
+
+def paired_delta_multilabel(
+    y_true, prob_a, prob_b, thresholds_a=None, thresholds_b=None,
+    metric: str = "macro_f1", metrics=None, sample_ids=None, groups=None,
+    y_single=None, labels=None, B: int = 2000, seed: int = BOOTSTRAP_SEED,
+    batch_size: int = 64,
+) -> dict:
+    """Paired bootstrap for Δ = M(a) − M(b) across multi-label metrics.
+
+    Each model keeps its own (frozen/selected) threshold vector; shared
+    bootstrap resamples are used for every metric and both models.
+    """
+    if B < 2000:
+        raise ValueError("B must be >= 2000 (pre-registered)")
+    ya, pa = _validate_ml_arrays(y_true, prob_a)
+    _, pb = _validate_ml_arrays(y_true, prob_b)
+    n, C = ya.shape
+    ta = (select_thresholds_multilabel(ya, pa) if thresholds_a is None
+          else _validate_ml_thresholds(thresholds_a, C))
+    tb = (select_thresholds_multilabel(ya, pb) if thresholds_b is None
+          else _validate_ml_thresholds(thresholds_b, C))
+    if sample_ids is not None and np.asarray(sample_ids).shape != (n,):
+        raise ValueError("sample_ids must align with y_true")
+    sel, primary = _ml_metric_selection(metrics, primary=metric)
+    need_rank = any(m in ("mAP", "macro_auc") for m in sel)
+    gstat = _prepare_groups_ml(ya, groups)
+    ctx_a = _MultiLabelContext(ya, pa, ta, y_single=y_single, include_rank=need_rank)
+    ctx_b = _MultiLabelContext(ya, pb, tb, y_single=y_single, include_rank=need_rank)
+    point_a = evaluate_multilabel(ya, pa, thresholds=ta, sample_ids=sample_ids,
+                                  groups=groups, y_single=y_single, labels=labels)
+    point_b = evaluate_multilabel(ya, pb, thresholds=tb, sample_ids=sample_ids,
+                                  groups=groups, y_single=y_single, labels=labels)
+    labels = point_a["label_names"]
+
+    deltas = {m: np.empty(B, dtype=np.float64) for m in MULTILABEL_METRICS}
+    f1_delta = np.empty((B, C), dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    pos = 0
+    ones = np.ones((1, n), dtype=np.float64)
+    while pos < B:
+        b = min(batch_size, B - pos)
+        W = _draw_ml_weights(rng, n, gstat, b)
+        oa = ctx_a.weight_metrics(W, include_rank=need_rank)
+        ob = ctx_b.weight_metrics(W, include_rank=need_rank)
+        for m in MULTILABEL_METRICS:
+            if m in oa and m in ob:
+                deltas[m][pos:pos + b] = oa[m] - ob[m]
+        f1_delta[pos:pos + b] = oa["_per_class_f1"] - ob["_per_class_f1"]
+        pos += b
+    delta, ci_low, ci_high, se, mde80, p_two = {}, {}, {}, {}, {}, {}
+    n_valid = {}
+    for m in sel:
+        d = deltas[m][np.isfinite(deltas[m])]
+        n_valid[m] = int(d.size)
+        val_a = point_a["metrics"][m]
+        val_b = point_b["metrics"][m]
+        delta[m] = float(val_a - val_b)
+        if d.size == 0:
+            ci_low[m] = ci_high[m] = se[m] = mde80[m] = p_two[m] = float("nan")
+            continue
+        lo, hi = np.quantile(d, [0.025, 0.975])
+        sd = float(np.std(d, ddof=1))
+        p = 2.0 * min(float(np.mean(d <= 0)), float(np.mean(d >= 0)))
+        ci_low[m], ci_high[m] = float(lo), float(hi)
+        se[m] = sd
+        mde80[m] = 2.8 * sd
+        p_two[m] = min(1.0, p)
+    pc_delta = np.nanmean(f1_delta, axis=0)
+    pc_lo = np.nanquantile(f1_delta, 0.025, axis=0)
+    pc_hi = np.nanquantile(f1_delta, 0.975, axis=0)
+    out = {
+        "metrics_version": METRICS_VERSION_GENERIC,
+        "task": "multilabel",
+        "primary_metric": primary,
+        "metrics": sel,
+        "value_a": {m: float(point_a["metrics"][m]) for m in sel},
+        "value_b": {m: float(point_b["metrics"][m]) for m in sel},
+        "delta": delta,
+        "ci_low": ci_low,
+        "ci_high": ci_high,
+        "se": se,
+        "mde80": mde80,
+        "p_two_sided": p_two,
+        "n_valid": n_valid,
+        "per_class_f1_delta": {labels[j]: float(pc_delta[j]) for j in range(C)},
+        "per_class_f1_ci_low": {labels[j]: float(pc_lo[j]) for j in range(C)},
+        "per_class_f1_ci_high": {labels[j]: float(pc_hi[j]) for j in range(C)},
+        "thresholds_a": [float(x) for x in ta],
+        "thresholds_b": [float(x) for x in tb],
+        "thresholds_a_hash": threshold_vector_hash(ta),
+        "thresholds_b_hash": threshold_vector_hash(tb),
+        "B": int(B), "n_skipped": 0, "seed": int(seed), "n": int(n),
+        "n_labels": int(C),
+    }
+    if y_single is not None:
+        out["single_label_argmax_accuracy_a"] = point_a["single_label_argmax_accuracy"]
+        out["single_label_argmax_accuracy_b"] = point_b["single_label_argmax_accuracy"]
+        out["single_label_exact_match_a"] = point_a["single_label_exact_match"]
+        out["single_label_exact_match_b"] = point_b["single_label_exact_match"]
+    if gstat is not None:
+        out["n_groups"] = gstat["n_groups"]
+    return out

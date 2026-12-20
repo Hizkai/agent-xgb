@@ -1,0 +1,2840 @@
+{
+  "schema": "campaign2.curlie.dryrun.v1",
+  "generated_utc": "2026-12-20T07:03:28+00:00",
+  "harness_version": "curlie_harness.r2",
+  "dry_run": true,
+  "test_labels_read": false,
+  "warning": "Dry-run on small per-class samples of real train/validation ONLY; all numbers are plumbing/fixture checks, NOT scientific results. Test labels were never read.",
+  "sample": {
+    "train": {
+      "parent_split": "train",
+      "parent_n_rows": 566826,
+      "n_per_class": 40,
+      "seed": 42,
+      "sampled_rows": 560,
+      "class_counts": {
+        "Arts": 45,
+        "Business": 44,
+        "Computers": 40,
+        "Games": 41,
+        "Health": 40,
+        "Home": 41,
+        "Kids and Teens": 41,
+        "News": 40,
+        "Recreation": 48,
+        "Reference": 44,
+        "Science": 44,
+        "Shopping": 41,
+        "Society": 50,
+        "Sports": 43
+      }
+    },
+    "validation": {
+      "parent_split": "validation",
+      "parent_n_rows": 161950,
+      "n_per_class": 25,
+      "seed": 43,
+      "sampled_rows": 350,
+      "class_counts": {
+        "Arts": 26,
+        "Business": 28,
+        "Computers": 25,
+        "Games": 25,
+        "Health": 26,
+        "Home": 26,
+        "Kids and Teens": 26,
+        "News": 25,
+        "Recreation": 31,
+        "Reference": 33,
+        "Science": 25,
+        "Shopping": 26,
+        "Society": 30,
+        "Sports": 26
+      }
+    },
+    "train_file_fingerprint": "9973792d9b592814",
+    "validation_file_fingerprint": "0096b4fb4ec36f7a"
+  },
+  "baselines": {
+    "models": {
+      "B_maj": {
+        "id": "B_maj",
+        "thresholds": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "thresholds_hash": "a482e9d05e50b3c088bd6ea6cf72aa1a83350ebe5c94e739fd5b0fa6be660e14",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "thresholds_hash": "a482e9d05e50b3c088bd6ea6cf72aa1a83350ebe5c94e739fd5b0fa6be660e14",
+          "metrics": {
+            "macro_f1": 0.14315834792499382,
+            "micro_f1": 0.14323607427055704,
+            "mAP": 0.07714285714285714,
+            "macro_auc": 0.5,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.07714285714285714
+          },
+          "per_class_f1": {
+            "Arts": 0.13829787234042554,
+            "Business": 0.14814814814814814,
+            "Computers": 0.13333333333333333,
+            "Games": 0.13333333333333333,
+            "Health": 0.13829787234042554,
+            "Home": 0.13829787234042554,
+            "Kids and Teens": 0.13829787234042554,
+            "News": 0.13333333333333333,
+            "Recreation": 0.16272965879265092,
+            "Reference": 0.17232375979112272,
+            "Science": 0.13333333333333333,
+            "Shopping": 0.13829787234042554,
+            "Society": 0.15789473684210525,
+            "Sports": 0.13829787234042554
+          },
+          "per_class_precision": {
+            "Arts": 0.07428571428571429,
+            "Business": 0.08,
+            "Computers": 0.07142857142857142,
+            "Games": 0.07142857142857142,
+            "Health": 0.07428571428571429,
+            "Home": 0.07428571428571429,
+            "Kids and Teens": 0.07428571428571429,
+            "News": 0.07142857142857142,
+            "Recreation": 0.08857142857142856,
+            "Reference": 0.09428571428571429,
+            "Science": 0.07142857142857142,
+            "Shopping": 0.07428571428571429,
+            "Society": 0.08571428571428572,
+            "Sports": 0.07428571428571429
+          },
+          "per_class_recall": {
+            "Arts": 1.0,
+            "Business": 1.0,
+            "Computers": 1.0,
+            "Games": 1.0,
+            "Health": 1.0,
+            "Home": 1.0,
+            "Kids and Teens": 1.0,
+            "News": 1.0,
+            "Recreation": 1.0,
+            "Reference": 1.0,
+            "Science": 1.0,
+            "Shopping": 1.0,
+            "Society": 1.0,
+            "Sports": 1.0
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.07428571428571429,
+            "Business": 0.08,
+            "Computers": 0.07142857142857142,
+            "Games": 0.07142857142857142,
+            "Health": 0.07428571428571429,
+            "Home": 0.07428571428571429,
+            "Kids and Teens": 0.07428571428571429,
+            "News": 0.07142857142857142,
+            "Recreation": 0.08857142857142856,
+            "Reference": 0.09428571428571429,
+            "Science": 0.07142857142857142,
+            "Shopping": 0.07428571428571429,
+            "Society": 0.08571428571428572,
+            "Sports": 0.07428571428571429
+          },
+          "per_class_auc": {
+            "Arts": 0.5,
+            "Business": 0.5,
+            "Computers": 0.5,
+            "Games": 0.5,
+            "Health": 0.5,
+            "Home": 0.5,
+            "Kids and Teens": 0.5,
+            "News": 0.5,
+            "Recreation": 0.5,
+            "Reference": 0.5,
+            "Science": 0.5,
+            "Shopping": 0.5,
+            "Society": 0.5,
+            "Sports": 0.5
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.07763975155279502,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {},
+        "grid_results": [
+          {
+            "options": {},
+            "val_macro_f1": 0.14315834792499382
+          }
+        ],
+        "meta": {
+          "id": "B_maj",
+          "options": {},
+          "note": "per-class train prior probabilities; same threshold policy"
+        },
+        "fit_predict_s": 0.0
+      },
+      "B_char": {
+        "id": "B_char",
+        "thresholds": [
+          0.1,
+          0.1,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.15,
+          0.1,
+          0.05,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "thresholds_hash": "c460fa3aecc612420c3a157d8c87d0338a97a1786f2ec4907ae9429ad73db1cb",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.1,
+            0.1,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.15,
+            0.1,
+            0.05,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "thresholds_hash": "c460fa3aecc612420c3a157d8c87d0338a97a1786f2ec4907ae9429ad73db1cb",
+          "metrics": {
+            "macro_f1": 0.1882165091549432,
+            "micro_f1": 0.15877311682453765,
+            "mAP": 0.18519356399272152,
+            "macro_auc": 0.5975366723055178,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.6193877551020408
+          },
+          "per_class_f1": {
+            "Arts": 0.20930232558139536,
+            "Business": 0.18421052631578946,
+            "Computers": 0.18181818181818182,
+            "Games": 0.12753623188405797,
+            "Health": 0.2807017543859649,
+            "Home": 0.13829787234042554,
+            "Kids and Teens": 0.3380281690140845,
+            "News": 0.1404494382022472,
+            "Recreation": 0.21052631578947367,
+            "Reference": 0.18421052631578946,
+            "Science": 0.13368983957219252,
+            "Shopping": 0.18,
+            "Society": 0.1724137931034483,
+            "Sports": 0.15384615384615385
+          },
+          "per_class_precision": {
+            "Arts": 0.15,
+            "Business": 0.14583333333333334,
+            "Computers": 0.16666666666666666,
+            "Games": 0.06875,
+            "Health": 0.25806451612903225,
+            "Home": 0.07428571428571429,
+            "Kids and Teens": 0.26666666666666666,
+            "News": 0.0755287009063444,
+            "Recreation": 0.5714285714285714,
+            "Reference": 0.16279069767441862,
+            "Science": 0.07163323782234957,
+            "Shopping": 0.12162162162162163,
+            "Society": 0.11627906976744186,
+            "Sports": 0.1076923076923077
+          },
+          "per_class_recall": {
+            "Arts": 0.34615384615384615,
+            "Business": 0.25,
+            "Computers": 0.2,
+            "Games": 0.88,
+            "Health": 0.3076923076923077,
+            "Home": 1.0,
+            "Kids and Teens": 0.46153846153846156,
+            "News": 1.0,
+            "Recreation": 0.12903225806451613,
+            "Reference": 0.21212121212121213,
+            "Science": 1.0,
+            "Shopping": 0.34615384615384615,
+            "Society": 0.3333333333333333,
+            "Sports": 0.2692307692307692
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.24317657844347113,
+            "Business": 0.19731012957519262,
+            "Computers": 0.18960896216447928,
+            "Games": 0.11153489073320473,
+            "Health": 0.34449115386688506,
+            "Home": 0.13649277867070347,
+            "Kids and Teens": 0.3023127671962441,
+            "News": 0.0965808613824508,
+            "Recreation": 0.24870575881387944,
+            "Reference": 0.2172144127284116,
+            "Science": 0.14505016437074805,
+            "Shopping": 0.1247777962932784,
+            "Society": 0.11659788768635586,
+            "Sports": 0.11885575397279673
+          },
+          "per_class_auc": {
+            "Arts": 0.5800094966761633,
+            "Business": 0.5266193433895298,
+            "Computers": 0.6243692307692308,
+            "Games": 0.5792,
+            "Health": 0.7230531813865148,
+            "Home": 0.5565052231718899,
+            "Kids and Teens": 0.7467948717948718,
+            "News": 0.5454769230769231,
+            "Recreation": 0.5805440388310243,
+            "Reference": 0.5694484274925915,
+            "Science": 0.5582769230769231,
+            "Shopping": 0.6375830959164293,
+            "Society": 0.5642708333333334,
+            "Sports": 0.5733618233618234
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.16149068322981366,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "C": 1.0
+        },
+        "grid_results": [
+          {
+            "options": {
+              "C": 1.0
+            },
+            "val_macro_f1": 0.1882165091549432
+          }
+        ],
+        "meta": {
+          "id": "B_char",
+          "options": {
+            "C": 1.0
+          },
+          "vectorizer": {
+            "analyzer": "char_wb",
+            "ngram_range": [
+              2,
+              5
+            ],
+            "max_features": 4000
+          },
+          "C": 1.0,
+          "lr_backend": "c2.curlie_baselines.fit_ovr_lr",
+          "note": "14-class OvR logistic regression (liblinear)"
+        },
+        "fit_predict_s": 0.05
+      },
+      "B_word": {
+        "id": "B_word",
+        "thresholds": [
+          0.05,
+          0.05,
+          0.05,
+          0.1,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.05,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.1
+        ],
+        "thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.05,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+          "metrics": {
+            "macro_f1": 0.18085916700353905,
+            "micro_f1": 0.15962163759976353,
+            "mAP": 0.12170689198775865,
+            "macro_auc": 0.5609089099690061,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.4197959183673469
+          },
+          "per_class_f1": {
+            "Arts": 0.14153846153846153,
+            "Business": 0.1511627906976744,
+            "Computers": 0.1352112676056338,
+            "Games": 0.13903743315508021,
+            "Health": 0.23300970873786409,
+            "Home": 0.13866666666666666,
+            "Kids and Teens": 0.37142857142857144,
+            "News": 0.1476923076923077,
+            "Recreation": 0.1589041095890411,
+            "Reference": 0.22,
+            "Science": 0.13411078717201166,
+            "Shopping": 0.18285714285714286,
+            "Society": 0.19090909090909092,
+            "Sports": 0.1875
+          },
+          "per_class_precision": {
+            "Arts": 0.07692307692307693,
+            "Business": 0.08227848101265822,
+            "Computers": 0.07272727272727272,
+            "Games": 0.08024691358024691,
+            "Health": 0.15584415584415584,
+            "Home": 0.07449856733524356,
+            "Kids and Teens": 0.29545454545454547,
+            "News": 0.08,
+            "Recreation": 0.08682634730538923,
+            "Reference": 0.16417910447761194,
+            "Science": 0.07232704402515723,
+            "Shopping": 0.10738255033557047,
+            "Society": 0.11052631578947368,
+            "Sports": 0.12857142857142856
+          },
+          "per_class_recall": {
+            "Arts": 0.8846153846153846,
+            "Business": 0.9285714285714286,
+            "Computers": 0.96,
+            "Games": 0.52,
+            "Health": 0.46153846153846156,
+            "Home": 1.0,
+            "Kids and Teens": 0.5,
+            "News": 0.96,
+            "Recreation": 0.9354838709677419,
+            "Reference": 0.3333333333333333,
+            "Science": 0.92,
+            "Shopping": 0.6153846153846154,
+            "Society": 0.7,
+            "Sports": 0.34615384615384615
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.08066532178611949,
+            "Business": 0.09499756923507818,
+            "Computers": 0.08369915555320218,
+            "Games": 0.08469292669921369,
+            "Health": 0.2155216526598891,
+            "Home": 0.08549462909382687,
+            "Kids and Teens": 0.2606194636076779,
+            "News": 0.07960336923222322,
+            "Recreation": 0.13377719223985937,
+            "Reference": 0.1875891311795576,
+            "Science": 0.08321815454761851,
+            "Shopping": 0.09545605573645774,
+            "Society": 0.10506637807228687,
+            "Sports": 0.11349548818561023
+          },
+          "per_class_auc": {
+            "Arts": 0.5394705603038936,
+            "Business": 0.43655723158828746,
+            "Computers": 0.5580923076923077,
+            "Games": 0.5260307692307692,
+            "Health": 0.6301044634377968,
+            "Home": 0.5303893637226971,
+            "Kids and Teens": 0.6801400759734093,
+            "News": 0.5274461538461539,
+            "Recreation": 0.5390332692891091,
+            "Reference": 0.5570213172736832,
+            "Science": 0.5576615384615384,
+            "Shopping": 0.6007834757834758,
+            "Society": 0.58203125,
+            "Sports": 0.5879629629629629
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.13354037267080746,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "C": 1.0
+        },
+        "grid_results": [
+          {
+            "options": {
+              "C": 1.0
+            },
+            "val_macro_f1": 0.18085916700353905
+          }
+        ],
+        "meta": {
+          "id": "B_word",
+          "options": {
+            "C": 1.0
+          },
+          "vectorizer": {
+            "analyzer": "word",
+            "ngram_range": [
+              1,
+              2
+            ],
+            "max_features": 4000
+          },
+          "C": 1.0,
+          "lr_backend": "c2.curlie_baselines.fit_ovr_lr",
+          "note": "14-class OvR logistic regression (liblinear)"
+        },
+        "fit_predict_s": 0.02
+      },
+      "B_charword": {
+        "id": "B_charword",
+        "thresholds": [
+          0.1,
+          0.2,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.15,
+          0.05,
+          0.15,
+          0.15,
+          0.05,
+          0.1,
+          0.05,
+          0.1
+        ],
+        "thresholds_hash": "ca990ebc7d5867ffc84d8bc5e4776e52ae82364e5d573a6a8f8abde353f771e2",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.1,
+            0.2,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.15,
+            0.05,
+            0.15,
+            0.15,
+            0.05,
+            0.1,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "ca990ebc7d5867ffc84d8bc5e4776e52ae82364e5d573a6a8f8abde353f771e2",
+          "metrics": {
+            "macro_f1": 0.20218239390180265,
+            "micro_f1": 0.17300724637681159,
+            "mAP": 0.15947096348318568,
+            "macro_auc": 0.5906004928021902,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.6273469387755102
+          },
+          "per_class_f1": {
+            "Arts": 0.17857142857142858,
+            "Business": 0.1951219512195122,
+            "Computers": 0.1917808219178082,
+            "Games": 0.14615384615384616,
+            "Health": 0.2716049382716049,
+            "Home": 0.14906832298136646,
+            "Kids and Teens": 0.4,
+            "News": 0.1498371335504886,
+            "Recreation": 0.24390243902439024,
+            "Reference": 0.21818181818181817,
+            "Science": 0.14057507987220447,
+            "Shopping": 0.2073170731707317,
+            "Society": 0.17843866171003717,
+            "Sports": 0.16
+          },
+          "per_class_precision": {
+            "Arts": 0.11627906976744186,
+            "Business": 0.3076923076923077,
+            "Computers": 0.14583333333333334,
+            "Games": 0.08085106382978724,
+            "Health": 0.2,
+            "Home": 0.08108108108108109,
+            "Kids and Teens": 0.47368421052631576,
+            "News": 0.08156028368794327,
+            "Recreation": 0.5,
+            "Reference": 0.2727272727272727,
+            "Science": 0.0763888888888889,
+            "Shopping": 0.12318840579710146,
+            "Society": 0.100418410041841,
+            "Sports": 0.10101010101010101
+          },
+          "per_class_recall": {
+            "Arts": 0.38461538461538464,
+            "Business": 0.14285714285714285,
+            "Computers": 0.28,
+            "Games": 0.76,
+            "Health": 0.4230769230769231,
+            "Home": 0.9230769230769231,
+            "Kids and Teens": 0.34615384615384615,
+            "News": 0.92,
+            "Recreation": 0.16129032258064516,
+            "Reference": 0.18181818181818182,
+            "Science": 0.88,
+            "Shopping": 0.6538461538461539,
+            "Society": 0.8,
+            "Sports": 0.38461538461538464
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.16195091065264403,
+            "Business": 0.13984766401234955,
+            "Computers": 0.13486397182722765,
+            "Games": 0.1270186633053206,
+            "Health": 0.27652275290091366,
+            "Home": 0.09023664317120479,
+            "Kids and Teens": 0.33858831221075286,
+            "News": 0.079849846795708,
+            "Recreation": 0.19999671030351196,
+            "Reference": 0.20548323357460202,
+            "Science": 0.11228591335102336,
+            "Shopping": 0.1201285987692639,
+            "Society": 0.11135242706233452,
+            "Sports": 0.1344678408277423
+          },
+          "per_class_auc": {
+            "Arts": 0.5976970560303894,
+            "Business": 0.48558118899733804,
+            "Computers": 0.6349538461538462,
+            "Games": 0.5441230769230769,
+            "Health": 0.7053656220322887,
+            "Home": 0.5407169990503324,
+            "Kids and Teens": 0.7143874643874644,
+            "News": 0.5181538461538462,
+            "Recreation": 0.5662857720699768,
+            "Reference": 0.5769046936239365,
+            "Science": 0.5748923076923077,
+            "Shopping": 0.6431623931623932,
+            "Society": 0.5748958333333334,
+            "Sports": 0.591286799620133
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.16459627329192547,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "C": 1.0
+        },
+        "grid_results": [
+          {
+            "options": {
+              "C": 1.0
+            },
+            "val_macro_f1": 0.20218239390180265
+          }
+        ],
+        "meta": {
+          "id": "B_charword",
+          "options": {
+            "C": 1.0
+          },
+          "vectorizer": {
+            "analyzer": "char_wb+word union",
+            "char_max_features": 4000,
+            "word_max_features": 4000
+          },
+          "C": 1.0,
+          "lr_backend": "c2.curlie_baselines.fit_ovr_lr",
+          "note": "14-class OvR logistic regression (liblinear)"
+        },
+        "fit_predict_s": 0.03
+      },
+      "B_tfidf_xgb": {
+        "id": "B_tfidf_xgb",
+        "thresholds": [
+          0.1,
+          0.1,
+          0.05,
+          0.05,
+          0.1,
+          0.1,
+          0.1,
+          0.05,
+          0.1,
+          0.05,
+          0.15,
+          0.05,
+          0.1,
+          0.1
+        ],
+        "thresholds_hash": "0dac8af7202149e633815c92f7b1a32cfaab19e6bb5e18a4a173779fb4470894",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.1,
+            0.1,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.05,
+            0.1,
+            0.05,
+            0.15,
+            0.05,
+            0.1,
+            0.1
+          ],
+          "thresholds_hash": "0dac8af7202149e633815c92f7b1a32cfaab19e6bb5e18a4a173779fb4470894",
+          "metrics": {
+            "macro_f1": 0.1739137226213882,
+            "micro_f1": 0.1630584983878397,
+            "mAP": 0.11465261459640945,
+            "macro_auc": 0.5801021935676604,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.6291836734693877
+          },
+          "per_class_f1": {
+            "Arts": 0.1935483870967742,
+            "Business": 0.19753086419753085,
+            "Computers": 0.13370473537604458,
+            "Games": 0.13658536585365855,
+            "Health": 0.2222222222222222,
+            "Home": 0.14285714285714285,
+            "Kids and Teens": 0.2077922077922078,
+            "News": 0.14124293785310735,
+            "Recreation": 0.23423423423423423,
+            "Reference": 0.17191977077363896,
+            "Science": 0.14814814814814814,
+            "Shopping": 0.1722488038277512,
+            "Society": 0.16071428571428573,
+            "Sports": 0.17204301075268819
+          },
+          "per_class_precision": {
+            "Arts": 0.16666666666666666,
+            "Business": 0.1509433962264151,
+            "Computers": 0.0718562874251497,
+            "Games": 0.07777777777777778,
+            "Health": 0.1891891891891892,
+            "Home": 0.1875,
+            "Kids and Teens": 0.1568627450980392,
+            "News": 0.07598784194528875,
+            "Recreation": 0.1625,
+            "Reference": 0.0949367088607595,
+            "Science": 0.13793103448275862,
+            "Shopping": 0.09836065573770492,
+            "Society": 0.10975609756097561,
+            "Sports": 0.11940298507462686
+          },
+          "per_class_recall": {
+            "Arts": 0.23076923076923078,
+            "Business": 0.2857142857142857,
+            "Computers": 0.96,
+            "Games": 0.56,
+            "Health": 0.2692307692307692,
+            "Home": 0.11538461538461539,
+            "Kids and Teens": 0.3076923076923077,
+            "News": 1.0,
+            "Recreation": 0.41935483870967744,
+            "Reference": 0.9090909090909091,
+            "Science": 0.16,
+            "Shopping": 0.6923076923076923,
+            "Society": 0.3,
+            "Sports": 0.3076923076923077
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.1358799757496717,
+            "Business": 0.132720585069597,
+            "Computers": 0.08472418576589533,
+            "Games": 0.09297773594847213,
+            "Health": 0.16126206559653655,
+            "Home": 0.109471838146446,
+            "Kids and Teens": 0.133225986436788,
+            "News": 0.0800195949629095,
+            "Recreation": 0.13821036017209146,
+            "Reference": 0.09516193737394078,
+            "Science": 0.09834024470237143,
+            "Shopping": 0.09309535311020346,
+            "Society": 0.10077087390325473,
+            "Sports": 0.14927586741155438
+          },
+          "per_class_auc": {
+            "Arts": 0.6099240265906932,
+            "Business": 0.576142413487134,
+            "Computers": 0.5836307692307693,
+            "Games": 0.5159384615384616,
+            "Health": 0.6839387464387464,
+            "Home": 0.5651709401709402,
+            "Kids and Teens": 0.6118827160493827,
+            "News": 0.5225846153846154,
+            "Recreation": 0.5827181717059359,
+            "Reference": 0.522273205238505,
+            "Science": 0.5455384615384615,
+            "Shopping": 0.6087962962962963,
+            "Society": 0.5566145833333334,
+            "Sports": 0.6362773029439696
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.10248447204968944,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "n_estimators": 15,
+          "max_depth": 4,
+          "learning_rate": 0.1
+        },
+        "grid_results": [
+          {
+            "options": {
+              "n_estimators": 15,
+              "max_depth": 4,
+              "learning_rate": 0.1
+            },
+            "val_macro_f1": 0.1739137226213882
+          }
+        ],
+        "meta": {
+          "id": "B_tfidf_xgb",
+          "options": {
+            "n_estimators": 15,
+            "max_depth": 4,
+            "learning_rate": 0.1
+          },
+          "vectorizer": {
+            "analyzer": "char_wb",
+            "max_features": 3000,
+            "selection": "top-k by term frequency inside train fold"
+          },
+          "xgb": {
+            "n_estimators": 15,
+            "max_depth": 4,
+            "learning_rate": 0.1
+          },
+          "note": "TF-IDF top-k + XGB OvR (14 independent binary models)"
+        },
+        "fit_predict_s": 0.33
+      },
+      "B_struct": {
+        "id": "B_struct",
+        "thresholds": [
+          0.1,
+          0.05,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.05,
+          0.05,
+          0.05,
+          0.1,
+          0.05,
+          0.05,
+          0.05,
+          0.1
+        ],
+        "thresholds_hash": "61c4e56e38488beec86a8174aba42e656a36d65d462ed515b3b506a4c0117314",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.1,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.15,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.05,
+            0.05,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "61c4e56e38488beec86a8174aba42e656a36d65d462ed515b3b506a4c0117314",
+          "metrics": {
+            "macro_f1": 0.1648503802611066,
+            "micro_f1": 0.1563494870887867,
+            "mAP": 0.10887973286642386,
+            "macro_auc": 0.5582837809994342,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.513265306122449
+          },
+          "per_class_f1": {
+            "Arts": 0.15,
+            "Business": 0.1522491349480969,
+            "Computers": 0.16470588235294117,
+            "Games": 0.13793103448275862,
+            "Health": 0.26506024096385544,
+            "Home": 0.17647058823529413,
+            "Kids and Teens": 0.13134328358208955,
+            "News": 0.14285714285714285,
+            "Recreation": 0.17073170731707318,
+            "Reference": 0.21052631578947367,
+            "Science": 0.14285714285714285,
+            "Shopping": 0.16487455197132617,
+            "Society": 0.15015015015015015,
+            "Sports": 0.14814814814814814
+          },
+          "per_class_precision": {
+            "Arts": 0.09574468085106383,
+            "Business": 0.0842911877394636,
+            "Computers": 0.11666666666666667,
+            "Games": 0.08791208791208792,
+            "Health": 0.19298245614035087,
+            "Home": 0.375,
+            "Kids and Teens": 0.07119741100323625,
+            "News": 0.07773851590106007,
+            "Recreation": 0.09427609427609428,
+            "Reference": 0.14814814814814814,
+            "Science": 0.07744107744107744,
+            "Shopping": 0.09090909090909091,
+            "Society": 0.08250825082508251,
+            "Sports": 0.10909090909090909
+          },
+          "per_class_recall": {
+            "Arts": 0.34615384615384615,
+            "Business": 0.7857142857142857,
+            "Computers": 0.28,
+            "Games": 0.32,
+            "Health": 0.4230769230769231,
+            "Home": 0.11538461538461539,
+            "Kids and Teens": 0.8461538461538461,
+            "News": 0.88,
+            "Recreation": 0.9032258064516129,
+            "Reference": 0.36363636363636365,
+            "Science": 0.92,
+            "Shopping": 0.8846153846153846,
+            "Society": 0.8333333333333334,
+            "Sports": 0.23076923076923078
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.1086605616615557,
+            "Business": 0.09026663633169575,
+            "Computers": 0.10808792071338642,
+            "Games": 0.06875165893862273,
+            "Health": 0.25629181747060364,
+            "Home": 0.12979914975321163,
+            "Kids and Teens": 0.07899634793551064,
+            "News": 0.0778117590959862,
+            "Recreation": 0.09795620819607029,
+            "Reference": 0.13598138898008105,
+            "Science": 0.09346876290978365,
+            "Shopping": 0.08536228258808477,
+            "Society": 0.08324863147632838,
+            "Sports": 0.10963313407901322
+          },
+          "per_class_auc": {
+            "Arts": 0.5300925925925926,
+            "Business": 0.5547914818101154,
+            "Computers": 0.6092307692307692,
+            "Games": 0.47052307692307693,
+            "Health": 0.7197293447293447,
+            "Home": 0.5990028490028491,
+            "Kids and Teens": 0.5150166191832859,
+            "News": 0.5248,
+            "Recreation": 0.530842350085954,
+            "Reference": 0.5772870662460567,
+            "Science": 0.5584615384615385,
+            "Shopping": 0.5792972459639126,
+            "Society": 0.48463541666666665,
+            "Sports": 0.5622625830959165
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.07763975155279502,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "n_estimators": 15,
+          "max_depth": 4,
+          "learning_rate": 0.1
+        },
+        "grid_results": [
+          {
+            "options": {
+              "n_estimators": 15,
+              "max_depth": 4,
+              "learning_rate": 0.1
+            },
+            "val_macro_f1": 0.1648503802611066
+          }
+        ],
+        "meta": {
+          "id": "B_struct",
+          "options": {
+            "n_estimators": 15,
+            "max_depth": 4,
+            "learning_rate": 0.1
+          },
+          "struct_features": {
+            "backend": "c2.curlie_baselines.structured_frame",
+            "n_features": 67
+          },
+          "xgb": {
+            "n_estimators": 15,
+            "max_depth": 4,
+            "learning_rate": 0.1
+          },
+          "note": "structural domain features + XGB OvR"
+        },
+        "fit_predict_s": 0.15
+      },
+      "B_emb": {
+        "id": "B_emb",
+        "thresholds": [
+          0.05,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.05,
+          0.15,
+          0.05,
+          0.05,
+          0.1,
+          0.1,
+          0.15,
+          0.05,
+          0.1
+        ],
+        "thresholds_hash": "37347a7b60c663d01bad447740e394d8369cb409126fa8542a9d52b740385539",
+        "point": {
+          "metrics_version": "v2",
+          "task": "multilabel",
+          "n": 350,
+          "n_labels": 14,
+          "label_names": [
+            "Arts",
+            "Business",
+            "Computers",
+            "Games",
+            "Health",
+            "Home",
+            "Kids and Teens",
+            "News",
+            "Recreation",
+            "Reference",
+            "Science",
+            "Shopping",
+            "Society",
+            "Sports"
+          ],
+          "thresholds": [
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.05,
+            0.15,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.15,
+            0.05,
+            0.1
+          ],
+          "thresholds_hash": "37347a7b60c663d01bad447740e394d8369cb409126fa8542a9d52b740385539",
+          "metrics": {
+            "macro_f1": 0.17788899081856227,
+            "micro_f1": 0.16585365853658537,
+            "mAP": 0.1369103703410153,
+            "macro_auc": 0.5703384696161483,
+            "exact_match": 0.0,
+            "hamming_accuracy": 0.6161224489795918
+          },
+          "per_class_f1": {
+            "Arts": 0.14838709677419354,
+            "Business": 0.14,
+            "Computers": 0.15841584158415842,
+            "Games": 0.1509433962264151,
+            "Health": 0.24489795918367346,
+            "Home": 0.14652014652014653,
+            "Kids and Teens": 0.3018867924528302,
+            "News": 0.14728682170542637,
+            "Recreation": 0.1640378548895899,
+            "Reference": 0.21978021978021978,
+            "Science": 0.1568627450980392,
+            "Shopping": 0.18666666666666668,
+            "Society": 0.176,
+            "Sports": 0.1487603305785124
+          },
+          "per_class_precision": {
+            "Arts": 0.08098591549295775,
+            "Business": 0.09722222222222222,
+            "Computers": 0.10526315789473684,
+            "Games": 0.09876543209876543,
+            "Health": 0.16666666666666666,
+            "Home": 0.08097165991902834,
+            "Kids and Teens": 0.2962962962962963,
+            "News": 0.0815450643776824,
+            "Recreation": 0.09090909090909091,
+            "Reference": 0.1724137931034483,
+            "Science": 0.1038961038961039,
+            "Shopping": 0.14285714285714285,
+            "Society": 0.1,
+            "Sports": 0.09473684210526316
+          },
+          "per_class_recall": {
+            "Arts": 0.8846153846153846,
+            "Business": 0.25,
+            "Computers": 0.32,
+            "Games": 0.32,
+            "Health": 0.46153846153846156,
+            "Home": 0.7692307692307693,
+            "Kids and Teens": 0.3076923076923077,
+            "News": 0.76,
+            "Recreation": 0.8387096774193549,
+            "Reference": 0.30303030303030304,
+            "Science": 0.32,
+            "Shopping": 0.2692307692307692,
+            "Society": 0.7333333333333333,
+            "Sports": 0.34615384615384615
+          },
+          "per_class_support": {
+            "Arts": 26,
+            "Business": 28,
+            "Computers": 25,
+            "Games": 25,
+            "Health": 26,
+            "Home": 26,
+            "Kids and Teens": 26,
+            "News": 25,
+            "Recreation": 31,
+            "Reference": 33,
+            "Science": 25,
+            "Shopping": 26,
+            "Society": 30,
+            "Sports": 26
+          },
+          "per_class_ap": {
+            "Arts": 0.08113033711703435,
+            "Business": 0.08392111641133641,
+            "Computers": 0.1464267151800124,
+            "Games": 0.08534437984210116,
+            "Health": 0.1691187609575701,
+            "Home": 0.09823174499144444,
+            "Kids and Teens": 0.23942709454513209,
+            "News": 0.13597556173010733,
+            "Recreation": 0.15081958757437497,
+            "Reference": 0.2212072947766087,
+            "Science": 0.15727531997735,
+            "Shopping": 0.12121321456258503,
+            "Society": 0.10635473993164381,
+            "Sports": 0.12029931717691356
+          },
+          "per_class_auc": {
+            "Arts": 0.5428537511870846,
+            "Business": 0.435226264418811,
+            "Computers": 0.608,
+            "Games": 0.5652923076923076,
+            "Health": 0.6695156695156695,
+            "Home": 0.49216524216524216,
+            "Kids and Teens": 0.6671415004748338,
+            "News": 0.6007384615384616,
+            "Recreation": 0.5653756699362928,
+            "Reference": 0.5792945225121882,
+            "Science": 0.5121230769230769,
+            "Shopping": 0.6009021842355176,
+            "Society": 0.5554166666666667,
+            "Sports": 0.5906932573599241
+          },
+          "n_pos_total": 378,
+          "n_multi_label_rows": 28,
+          "single_label_argmax_accuracy": 0.13354037267080746,
+          "single_label_exact_match": 0.0
+        },
+        "selected_options": {
+          "C": 1.0
+        },
+        "grid_results": [
+          {
+            "options": {
+              "C": 1.0
+            },
+            "val_macro_f1": 0.17788899081856227
+          }
+        ],
+        "meta": {
+          "id": "B_emb",
+          "options": {
+            "C": 1.0
+          },
+          "emb": {
+            "approx": true,
+            "method": "char_wb TF-IDF(2-5) -> TruncatedSVD -> StandardScaler -> OvR LR",
+            "svd_components": 16,
+            "svd_explained_variance": 0.14098179530669624,
+            "note": "APPROXIMATE frozen-embedding reference line; NOT a pretrained encoder (sentence-transformers not installed). Replace with a frozen encoder + LR when available."
+          },
+          "C": 1.0,
+          "lr_backend": "fallback.ovr_binary_lr"
+        },
+        "fit_predict_s": 0.05
+      }
+    },
+    "strongest_classic_baseline": {
+      "id": "B_charword",
+      "selection_metric": "val macro-F1 @ per-class val-tuned thresholds (annex §4)",
+      "thresholds": [
+        0.1,
+        0.2,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.15,
+        0.05,
+        0.15,
+        0.15,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_hash": "ca990ebc7d5867ffc84d8bc5e4776e52ae82364e5d573a6a8f8abde353f771e2",
+      "selected_options": {
+        "C": 1.0
+      },
+      "macro_f1": 0.20218239390180265,
+      "micro_f1": 0.17300724637681159,
+      "mAP": 0.15947096348318568,
+      "macro_auc": 0.5906004928021902,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.6273469387755102,
+      "per_class_f1": {
+        "Arts": 0.17857142857142858,
+        "Business": 0.1951219512195122,
+        "Computers": 0.1917808219178082,
+        "Games": 0.14615384615384616,
+        "Health": 0.2716049382716049,
+        "Home": 0.14906832298136646,
+        "Kids and Teens": 0.4,
+        "News": 0.1498371335504886,
+        "Recreation": 0.24390243902439024,
+        "Reference": 0.21818181818181817,
+        "Science": 0.14057507987220447,
+        "Shopping": 0.2073170731707317,
+        "Society": 0.17843866171003717,
+        "Sports": 0.16
+      }
+    },
+    "baseline_ids": [
+      "B_maj",
+      "B_char",
+      "B_word",
+      "B_charword",
+      "B_tfidf_xgb",
+      "B_struct",
+      "B_emb"
+    ],
+    "config": {
+      "min_df": 2,
+      "char_ngram": [
+        2,
+        5
+      ],
+      "word_ngram": [
+        1,
+        2
+      ],
+      "char_max_features": 4000,
+      "word_max_features": 4000,
+      "C_grid": [
+        1.0
+      ],
+      "lr_max_iter": 200,
+      "tfidf_xgb_max_features": 3000,
+      "xgb_grid": [
+        {
+          "n_estimators": 15,
+          "max_depth": 4,
+          "learning_rate": 0.1
+        }
+      ],
+      "svd_components": 16,
+      "emb_char_max_features": 3000,
+      "n_jobs": 4
+    },
+    "c2_module_available": true,
+    "runtime_s": 0.63
+  },
+  "residual_stage": {
+    "base_id": "B_word",
+    "base_options": {
+      "C": 1.0
+    },
+    "base_inner_folds": [
+      {
+        "fold": 0,
+        "n_train": 280,
+        "n_val": 280
+      },
+      {
+        "fold": 1,
+        "n_train": 280,
+        "n_val": 280
+      }
+    ],
+    "mock_semantic_cols": [
+      "mock_kw_kids",
+      "mock_kw_teen",
+      "mock_kw_news",
+      "mock_kw_sport",
+      "mock_kw_game",
+      "mock_kw_health",
+      "mock_kw_shop",
+      "mock_kw_travel",
+      "mock_kw_art",
+      "mock_kw_music",
+      "mock_kw_science",
+      "mock_kw_bank"
+    ],
+    "audit": {
+      "config": {
+        "n_estimators": 15,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 1.0,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "n_jobs": 4,
+        "max_semantic_cols": 60,
+        "max_interaction_cols": 12,
+        "interaction_pairs": [],
+        "monotone_constraints": {},
+        "seed": 42
+      },
+      "config_hash": "267c01b8fc467e19bcb629672f4b009ee9a74f93ef959ca0301b79e1fc2c2747",
+      "semantic_cols": [
+        "mock_kw_kids",
+        "mock_kw_teen",
+        "mock_kw_news",
+        "mock_kw_sport",
+        "mock_kw_game",
+        "mock_kw_health",
+        "mock_kw_shop",
+        "mock_kw_travel",
+        "mock_kw_art",
+        "mock_kw_music",
+        "mock_kw_science",
+        "mock_kw_bank"
+      ],
+      "n_semantic_cols": 12,
+      "interaction_pairs": [],
+      "n_interactions": 0,
+      "feature_names": [
+        "mock_kw_kids",
+        "mock_kw_teen",
+        "mock_kw_news",
+        "mock_kw_sport",
+        "mock_kw_game",
+        "mock_kw_health",
+        "mock_kw_shop",
+        "mock_kw_travel",
+        "mock_kw_art",
+        "mock_kw_music",
+        "mock_kw_science",
+        "mock_kw_bank"
+      ],
+      "feature_budget": {
+        "semantic_max": 60,
+        "interactions_max": 12,
+        "fits": true
+      },
+      "monotone_constraints": {},
+      "base_margin": "logit(base_oof) fold-local; XGB fits residual only",
+      "semantic_only": true
+    },
+    "val_thresholds": [
+      0.05,
+      0.05,
+      0.05,
+      0.1,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.05,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.1
+    ],
+    "val_thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+    "point": {
+      "metrics_version": "v2",
+      "task": "multilabel",
+      "n": 350,
+      "n_labels": 14,
+      "label_names": [
+        "Arts",
+        "Business",
+        "Computers",
+        "Games",
+        "Health",
+        "Home",
+        "Kids and Teens",
+        "News",
+        "Recreation",
+        "Reference",
+        "Science",
+        "Shopping",
+        "Society",
+        "Sports"
+      ],
+      "thresholds": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "metrics": {
+        "macro_f1": 0.1861521972504608,
+        "micro_f1": 0.1622955877815489,
+        "mAP": 0.12176186845864413,
+        "macro_auc": 0.5607393264660893,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.4459183673469388
+      },
+      "per_class_f1": {
+        "Arts": 0.14153846153846153,
+        "Business": 0.15160349854227406,
+        "Computers": 0.1391304347826087,
+        "Games": 0.14130434782608695,
+        "Health": 0.2857142857142857,
+        "Home": 0.12903225806451613,
+        "Kids and Teens": 0.37142857142857144,
+        "News": 0.14838709677419354,
+        "Recreation": 0.1589041095890411,
+        "Reference": 0.22,
+        "Science": 0.14432989690721648,
+        "Shopping": 0.18604651162790697,
+        "Society": 0.19090909090909092,
+        "Sports": 0.1978021978021978
+      },
+      "per_class_precision": {
+        "Arts": 0.07692307692307693,
+        "Business": 0.08253968253968254,
+        "Computers": 0.075,
+        "Games": 0.08176100628930817,
+        "Health": 0.20689655172413793,
+        "Home": 0.06984126984126984,
+        "Kids and Teens": 0.29545454545454547,
+        "News": 0.08070175438596491,
+        "Recreation": 0.08682634730538923,
+        "Reference": 0.16417910447761194,
+        "Science": 0.07894736842105263,
+        "Shopping": 0.1095890410958904,
+        "Society": 0.11052631578947368,
+        "Sports": 0.13846153846153847
+      },
+      "per_class_recall": {
+        "Arts": 0.8846153846153846,
+        "Business": 0.9285714285714286,
+        "Computers": 0.96,
+        "Games": 0.52,
+        "Health": 0.46153846153846156,
+        "Home": 0.8461538461538461,
+        "Kids and Teens": 0.5,
+        "News": 0.92,
+        "Recreation": 0.9354838709677419,
+        "Reference": 0.3333333333333333,
+        "Science": 0.84,
+        "Shopping": 0.6153846153846154,
+        "Society": 0.7,
+        "Sports": 0.34615384615384615
+      },
+      "per_class_support": {
+        "Arts": 26,
+        "Business": 28,
+        "Computers": 25,
+        "Games": 25,
+        "Health": 26,
+        "Home": 26,
+        "Kids and Teens": 26,
+        "News": 25,
+        "Recreation": 31,
+        "Reference": 33,
+        "Science": 25,
+        "Shopping": 26,
+        "Society": 30,
+        "Sports": 26
+      },
+      "per_class_ap": {
+        "Arts": 0.08066532178611949,
+        "Business": 0.09499756923507818,
+        "Computers": 0.08369915555320218,
+        "Games": 0.08469292669921369,
+        "Health": 0.2155216526598891,
+        "Home": 0.08549462909382687,
+        "Kids and Teens": 0.2606194636076779,
+        "News": 0.07960336923222322,
+        "Recreation": 0.13377719223985937,
+        "Reference": 0.1875891311795576,
+        "Science": 0.08321815454761851,
+        "Shopping": 0.09684325414351279,
+        "Society": 0.10506637807228687,
+        "Sports": 0.11287796037095206
+      },
+      "per_class_auc": {
+        "Arts": 0.5394705603038936,
+        "Business": 0.43655723158828746,
+        "Computers": 0.5580923076923077,
+        "Games": 0.5260307692307692,
+        "Health": 0.6301044634377968,
+        "Home": 0.5303893637226971,
+        "Kids and Teens": 0.6801400759734093,
+        "News": 0.5274461538461539,
+        "Recreation": 0.5390332692891091,
+        "Reference": 0.5570213172736832,
+        "Science": 0.5576615384615384,
+        "Shopping": 0.6044634377967711,
+        "Society": 0.58203125,
+        "Sports": 0.5819088319088319
+      },
+      "n_pos_total": 378,
+      "n_multi_label_rows": 28,
+      "single_label_argmax_accuracy": 0.13354037267080746,
+      "single_label_exact_match": 0.0
+    },
+    "paired_vs_base": {
+      "metrics_version": "v2",
+      "task": "multilabel",
+      "primary_metric": "macro_f1",
+      "metrics": [
+        "macro_f1",
+        "micro_f1",
+        "mAP",
+        "macro_auc",
+        "exact_match",
+        "hamming_accuracy"
+      ],
+      "value_a": {
+        "macro_f1": 0.1861521972504608,
+        "micro_f1": 0.1622955877815489,
+        "mAP": 0.12176186845864413,
+        "macro_auc": 0.5607393264660893,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.4459183673469388
+      },
+      "value_b": {
+        "macro_f1": 0.18085916700353905,
+        "micro_f1": 0.15962163759976353,
+        "mAP": 0.12170689198775865,
+        "macro_auc": 0.5609089099690061,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.4197959183673469
+      },
+      "delta": {
+        "macro_f1": 0.005293030246921765,
+        "micro_f1": 0.002673950181785373,
+        "mAP": 5.497647088548163e-05,
+        "macro_auc": -0.00016958350291684798,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.026122448979591872
+      },
+      "ci_low": {
+        "macro_f1": 0.002187498781084197,
+        "micro_f1": -0.0007513501948698216,
+        "mAP": -0.00018493845673114642,
+        "macro_auc": -0.0013557329508361137,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.0220408163265306
+      },
+      "ci_high": {
+        "macro_f1": 0.008291597017305398,
+        "micro_f1": 0.005711734358070127,
+        "mAP": 0.00028774847333232125,
+        "macro_auc": 0.0005901868264992698,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.03020408163265309
+      },
+      "se": {
+        "macro_f1": 0.0015392978766342509,
+        "micro_f1": 0.0015973094371552375,
+        "mAP": 0.00011460710450094842,
+        "macro_auc": 0.0005135934976330123,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.002102222539420171
+      },
+      "mde80": {
+        "macro_f1": 0.004310034054575902,
+        "micro_f1": 0.004472466424034665,
+        "mAP": 0.00032089989260265556,
+        "macro_auc": 0.0014380617933724344,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.005886223110376478
+      },
+      "p_two_sided": {
+        "macro_f1": 0.001,
+        "micro_f1": 0.094,
+        "mAP": 0.521,
+        "macro_auc": 0.859,
+        "exact_match": 1.0,
+        "hamming_accuracy": 0.0
+      },
+      "n_valid": {
+        "macro_f1": 2000,
+        "micro_f1": 2000,
+        "mAP": 2000,
+        "macro_auc": 2000,
+        "exact_match": 2000,
+        "hamming_accuracy": 2000
+      },
+      "per_class_f1_delta": {
+        "Arts": 0.0,
+        "Business": 0.0004330629123865578,
+        "Computers": 0.0038987042239018266,
+        "Games": 0.002224092026332251,
+        "Health": 0.05213288634059316,
+        "Home": -0.009445398604011945,
+        "Kids and Teens": 0.0,
+        "News": 0.0007185128308082086,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": 0.01042289569604676,
+        "Shopping": 0.0031925889407390844,
+        "Society": 0.0,
+        "Sports": 0.010183647182023432
+      },
+      "per_class_f1_ci_low": {
+        "Arts": 0.0,
+        "Business": 0.0,
+        "Computers": 0.0016465871841635986,
+        "Games": 0.0,
+        "Health": 0.026373626373626363,
+        "Home": -0.03134220109321214,
+        "Kids and Teens": 0.0,
+        "News": -0.013628253471339424,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": -0.00926680092511337,
+        "Shopping": 0.0,
+        "Society": 0.0,
+        "Sports": 0.0021028517093392546
+      },
+      "per_class_f1_ci_high": {
+        "Arts": 0.0,
+        "Business": 0.0015228702107127367,
+        "Computers": 0.007113409884109507,
+        "Games": 0.005473800577780441,
+        "Health": 0.08484247688590628,
+        "Home": 0.009195131871420884,
+        "Kids and Teens": 0.0,
+        "News": 0.009625684350079565,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": 0.02704897309021472,
+        "Shopping": 0.007665400115417315,
+        "Society": 0.0,
+        "Sports": 0.022257722618253973
+      },
+      "thresholds_a": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_b": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_a_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "thresholds_b_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "B": 2000,
+      "n_skipped": 0,
+      "seed": 20261220,
+      "n": 350,
+      "n_labels": 14,
+      "single_label_argmax_accuracy_a": 0.13354037267080746,
+      "single_label_argmax_accuracy_b": 0.13354037267080746,
+      "single_label_exact_match_a": 0.0,
+      "single_label_exact_match_b": 0.0
+    }
+  },
+  "rule_layer": {
+    "audit": {
+      "n_rules": 1,
+      "n_accepted": 1,
+      "rare_support_lt": 30,
+      "rules": [
+        {
+          "rule_id": "mock_rare_rule",
+          "class_index": 6,
+          "hit_col": "mock_rare_class6",
+          "delta": null,
+          "mode": "bias",
+          "floor_prob": 0.5,
+          "direction": 1,
+          "min_support": 1,
+          "max_support_exclusive": 30,
+          "min_precision": 0.8,
+          "min_lift": 2.0,
+          "note": "dry-run mock rare tag (train-label-derived fixture; NOT C3 semantics)",
+          "support": 7,
+          "positives": 7,
+          "precision": 1.0,
+          "base_rate": 0.07321428571428572,
+          "lift": 13.658536585365853,
+          "rare": true,
+          "accepted": true,
+          "reason_codes": [
+            "accepted"
+          ],
+          "effective_delta": 16.3538413743966
+        }
+      ],
+      "note": "rare precise tags enter the rule layer (logit bias / score floor) and are excluded from tree features; audit lists support/precision/lift.",
+      "rule_layer_hash": "30a952cc28e4483cde5243257553391d3b3040c496aad80d5d78a85584823f7b"
+    },
+    "partition": {
+      "tree_cols": [],
+      "rare_cols": [
+        "mock_rare_class6"
+      ],
+      "supports": {
+        "mock_rare_class6": 7
+      }
+    },
+    "val_thresholds": [
+      0.05,
+      0.05,
+      0.05,
+      0.1,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.05,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.1
+    ],
+    "val_thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+    "point": {
+      "metrics_version": "v2",
+      "task": "multilabel",
+      "n": 350,
+      "n_labels": 14,
+      "label_names": [
+        "Arts",
+        "Business",
+        "Computers",
+        "Games",
+        "Health",
+        "Home",
+        "Kids and Teens",
+        "News",
+        "Recreation",
+        "Reference",
+        "Science",
+        "Shopping",
+        "Society",
+        "Sports"
+      ],
+      "thresholds": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "metrics": {
+        "macro_f1": 0.17537788752657124,
+        "micro_f1": 0.16026610220743875,
+        "mAP": 0.11374937299432944,
+        "macro_auc": 0.555444081587511,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.43326530612244896
+      },
+      "per_class_f1": {
+        "Arts": 0.14153846153846153,
+        "Business": 0.15160349854227406,
+        "Computers": 0.1391304347826087,
+        "Games": 0.14130434782608695,
+        "Health": 0.2857142857142857,
+        "Home": 0.12903225806451613,
+        "Kids and Teens": 0.22058823529411764,
+        "News": 0.14838709677419354,
+        "Recreation": 0.1589041095890411,
+        "Reference": 0.22,
+        "Science": 0.14432989690721648,
+        "Shopping": 0.18604651162790697,
+        "Society": 0.19090909090909092,
+        "Sports": 0.1978021978021978
+      },
+      "per_class_precision": {
+        "Arts": 0.07692307692307693,
+        "Business": 0.08253968253968254,
+        "Computers": 0.075,
+        "Games": 0.08176100628930817,
+        "Health": 0.20689655172413793,
+        "Home": 0.06984126984126984,
+        "Kids and Teens": 0.13636363636363635,
+        "News": 0.08070175438596491,
+        "Recreation": 0.08682634730538923,
+        "Reference": 0.16417910447761194,
+        "Science": 0.07894736842105263,
+        "Shopping": 0.1095890410958904,
+        "Society": 0.11052631578947368,
+        "Sports": 0.13846153846153847
+      },
+      "per_class_recall": {
+        "Arts": 0.8846153846153846,
+        "Business": 0.9285714285714286,
+        "Computers": 0.96,
+        "Games": 0.52,
+        "Health": 0.46153846153846156,
+        "Home": 0.8461538461538461,
+        "Kids and Teens": 0.5769230769230769,
+        "News": 0.92,
+        "Recreation": 0.9354838709677419,
+        "Reference": 0.3333333333333333,
+        "Science": 0.84,
+        "Shopping": 0.6153846153846154,
+        "Society": 0.7,
+        "Sports": 0.34615384615384615
+      },
+      "per_class_support": {
+        "Arts": 26,
+        "Business": 28,
+        "Computers": 25,
+        "Games": 25,
+        "Health": 26,
+        "Home": 26,
+        "Kids and Teens": 26,
+        "News": 25,
+        "Recreation": 31,
+        "Reference": 33,
+        "Science": 25,
+        "Shopping": 26,
+        "Society": 30,
+        "Sports": 26
+      },
+      "per_class_ap": {
+        "Arts": 0.08066532178611949,
+        "Business": 0.09499756923507818,
+        "Computers": 0.08369915555320218,
+        "Games": 0.08469292669921369,
+        "Health": 0.2155216526598891,
+        "Home": 0.08549462909382687,
+        "Kids and Teens": 0.14844452710727224,
+        "News": 0.07960336923222322,
+        "Recreation": 0.13377719223985937,
+        "Reference": 0.1875891311795576,
+        "Science": 0.08321815454761851,
+        "Shopping": 0.09684325414351279,
+        "Society": 0.10506637807228687,
+        "Sports": 0.11287796037095206
+      },
+      "per_class_auc": {
+        "Arts": 0.5394705603038936,
+        "Business": 0.43655723158828746,
+        "Computers": 0.5580923076923077,
+        "Games": 0.5260307692307692,
+        "Health": 0.6301044634377968,
+        "Home": 0.5303893637226971,
+        "Kids and Teens": 0.6060066476733144,
+        "News": 0.5274461538461539,
+        "Recreation": 0.5390332692891091,
+        "Reference": 0.5570213172736832,
+        "Science": 0.5576615384615384,
+        "Shopping": 0.6044634377967711,
+        "Society": 0.58203125,
+        "Sports": 0.5819088319088319
+      },
+      "n_pos_total": 378,
+      "n_multi_label_rows": 28,
+      "single_label_argmax_accuracy": 0.10869565217391304,
+      "single_label_exact_match": 0.0
+    },
+    "paired_vs_no_rule": {
+      "metrics_version": "v2",
+      "task": "multilabel",
+      "primary_metric": "macro_f1",
+      "metrics": [
+        "macro_f1",
+        "micro_f1",
+        "mAP",
+        "macro_auc",
+        "exact_match",
+        "hamming_accuracy"
+      ],
+      "value_a": {
+        "macro_f1": 0.17537788752657124,
+        "micro_f1": 0.16026610220743875,
+        "mAP": 0.11374937299432944,
+        "macro_auc": 0.555444081587511,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.43326530612244896
+      },
+      "value_b": {
+        "macro_f1": 0.1861521972504608,
+        "micro_f1": 0.1622955877815489,
+        "mAP": 0.12176186845864413,
+        "macro_auc": 0.5607393264660893,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.4459183673469388
+      },
+      "delta": {
+        "macro_f1": -0.010774309723889569,
+        "micro_f1": -0.002029485574110146,
+        "mAP": -0.008012495464314692,
+        "macro_auc": -0.0052952448785782424,
+        "exact_match": 0.0,
+        "hamming_accuracy": -0.012653061224489837
+      },
+      "ci_low": {
+        "macro_f1": -0.016472208380901913,
+        "micro_f1": -0.003482907668764812,
+        "mAP": -0.01809154966319148,
+        "macro_auc": -0.009831744125936053,
+        "exact_match": 0.0,
+        "hamming_accuracy": -0.015719387755102062
+      },
+      "ci_high": {
+        "macro_f1": -0.004637814141098213,
+        "micro_f1": -8.751295588426922e-06,
+        "mAP": 0.0014904764855391852,
+        "macro_auc": 5.353203199253547e-05,
+        "exact_match": 0.0,
+        "hamming_accuracy": -0.009795918367346945
+      },
+      "se": {
+        "macro_f1": 0.0031439062535354775,
+        "micro_f1": 0.0008925247490739884,
+        "mAP": 0.004937721475747168,
+        "macro_auc": 0.0025213569498664006,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.0015420214722293476
+      },
+      "mde80": {
+        "macro_f1": 0.008802937509899337,
+        "micro_f1": 0.0024990692974071675,
+        "mAP": 0.01382562013209207,
+        "macro_auc": 0.007059799459625921,
+        "exact_match": 0.0,
+        "hamming_accuracy": 0.004317660122242173
+      },
+      "p_two_sided": {
+        "macro_f1": 0.001,
+        "micro_f1": 0.049,
+        "mAP": 0.105,
+        "macro_auc": 0.054,
+        "exact_match": 1.0,
+        "hamming_accuracy": 0.0
+      },
+      "n_valid": {
+        "macro_f1": 2000,
+        "micro_f1": 2000,
+        "mAP": 2000,
+        "macro_auc": 2000,
+        "exact_match": 2000,
+        "hamming_accuracy": 2000
+      },
+      "per_class_f1_delta": {
+        "Arts": 0.0,
+        "Business": 0.0,
+        "Computers": 0.0,
+        "Games": 0.0,
+        "Health": 0.0,
+        "Home": 0.0,
+        "Kids and Teens": -0.14953388753855906,
+        "News": 0.0,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": 0.0,
+        "Shopping": 0.0,
+        "Society": 0.0,
+        "Sports": 0.0
+      },
+      "per_class_f1_ci_low": {
+        "Arts": 0.0,
+        "Business": 0.0,
+        "Computers": 0.0,
+        "Games": 0.0,
+        "Health": 0.0,
+        "Home": 0.0,
+        "Kids and Teens": -0.23061091733262687,
+        "News": 0.0,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": 0.0,
+        "Shopping": 0.0,
+        "Society": 0.0,
+        "Sports": 0.0
+      },
+      "per_class_f1_ci_high": {
+        "Arts": 0.0,
+        "Business": 0.0,
+        "Computers": 0.0,
+        "Games": 0.0,
+        "Health": 0.0,
+        "Home": 0.0,
+        "Kids and Teens": -0.06492939797537504,
+        "News": 0.0,
+        "Recreation": 0.0,
+        "Reference": 0.0,
+        "Science": 0.0,
+        "Shopping": 0.0,
+        "Society": 0.0,
+        "Sports": 0.0
+      },
+      "thresholds_a": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_b": [
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.05,
+        0.1,
+        0.05,
+        0.1,
+        0.05,
+        0.1
+      ],
+      "thresholds_a_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "thresholds_b_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "B": 2000,
+      "n_skipped": 0,
+      "seed": 20261220,
+      "n": 350,
+      "n_labels": 14,
+      "single_label_argmax_accuracy_a": 0.10869565217391304,
+      "single_label_argmax_accuracy_b": 0.13354037267080746,
+      "single_label_exact_match_a": 0.0,
+      "single_label_exact_match_b": 0.0
+    }
+  },
+  "strongest_classic_dryrun": {
+    "id": "B_charword",
+    "selection_metric": "val macro-F1 @ per-class val-tuned thresholds (annex §4)",
+    "thresholds": [
+      0.1,
+      0.2,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.15,
+      0.05,
+      0.15,
+      0.15,
+      0.05,
+      0.1,
+      0.05,
+      0.1
+    ],
+    "thresholds_hash": "ca990ebc7d5867ffc84d8bc5e4776e52ae82364e5d573a6a8f8abde353f771e2",
+    "selected_options": {
+      "C": 1.0
+    },
+    "macro_f1": 0.20218239390180265,
+    "micro_f1": 0.17300724637681159,
+    "mAP": 0.15947096348318568,
+    "macro_auc": 0.5906004928021902,
+    "exact_match": 0.0,
+    "hamming_accuracy": 0.6273469387755102,
+    "per_class_f1": {
+      "Arts": 0.17857142857142858,
+      "Business": 0.1951219512195122,
+      "Computers": 0.1917808219178082,
+      "Games": 0.14615384615384616,
+      "Health": 0.2716049382716049,
+      "Home": 0.14906832298136646,
+      "Kids and Teens": 0.4,
+      "News": 0.1498371335504886,
+      "Recreation": 0.24390243902439024,
+      "Reference": 0.21818181818181817,
+      "Science": 0.14057507987220447,
+      "Shopping": 0.2073170731707317,
+      "Society": 0.17843866171003717,
+      "Sports": 0.16
+    }
+  },
+  "paired_strongest_vs_majority": {
+    "metrics_version": "v2",
+    "task": "multilabel",
+    "primary_metric": "macro_f1",
+    "metrics": [
+      "macro_f1",
+      "micro_f1",
+      "mAP",
+      "macro_auc",
+      "exact_match",
+      "hamming_accuracy"
+    ],
+    "value_a": {
+      "macro_f1": 0.20218239390180265,
+      "micro_f1": 0.17300724637681159,
+      "mAP": 0.15947096348318568,
+      "macro_auc": 0.5906004928021902,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.6273469387755102
+    },
+    "value_b": {
+      "macro_f1": 0.14315834792499382,
+      "micro_f1": 0.14323607427055704,
+      "mAP": 0.07714285714285714,
+      "macro_auc": 0.5,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.07714285714285714
+    },
+    "delta": {
+      "macro_f1": 0.059024045976808825,
+      "micro_f1": 0.029771172106254545,
+      "mAP": 0.08232810634032854,
+      "macro_auc": 0.09060049280219018,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.550204081632653
+    },
+    "ci_low": {
+      "macro_f1": 0.027219164704672824,
+      "micro_f1": 0.01285183859663663,
+      "mAP": 0.06791260946067772,
+      "macro_auc": 0.058448435518535465,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.5393877551020407
+    },
+    "ci_high": {
+      "macro_f1": 0.08831306253556129,
+      "micro_f1": 0.046505885694539256,
+      "mAP": 0.12633768080047159,
+      "macro_auc": 0.1246457375212644,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.5608163265306122
+    },
+    "se": {
+      "macro_f1": 0.015606263404863482,
+      "micro_f1": 0.008719838321266713,
+      "mAP": 0.014742286017710058,
+      "macro_auc": 0.016763678342191845,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.0054391063735448756
+    },
+    "mde80": {
+      "macro_f1": 0.04369753753361775,
+      "micro_f1": 0.024415547299546796,
+      "mAP": 0.04127840084958816,
+      "macro_auc": 0.04693829935813716,
+      "exact_match": 0.0,
+      "hamming_accuracy": 0.01522949784592565
+    },
+    "p_two_sided": {
+      "macro_f1": 0.0,
+      "micro_f1": 0.0,
+      "mAP": 0.0,
+      "macro_auc": 0.0,
+      "exact_match": 1.0,
+      "hamming_accuracy": 0.0
+    },
+    "n_valid": {
+      "macro_f1": 2000,
+      "micro_f1": 2000,
+      "mAP": 2000,
+      "macro_auc": 2000,
+      "exact_match": 2000,
+      "hamming_accuracy": 2000
+    },
+    "per_class_f1_delta": {
+      "Arts": 0.040589870024005034,
+      "Business": 0.04231581770347677,
+      "Computers": 0.05711088793047242,
+      "Games": 0.012648111725516758,
+      "Health": 0.13142371283179644,
+      "Home": 0.010916492483424415,
+      "Kids and Teens": 0.25982438653111845,
+      "News": 0.016468514743293576,
+      "Recreation": 0.07525174159401156,
+      "Reference": 0.04268182919036376,
+      "Science": 0.007388108420715286,
+      "Shopping": 0.06778228873006806,
+      "Society": 0.02047210081772978,
+      "Sports": 0.021096074756126636
+    },
+    "per_class_f1_ci_low": {
+      "Arts": -0.04296757852299958,
+      "Business": -0.11138472139951529,
+      "Computers": -0.048826291079812206,
+      "Games": -0.018871282014167743,
+      "Health": 0.016453257325260935,
+      "Home": -0.007049586674727529,
+      "Kids and Teens": 0.08530007919039466,
+      "News": -0.0010616001770424612,
+      "Recreation": -0.10429116987272444,
+      "Reference": -0.09708514720752119,
+      "Science": -0.015222939193117077,
+      "Shopping": 0.006626746100311586,
+      "Society": -0.012301439427324937,
+      "Sports": -0.05595391331100858
+    },
+    "per_class_f1_ci_high": {
+      "Arts": 0.12647804408286695,
+      "Business": 0.2154882154882155,
+      "Computers": 0.17608239458236116,
+      "Games": 0.04129475368597107,
+      "Health": 0.2504418760383459,
+      "Home": 0.025595213711483815,
+      "Kids and Teens": 0.43225163413842654,
+      "News": 0.033235499006290074,
+      "Recreation": 0.25674490123889654,
+      "Reference": 0.20136242752364958,
+      "Science": 0.02550390785684903,
+      "Shopping": 0.12343562584616086,
+      "Society": 0.050882262442518894,
+      "Sports": 0.09793987426622978
+    },
+    "thresholds_a": [
+      0.1,
+      0.2,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.15,
+      0.05,
+      0.15,
+      0.15,
+      0.05,
+      0.1,
+      0.05,
+      0.1
+    ],
+    "thresholds_b": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "thresholds_a_hash": "ca990ebc7d5867ffc84d8bc5e4776e52ae82364e5d573a6a8f8abde353f771e2",
+    "thresholds_b_hash": "a482e9d05e50b3c088bd6ea6cf72aa1a83350ebe5c94e739fd5b0fa6be660e14",
+    "B": 2000,
+    "n_skipped": 0,
+    "seed": 20261220,
+    "n": 350,
+    "n_labels": 14,
+    "single_label_argmax_accuracy_a": 0.16459627329192547,
+    "single_label_argmax_accuracy_b": 0.07763975155279502,
+    "single_label_exact_match_a": 0.0,
+    "single_label_exact_match_b": 0.0
+  },
+  "gates": {
+    "strongest_vs_majority_p1_dryrun": {
+      "gate": "P1",
+      "passed": true,
+      "primary_metric": "macro_f1",
+      "checks": {
+        "ci_lower_gt_zero": true,
+        "delta_ge_min_effect": true,
+        "delta_ge_mde80": true,
+        "delta_ge_max_min_effect_mde80": true,
+        "guardrails": {
+          "micro_f1": {
+            "delta": 0.029771172106254545,
+            "ci_low": 0.01285183859663663,
+            "floor": -0.01,
+            "passes": true
+          },
+          "mAP": {
+            "delta": 0.08232810634032854,
+            "ci_low": 0.06791260946067772,
+            "floor": -0.01,
+            "passes": true
+          }
+        }
+      },
+      "per_class_disaster_flags": {},
+      "per_class_disaster_threshold": -0.05,
+      "note": "per-class disaster flags are descriptive, not a gate criterion (annex §7 P1.4)"
+    },
+    "residual_vs_base_p1_dryrun": {
+      "gate": "P1",
+      "passed": false,
+      "primary_metric": "macro_f1",
+      "checks": {
+        "ci_lower_gt_zero": true,
+        "delta_ge_min_effect": false,
+        "delta_ge_mde80": true,
+        "delta_ge_max_min_effect_mde80": false,
+        "guardrails": {
+          "micro_f1": {
+            "delta": 0.002673950181785373,
+            "ci_low": -0.0007513501948698216,
+            "floor": -0.01,
+            "passes": true
+          },
+          "mAP": {
+            "delta": 5.497647088548163e-05,
+            "ci_low": -0.00018493845673114642,
+            "floor": -0.01,
+            "passes": true
+          }
+        }
+      },
+      "per_class_disaster_flags": {},
+      "per_class_disaster_threshold": -0.05,
+      "note": "per-class disaster flags are descriptive, not a gate criterion (annex §7 P1.4); dry-run sample numbers are NOT a scientific verdict"
+    },
+    "residual_vs_base_acceptance_dryrun": {
+      "gate": "acceptance",
+      "passed": true,
+      "primary_metric": "macro_f1",
+      "checks": {
+        "delta_point_gt_zero": true,
+        "ci_lower_gt_floor": true,
+        "ci_floor": -0.005,
+        "guardrails": {
+          "micro_f1": {
+            "delta": 0.002673950181785373,
+            "ci_low": -0.0007513501948698216,
+            "floor": -0.01,
+            "passes": true
+          },
+          "mAP": {
+            "delta": 5.497647088548163e-05,
+            "ci_low": -0.00018493845673114642,
+            "floor": -0.01,
+            "passes": true
+          }
+        }
+      },
+      "per_class_disaster_flags": {},
+      "note": "dry-run sample numbers are NOT a scientific verdict"
+    },
+    "rule_vs_no_rule_acceptance_dryrun": {
+      "gate": "acceptance",
+      "passed": false,
+      "primary_metric": "macro_f1",
+      "checks": {
+        "delta_point_gt_zero": false,
+        "ci_lower_gt_floor": false,
+        "ci_floor": -0.005,
+        "guardrails": {
+          "micro_f1": {
+            "delta": -0.002029485574110146,
+            "ci_low": -0.003482907668764812,
+            "floor": -0.01,
+            "passes": true
+          },
+          "mAP": {
+            "delta": -0.008012495464314692,
+            "ci_low": -0.01809154966319148,
+            "floor": -0.01,
+            "passes": false
+          }
+        }
+      },
+      "per_class_disaster_flags": {
+        "Kids and Teens": -0.14953388753855906
+      },
+      "note": "dry-run sample numbers are NOT a scientific verdict"
+    }
+  },
+  "freeze": {
+    "path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.cache/campaign2/curlie_dryrun/curlie_method_freeze.json",
+    "summary": {
+      "ok": true,
+      "schema": "campaign2.curlie.method_freeze.v1",
+      "method_hash": "f80e21b65df86168ca1aef9135fc39f3f13abcdbc47e010fbf225f09e8f25488",
+      "candidate_component_hash": "a313c3b685cd7f589aeff081d3a246f6d0513421fbd6c744be80318ed2a37927",
+      "candidate_thresholds_hash": "d420c9af70bfa8d77f5898bff71902cf02557f6e78239a958352f9cc9541c056",
+      "baseline_id": "B_charword",
+      "freeze_hash": "6793b43f38c71e96cc982a252970b2c09785956df49de7b8bb2509e1a76796cd",
+      "test_sha256": "554062ff0661841d8a5170d1fb4cf512d289e2b634a9eace76e760899ff747a7",
+      "signed_by": "DRY_RUN_FIXTURE"
+    },
+    "structure_keys": [
+      "branches",
+      "candidate",
+      "controls",
+      "created_utc",
+      "data_fingerprints",
+      "dataset",
+      "method",
+      "method_hash",
+      "reference_line_B_emb",
+      "schema",
+      "selection_count",
+      "signoff",
+      "strongest_classic_baseline",
+      "thresholds_registry"
+    ],
+    "dry_run_signoff": true,
+    "real_freeze_path_untouched": true
+  },
+  "test_gate": {
+    "discovery_test_load_raised": true,
+    "real_ledger_entries_before": 0,
+    "real_ledger_entries_after": 0,
+    "real_ledger_path": "/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign2_test_ledger.jsonl"
+  },
+  "c2_baseline_report_present": false,
+  "c2_baseline_report_adopted": null,
+  "selection_counter": {
+    "counts": {
+      "feature_sets_compared": 0,
+      "configs_compared": 0,
+      "architecture_versions": 0,
+      "candidate_rounds": 0,
+      "baseline_models_fit": 7,
+      "baseline_configs_fit": 7,
+      "residual_configs_fit": 1,
+      "rule_specs_evaluated": 1
+    },
+    "events": [
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_maj"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_maj"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_char"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_char"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_word"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_word"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_charword"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_charword"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_tfidf_xgb"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_tfidf_xgb"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_struct"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_struct"
+        }
+      },
+      {
+        "kind": "baseline_models_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_emb"
+        }
+      },
+      {
+        "kind": "baseline_configs_fit",
+        "n": 1,
+        "detail": {
+          "id": "B_emb"
+        }
+      },
+      {
+        "kind": "residual_configs_fit",
+        "n": 1,
+        "detail": {
+          "config": {
+            "n_estimators": 15,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "min_child_weight": 1.0,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "n_jobs": 4
+          }
+        }
+      },
+      {
+        "kind": "rule_specs_evaluated",
+        "n": 1,
+        "detail": {
+          "class_index": 6
+        }
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "runtime_s": 2.11
+}
