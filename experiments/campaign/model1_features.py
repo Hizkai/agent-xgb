@@ -67,11 +67,14 @@ def _rot13(s: str) -> str:
 # --------------------------------------------------------------------------
 # path table (built from the union of unique paths in all splits; label-free)
 # --------------------------------------------------------------------------
-def _build_path_table() -> tuple[pl.DataFrame, list[str], dict[str, np.ndarray]]:
-    paths = pl.concat([
-        pl.scan_parquet(f".cache/events_{s}.parquet").select("path").unique().collect()
-        for s in data.SPLITS
-    ]).unique().sort("path")["path"].to_list()
+def _build_path_table(paths: list[str] | None = None) -> tuple[pl.DataFrame, list[str], dict[str, np.ndarray]]:
+    if paths is None:
+        paths = pl.concat([
+            pl.scan_parquet(f".cache/events_{s}.parquet").select("path").unique().collect()
+            for s in data.SPLITS
+        ]).unique().sort("path")["path"].to_list()
+    else:
+        paths = sorted(set(paths))
     n = len(paths)
     depth = np.zeros(n, np.float32)
     plen = np.zeros(n, np.float32)
@@ -115,10 +118,10 @@ def _build_path_table() -> tuple[pl.DataFrame, list[str], dict[str, np.ndarray]]
 
 
 class PathIndex:
-    """Path-level structures shared across splits."""
+    """Path-level structures shared across splits (or a provided path list)."""
 
-    def __init__(self):
-        self.tbl, self.paths, self.attrs = _build_path_table()
+    def __init__(self, paths: list[str] | None = None):
+        self.tbl, self.paths, self.attrs = _build_path_table(paths)
         self.path_to_idx = {p: i for i, p in enumerate(self.paths)}
         # full token vocab
         vocab: dict[str, int] = {}
@@ -137,8 +140,12 @@ class PathIndex:
         self.P_kw = sp.csr_matrix(self.attrs["kw"].astype(np.float32))
 
 
-def _user_path_matrix(split: str, pidx: PathIndex) -> tuple[sp.csr_matrix, list[str]]:
-    ev = pl.scan_parquet(f".cache/events_{split}.parquet").select(["sample_id", "path"])
+def _user_path_matrix(split: str, pidx: PathIndex, events=None) -> tuple[sp.csr_matrix, list[str]]:
+    if events is None:
+        ev = pl.scan_parquet(f".cache/events_{split}.parquet").select(["sample_id", "path"])
+    else:
+        ev = events.lazy() if isinstance(events, pl.DataFrame) else events
+        ev = ev.select(["sample_id", "path"])
     up = ev.group_by(["sample_id", "path"]).len().collect()
     ids = sorted(up["sample_id"].unique().to_list())
     id_to_row = {s: i for i, s in enumerate(ids)}
@@ -309,8 +316,13 @@ def structural_features(split: str, events: pl.DataFrame | None = None) -> pd.Da
 class HostStats:
     """Train-fit host vocabulary / IDF / token / bigram structures."""
 
-    def __init__(self):
-        hc = data.host_user_counts("train")  # sample_id, host, n_events, n_days, ...
+    def __init__(self, fit_events=None):
+        if fit_events is None:
+            hc = data.host_user_counts("train")  # sample_id, host, n_events, n_days, ...
+        else:
+            lf = fit_events.lazy() if isinstance(fit_events, pl.DataFrame) else fit_events
+            hc = (lf.select(["sample_id", "host"]).group_by(["sample_id", "host"])
+                  .agg(pl.len().alias("n_events")).collect())
         # user x host presence
         hc = hc.with_columns(pl.col("n_events").cast(pl.Float64))
         self.users_train = sorted(hc["sample_id"].unique().to_list())
@@ -364,8 +376,12 @@ class HostStats:
         self.host_tok_names = [tok_v[k] for k in order]
         self.Htok_sel = Htok[:, order].toarray().astype(np.float32)  # host x token
 
-        # transition bigram vocabulary from train
-        ev = pl.scan_parquet(".cache/events_train.parquet").select(["sample_id", "ts", "host"])
+        # transition bigram vocabulary from the fit event frame (or train cache)
+        if fit_events is None:
+            ev = pl.scan_parquet(".cache/events_train.parquet").select(["sample_id", "ts", "host"])
+        else:
+            ev = fit_events.lazy() if isinstance(fit_events, pl.DataFrame) else fit_events
+            ev = ev.select(["sample_id", "ts", "host"])
         tr_ev = (
             ev.sort(["sample_id", "ts"])
             .with_columns(pl.col("host").shift(1).over("sample_id").alias("prev"))
@@ -388,11 +404,13 @@ class HostStats:
               f"{len(self.bigrams)} bigrams", flush=True)
 
 
-def host_features(split: str, hs: HostStats, pidx: PathIndex | None = None) -> pd.DataFrame:
+def host_features(split: str, hs: HostStats, pidx: PathIndex | None = None, events=None) -> pd.DataFrame:
     t0 = time.time()
-    ev = pl.scan_parquet(f".cache/events_{split}.parquet").select(
-        ["sample_id", "ts", "host"]
-    )
+    if events is None:
+        ev = pl.scan_parquet(f".cache/events_{split}.parquet").select(["sample_id", "ts", "host"])
+    else:
+        ev = events.lazy() if isinstance(events, pl.DataFrame) else events
+        ev = ev.select(["sample_id", "ts", "host"])
     ids = sorted(ev.select("sample_id").unique().collect()["sample_id"].to_list())
     n = len(ids)
     id_to_row = {s: i for i, s in enumerate(ids)}
@@ -535,10 +553,11 @@ def host_features(split: str, hs: HostStats, pidx: PathIndex | None = None) -> p
 # path features (pa_)
 # --------------------------------------------------------------------------
 class PathStats:
-    def __init__(self, pidx: PathIndex):
+    def __init__(self, pidx: PathIndex, fit_events=None):
         self.pidx = pidx
-        # train user-path matrix
-        U, ids = _user_path_matrix("train", pidx)
+        self.fit_events = fit_events
+        # fit-domain user-path matrix
+        U, ids = _user_path_matrix("train", pidx, events=fit_events)
         n_users = U.shape[0]
         self.users_train = ids
         # token df over users
@@ -557,7 +576,7 @@ class PathStats:
         # SVD on token TF-IDF (fit on train)
         self._fit_svd(tok_user, n_users, n_comp=48, tag="tok")
         # n-gram TF-IDF SVD: 4-grams of decoded path content
-        self._build_ngram_svd(pidx)
+        self._build_ngram_svd(pidx, fit_events=fit_events)
 
     def _tfidf(self, U, P, idf, n_users):
         X = (U @ P).astype(np.float64)
@@ -583,7 +602,7 @@ class PathStats:
         print(f"    path SVD[{tag}]: {X.shape} -> {n_comp} comps, "
               f"evr={svd.explained_variance_ratio_.sum():.3f}", flush=True)
 
-    def _build_ngram_svd(self, pidx: PathIndex):
+    def _build_ngram_svd(self, pidx: PathIndex, fit_events=None):
         paths = pidx.paths
         ng_vocab: dict[str, int] = {}
         rows, cols = [], []
@@ -605,7 +624,7 @@ class PathStats:
         )
         self.pidx.P_ng = P_ng
         self.ng_vocab = sorted(ng_vocab, key=ng_vocab.get)
-        U, _ = _user_path_matrix("train", pidx)
+        U, _ = _user_path_matrix("train", pidx, events=fit_events)
         nu = U.shape[0]
         ng_user = U @ P_ng
         df = np.asarray((ng_user > 0).sum(axis=0)).ravel()
@@ -647,10 +666,10 @@ class PathStats:
         return self.svd_ng.transform(X).astype(np.float32)
 
 
-def path_features(split: str, pstats: PathStats) -> pd.DataFrame:
+def path_features(split: str, pstats: PathStats, events=None) -> pd.DataFrame:
     t0 = time.time()
     pidx = pstats.pidx
-    U, ids = _user_path_matrix(split, pidx)
+    U, ids = _user_path_matrix(split, pidx, events=events)
     n = U.shape[0]
     n_events = np.asarray(U.sum(axis=1)).ravel()
     cols_out: dict[str, np.ndarray] = {}
