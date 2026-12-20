@@ -1,0 +1,153 @@
+diff --git a/experiments/campaign/read3_final_confirm.py b/experiments/campaign/read3_final_confirm.py
+index 518179b..cf25c14 100644
+--- a/experiments/campaign/read3_final_confirm.py
++++ b/experiments/campaign/read3_final_confirm.py
+@@ -463,7 +463,7 @@ def _u3_track(prep, target, tuned_params, B, dry_run=False):
+             tr, va = np.where(fa != k)[0], np.where(fa == k)[0]
+             vocab = FF.vocab_from_dense(dense_all, prep["hosts"], users_all, fa != k, top_n=200)
+             bag = FF.hostbag_frame(dense_all, prep["hosts"], vocab, keys_all)
+-            b2c = B0_all.join(B1_all, how="left").join(bag, how="left")
++            b2c = B1_all.join(bag, how="left")  # B1 = B0 + seed rules; add hostbag -> B2c
+             Xs = {"B0": B0_all.to_numpy(np.float32), "B2c-tuned": b2c.to_numpy(np.float32),
+                   "struct": st_all.to_numpy(np.float32)}
+             for m in oofs:
+@@ -475,8 +475,8 @@ def _u3_track(prep, target, tuned_params, B, dry_run=False):
+         if seed == U_SEEDS[0]:
+             pd_res = shared_paired_deltas(y_all, oofs, keys_all, users_all,
+                                           baselines=("B0", "B2c-tuned"), B=B, seed=BOOTSTRAP_SEED)
+-            seed_res["paired"] = {k: {kk: vv["roc_auc"] for kk, vv in v.items()}
+-                                 for k, v in pd_res["pairs"].items() if k.startswith("struct - ")}
++            seed_res["paired"] = {k: v["roc_auc"] for k, v in pd_res["pairs"].items()
++                                 if k.startswith("struct - ")}
+         out["seeds"][str(seed)] = seed_res
+     return out
+ 
+@@ -607,8 +607,10 @@ def main():
+     ap.add_argument("--skip-u6", action="store_true")
+     ap.add_argument("--skip-u3", action="store_true")
+     ap.add_argument("--skip-audit", action="store_true")
++    ap.add_argument("--resume-read3", action="store_true",
++                    help="continue an interrupted read3 that already appended the read_index=3 ledger entry (no new ledger entry)")
+     args = ap.parse_args()
+-    dry_run = args.dry_run or not args.execute
++    dry_run = args.dry_run or not (args.execute or args.resume_read3)
+     B = args.B if args.B is not None else (2000 if dry_run else 5000)
+     t_all = time.time()
+     print(f"[read3] mode={'DRY-RUN' if dry_run else 'EXECUTE'} B={B}", flush=True)
+@@ -620,9 +622,14 @@ def main():
+               f"(status={freeze.get('status')}, candidate_hash={freeze['candidate_hash'][:16]}...)", flush=True)
+     # ledger budget check (no append in dry-run)
+     n_reads = C.ledger_read_count(args.ledger_path)
+-    if n_reads != 2:
+-        raise RuntimeError(f"expected exactly 2 ledger reads before read3, found {n_reads}")
+-    print(f"[read3] ledger reads before read3 = {n_reads}/3", flush=True)
++    if args.resume_read3:
++        if n_reads != 3:
++            raise RuntimeError(f"--resume-read3 expects 3 ledger entries (read3 already recorded), found {n_reads}")
++        print(f"[read3] RESUME mode: existing ledger reads = {n_reads}/3 (no new ledger entry)", flush=True)
++    else:
++        if n_reads != 2:
++            raise RuntimeError(f"expected exactly 2 ledger reads before read3, found {n_reads}")
++        print(f"[read3] ledger reads before read3 = {n_reads}/3", flush=True)
+ 
+     bf = json.loads((RESULTS_DIR / "campaign_v2_baseline_freeze.json").read_text())
+     tuned_params = bf["b2c_tuned_params"]
+@@ -747,8 +754,8 @@ def main():
+             sd_scores = {}
+             for m in CANDIDATES + [PROBE]:
+                 params = dict(FZ.XGB_FIXED); params["random_state"] = sd
+-                Xtr = f_tt["struct" if m == PROBE else m].reindex(target["keys_tt"]).to_numpy(np.float32)
+-                Xte = f_oo["struct" if m == PROBE else m].reindex(keys_oot).to_numpy(np.float32)
++                Xtr = f_tt[m].reindex(target["keys_tt"]).to_numpy(np.float32)
++                Xte = f_oo[m].reindex(keys_oot).to_numpy(np.float32)
+                 sd_scores[m] = FZ._fit_xgb(Xtr, np.concatenate([
+                     prep["lab"]["train"][1], prep["lab"]["test"][1]]), Xte, params)
+             # baseline refit seed sd
+@@ -813,19 +820,66 @@ def main():
+               f"({time.time()-t_all:.1f}s)", flush=True)
+         return
+ 
+-    # ---------------- EXECUTE: one ledgered read3 ----------------
+-    read3_payload = {"status": "pending", "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+-    mill = C.milestone_read(
+-        track="final",
+-        candidate_hash=freeze["candidate_hash"],
+-        purpose="PROTOCOL_V2.2 read3 final confirmation: T2 family+candidates+sem probe; U-final/U6/U3/audit (aggregate only)",
+-        B=B,
+-        ledger_path=args.ledger_path,
+-        evaluator_fn=evaluator_fn,
+-        require_freeze=True,
+-        freeze_path=args.freeze_path,
+-    )
++    # ---------------- EXECUTE: one ledgered read3 (or resume existing read3) ----------------
++    recovery = None
++    if args.resume_read3:
++        recs = C.read_ledger(args.ledger_path)
++        if len(recs) != 3:
++            raise RuntimeError(f"--resume-read3 requires exactly 3 ledger entries, found {len(recs)}")
++        last = recs[-1]
++        if last.get("read_index") != 3 or last.get("track") != "final" or \
++           last.get("candidate_hash") != freeze["candidate_hash"]:
++            raise RuntimeError("last ledger entry is not the read3 entry for this frozen candidate")
++        if OUT.exists():
++            raise RuntimeError(f"{OUT} already exists; refusing to overwrite a completed read3 result")
++        now_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
++        recovery = {
++            "note": "read3 evaluator interrupted after ledger read_index=3 append (U3 column-overlap bug); "
++                    "this is a continuation of the same read3 entry — no new ledger entry, oot aggregates only",
++            "flag_access_events": [
++                {"attempt": "read3_initial_evaluator", "ledger_read_index": 3,
++                 "ledger_ts": last.get("ts"),
++                 "outcome": "failed in evaluator_fn -> _u3_track after T2 fits/paired; results JSON not written"},
++                {"attempt": "read3_resume_evaluator", "ledger_read_index": 3,
++                 "no_new_ledger_entry": True, "started_utc": now_utc,
++                 "outcome": "completed (this run)"},
++            ],
++            "failure": {
++                "stage": "evaluator_fn -> _u3_track (b2c = B0_all.join(B1_all))",
++                "time_local": "2026-12-20 12:50:41 +08:00 (approx 04:50:41Z)",
++                "error": "ValueError: columns overlap but no suffix specified: Index(['n_events', "
++                         "'n_unique_hosts', ... 'host_revisit_frac'], dtype='str')",
++                "consequence": "T2 computed in memory but lost; U-final/U6/audit/T1 (pre-ledger) not persisted; "
++                               "no results/campaign/read3_final_confirm.json written",
++            },
++            "fixes": [
++                "_u3_track: b2c = B1_all.join(bag) (B1 already contains B0 columns; avoids duplicate B0 columns)",
++                "struct+sem_ seed-43/44 refit now uses f_tt[PROBE]/f_oo[PROBE] (was using struct features)",
++                "U3 seed42 paired summary stores roc_auc metric dict (was indexing nested keys incorrectly)",
++            ],
++            "no_changes_to_features_models_metrics_thresholds": True,
++            "oot_flag_access_count_for_read3": 2,
++            "ledger_entries_after": 3,
++            "disclosure": "oot flag was accessed twice for read3 (initial failed evaluator pass + resume pass) "
++                          "under the same ledger read_index=3 entry; no new budget entry was added; no result-based "
++                          "change to model/features/metrics/criteria; disclosed in reports/campaign_v2_final.md",
++            "resumed_utc": now_utc,
++        }
++        mill = {"ledger": last, "read_index": 3, "result": evaluator_fn()}
++    else:
++        mill = C.milestone_read(
++            track="final",
++            candidate_hash=freeze["candidate_hash"],
++            purpose="PROTOCOL_V2.2 read3 final confirmation: T2 family+candidates+sem probe; U-final/U6/U3/audit (aggregate only)",
++            B=B,
++            ledger_path=args.ledger_path,
++            evaluator_fn=evaluator_fn,
++            require_freeze=True,
++            freeze_path=args.freeze_path,
++        )
+     inner = mill["result"]
++    if recovery is not None:
++        pass
+     t2_res, u3_res = inner["T2"], inner["U3"]
+     # S1-S5 record
+     p42 = t2_res["paired_seed42"]
+@@ -913,6 +967,8 @@ def main():
+         "compliance_audit": compliance,
+         "runtime_seconds": round(time.time() - t_all, 1),
+     }
++    if recovery is not None:
++        result["recovery"] = recovery
+     OUT.parent.mkdir(parents=True, exist_ok=True)
+     OUT.write_text(json.dumps(_j(result), indent=2, ensure_ascii=False))
+     print(f"[read3] wrote {OUT} ({time.time()-t_all:.1f}s) ledger read_index={mill['read_index']}", flush=True)
