@@ -71,6 +71,31 @@ def load_data():
     )
 
 
+def word_vectorizer() -> TfidfVectorizer:
+    return TfidfVectorizer(
+        analyzer="word",
+        ngram_range=(1, 2),
+        min_df=3,
+        max_features=50000,
+        sublinear_tf=True,
+        strip_accents="unicode",
+        token_pattern=r"(?u)\b\w+\b",
+        dtype=np.float32,
+    )
+
+
+def char_vectorizer() -> TfidfVectorizer:
+    return TfidfVectorizer(
+        analyzer="char_wb",
+        ngram_range=(3, 5),
+        min_df=3,
+        max_features=50000,
+        sublinear_tf=True,
+        strip_accents="unicode",
+        dtype=np.float32,
+    )
+
+
 def select_threshold(y: np.ndarray, score: np.ndarray) -> tuple[float, float]:
     y = y.astype(bool)
     n_pos = int(y.sum())
@@ -284,16 +309,7 @@ def main() -> None:
 
     # ---- word TF-IDF (1,2) ----
     t = time.time()
-    vec_w = TfidfVectorizer(
-        analyzer="word",
-        ngram_range=(1, 2),
-        min_df=3,
-        max_features=50000,
-        sublinear_tf=True,
-        strip_accents="unicode",
-        token_pattern=r"(?u)\b\w+\b",
-        dtype=np.float32,
-    )
+    vec_w = word_vectorizer()
     Xw_tr = vec_w.fit_transform(tr_text)
     Xw_va = vec_w.transform(va_text)
     print(f"word TF-IDF {Xw_tr.shape} nnz={Xw_tr.nnz:,} ({time.time() - t:.1f}s)", flush=True)
@@ -326,15 +342,7 @@ def main() -> None:
 
     # ---- char TF-IDF (3,5) ----
     t = time.time()
-    vec_c = TfidfVectorizer(
-        analyzer="char_wb",
-        ngram_range=(3, 5),
-        min_df=3,
-        max_features=50000,
-        sublinear_tf=True,
-        strip_accents="unicode",
-        dtype=np.float32,
-    )
+    vec_c = char_vectorizer()
     Xc_tr = vec_c.fit_transform(tr_text)
     Xc_va = vec_c.transform(va_text)
     print(f"char TF-IDF {Xc_tr.shape} nnz={Xc_tr.nnz:,} ({time.time() - t:.1f}s)", flush=True)

@@ -1,0 +1,381 @@
+{
+  "schema": "campaign2.civil.oof.v1",
+  "started_utc": "2026-12-20T11:37:18+00:00",
+  "baseline_id": "B_charword_sgd",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2"
+  },
+  "inputs_sha256": {
+    "train200k.parquet": "58b7cc0c1a8c071b51aa34f4a4760083bc49dbda8775346baa506705bdde20a0",
+    "validation_dedup.parquet": "3983983b0ee6e3a6418a8857695eb0e82ecc6311b38332c83b5b2cd4e396e84f",
+    "val_prob_charword_sgd.npy": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "civil_baselines.json": "a7824e96c2eeda1edac2270f0c01c88ad9f3835174f6413df3567356073d3c75",
+    "civil_baseline_freeze.json": "aaa116ab870975da4ded348f7bd834bab9b5764273a0ea909648b3551992f312",
+    "civil_audit.json": "3a733942d055bf0d17641608e5802be596413b3a6db7fd3fdcef783c6427449d",
+    "train-00000-of-00002.parquet": "c20f01c3aecbdd942886cacb0ee67e995df33bc712a622fde75927ed3d6ccefe",
+    "validation-00000-of-00001.parquet": "2e0eb65474e7e1290df8689fc93eea783160c898c09ae15382c0a9662367bd03"
+  },
+  "cv": {
+    "method": "StratifiedKFold",
+    "stratum": "y_toxicity",
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 42,
+    "split_unit": "train200k row position",
+    "rows_scored_exactly_once": 200000,
+    "folds": [
+      {
+        "fold": 1,
+        "fit_rows": 133333,
+        "held_rows": 66667,
+        "fit_positive_counts": [
+          10365,
+          1,
+          738,
+          325,
+          7641,
+          898,
+          379
+        ],
+        "held_positive_counts": [
+          5182,
+          1,
+          371,
+          160,
+          3863,
+          459,
+          174
+        ],
+        "held_rowkeys_sha256_int64_le": "c19ce7ec0fa9c1f38b18f952507d5025cb51f7d5562292f8e4605ca787b75d1f",
+        "held_rows_matching_fit_normalized_text": 549,
+        "runtime_s": 70.8
+      },
+      {
+        "fold": 2,
+        "fit_rows": 133333,
+        "held_rows": 66667,
+        "fit_positive_counts": [
+          10364,
+          2,
+          751,
+          329,
+          7701,
+          914,
+          369
+        ],
+        "held_positive_counts": [
+          5183,
+          0,
+          358,
+          156,
+          3803,
+          443,
+          184
+        ],
+        "held_rowkeys_sha256_int64_le": "9408ef355e1088bfccc2eb13b0bfeb78fbe6b7bd3f158bc6b549d1f986e05897",
+        "held_rows_matching_fit_normalized_text": 562,
+        "runtime_s": 73.01
+      },
+      {
+        "fold": 3,
+        "fit_rows": 133334,
+        "held_rows": 66666,
+        "fit_positive_counts": [
+          10365,
+          1,
+          729,
+          316,
+          7666,
+          902,
+          358
+        ],
+        "held_positive_counts": [
+          5182,
+          1,
+          380,
+          169,
+          3838,
+          455,
+          195
+        ],
+        "held_rowkeys_sha256_int64_le": "d3467d529fa29a4dd7eae043710fc8f1bb50e304828c695c1e7191350b5dd7e8",
+        "held_rows_matching_fit_normalized_text": 535,
+        "runtime_s": 71.09
+      }
+    ],
+    "runtime_s": 214.92
+  },
+  "config": {
+    "feature_blocks_csr_order": [
+      "char_wb(3,5)",
+      "word(1,2)"
+    ],
+    "word_token_pattern": "(?u)\\b\\w+\\b",
+    "per_block": {
+      "min_df": 3,
+      "max_features": 50000,
+      "sublinear_tf": true,
+      "strip_accents": "unicode",
+      "lowercase": true,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "dtype": "float32"
+    },
+    "classifier_per_target": "SGDClassifier",
+    "loss": "log_loss",
+    "penalty": "l2",
+    "alpha": 3e-06,
+    "max_iter": 50,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "probability_labels": [
+    "toxicity",
+    "severe_toxicity",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_attack",
+    "sexual_explicit"
+  ],
+  "primary_labels": [
+    "toxicity",
+    "insult",
+    "obscene",
+    "identity_attack"
+  ],
+  "primary_probability_indices": [
+    0,
+    4,
+    2,
+    5
+  ],
+  "train_rows": 200000,
+  "train_positive_counts": {
+    "toxicity": 15547,
+    "severe_toxicity": 2,
+    "obscene": 1109,
+    "threat": 485,
+    "insult": 11504,
+    "identity_attack": 1357,
+    "sexual_explicit": 553
+  },
+  "rowkey": "zero-based iloc in fingerprinted train200k.parquet",
+  "artifacts": {
+    "train200k_oof_prob_charword_sgd.npy": {
+      "sha256": "1f4104ac3acc29db5e9706141357b7d6c23fc9150fd0f36b87d756cc31a85732",
+      "shape": [
+        200000,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "train200k_y_primary.npy": {
+      "sha256": "6c95cad7f8ea2e18a10acbed36a8d67ec05280c6bd6b4e878e10fab6fcb11a6a",
+      "shape": [
+        200000,
+        4
+      ],
+      "dtype": "int8"
+    },
+    "train200k_rowkey.npy": {
+      "sha256": "2f9c5487d165ba041155e217b24ecb23d19ac76f55378beea6717c21a0971f62",
+      "shape": [
+        200000
+      ],
+      "dtype": "int64"
+    }
+  },
+  "oof_primary_average_precision": {
+    "toxicity": 0.6710392241691291,
+    "insult": 0.6860947319577004,
+    "obscene": 0.45036419310181913,
+    "identity_attack": 0.2907700652909197
+  },
+  "oof_primary_macro_average_precision": 0.5245670536298921,
+  "oof_all7_average_precision": {
+    "toxicity": 0.6710392241691291,
+    "severe_toxicity": 4.4165508370497264e-05,
+    "obscene": 0.45036419310181913,
+    "threat": 0.24670067325650002,
+    "insult": 0.6860947319577004,
+    "identity_attack": 0.2907700652909197,
+    "sexual_explicit": 0.2680829091729249
+  },
+  "validation_replay": {
+    "shape": [
+      96538,
+      7
+    ],
+    "dtype": "float32",
+    "reference_sha256": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "replay_npy_sha256": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "unequal_elements": 0,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "max_abs_diff_per_label": {
+      "toxicity": 0.0,
+      "severe_toxicity": 0.0,
+      "obscene": 0.0,
+      "threat": 0.0,
+      "insult": 0.0,
+      "identity_attack": 0.0,
+      "sexual_explicit": 0.0
+    },
+    "runtime_s": 109.23
+  },
+  "freeze_verification": {
+    "freeze_sha256": "aaa116ab870975da4ded348f7bd834bab9b5764273a0ea909648b3551992f312",
+    "baselines_json_sha256": "a7824e96c2eeda1edac2270f0c01c88ad9f3835174f6413df3567356073d3c75",
+    "audit_json_sha256": "3a733942d055bf0d17641608e5802be596413b3a6db7fd3fdcef783c6427449d",
+    "all_passed": true,
+    "checks_total": 106,
+    "checks_passed": 106,
+    "failed_checks": [],
+    "checks": {
+      "schema": true,
+      "dataset": true,
+      "status": true,
+      "strongest_id": true,
+      "labels_order": true,
+      "primary_tasks": true,
+      "rare_tasks": true,
+      "undefined_on_val": true,
+      "selection_metric": true,
+      "feature_config": true,
+      "model_alpha_config": true,
+      "fit_domain": true,
+      "normalization": true,
+      "thresholds_recomputed": true,
+      "thresholds_baselines": true,
+      "thresholds_hash": true,
+      "threshold_policy": true,
+      "per_task_toxicity_baselines": true,
+      "per_task_toxicity_recomputed": true,
+      "per_task_severe_toxicity_baselines": true,
+      "per_task_severe_toxicity_recomputed": true,
+      "per_task_obscene_baselines": true,
+      "per_task_obscene_recomputed": true,
+      "per_task_threat_baselines": true,
+      "per_task_threat_recomputed": true,
+      "per_task_insult_baselines": true,
+      "per_task_insult_recomputed": true,
+      "per_task_identity_attack_baselines": true,
+      "per_task_identity_attack_recomputed": true,
+      "per_task_sexual_explicit_baselines": true,
+      "per_task_sexual_explicit_recomputed": true,
+      "val_metric_primary_toxicity_pr_auc": true,
+      "val_metric_primary_macro_pr_auc": true,
+      "val_metric_primary_macro_roc_auc": true,
+      "val_metric_primary_macro_f1_tuned": true,
+      "val_metric_primary_macro_f1_at_0.5": true,
+      "family_keys": true,
+      "family_B_maj_toxicity_ap": true,
+      "family_B_maj_macro_ap": true,
+      "family_B_maj_macro_f1": true,
+      "family_B_word_sgd_toxicity_ap": true,
+      "family_B_word_sgd_macro_ap": true,
+      "family_B_word_sgd_macro_f1": true,
+      "family_B_word_lr_toxicity_ap": true,
+      "family_B_word_lr_macro_ap": true,
+      "family_B_word_lr_macro_f1": true,
+      "family_B_char_sgd_toxicity_ap": true,
+      "family_B_char_sgd_macro_ap": true,
+      "family_B_char_sgd_macro_f1": true,
+      "family_B_char_lr_toxicity_ap": true,
+      "family_B_char_lr_macro_ap": true,
+      "family_B_char_lr_macro_f1": true,
+      "family_B_charword_sgd_toxicity_ap": true,
+      "family_B_charword_sgd_macro_ap": true,
+      "family_B_charword_sgd_macro_f1": true,
+      "family_B_charword_lr_toxicity_ap": true,
+      "family_B_charword_lr_macro_ap": true,
+      "family_B_charword_lr_macro_f1": true,
+      "strongest_argmax": true,
+      "tied_alternative": true,
+      "selection_models": true,
+      "selection_configs": true,
+      "selection_grid_keys": true,
+      "selection_fixed": true,
+      "selection_feature_sets": true,
+      "grid_B_word_sgd_count": true,
+      "grid_B_word_sgd_chosen": true,
+      "grid_B_word_sgd_model_param": true,
+      "grid_B_word_lr_count": true,
+      "grid_B_word_lr_chosen": true,
+      "grid_B_word_lr_model_param": true,
+      "grid_B_char_sgd_count": true,
+      "grid_B_char_sgd_chosen": true,
+      "grid_B_char_sgd_model_param": true,
+      "grid_B_char_lr_count": true,
+      "grid_B_char_lr_chosen": true,
+      "grid_B_char_lr_model_param": true,
+      "grid_B_charword_sgd_count": true,
+      "grid_B_charword_sgd_chosen": true,
+      "grid_B_charword_sgd_model_param": true,
+      "grid_B_charword_lr_count": true,
+      "grid_B_charword_lr_chosen": true,
+      "grid_B_charword_lr_model_param": true,
+      "dedup_raw_val_rows": true,
+      "dedup_removed_val_rows": true,
+      "dedup_val_rows": true,
+      "dedup_near_pct": true,
+      "dedup_trigger": true,
+      "dedup_artifact_sha256": true,
+      "fingerprint_train200k": true,
+      "fingerprint_validation_dedup": true,
+      "fingerprint_val_prob": true,
+      "fingerprint_download_block": true,
+      "fingerprint_download_train0": true,
+      "fingerprint_download_validation": true,
+      "no_test_freeze_flags": true,
+      "no_test_ledger_zero": true,
+      "no_test_ledger_absent": true,
+      "no_test_baseline_flags": true,
+      "no_test_audit_flags": true,
+      "no_test_fingerprint": true,
+      "no_test_cache_parquet": true,
+      "headroom_primary_gate": true,
+      "headroom_ruling_text": true,
+      "pending_before_confirmation": true,
+      "c1_opinion": true
+    },
+    "recomputed_val_metrics": {
+      "primary_toxicity_pr_auc": 0.69111,
+      "primary_macro_pr_auc": 0.541975,
+      "primary_macro_roc_auc": 0.954704,
+      "primary_macro_f1_tuned": 0.533464,
+      "primary_macro_f1_at_0.5": 0.403717
+    },
+    "recomputed_thresholds": [
+      0.25,
+      0.05,
+      0.05,
+      0.05,
+      0.25,
+      0.1,
+      0.05
+    ],
+    "headroom": {
+      "toxicity_pr_auc": 0.69111,
+      "toxicity_pr_auc_headroom": 0.30889,
+      "primary_macro_roc_auc": 0.954704,
+      "primary_macro_roc_auc_headroom": 0.045296,
+      "primary_macro_f1_tuned": 0.533464,
+      "primary_macro_f1_headroom": 0.466536,
+      "primary_gate_pass": true,
+      "macro_roc_boundary_disclosed": true
+    },
+    "ledger_present": false
+  },
+  "validation_used_for_fit": false,
+  "test_read": false,
+  "test_downloaded": false,
+  "test_labels_read": false,
+  "runtime_s": 326.56
+}

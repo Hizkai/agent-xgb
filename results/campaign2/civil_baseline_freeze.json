@@ -1,0 +1,255 @@
+{
+  "schema": "campaign2.civil.baseline_freeze.v1",
+  "dataset": "civil_comments",
+  "generated_utc": "2026-12-20T08:10:02Z",
+  "generated_by": "C1 (protocol verification; hash machinery = agentxgb.evaluation.threshold_vector_hash)",
+  "status": "frozen_val_only",
+  "scope_note": "Discovery freeze on train shard-0 200k stratified sample + dedup val 96,538. NOT full 1.8M train; test never downloaded. Confirmation requires full-train refit + full-train exact dedup re-run before test read (annex B §1/§6).",
+  "strongest_classic_baseline": {
+    "id": "B_charword_sgd",
+    "selection_metric": "validation toxicity PR-AUC (annex B §2/§3 primary)",
+    "selection_rule": "Highest reported deduplicated validation toxicity AP across the seven evaluated baselines after each family's grid selection.",
+    "hyperparameter_selection_rule": "Within each feature/model grid, select the strongest regularization within 0.002 of the highest validation toxicity AP (largest SGD alpha or smallest LR C).",
+    "threshold_policy": "Per-target validation F1 over 0.05 through 0.95 in steps of 0.05, retaining the smallest threshold on ties.",
+    "config": {
+      "features": "CSR concatenation [char_wb TF-IDF(3,5), word TF-IDF(1,2)], each float32, max_features=50000, min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True and L2-normalized; word token_pattern=(?u)\\b\\w+\\b",
+      "model": "7 per-target SGDClassifier(loss='log_loss', penalty='l2', alpha=3e-6, max_iter=50, tol=1e-4, random_state=42)",
+      "fit_domain": "train200k (shard-0 stratified seed42); thresholds on dedup val 96,538",
+      "normalization": "NFKC + lowercase + collapse whitespace (dedup rule)"
+    },
+    "labels_order": [
+      "toxicity",
+      "severe_toxicity",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_attack",
+      "sexual_explicit"
+    ],
+    "thresholds": [
+      0.25,
+      0.05,
+      0.05,
+      0.05,
+      0.25,
+      0.1,
+      0.05
+    ],
+    "thresholds_hash": "bc62980a130869eb6fcffa4e44309aa5d19f66b88c4a723098d626cdcf1a1788",
+    "val_metrics": {
+      "primary_toxicity_pr_auc": 0.69111,
+      "primary_macro_pr_auc": 0.541975,
+      "primary_macro_roc_auc": 0.954704,
+      "primary_macro_f1_tuned": 0.533464,
+      "primary_macro_f1_at_0.5": 0.403717
+    },
+    "per_task": {
+      "toxicity": {
+        "positives": 7635,
+        "positive_rate": 0.079088,
+        "pr_auc": 0.69111,
+        "roc_auc": 0.936752,
+        "f1_tuned": 0.626508,
+        "threshold": 0.25,
+        "f1_at_0.5": 0.560998,
+        "recall_at_1pct": 0.123117,
+        "precision_at_1pct": 0.973085
+      },
+      "severe_toxicity": {
+        "positives": 0,
+        "positive_rate": 0.0,
+        "pr_auc": null,
+        "roc_auc": null,
+        "f1_tuned": 0.0,
+        "threshold": 0.05,
+        "f1_at_0.5": 0.0,
+        "recall_at_1pct": 0.0,
+        "precision_at_1pct": 0.0
+      },
+      "obscene": {
+        "positives": 524,
+        "positive_rate": 0.005428,
+        "pr_auc": 0.476136,
+        "roc_auc": 0.966617,
+        "f1_tuned": 0.500835,
+        "threshold": 0.05,
+        "f1_at_0.5": 0.287037,
+        "recall_at_1pct": 0.666031,
+        "precision_at_1pct": 0.361284
+      },
+      "threat": {
+        "positives": 224,
+        "positive_rate": 0.00232,
+        "pr_auc": 0.2199,
+        "roc_auc": 0.949472,
+        "f1_tuned": 0.309859,
+        "threshold": 0.05,
+        "f1_at_0.5": 0.097959,
+        "recall_at_1pct": 0.566964,
+        "precision_at_1pct": 0.13147
+      },
+      "insult": {
+        "positives": 5734,
+        "positive_rate": 0.059396,
+        "pr_auc": 0.70212,
+        "roc_auc": 0.950039,
+        "f1_tuned": 0.641872,
+        "threshold": 0.25,
+        "f1_at_0.5": 0.575318,
+        "recall_at_1pct": 0.162365,
+        "precision_at_1pct": 0.963768
+      },
+      "identity_attack": {
+        "positives": 664,
+        "positive_rate": 0.006878,
+        "pr_auc": 0.298532,
+        "roc_auc": 0.965408,
+        "f1_tuned": 0.364641,
+        "threshold": 0.1,
+        "f1_at_0.5": 0.191515,
+        "recall_at_1pct": 0.447289,
+        "precision_at_1pct": 0.307453
+      },
+      "sexual_explicit": {
+        "positives": 201,
+        "positive_rate": 0.002082,
+        "pr_auc": 0.256344,
+        "roc_auc": 0.946536,
+        "f1_tuned": 0.336134,
+        "threshold": 0.05,
+        "f1_at_0.5": 0.132743,
+        "recall_at_1pct": 0.651741,
+        "precision_at_1pct": 0.135611
+      }
+    },
+    "tied_alternative": {
+      "id": "B_charword_lr",
+      "val_toxicity_pr_auc": 0.690865,
+      "note": "Delta tox AP 0.00024 << MDE; retained as tie sensitivity baseline"
+    }
+  },
+  "family_as_run": {
+    "B_maj": {
+      "val_toxicity_pr_auc": 0.079088,
+      "val_macro_pr_auc": 0.037697,
+      "val_macro_f1_tuned": 0.064679
+    },
+    "B_word_sgd": {
+      "val_toxicity_pr_auc": 0.660468,
+      "val_macro_pr_auc": 0.509375,
+      "val_macro_f1_tuned": 0.515722
+    },
+    "B_word_lr": {
+      "val_toxicity_pr_auc": 0.65319,
+      "val_macro_pr_auc": 0.499367,
+      "val_macro_f1_tuned": 0.497737
+    },
+    "B_char_sgd": {
+      "val_toxicity_pr_auc": 0.679075,
+      "val_macro_pr_auc": 0.522773,
+      "val_macro_f1_tuned": 0.523057
+    },
+    "B_char_lr": {
+      "val_toxicity_pr_auc": 0.673419,
+      "val_macro_pr_auc": 0.515788,
+      "val_macro_f1_tuned": 0.515118
+    },
+    "B_charword_sgd": {
+      "val_toxicity_pr_auc": 0.69111,
+      "val_macro_pr_auc": 0.541975,
+      "val_macro_f1_tuned": 0.533464
+    },
+    "B_charword_lr": {
+      "val_toxicity_pr_auc": 0.690865,
+      "val_macro_pr_auc": 0.539826,
+      "val_macro_f1_tuned": 0.534476
+    }
+  },
+  "primary_tasks": [
+    "toxicity",
+    "insult",
+    "obscene",
+    "identity_attack"
+  ],
+  "rare_tasks_descriptive_only": [
+    "severe_toxicity",
+    "threat",
+    "sexual_explicit"
+  ],
+  "undefined_on_val": [
+    "severe_toxicity"
+  ],
+  "selection_count": {
+    "baseline_models_fit": 7,
+    "baseline_configs_compared": 25,
+    "grid_configs": {
+      "B_word_sgd": 5,
+      "B_word_lr": 3,
+      "B_char_sgd": 5,
+      "B_char_lr": 3,
+      "B_charword_sgd": 5,
+      "B_charword_lr": 3
+    },
+    "fixed_configs": ["B_maj"],
+    "text_feature_sets_compared": ["word", "char_wb", "char_wb + word"],
+    "scope": "Discovery baseline configurations only. Each grid value is one configuration, plus the fixed prior. Seven-target refits, threshold sweeps and fixed-config Round 4 replays add no configurations.",
+    "source": "results/campaign2/civil_baselines.json grids and models"
+  },
+  "dedup_record": {
+    "raw_val_rows": 97320,
+    "removed_val_duplicates": 782,
+    "dedup_val_rows": 96538,
+    "trigger": "normalized exact cross-split 0.8035% > 0.1% annex threshold; train-priority removal",
+    "near_dup_residual_val_pct": 0.0746
+  },
+  "data_fingerprints": {
+    "download": {
+      "files": {
+        "train0": {
+          "file": "train-00000-of-00002.parquet",
+          "bytes": 193527147,
+          "sha256": "c20f01c3aecbdd942886cacb0ee67e995df33bc712a622fde75927ed3d6ccefe",
+          "rows": 902437
+        },
+        "validation": {
+          "file": "validation-00000-of-00001.parquet",
+          "bytes": 20955569,
+          "sha256": "2e0eb65474e7e1290df8689fc93eea783160c898c09ae15382c0a9662367bd03",
+          "rows": 97320
+        }
+      },
+      "train_shards_downloaded": 1,
+      "train_shards_total": 2,
+      "downloaded_rows_total": 999757,
+      "downloaded_bytes_total": 214482716,
+      "test_downloaded": false,
+      "test_labels_read": false,
+      "test_note": "Native test split is reserved for the single confirmation read and was not downloaded or read."
+    },
+    "train200k_sha256": "58b7cc0c1a8c071b51aa34f4a4760083bc49dbda8775346baa506705bdde20a0",
+    "validation_dedup_sha256": "3983983b0ee6e3a6418a8857695eb0e82ecc6311b38332c83b5b2cd4e396e84f",
+    "val_prob_charword_sgd_sha256": "0b5945bb3c57d1cc83e7a2ebeca9ea58c6c29329473313ec7813e5876376bc70",
+    "test": {
+      "downloaded": false,
+      "labels_read": false,
+      "sha256": null
+    }
+  },
+  "no_test_declaration": {
+    "test_downloaded": false,
+    "test_read": false,
+    "test_labels_read": false,
+    "ledger_path": "results/campaign2_test_ledger.jsonl",
+    "ledger_entries_at_generation": 0,
+    "verified_by": "C1 at generation (civil_baselines.json data flags; ledger file absent)"
+  },
+  "headroom_ruling_C1": "D4/H1' judged on PRIMARY metric toxicity PR-AUC=0.6911 <=0.95 (headroom 0.309) -> PASS. Secondary 4-task macro ROC-AUC 0.9547 >0.95 is disclosed as a boundary but is NOT the primary headroom gate (annex B primary=PR-AUC). macro-F1 0.5335 headroom 0.467.",
+  "pending_before_confirmation": [
+    "full 1.8M train download + full-train exact dedup re-run (val/test hits removed) before test read",
+    "B_emb true frozen encoder reference line (annex B §3) + B_tfidf_xgb baseline",
+    "C3 toxicity semantic v1 + C4 civil residual harness (7-target, PR-AUC primary, dedup val)",
+    "civil method_freeze + A5 sign-off + >=60min + checkpointed confirmation executor",
+    "measure actual paired MDE80 on val (toxicity AP) at freeze; min effect 0.01"
+  ],
+  "c1_opinion": "APPROVE val-only discovery freeze: B_charword_sgd (tox PR-AUC 0.6911) strongest of family as run; schema 7 confirmed; dedup triggered and applied per annex; no test access. Criteria unchanged. This is discovery baseline, not confirmation; full-train refit + dedup required before test."
+}
