@@ -1,0 +1,149 @@
+[15:22:16] train 556128 / val 158902 single-label rows; predicates 126
+[15:22:20] predicate stats done
+[15:22:20] B_maj              acc=0.3059 macro-F1=0.0335
+[15:22:20] sem_rule           acc=0.3553 macro-F1=0.1956
+/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+[15:22:41] sem_lr             acc=0.3965 macro-F1=0.2060
+[15:24:17] sem_xgb            acc=0.4039 macro-F1=0.2186
+[15:24:35] char TF-IDF (556128, 485551) in 18.1s
+/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:685: ConvergenceWarning: lbfgs failed to converge after 100 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=100).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[15:27:00] B_tfidf            acc=0.5150 macro-F1=0.3703
+/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:685: ConvergenceWarning: lbfgs failed to converge after 100 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=100).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[15:29:22] B_tfidf+sem        acc=0.5024 macro-F1=0.3574
+[15:29:42] SVD done in 20.2s (EVR 0.075)
+[15:31:25] B_xgb_svd          acc=0.4051 macro-F1=0.2027
+[15:33:35] B_xgb_svd+sem      acc=0.4337 macro-F1=0.2633
+[15:33:40] Δ sem_rule       - B_maj        acc +0.0494 [+0.0474,+0.0514]  macro-F1 +0.1621 [+0.1592,+0.1650]
+[15:33:44] Δ sem_xgb        - B_tfidf      acc -0.1110 [-0.1134,-0.1087]  macro-F1 -0.1517 [-0.1560,-0.1478]
+[15:33:48] Δ B_tfidf+sem    - B_tfidf      acc -0.0126 [-0.0141,-0.0110]  macro-F1 -0.0129 [-0.0161,-0.0099]
+[15:33:52] Δ B_xgb_svd+sem  - B_xgb_svd    acc +0.0286 [+0.0270,+0.0301]  macro-F1 +0.0606 [+0.0572,+0.0638]
+[15:33:52] wrote /Users/hizkai/orca/workspaces/agent-xgb/agent-xgb/results/campaign2/curlie_semantic_v1.json in 696.2s
+{
+ "B_maj": {
+  "accuracy": 0.3059,
+  "macro_f1": 0.0335
+ },
+ "sem_rule": {
+  "accuracy": 0.3553,
+  "macro_f1": 0.1956
+ },
+ "sem_lr": {
+  "accuracy": 0.3965,
+  "macro_f1": 0.206
+ },
+ "sem_xgb": {
+  "accuracy": 0.4039,
+  "macro_f1": 0.2186
+ },
+ "B_tfidf": {
+  "accuracy": 0.515,
+  "macro_f1": 0.3703
+ },
+ "B_tfidf+sem": {
+  "accuracy": 0.5024,
+  "macro_f1": 0.3574
+ },
+ "B_xgb_svd": {
+  "accuracy": 0.4051,
+  "macro_f1": 0.2027
+ },
+ "B_xgb_svd+sem": {
+  "accuracy": 0.4337,
+  "macro_f1": 0.2633
+ }
+}
+[
+ {
+  "class": 5,
+  "name": "Home",
+  "f1": 0.029838375466224618,
+  "prior": 0.014237729443581334
+ },
+ {
+  "class": 6,
+  "name": "Kids and Teens",
+  "f1": 0.06267281105990784,
+  "prior": 0.006164048564359284
+ },
+ {
+  "class": 10,
+  "name": "Science",
+  "f1": 0.0716501240694789,
+  "prior": 0.036653432303354626
+ },
+ {
+  "class": 11,
+  "name": "Shopping",
+  "f1": 0.08790440919572357,
+  "prior": 0.08259968928016571
+ },
+ {
+  "class": 7,
+  "name": "News",
+  "f1": 0.09336099585062241,
+  "prior": 0.010549729558662754
+ }
+]
+[
+ {
+  "true": "Society",
+  "pred": "Business",
+  "n": 11808
+ },
+ {
+  "true": "Shopping",
+  "pred": "Business",
+  "n": 10821
+ },
+ {
+  "true": "Arts",
+  "pred": "Business",
+  "n": 10090
+ },
+ {
+  "true": "Recreation",
+  "pred": "Business",
+  "n": 9505
+ },
+ {
+  "true": "Sports",
+  "pred": "Business",
+  "n": 8062
+ },
+ {
+  "true": "Computers",
+  "pred": "Business",
+  "n": 7648
+ },
+ {
+  "true": "Health",
+  "pred": "Business",
+  "n": 5996
+ },
+ {
+  "true": "Science",
+  "pred": "Business",
+  "n": 4197
+ }
+]
