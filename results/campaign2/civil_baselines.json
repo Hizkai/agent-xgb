@@ -1,0 +1,991 @@
+{
+  "generated_utc": "2026-12-20T07:49:49Z",
+  "data": {
+    "train_rows": 200000,
+    "val_rows": 96538,
+    "train_source": "native train shard 0; fixed 200k stratified sample seed 42",
+    "validation_source": "native validation after pre-registered train-priority exact dedup",
+    "raw_validation_rows": 97320,
+    "removed_validation_duplicates": 782,
+    "test_labels_read": false,
+    "test_downloaded": false,
+    "labels": [
+      "toxicity",
+      "severe_toxicity",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_attack",
+      "sexual_explicit"
+    ],
+    "primary_tasks": [
+      "toxicity",
+      "insult",
+      "obscene",
+      "identity_attack"
+    ],
+    "rare_tasks": [
+      "severe_toxicity",
+      "threat",
+      "sexual_explicit"
+    ],
+    "primary_metric": "toxicity PR-AUC (average precision)",
+    "threshold_policy": "per-target val F1 max over 0.05..0.95 step 0.05; ties -> smallest threshold",
+    "grid_policy": "fit toxicity only on train200k; select by val toxicity PR-AUC (tie tol 0.002); refit all 7 targets",
+    "undefined_targets_on_val": [
+      "severe_toxicity"
+    ]
+  },
+  "models": {
+    "B_maj": {
+      "name": "B_maj",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.079088,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.146583,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.008251,
+          "precision_at_1pct": 0.065217
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.005428,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.01145,
+          "precision_at_1pct": 0.006211
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.00232,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.059396,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.112132,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.009243,
+          "precision_at_1pct": 0.054865
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.006878,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.006024,
+          "precision_at_1pct": 0.004141
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.002082,
+          "roc_auc": 0.5,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.004975,
+          "precision_at_1pct": 0.001035
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.05,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.05,
+        "identity_attack": 0.05,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.079088,
+      "primary_macro_pr_auc": 0.037697,
+      "primary_macro_roc_auc": 0.5,
+      "primary_macro_f1_tuned": 0.064679,
+      "primary_macro_f1_at_0.5": 0.0,
+      "primary_macro_recall_at_1pct": 0.008742,
+      "rare_macro_pr_auc": 0.002201,
+      "rare_macro_roc_auc": 0.5,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.025865,
+      "all7_macro_roc_auc": 0.5,
+      "note": "per-target train prior probability; thresholds tuned on val"
+    },
+    "B_word_sgd": {
+      "name": "B_word_sgd",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.660468,
+          "roc_auc": 0.92463,
+          "f1_tuned": 0.605469,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.478183,
+          "recall_at_1pct": 0.123117,
+          "precision_at_1pct": 0.973085
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.430663,
+          "roc_auc": 0.93716,
+          "f1_tuned": 0.477366,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.189189,
+          "recall_at_1pct": 0.625954,
+          "precision_at_1pct": 0.339545
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.203334,
+          "roc_auc": 0.938822,
+          "f1_tuned": 0.318627,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.034483,
+          "recall_at_1pct": 0.558036,
+          "precision_at_1pct": 0.1294
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.670333,
+          "roc_auc": 0.937368,
+          "f1_tuned": 0.61935,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.491088,
+          "recall_at_1pct": 0.161493,
+          "precision_at_1pct": 0.958592
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.276036,
+          "roc_auc": 0.956636,
+          "f1_tuned": 0.360702,
+          "threshold": 0.1,
+          "f1_at_0.5": 0.134211,
+          "recall_at_1pct": 0.442771,
+          "precision_at_1pct": 0.304348
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.250644,
+          "roc_auc": 0.919433,
+          "f1_tuned": 0.32312,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.074766,
+          "recall_at_1pct": 0.626866,
+          "precision_at_1pct": 0.130435
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.2,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.2,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.660468,
+      "primary_macro_pr_auc": 0.509375,
+      "primary_macro_roc_auc": 0.938948,
+      "primary_macro_f1_tuned": 0.515722,
+      "primary_macro_f1_at_0.5": 0.323168,
+      "primary_macro_recall_at_1pct": 0.338334,
+      "rare_macro_pr_auc": 0.226989,
+      "rare_macro_roc_auc": 0.929127,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.415246,
+      "all7_macro_roc_auc": 0.935675,
+      "alpha": 3e-06,
+      "fit_predict_all7_s": 10.9
+    },
+    "B_word_lr": {
+      "name": "B_word_lr",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.65319,
+          "roc_auc": 0.923594,
+          "f1_tuned": 0.598748,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.429079,
+          "recall_at_1pct": 0.122724,
+          "precision_at_1pct": 0.969979
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.414412,
+          "roc_auc": 0.9353,
+          "f1_tuned": 0.439252,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.117229,
+          "recall_at_1pct": 0.618321,
+          "precision_at_1pct": 0.335404
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.185261,
+          "roc_auc": 0.937219,
+          "f1_tuned": 0.237389,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.017621,
+          "recall_at_1pct": 0.540179,
+          "precision_at_1pct": 0.125259
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.662433,
+          "roc_auc": 0.936016,
+          "f1_tuned": 0.611041,
+          "threshold": 0.15,
+          "f1_at_0.5": 0.439705,
+          "recall_at_1pct": 0.161144,
+          "precision_at_1pct": 0.956522
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.267434,
+          "roc_auc": 0.956166,
+          "f1_tuned": 0.341908,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.085399,
+          "recall_at_1pct": 0.435241,
+          "precision_at_1pct": 0.299172
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.236707,
+          "roc_auc": 0.920214,
+          "f1_tuned": 0.251701,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.029268,
+          "recall_at_1pct": 0.60199,
+          "precision_at_1pct": 0.125259
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.2,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.15,
+        "identity_attack": 0.05,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.65319,
+      "primary_macro_pr_auc": 0.499367,
+      "primary_macro_roc_auc": 0.937769,
+      "primary_macro_f1_tuned": 0.497737,
+      "primary_macro_f1_at_0.5": 0.267853,
+      "primary_macro_recall_at_1pct": 0.334357,
+      "rare_macro_pr_auc": 0.210984,
+      "rare_macro_roc_auc": 0.928716,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.40324,
+      "all7_macro_roc_auc": 0.934751,
+      "C": 1.0,
+      "fit_predict_all7_s": 7.4
+    },
+    "B_char_sgd": {
+      "name": "B_char_sgd",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.679075,
+          "roc_auc": 0.934297,
+          "f1_tuned": 0.619363,
+          "threshold": 0.25,
+          "f1_at_0.5": 0.536812,
+          "recall_at_1pct": 0.123117,
+          "precision_at_1pct": 0.973085
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.426172,
+          "roc_auc": 0.956194,
+          "f1_tuned": 0.479295,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.220421,
+          "recall_at_1pct": 0.618321,
+          "precision_at_1pct": 0.335404
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.178448,
+          "roc_auc": 0.9438,
+          "f1_tuned": 0.263158,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.059072,
+          "recall_at_1pct": 0.544643,
+          "precision_at_1pct": 0.126294
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.69219,
+          "roc_auc": 0.948552,
+          "f1_tuned": 0.636212,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.543714,
+          "recall_at_1pct": 0.161667,
+          "precision_at_1pct": 0.959627
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.293656,
+          "roc_auc": 0.967134,
+          "f1_tuned": 0.357359,
+          "threshold": 0.1,
+          "f1_at_0.5": 0.174877,
+          "recall_at_1pct": 0.438253,
+          "precision_at_1pct": 0.301242
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.186136,
+          "roc_auc": 0.942928,
+          "f1_tuned": 0.23753,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.048077,
+          "recall_at_1pct": 0.606965,
+          "precision_at_1pct": 0.126294
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.25,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.2,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.679075,
+      "primary_macro_pr_auc": 0.522773,
+      "primary_macro_roc_auc": 0.951544,
+      "primary_macro_f1_tuned": 0.523057,
+      "primary_macro_f1_at_0.5": 0.368956,
+      "primary_macro_recall_at_1pct": 0.33534,
+      "rare_macro_pr_auc": 0.182292,
+      "rare_macro_roc_auc": 0.943364,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.409279,
+      "all7_macro_roc_auc": 0.948817,
+      "alpha": 3e-06,
+      "fit_predict_all7_s": 28.7
+    },
+    "B_char_lr": {
+      "name": "B_char_lr",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.673419,
+          "roc_auc": 0.933144,
+          "f1_tuned": 0.616655,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.509068,
+          "recall_at_1pct": 0.123248,
+          "precision_at_1pct": 0.97412
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.412995,
+          "roc_auc": 0.953121,
+          "f1_tuned": 0.464567,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.154374,
+          "recall_at_1pct": 0.608779,
+          "precision_at_1pct": 0.330228
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.163937,
+          "roc_auc": 0.941502,
+          "f1_tuned": 0.245763,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.025862,
+          "recall_at_1pct": 0.513393,
+          "precision_at_1pct": 0.119048
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.686938,
+          "roc_auc": 0.947454,
+          "f1_tuned": 0.631867,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.521948,
+          "recall_at_1pct": 0.161667,
+          "precision_at_1pct": 0.959627
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.289802,
+          "roc_auc": 0.96807,
+          "f1_tuned": 0.347382,
+          "threshold": 0.1,
+          "f1_at_0.5": 0.149485,
+          "recall_at_1pct": 0.435241,
+          "precision_at_1pct": 0.299172
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.158727,
+          "roc_auc": 0.939812,
+          "f1_tuned": 0.21164,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.029412,
+          "recall_at_1pct": 0.59204,
+          "precision_at_1pct": 0.123188
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.2,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.2,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.673419,
+      "primary_macro_pr_auc": 0.515788,
+      "primary_macro_roc_auc": 0.950447,
+      "primary_macro_f1_tuned": 0.515118,
+      "primary_macro_f1_at_0.5": 0.333719,
+      "primary_macro_recall_at_1pct": 0.332234,
+      "rare_macro_pr_auc": 0.161332,
+      "rare_macro_roc_auc": 0.940657,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.397636,
+      "all7_macro_roc_auc": 0.947184,
+      "C": 1.0,
+      "fit_predict_all7_s": 55.8
+    },
+    "B_charword_sgd": {
+      "name": "B_charword_sgd",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.69111,
+          "roc_auc": 0.936752,
+          "f1_tuned": 0.626508,
+          "threshold": 0.25,
+          "f1_at_0.5": 0.560998,
+          "recall_at_1pct": 0.123117,
+          "precision_at_1pct": 0.973085
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.476136,
+          "roc_auc": 0.966617,
+          "f1_tuned": 0.500835,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.287037,
+          "recall_at_1pct": 0.666031,
+          "precision_at_1pct": 0.361284
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.2199,
+          "roc_auc": 0.949472,
+          "f1_tuned": 0.309859,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.097959,
+          "recall_at_1pct": 0.566964,
+          "precision_at_1pct": 0.13147
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.70212,
+          "roc_auc": 0.950039,
+          "f1_tuned": 0.641872,
+          "threshold": 0.25,
+          "f1_at_0.5": 0.575318,
+          "recall_at_1pct": 0.162365,
+          "precision_at_1pct": 0.963768
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.298532,
+          "roc_auc": 0.965408,
+          "f1_tuned": 0.364641,
+          "threshold": 0.1,
+          "f1_at_0.5": 0.191515,
+          "recall_at_1pct": 0.447289,
+          "precision_at_1pct": 0.307453
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.256344,
+          "roc_auc": 0.946536,
+          "f1_tuned": 0.336134,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.132743,
+          "recall_at_1pct": 0.651741,
+          "precision_at_1pct": 0.135611
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.25,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.25,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.69111,
+      "primary_macro_pr_auc": 0.541975,
+      "primary_macro_roc_auc": 0.954704,
+      "primary_macro_f1_tuned": 0.533464,
+      "primary_macro_f1_at_0.5": 0.403717,
+      "primary_macro_recall_at_1pct": 0.349701,
+      "rare_macro_pr_auc": 0.238122,
+      "rare_macro_roc_auc": 0.948004,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.44069,
+      "all7_macro_roc_auc": 0.952471,
+      "alpha": 3e-06,
+      "fit_predict_all7_s": 34.9
+    },
+    "B_charword_lr": {
+      "name": "B_charword_lr",
+      "n": 96538,
+      "per_task": {
+        "toxicity": {
+          "positives": 7635,
+          "positive_rate": 0.079088,
+          "pr_auc": 0.690865,
+          "roc_auc": 0.937882,
+          "f1_tuned": 0.626479,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.542198,
+          "recall_at_1pct": 0.122986,
+          "precision_at_1pct": 0.97205
+        },
+        "severe_toxicity": {
+          "positives": 0,
+          "positive_rate": 0.0,
+          "pr_auc": null,
+          "roc_auc": null,
+          "f1_tuned": 0.0,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.0,
+          "recall_at_1pct": 0.0,
+          "precision_at_1pct": 0.0
+        },
+        "obscene": {
+          "positives": 524,
+          "positive_rate": 0.005428,
+          "pr_auc": 0.468537,
+          "roc_auc": 0.965678,
+          "f1_tuned": 0.504995,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.233387,
+          "recall_at_1pct": 0.660305,
+          "precision_at_1pct": 0.358178
+        },
+        "threat": {
+          "positives": 224,
+          "positive_rate": 0.00232,
+          "pr_auc": 0.207752,
+          "roc_auc": 0.94954,
+          "f1_tuned": 0.300395,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.058577,
+          "recall_at_1pct": 0.566964,
+          "precision_at_1pct": 0.13147
+        },
+        "insult": {
+          "positives": 5734,
+          "positive_rate": 0.059396,
+          "pr_auc": 0.702146,
+          "roc_auc": 0.950852,
+          "f1_tuned": 0.642449,
+          "threshold": 0.2,
+          "f1_at_0.5": 0.555736,
+          "recall_at_1pct": 0.162714,
+          "precision_at_1pct": 0.965839
+        },
+        "identity_attack": {
+          "positives": 664,
+          "positive_rate": 0.006878,
+          "pr_auc": 0.297757,
+          "roc_auc": 0.967344,
+          "f1_tuned": 0.36398,
+          "threshold": 0.1,
+          "f1_at_0.5": 0.17207,
+          "recall_at_1pct": 0.448795,
+          "precision_at_1pct": 0.308489
+        },
+        "sexual_explicit": {
+          "positives": 201,
+          "positive_rate": 0.002082,
+          "pr_auc": 0.239541,
+          "roc_auc": 0.946281,
+          "f1_tuned": 0.312644,
+          "threshold": 0.05,
+          "f1_at_0.5": 0.100917,
+          "recall_at_1pct": 0.646766,
+          "precision_at_1pct": 0.134576
+        }
+      },
+      "thresholds": {
+        "toxicity": 0.2,
+        "severe_toxicity": 0.05,
+        "obscene": 0.05,
+        "threat": 0.05,
+        "insult": 0.2,
+        "identity_attack": 0.1,
+        "sexual_explicit": 0.05
+      },
+      "primary_toxicity_pr_auc": 0.690865,
+      "primary_macro_pr_auc": 0.539826,
+      "primary_macro_roc_auc": 0.955439,
+      "primary_macro_f1_tuned": 0.534476,
+      "primary_macro_f1_at_0.5": 0.375848,
+      "primary_macro_recall_at_1pct": 0.3487,
+      "rare_macro_pr_auc": 0.223646,
+      "rare_macro_roc_auc": 0.947911,
+      "rare_defined_targets": [
+        "threat",
+        "sexual_explicit"
+      ],
+      "all7_macro_pr_auc": 0.434433,
+      "all7_macro_roc_auc": 0.95293,
+      "C": 1.0,
+      "fit_predict_all7_s": 139.6
+    }
+  },
+  "grids": {
+    "B_word_sgd": {
+      "grid": {
+        "1e-06": {
+          "value": 1e-06,
+          "toxicity_pr_auc": 0.65616,
+          "toxicity_roc_auc": 0.918954,
+          "fit_predict_s": 2.5
+        },
+        "3e-06": {
+          "value": 3e-06,
+          "toxicity_pr_auc": 0.660468,
+          "toxicity_roc_auc": 0.92463,
+          "fit_predict_s": 2.5
+        },
+        "1e-05": {
+          "value": 1e-05,
+          "toxicity_pr_auc": 0.633438,
+          "toxicity_roc_auc": 0.917947,
+          "fit_predict_s": 1.2
+        },
+        "3e-05": {
+          "value": 3e-05,
+          "toxicity_pr_auc": 0.575822,
+          "toxicity_roc_auc": 0.898608,
+          "fit_predict_s": 0.9
+        },
+        "0.0001": {
+          "value": 0.0001,
+          "toxicity_pr_auc": 0.489797,
+          "toxicity_roc_auc": 0.867133,
+          "fit_predict_s": 0.9
+        }
+      },
+      "chosen": "3e-06"
+    },
+    "B_word_lr": {
+      "grid": {
+        "0.1": {
+          "value": 0.1,
+          "toxicity_pr_auc": 0.540525,
+          "toxicity_roc_auc": 0.885889,
+          "fit_predict_s": 1.4
+        },
+        "1": {
+          "value": 1.0,
+          "toxicity_pr_auc": 0.65319,
+          "toxicity_roc_auc": 0.923594,
+          "fit_predict_s": 1.5
+        },
+        "10": {
+          "value": 10.0,
+          "toxicity_pr_auc": 0.643422,
+          "toxicity_roc_auc": 0.911475,
+          "fit_predict_s": 3.0
+        }
+      },
+      "chosen": "1"
+    },
+    "B_char_sgd": {
+      "grid": {
+        "1e-06": {
+          "value": 1e-06,
+          "toxicity_pr_auc": 0.680298,
+          "toxicity_roc_auc": 0.932572,
+          "fit_predict_s": 7.8
+        },
+        "3e-06": {
+          "value": 3e-06,
+          "toxicity_pr_auc": 0.679075,
+          "toxicity_roc_auc": 0.934297,
+          "fit_predict_s": 7.7
+        },
+        "1e-05": {
+          "value": 1e-05,
+          "toxicity_pr_auc": 0.660716,
+          "toxicity_roc_auc": 0.929396,
+          "fit_predict_s": 3.4
+        },
+        "3e-05": {
+          "value": 3e-05,
+          "toxicity_pr_auc": 0.626632,
+          "toxicity_roc_auc": 0.917534,
+          "fit_predict_s": 2.5
+        },
+        "0.0001": {
+          "value": 0.0001,
+          "toxicity_pr_auc": 0.573791,
+          "toxicity_roc_auc": 0.897294,
+          "fit_predict_s": 2.5
+        }
+      },
+      "chosen": "3e-06"
+    },
+    "B_char_lr": {
+      "grid": {
+        "0.1": {
+          "value": 0.1,
+          "toxicity_pr_auc": 0.605584,
+          "toxicity_roc_auc": 0.909698,
+          "fit_predict_s": 9.0
+        },
+        "1": {
+          "value": 1.0,
+          "toxicity_pr_auc": 0.673419,
+          "toxicity_roc_auc": 0.933144,
+          "fit_predict_s": 9.6
+        },
+        "10": {
+          "value": 10.0,
+          "toxicity_pr_auc": 0.675282,
+          "toxicity_roc_auc": 0.929259,
+          "fit_predict_s": 15.9
+        }
+      },
+      "chosen": "1"
+    },
+    "B_charword_sgd": {
+      "grid": {
+        "1e-06": {
+          "value": 1e-06,
+          "toxicity_pr_auc": 0.678364,
+          "toxicity_roc_auc": 0.929086,
+          "fit_predict_s": 9.9
+        },
+        "3e-06": {
+          "value": 3e-06,
+          "toxicity_pr_auc": 0.69111,
+          "toxicity_roc_auc": 0.936752,
+          "fit_predict_s": 9.8
+        },
+        "1e-05": {
+          "value": 1e-05,
+          "toxicity_pr_auc": 0.683952,
+          "toxicity_roc_auc": 0.936696,
+          "fit_predict_s": 7.2
+        },
+        "3e-05": {
+          "value": 3e-05,
+          "toxicity_pr_auc": 0.657132,
+          "toxicity_roc_auc": 0.92833,
+          "fit_predict_s": 3.8
+        },
+        "0.0001": {
+          "value": 0.0001,
+          "toxicity_pr_auc": 0.605952,
+          "toxicity_roc_auc": 0.909636,
+          "fit_predict_s": 2.7
+        }
+      },
+      "chosen": "3e-06"
+    },
+    "B_charword_lr": {
+      "grid": {
+        "0.1": {
+          "value": 0.1,
+          "toxicity_pr_auc": 0.637781,
+          "toxicity_roc_auc": 0.921445,
+          "fit_predict_s": 27.2
+        },
+        "1": {
+          "value": 1.0,
+          "toxicity_pr_auc": 0.690865,
+          "toxicity_roc_auc": 0.937882,
+          "fit_predict_s": 30.5
+        },
+        "10": {
+          "value": 10.0,
+          "toxicity_pr_auc": 0.664917,
+          "toxicity_roc_auc": 0.922135,
+          "fit_predict_s": 30.1
+        }
+      },
+      "chosen": "1"
+    }
+  },
+  "runtime_s": 575.9,
+  "strongest_classic_baseline": {
+    "name": "B_charword_sgd",
+    "selection_metric": "validation toxicity PR-AUC (annex B §2/§3)",
+    "primary_toxicity_pr_auc": 0.69111,
+    "primary_macro_pr_auc": 0.541975,
+    "primary_macro_roc_auc": 0.954704,
+    "primary_macro_f1_tuned": 0.533464,
+    "primary_macro_f1_at_0.5": 0.403717,
+    "thresholds": {
+      "toxicity": 0.25,
+      "severe_toxicity": 0.05,
+      "obscene": 0.05,
+      "threat": 0.05,
+      "insult": 0.25,
+      "identity_attack": 0.1,
+      "sexual_explicit": 0.05
+    }
+  }
+}
